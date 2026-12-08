@@ -384,14 +384,45 @@ Domanda da studiare: le aziende legate al mining **anticipano** BTC, lo **seguon
 
 ## 8. Analisi tecnica
 
-Osservazione importante: gli indicatori tecnici sono trasformazioni del prezzo e del volume stessi, quindi non aggiungono informazione *nuova*. Possono però aiutare il modello a catturare relazioni non lineari, e contano anche perché molti trader li usano (effetto autorealizzante su livelli molto seguiti). Vanno testati out-of-sample come qualsiasi altra feature.
+Osservazione importante: gli indicatori tecnici sono trasformazioni del prezzo e del volume stessi, quindi non aggiungono informazione *nuova*. Possono però aiutare il modello a catturare relazioni non lineari, e contano anche perché molti trader li usano (effetto autorealizzante su livelli molto seguiti). L'obiettivo non è "credere" all'analisi tecnica né scartarla a priori, ma **misurare** sullo storico se ciascuno strumento ha funzionato davvero, e su quali timeframe.
 
-- **Trend**: medie mobili SMA/EMA (20, 50, 200 giorni; 200 settimane), golden/death cross, ADX.
-- **Momentum**: RSI, MACD, stocastico, rate of change.
-- **Volatilità**: Bollinger Bands, ATR, Keltner Channels.
-- **Volume**: OBV, VWAP e anchored VWAP, volume profile (livelli con più scambi).
-- **Livelli**: supporti/resistenze, massimi storici (ATH) e distanza dall'ATH, numeri tondi, ritracciamenti di Fibonacci, pivot point.
-- **Multi-timeframe**: lo stesso indicatore su 4h, 1d, 1w, 1M, coerentemente con gli orizzonti della sezione 2.
+### 8.1 Cosa testare
+
+- **Supporti e resistenze**:
+  - massimi e minimi locali (*swing high/low*) su più timeframe;
+  - zone in cui il prezzo ha reagito più volte (numero di tocchi, età del livello);
+  - livelli psicologici (numeri tondi: 10.000, 50.000, 100.000 $);
+  - massimi storici precedenti (vecchio ATH che diventa supporto);
+  - apertura del mese/settimana/anno, chiusure di candele mensili e settimanali;
+  - **volume profile**: POC (prezzo con più scambi) e value area;
+  - supporti dinamici: medie mobili molto seguite (200 giorni, 200 settimane), anchored VWAP da massimi/minimi importanti, trendline.
+- **Fibonacci**:
+  - ritracciamenti 0,236 / 0,382 / 0,5 / 0,618 / 0,786 tra swing significativi;
+  - estensioni 1,272 / 1,618 / 2,618 come target;
+  - domanda chiave: il prezzo reagisce ai livelli di Fibonacci più che a livelli scelti a caso?
+- **Pattern armonici** (Gartley, Bat, Butterfly, Crab, Deep Crab, Shark, Cypher, AB=CD):
+  - sono strutture a 4–5 punti (X, A, B, C, D) definite da rapporti di Fibonacci tra le "gambe" del movimento;
+  - il punto D individua una *Potential Reversal Zone* (PRZ), in cui ci si aspetta un'inversione.
+- **Pattern grafici classici**: testa e spalle, doppio/triplo massimo e minimo, triangoli, bandiere, cunei, canali.
+- **Pattern di candele**: engulfing, pin bar/hammer, doji, inside bar; da testare soprattutto su candele 1d e 1w.
+- **Indicatori**:
+  - trend: medie mobili SMA/EMA (20, 50, 200 giorni; 200 settimane), golden/death cross, ADX, Ichimoku;
+  - momentum: RSI, MACD, stocastico, rate of change, **divergenze** prezzo/RSI;
+  - volatilità: Bollinger Bands (incluso lo *squeeze*), ATR, Keltner Channels;
+  - volume: OBV, VWAP, CVD (dai dati taker di Binance).
+- **Confluenza**: punteggio di quanti strumenti indicano lo stesso livello (es. supporto orizzontale + 0,618 + media a 200 giorni). Spesso è la confluenza, più del singolo strumento, a essere seguita dai trader.
+- **Multi-timeframe**: gli stessi strumenti su 1h, 4h, 1d, 1w, 1M. Un livello visibile sul settimanale dovrebbe pesare più di uno sull'orario.
+- **Esclusi per ora**: onde di Elliott e Wyckoff, perché troppo soggettivi per essere tradotti in regole automatiche senza enormi margini di interpretazione.
+
+### 8.2 Come testarli in modo oggettivo
+
+1. **Tradurre ogni strumento in una regola automatica.** Esempio: uno swing high è un massimo più alto degli N massimi precedenti e successivi, oppure un punto di inversione dello *ZigZag* con soglia X%. Un pattern armonico è valido se ogni rapporto tra le gambe cade entro una tolleranza fissata dei valori teorici.
+2. **Fissare i parametri prima del test** (N, soglia ZigZag, tolleranze): ogni parametro libero aumenta il rischio di trovare risultati che funzionano solo sul passato. Questo vale soprattutto per i pattern armonici, che hanno moltissimi gradi di libertà.
+3. **Usare solo informazione disponibile in quel momento.** Uno swing high si "conferma" solo N candele dopo: il livello va reso disponibile al modello da quel momento, non prima.
+4. **Event study su ogni tocco di livello.** Per ogni volta che il prezzo arriva a un livello si misura cosa succede dopo (1, 3, 5, 10 candele): rimbalzo o rottura, ampiezza del movimento, tempo di reazione.
+5. **Confronto con un benchmark casuale.** Lo stesso test va ripetuto su livelli casuali alla stessa distanza dal prezzo. Uno strumento funziona solo se la reazione ai suoi livelli è significativamente diversa da quella a livelli qualsiasi. Senza questo confronto ogni livello "sembra" funzionare, perché il prezzo prima o poi rimbalza ovunque.
+6. **Stabilità nel tempo e out-of-sample.** Il risultato deve reggere in periodi diversi (2014–2019, 2020–2023, dal 2024) e su un periodo finale tenuto da parte.
+7. **Gli strumenti che superano il test diventano feature** del modello: distanza dal supporto/resistenza più vicino, forza del livello (tocchi, timeframe), presenza di un pattern armonico completato, punteggio di confluenza.
 
 ---
 
@@ -451,6 +482,9 @@ Per non partire con centinaia di variabili, una prima classificazione (da discut
 - **Orizzonti:** proposta attuale 4h, 1d, 1w (+ 1M e il ciclo come livello lungo), partendo dal 1d. Da confermare.
 - **Target per ciascun orizzonte:** rendimento, direzione (su/giù) o volatilità?
 - **Profondità storica:** da quando? (ETF spot solo dal 2024, molte metriche di derivati solo dal 2019–2020.)
+- **Storico prezzi BTC: fatto.** Candele 1M, 1w, 1d, 4h, 1h da Bitstamp (dal 2011) e Binance (dal 2017), più il close giornaliero di Coin Metrics dal 2010. Dettagli e problemi di qualità in [`data/btc/README.md`](data/btc/README.md).
+- **Prossimo: analisi tecnica** secondo il metodo della sezione 8.2, partendo da supporti/resistenze e Fibonacci.
+- **Poi: variabili esterne** (sezioni 3–7), da raccogliere con lo storico più lungo possibile.
 - **Nodo Bitcoin proprio** per i dati on-chain: conviene gestirne uno?
 - **Fonti dei dati**: prossimo step, mappare per ogni variabile una fonte gratuita o a pagamento, frequenza, storico disponibile e ritardo di pubblicazione.
 - **Storage e pipeline**: formato, frequenza di aggiornamento, gestione dei vintage.
