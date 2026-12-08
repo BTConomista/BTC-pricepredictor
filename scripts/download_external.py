@@ -22,6 +22,7 @@ import pandas as pd
 import requests
 
 from external_catalog import BLOCKCHAIN_COM, COINMETRICS, FRED, YAHOO
+from point_in_time import annotate_catalog, cftc_release, yahoo_available_at
 
 ROOT = Path(__file__).resolve().parent.parent / "data" / "external"
 START = "2005-01-01"
@@ -70,6 +71,8 @@ def store(source: str, key: str, df: pd.DataFrame, cat: str, desc: str) -> None:
     fname = re.sub(r"[^A-Za-z0-9_.-]", "_", key) + ".csv"
     d = ROOT / source
     d.mkdir(parents=True, exist_ok=True)
+    if "available_at" in df:  # timestamp completo, non solo la data
+        df = df.assign(available_at=df["available_at"].dt.strftime("%Y-%m-%dT%H:%M:%SZ"))
     df.to_csv(d / fname, index=False, date_format="%Y-%m-%d", float_format="%.10g")
     CATALOG.append({"source": source, "series": key, "file": f"{source}/{fname}", "category": cat,
                     "description": desc, "frequency": infer_freq(df["date"]),
@@ -104,13 +107,21 @@ def yahoo(ticker: str, cat: str, desc: str) -> None:
     if "timestamp" not in res:
         raise ValueError("nessuna candela")
     q = res["indicators"]["quote"][0]
-    df = pd.DataFrame({"date": pd.to_datetime(res["timestamp"], unit="s", utc=True).normalize(),
+    meta = res["meta"]
+    tz = meta["exchangeTimezoneName"]
+    # data di seduta LOCALE: Yahoo dà l'inizio della seduta in UTC, che per Sydney
+    # (estate australe) cade il giorno prima -> la data UTC sarebbe sbagliata di un giorno
+    local = pd.to_datetime(res["timestamp"], unit="s", utc=True).tz_convert(tz)
+    local_date = pd.Series(local.tz_localize(None).normalize())
+    df = pd.DataFrame({"date": local_date.dt.tz_localize("UTC"),
                        "open": q["open"], "high": q["high"], "low": q["low"],
                        "close": q["close"], "volume": q["volume"]})
     adj = res["indicators"].get("adjclose")
     if adj:
         df["adj_close"] = adj[0]["adjclose"]
+    df["available_at"] = yahoo_available_at(local_date, tz, meta.get("instrumentType", ""))
     df = df.dropna(subset=["close"]).drop_duplicates("date", keep="last")
+    df = df[df["available_at"] <= pd.Timestamp.now(tz="UTC")]  # scarta la seduta non ancora chiusa
     store("yahoo", ticker, df, cat, desc)
     time.sleep(0.6)
 
@@ -184,6 +195,8 @@ def cftc() -> None:
         df["date"] = pd.to_datetime(df["date"], utc=True)
         for c in df.columns[1:]:
             df[c] = pd.to_numeric(df[c], errors="coerce")
+        # i dati sono del martedì ma escono il venerdì (o dopo): vedi point_in_time.py
+        df["available_at"], df["release_uncertain"] = cftc_release(df["date"])
         store("cftc", key, df, "derivati", f"COT {name}: posizioni per categoria di operatore")
 
 
@@ -266,6 +279,7 @@ def main() -> None:
         new = pd.concat([old, new])
     if not new.empty:
         new.sort_values(["source", "category", "series"]).to_csv(cat_file, index=False)
+        annotate_catalog()
         print(f"\nCatalogo: {len(new)} serie -> {cat_file}")
 
 

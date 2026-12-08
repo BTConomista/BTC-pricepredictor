@@ -1,0 +1,304 @@
+"""Point-in-time: QUANDO ogni dato era davvero disponibile.
+
+Ogni serie ha una data di riferimento (`date`: il giorno, la settimana o il mese
+a cui il dato si riferisce) e una data di disponibilità (`available_at`, UTC:
+il primo istante in cui un operatore poteva conoscerlo). Un backtest deve usare
+SOLO `available_at`: agganciare un dato alla sua data di riferimento fa vedere
+al modello informazioni dal futuro (look-ahead bias).
+
+Esempi:
+- COT della CFTC: posizioni del martedì, pubblicate il venerdì alle 15:30 ET
+  (o il lunedì dopo, se in settimana c'è una festività federale);
+- CPI di ottobre: datato 1° ottobre su FRED, pubblicato a metà novembre;
+- tassi di cambio H.10 della Fed: pubblicati una volta a settimana, il lunedì.
+
+Le regole sono volutamente CONSERVATIVE: nel dubbio il dato viene reso
+disponibile più tardi. Si perde un po' di tempestività, ma non si introduce
+informazione dal futuro. Le serie che vengono RIVISTE dopo la prima
+pubblicazione (PIL, payrolls, ecc.) hanno bisogno dei vintage ALFRED: finché
+non li abbiamo sono marcate `serve_vintage` e non vanno usate per addestrare.
+
+Uso principale:
+    from point_in_time import load_pit, asof
+    df = load_pit("fred/CPIAUCSL.csv")           # aggiunge available_at
+    X = asof(df, decision_times, ["value"])     # valore noto a ogni istante
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pandas as pd
+from pandas.tseries.holiday import USFederalHolidayCalendar
+from pandas.tseries.offsets import DateOffset
+
+ROOT = Path(__file__).resolve().parent.parent / "data" / "external"
+ET = "America/New_York"
+_HOL = USFederalHolidayCalendar().holidays("2004-01-01", "2030-12-31")
+HOLIDAYS = set(_HOL.date)
+
+# Chiusure del governo federale USA: le agenzie (CFTC, BLS, BEA, Census) hanno
+# sospeso o ritardato le pubblicazioni, poi recuperate nelle settimane seguenti.
+SHUTDOWNS = [("2013-10-01", "2013-10-16"), ("2018-12-22", "2019-01-25"), ("2025-10-01", "2025-11-12")]
+CATCH_UP = pd.Timedelta(weeks=10)  # margine prudente per il recupero degli arretrati
+
+
+def _et(local_dates: pd.Series, hhmm: str) -> pd.Series:
+    """Data (naive) + ora di New York -> timestamp UTC (gestisce l'ora legale)."""
+    h, m = map(int, hhmm.split(":"))
+    ts = pd.to_datetime(local_dates).dt.tz_localize(None).dt.normalize() + pd.Timedelta(hours=h, minutes=m)
+    return ts.dt.tz_localize(ET, nonexistent="shift_forward", ambiguous=True).dt.tz_convert("UTC")
+
+
+def _next_business_day(d, n: int = 1):
+    """n-esimo giorno lavorativo USA dopo d (salta weekend e festività federali)."""
+    d = pd.Timestamp(d).normalize()
+    while n:
+        d += pd.Timedelta(days=1)
+        if d.weekday() < 5 and d.date() not in HOLIDAYS:
+            n -= 1
+    return d
+
+
+# Fine verificata del recupero arretrati CFTC: il calendario ufficiale 2026 riporta
+# uscite regolari dal 05/01/2026 (report del 30/12/2025). Per gli altri casi, margine prudente.
+CFTC_CATCH_UP_END = {"2025-10-01": pd.Timestamp("2026-01-05 15:30", tz=ET).tz_convert("UTC")}
+
+
+def _shutdown_guard(ref: pd.Series, avail: pd.Series, known_end: dict | None = None):
+    """Se la pubblicazione prevista cade durante una chiusura del governo (o nel
+    recupero successivo), sposta la disponibilità alla fine del recupero."""
+    uncertain = pd.Series(False, index=avail.index)
+    for start, end in SHUTDOWNS:
+        s = pd.Timestamp(start, tz="UTC")
+        stop = (known_end or {}).get(start, pd.Timestamp(end, tz="UTC") + CATCH_UP)
+        hit = (avail >= s) & (avail < stop)
+        avail = pd.to_datetime(avail.where(~hit, stop), utc=True)
+        uncertain |= hit
+    return avail, uncertain
+
+
+# ------------------------------------------------------------------ CFTC
+def cftc_release(report_dates: pd.Series) -> tuple[pd.Series, pd.Series]:
+    """Disponibilità dei report COT: venerdì 15:30 ET della settimana del
+    martedì di riferimento; se tra mercoledì e venerdì cade una festività
+    federale, il lunedì successivo (o il primo giorno lavorativo dopo).
+    Regola verificata sul calendario ufficiale CFTC 2026."""
+    out = []
+    for d in pd.to_datetime(report_dates).dt.tz_localize(None):
+        friday = d + pd.Timedelta(days=(4 - d.weekday()) % 7 or 7)
+        week = pd.date_range(d + pd.Timedelta(days=1), friday)
+        rel = friday if not any(x.date() in HOLIDAYS for x in week) else _next_business_day(friday)
+        out.append(rel)
+    avail = _et(pd.Series(out, index=report_dates.index), "15:30")
+    return _shutdown_guard(pd.to_datetime(report_dates), avail, CFTC_CATCH_UP_END)
+
+
+# ------------------------------------------------------------------ Yahoo
+# Ora di chiusura locale (+15 minuti di margine) per fuso orario della borsa
+CLOSE_LOCAL = {
+    "America/New_York": "16:15", "America/Chicago": "16:15", "America/Toronto": "16:15",
+    "America/Sao_Paulo": "18:15", "America/Mexico_City": "15:15",
+    "Europe/London": "16:45", "Europe/Berlin": "17:45", "Europe/Paris": "17:45",
+    "Europe/Rome": "17:45", "Europe/Madrid": "17:45", "Europe/Zurich": "17:45",
+    "Europe/Amsterdam": "17:45",
+    "Asia/Tokyo": "15:45", "Asia/Shanghai": "15:15", "Asia/Hong_Kong": "16:25",
+    "Asia/Seoul": "15:45", "Asia/Taipei": "13:45", "Asia/Kolkata": "15:45",
+    "Australia/Sydney": "16:25",
+}
+
+
+def yahoo_available_at(local_dates: pd.Series, tz: str, instrument_type: str) -> pd.Series:
+    """Candela giornaliera Yahoo -> istante UTC in cui il close era noto.
+    Futures: fine sessione CME (17:00 ET). Valute, crypto e fusi non mappati:
+    fine della giornata locale."""
+    d = pd.to_datetime(local_dates).dt.tz_localize(None).dt.normalize()
+    if instrument_type == "FUTURE":
+        hhmm = "17:15"
+    elif instrument_type in ("CURRENCY", "CRYPTOCURRENCY") or tz not in CLOSE_LOCAL:
+        hhmm = None
+    else:
+        hhmm = CLOSE_LOCAL[tz]
+    if hhmm is None:
+        ts = d + pd.Timedelta(days=1)
+    else:
+        h, m = map(int, hhmm.split(":"))
+        ts = d + pd.Timedelta(hours=h, minutes=m)
+    return ts.dt.tz_localize(tz, nonexistent="shift_forward", ambiguous=True).dt.tz_convert("UTC")
+
+
+# ------------------------------------------------------------------ regole FRED e altre fonti
+# (tipo, parametri, rivista?)  - date di FRED = inizio del periodo di riferimento
+#   next_bd:  giorno lavorativo successivo, ora ET indicata
+#   weekly:   giorni dopo la data di riferimento, ora ET
+#   monthly:  mesi + giorni dopo l'inizio del periodo, ora ET
+#   h10:      tassi di cambio Fed, pubblicati il lunedì della settimana successiva
+#   eia:      prezzi spot energia EIA, aggiornati il mercoledì della settimana successiva
+FRED_RULES: dict[str, tuple] = {}
+
+
+def _set(ids, rule, revised=False):
+    for i in ids.split():
+        FRED_RULES[i] = (rule, revised)
+
+
+_set("DGS1MO DGS3MO DGS6MO DGS1 DGS2 DGS3 DGS5 DGS7 DGS10 DGS20 DGS30 DFII5 DFII10 "
+     "T5YIE T10YIE T5YIFR T10Y2Y T10Y3M DFF DFEDTARU SOFR RRPONTSYD VIXCLS OVXCLS GVZCLS "
+     "BAMLH0A0HYM2 BAMLC0A0CM BAMLEMCBPIOAS NASDAQCOM ECBDFR", ("next_bd", "17:00"))
+_set("USEPUINDXD WLEMUINDXD", ("next_bd", "17:00"), revised=True)
+_set("DTWEXBGS DEXUSEU DEXJPUS DEXCHUS DEXUSUK DEXSZUS DEXKOUS DEXINUS DEXBZUS DEXMXUS", ("h10",))
+_set("DCOILWTICO DCOILBRENTEU DHHNGSP", ("eia",))
+_set("WALCL WTREGEN WRESBAL", ("weekly", 1, "16:30"))
+_set("MORTGAGE30US", ("weekly", 0, "12:00"))
+_set("GASREGW", ("weekly", 0, "17:00"))
+_set("WRMFNS", ("weekly", 3, "17:00"))
+_set("ECBASSETSW", ("weekly", 5, "17:00"))
+_set("ICSA", ("weekly", 5, "08:30"), revised=True)
+_set("CCSA", ("weekly", 12, "08:30"), revised=True)
+_set("NFCI", ("weekly", 5, "08:30"), revised=True)
+_set("STLFSI4", ("weekly", 6, "17:00"), revised=True)
+_set("TOTLL", ("weekly", 9, "17:00"), revised=True)
+_set("THREEFYTP10", ("weekly", 7, "17:00"), revised=True)
+_set("CPIAUCSL CPILFESL PPIFIS", ("monthly", 1, 19, "08:30"), revised=True)
+_set("APU000072610", ("monthly", 1, 19, "08:30"))
+_set("PAYEMS UNRATE CES0500000003", ("monthly", 1, 10, "08:30"), revised=True)
+_set("PCEPI PCEPILFE PSAVERT", ("monthly", 2, 0, "08:30"), revised=True)
+_set("JTSJOL", ("monthly", 2, 10, "10:00"), revised=True)
+_set("INDPRO RSAFS", ("monthly", 1, 20, "10:00"), revised=True)
+_set("HOUST PERMIT", ("monthly", 1, 22, "08:30"), revised=True)
+_set("UMCSENT MICH", ("monthly", 1, 0, "10:00"), revised=True)
+_set("CSUSHPINSA", ("monthly", 3, 0, "09:00"), revised=True)
+_set("M2SL BOGMBASE", ("monthly", 1, 28, "13:00"), revised=True)
+_set("TOTALSA", ("monthly", 1, 5, "17:00"), revised=True)
+_set("MTSDS133FMS", ("monthly", 1, 15, "14:00"), revised=True)
+_set("RECPROUSM156N", ("monthly", 3, 0, "17:00"), revised=True)
+_set("JPNASSETS", ("monthly", 1, 10, "17:00"))
+_set("MYAGM2EZM196N MYAGM2JPM189S MYAGM2CNM189N", ("monthly", 3, 0, "17:00"), revised=True)
+_set("IRSTCI01JPM156N IRLTLT01DEM156N IRLTLT01ITM156N IRLTLT01JPM156N IRLTLT01GBM156N", ("monthly", 2, 0, "17:00"))
+_set("PCOPPUSDM PALUMUSDM PIORECRUSDM PURANUSDM PNGASEUUSDM PCOALAUUSDM", ("monthly", 1, 10, "17:00"))
+_set("EUEPUINDXM CHIEPUINDXM JPNEPUINDXM GEPUCURRENT", ("monthly", 1, 10, "17:00"), revised=True)
+_set("ECIALLCIV", ("monthly", 4, 0, "08:30"), revised=True)       # trimestrale
+_set("GDPC1 M2V", ("monthly", 4, 0, "08:30"), revised=True)       # trimestrale
+_set("GFDEBTN GFDEGDQ188S", ("monthly", 6, 0, "17:00"), revised=True)
+
+# Fonti non FRED: (regola, rivista?, rischio hindsight?)
+OTHER_RULES = {
+    "blockchain_com": (("daily_end", 1), False, False),
+    "coinmetrics": (("daily_end", 1), True, False),
+    "defillama": (("daily_end", 1), True, False),
+    "alternative_me": (("daily_end", 1), False, False),
+    "placebo/sunspots_daily": (("daily_end", 1), True, False),
+    "placebo/moon_phase": (("deterministic",), False, False),
+    "altri/geopolitical_risk_daily": (("daily_end", 7), True, False),
+    "altri/fdic_bank_failures": (("daily_end", 1), False, False),
+    "altri/wikipedia": (("daily_end", 1), False, False),
+    "altri/lightning_network": (("daily_end", 1), False, False),
+}
+# Serie ricostruite "col senno di poi": indirizzi degli exchange etichettati in
+# seguito e applicati all'indietro, protocolli DeFi aggiunti e riempiti a ritroso.
+HINDSIGHT = {"coinmetrics/FlowInExNtv", "coinmetrics/FlowOutExNtv", "coinmetrics/SplyExNtv",
+             "defillama/defi_tvl_total"}
+# Agenzie federali soggette alle chiusure del governo
+GOV_RELEASES = {"monthly", "weekly", "h10", "eia"}
+
+
+def rule_for(file: str):
+    """Restituisce (regola, rivista?, hindsight?) per un file del catalogo."""
+    src, name = file.split("/", 1)
+    key = file.removesuffix(".csv")
+    if src == "fred":
+        rule, revised = FRED_RULES.get(name.removesuffix(".csv"), (("monthly", 3, 0, "17:00"), True))
+        return rule, revised, False
+    if src in ("yahoo", "cftc"):
+        return (("file",), False, False)
+    for k, v in OTHER_RULES.items():
+        if key.startswith(k):
+            return v[0], v[1], key in HINDSIGHT or v[2]
+    return ("daily_end", 1), True, False
+
+
+def available_at(file: str, dates: pd.Series) -> tuple[pd.Series, pd.Series]:
+    """Calcola available_at (UTC) e un flag di incertezza per ogni riga."""
+    rule = rule_for(file)[0]
+    d = pd.to_datetime(dates, utc=True)
+    kind = rule[0]
+    if kind == "next_bd":
+        out = _et(d.dt.tz_localize(None).map(_next_business_day), rule[1])
+    elif kind == "weekly":
+        out = _et(d.dt.tz_localize(None) + pd.Timedelta(days=rule[1]), rule[2])
+    elif kind == "monthly":
+        base = d.dt.tz_localize(None) + DateOffset(months=rule[1]) + pd.Timedelta(days=rule[2])
+        out = _et(base, rule[3])
+    elif kind == "h10":   # lunedì successivo alla settimana di riferimento (martedì se festivo)
+        mon = d.dt.tz_localize(None).map(lambda x: x + pd.Timedelta(days=7 - x.weekday()))
+        mon = mon.map(lambda x: x if x.date() not in HOLIDAYS else _next_business_day(x))
+        out = _et(mon, "16:15")
+    elif kind == "eia":   # mercoledì della settimana successiva
+        wed = d.dt.tz_localize(None).map(lambda x: x + pd.Timedelta(days=9 - x.weekday()))
+        out = _et(wed, "17:00")
+    elif kind == "daily_end":
+        out = d.dt.normalize() + pd.Timedelta(days=rule[1], hours=1)
+    elif kind == "deterministic":
+        out = d.dt.normalize()
+    else:
+        raise ValueError(f"nessuna regola calcolabile per {file}")
+    uncertain = pd.Series(False, index=d.index)
+    if kind in GOV_RELEASES and file.startswith("fred/"):
+        out, uncertain = _shutdown_guard(d, out)
+    return out, uncertain
+
+
+def load_pit(file: str) -> pd.DataFrame:
+    """Carica una serie con la colonna available_at (UTC) ordinata per disponibilità."""
+    df = pd.read_csv(ROOT / file)
+    df["date"] = pd.to_datetime(df["date"], utc=True)
+    if "available_at" in df:
+        df["available_at"] = pd.to_datetime(df["available_at"], utc=True)
+    else:
+        df["available_at"], unc = available_at(file, df["date"])
+        df["release_uncertain"] = unc.values
+    return df.sort_values("available_at").reset_index(drop=True)
+
+
+def asof(df: pd.DataFrame, decision_times, cols: list[str]) -> pd.DataFrame:
+    """Per ogni istante di decisione, l'ultimo valore GIÀ disponibile (mai dal futuro)."""
+    t = pd.DataFrame({"decision_time": pd.to_datetime(decision_times, utc=True).astype("datetime64[ns, UTC]")})
+    t = t.sort_values("decision_time")
+    right = df[["available_at"] + cols].dropna(subset=["available_at"])
+    right = right.assign(available_at=right["available_at"].astype("datetime64[ns, UTC]"))
+    out = pd.merge_asof(t, right, left_on="decision_time", right_on="available_at",
+                        direction="backward", allow_exact_matches=True)
+    return out.set_index("decision_time")
+
+
+def annotate_catalog() -> pd.DataFrame:
+    """Aggiunge al catalogo regola di disponibilità, revisioni e stato point-in-time."""
+    cat = pd.read_csv(ROOT / "catalog.csv")
+    rows = []
+    for f in cat["file"]:
+        rule, revised, hindsight = rule_for(f)
+        if f.startswith("cftc/"):
+            rule_txt = "venerdì 15:30 ET dopo il martedì di riferimento; lunedì se festività"
+        elif f.startswith("yahoo/"):
+            rule_txt = "chiusura della borsa locale (+15 min), calcolata al download"
+        else:
+            rule_txt = "/".join(str(x) for x in rule)
+        if hindsight:
+            status = "rischio_hindsight"
+        elif revised and f.startswith("fred/"):
+            status = "serve_vintage"          # vintage disponibili su ALFRED
+        elif revised:
+            status = "rivista_senza_vintage"  # la fonte non conserva le versioni passate
+        else:
+            status = "ok"
+        rows.append({"availability_rule": rule_txt, "revised": revised, "hindsight_risk": hindsight,
+                     "pit_status": status})
+    extra = pd.DataFrame(rows)
+    cat = pd.concat([cat.drop(columns=[c for c in extra.columns if c in cat]), extra], axis=1)
+    cat.to_csv(ROOT / "catalog.csv", index=False)
+    return cat
+
+
+if __name__ == "__main__":
+    c = annotate_catalog()
+    print(c["pit_status"].value_counts().to_string())

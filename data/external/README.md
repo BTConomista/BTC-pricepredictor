@@ -11,7 +11,47 @@ Rilanciare lo script per aggiornare; `--only fred,yahoo,...` per scaricare solo 
 - Serie FRED, Blockchain.com, Coin Metrics, DefiLlama: colonna `value`.
 - Yahoo: `open, high, low, close, volume, adj_close` (giornaliero).
 - **Finestra: dal 2005** per tutte le serie, anche se l'analisi parte dal 2010. I 5 anni in più servono a calcolare già nel 2010 variazioni annue, medie mobili lunghe e z-score. Le serie on-chain partono dal 2009.
-- **Attenzione alla data:** per i dati macro (CPI, payrolls, ecc.) FRED indica il **periodo di riferimento**, non il giorno di pubblicazione. Il CPI di ottobre è datato 1° ottobre ma esce a metà novembre: prima dell'analisi va spostato alla data di rilascio, per evitare il look-ahead bias.
+- **`date` è la data di riferimento, NON il giorno in cui il dato era noto.** Per addestrare e fare backtest si usa solo `available_at` (vedi sotto).
+
+## Point-in-time: quando ogni dato era disponibile
+
+**Non usare il catalogo per addestrare modelli senza passare da `scripts/point_in_time.py`.**
+
+```python
+from point_in_time import load_pit, asof
+df = load_pit("cftc/cot_cme_bitcoin.csv")     # aggiunge/legge available_at (UTC)
+X = asof(df, decision_times, ["lev_money_positions_short"])  # solo valori già pubblicati
+```
+
+Come si calcola `available_at`:
+
+- **CFTC (COT)**: venerdì alle 15:30 ET dopo il martedì di riferimento. Se tra mercoledì e venerdì cade una festività federale, slitta al lunedì successivo. La regola coincide con tutte le 52 uscite del calendario ufficiale CFTC 2026.
+  - Durante le chiusure del governo USA (ottobre 2013, dicembre 2018–gennaio 2019, ottobre–novembre 2025) i report sono usciti in ritardo, con un calendario di recupero. Lì il dato è reso disponibile solo a recupero concluso (`release_uncertain = True`): verificato per il 2025, prudente per gli anni precedenti.
+- **Yahoo**:
+  - `date` è la data della seduta **locale**. Prima era la data UTC dell'apertura, che per Sydney in estate australe cadeva il giorno prima e anticipava di un giorno l'ASX 200.
+  - `available_at` è la chiusura della borsa locale più 15 minuti; per i futures la fine della sessione CME (17:00 ET); per valute e crypto la fine della giornata.
+  - Le sedute non ancora chiuse non vengono salvate.
+- **FRED**: regole di pubblicazione per serie (in `FRED_RULES`), sempre prudenti. Alcuni esempi:
+  - tassi e spread: giorno lavorativo successivo;
+  - cambi H.10: lunedì della settimana dopo, perché la Fed li pubblica una volta a settimana;
+  - petrolio e gas EIA: mercoledì della settimana dopo;
+  - bilancio Fed: giovedì 16:30 ET;
+  - jobless claims: giovedì successivo;
+  - CPI: entro il 20 del mese successivo;
+  - PIL: 4 mesi dopo l'inizio del trimestre.
+
+  Anche qui, durante le chiusure del governo, margine di 10 settimane.
+- **On-chain, stablecoin, Fear & Greed, Wikipedia**: giorno successivo. **Geopolitical Risk**: 7 giorni (il file viene aggiornato settimanalmente). **Fasi lunari**: note in anticipo.
+
+### Stato delle serie (`pit_status` nel catalogo)
+
+- **`ok` (198)**: regola di disponibilità definita e dato non rivisto (prezzi di mercato, tassi, on-chain di base, COT).
+  - Attenzione: tranne il COT 2026, le regole sono *stime prudenti* dei ritardi di pubblicazione, non date di uscita verificate una per una.
+- **`serve_vintage` (42)**: serie FRED **riviste dopo la prima pubblicazione** (PIL, payrolls, CPI destagionalizzato, produzione industriale, M2, NFCI, ecc.). Il valore scaricato oggi non è quello noto all'epoca. Vanno sostituite con i *vintage* di ALFRED, che danno anche la data di pubblicazione esatta (richiede una chiave API FRED, gratuita). **Non usarle per addestrare finché non lo facciamo.**
+- **`rivista_senza_vintage` (18)**: serie riviste da fonti che non conservano le versioni passate (Coin Metrics, DefiLlama, Geopolitical Risk, macchie solari). Utilizzabili con cautela, sapendo che il passato può essere stato ritoccato.
+- **`rischio_hindsight` (4)**: serie ricostruite col senno di poi. Sono i flussi da e verso gli exchange e i BTC sugli exchange di Coin Metrics (gli indirizzi degli exchange vengono identificati in seguito e applicati all'indietro) e il TVL della DeFi (protocolli aggiunti e riempiti a ritroso). **Da escludere dall'addestramento** o da sostituire con dati raccolti in tempo reale.
+
+Controlli automatici (da rilanciare dopo ogni download): `python scripts/check_point_in_time.py`.
 
 ## Contenuto (262 serie)
 

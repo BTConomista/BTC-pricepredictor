@@ -1,263 +1,263 @@
-source,series,file,category,description,frequency,first,last,rows
-alternative_me,fear_greed,alternative_me/fear_greed.csv,sentiment,Crypto Fear & Greed Index (0-100),giornaliera,2018-02-01,2026-12-08,3229
-altri,wikipedia_en_Bitcoin,altri/wikipedia_en_Bitcoin.csv,attenzione,Visualizzazioni Wikipedia en: Bitcoin,giornaliera,2015-07-01,2026-12-06,4177
-altri,wikipedia_en_Cryptocurrency,altri/wikipedia_en_Cryptocurrency.csv,attenzione,Visualizzazioni Wikipedia en: Cryptocurrency,giornaliera,2015-07-01,2026-12-07,4178
-altri,wikipedia_it_Bitcoin,altri/wikipedia_it_Bitcoin.csv,attenzione,Visualizzazioni Wikipedia it: Bitcoin,giornaliera,2015-07-01,2026-12-07,4178
-altri,fdic_bank_failures,altri/fdic_bank_failures.csv,crisi_bancarie,"Fallimenti bancari USA (FDIC), un evento per riga",giornaliera,2007-02-02,2026-11-27,555
-altri,geopolitical_risk_daily,altri/geopolitical_risk_daily.csv,geopolitica,"Geopolitical Risk Index giornaliero (totale, atti, minacce)",giornaliera,2005-01-01,2026-12-07,8011
-altri,lightning_network,altri/lightning_network.csv,onchain_infrastruttura,"Lightning Network: canali, nodi, capacità (sat)",giornaliera,2018-03-21,2026-10-21,2060
-blockchain_com,market-cap,blockchain_com/market-cap.csv,mercato,Capitalizzazione,giornaliera,2009-01-03,2026-12-07,940180
-blockchain_com,trade-volume,blockchain_com/trade-volume.csv,mercato,Volume scambiato sugli exchange (USD),giornaliera,2009-01-03,2026-12-07,6548
-blockchain_com,avg-block-size,blockchain_com/avg-block-size.csv,onchain_attivita,Dimensione media dei blocchi,giornaliera,2009-01-17,2026-12-07,6531
-blockchain_com,cost-per-transaction,blockchain_com/cost-per-transaction.csv,onchain_attivita,Costo per transazione,giornaliera,2009-01-17,2026-12-07,6534
-blockchain_com,estimated-transaction-volume-usd,blockchain_com/estimated-transaction-volume-usd.csv,onchain_attivita,Volume trasferito stimato (USD),giornaliera,2010-08-28,2026-12-07,5924
-blockchain_com,mempool-size,blockchain_com/mempool-size.csv,onchain_attivita,Dimensione mempool,giornaliera,2016-06-14,2026-12-08,367423
-blockchain_com,n-transactions,blockchain_com/n-transactions.csv,onchain_attivita,Numero di transazioni,giornaliera,2009-01-17,2026-12-07,6531
-blockchain_com,n-unique-addresses,blockchain_com/n-unique-addresses.csv,onchain_attivita,Indirizzi unici usati,giornaliera,2009-01-03,2026-12-07,6517
-blockchain_com,output-volume,blockchain_com/output-volume.csv,onchain_attivita,Volume in output (BTC),giornaliera,2009-01-03,2026-12-07,6546
-blockchain_com,difficulty,blockchain_com/difficulty.csv,onchain_mining,Difficulty,giornaliera,2009-01-03,2026-12-07,6545
-blockchain_com,hash-rate,blockchain_com/hash-rate.csv,onchain_mining,Hashrate,giornaliera,2009-01-03,2026-12-07,6545
-blockchain_com,miners-revenue,blockchain_com/miners-revenue.csv,onchain_mining,Ricavi dei miner (USD),giornaliera,2009-01-17,2026-12-07,6534
-blockchain_com,transaction-fees-usd,blockchain_com/transaction-fees-usd.csv,onchain_mining,Fee totali (USD),giornaliera,2009-01-17,2026-12-07,6534
-blockchain_com,total-bitcoins,blockchain_com/total-bitcoins.csv,onchain_supply,BTC in circolazione,giornaliera,2009-01-03,2026-12-07,940176
-cftc,cot_cme_bitcoin,cftc/cot_cme_bitcoin.csv,derivati,COT BITCOIN - CHICAGO MERCANTILE EXCHANGE: posizioni per categoria di operatore,settimanale,2018-04-10,2026-12-01,452
-cftc,cot_cme_jpy,cftc/cot_cme_jpy.csv,derivati,COT JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE: posizioni per categoria di operatore,settimanale,2006-06-13,2026-12-01,1069
-cftc,cot_cme_micro_bitcoin,cftc/cot_cme_micro_bitcoin.csv,derivati,COT MICRO BITCOIN - CHICAGO MERCANTILE EXCHANGE: posizioni per categoria di operatore,settimanale,2021-05-04,2026-12-01,292
-coinmetrics,CapMrktCurUSD,coinmetrics/CapMrktCurUSD.csv,mercato,Capitalizzazione,giornaliera,2010-07-18,2026-12-07,5987
-coinmetrics,ROI30d,coinmetrics/ROI30d.csv,mercato,Rendimento 30 giorni,giornaliera,2010-08-17,2026-12-07,5957
-coinmetrics,volume_reported_spot_usd_1d,coinmetrics/volume_reported_spot_usd_1d.csv,mercato,Volume spot riportato,giornaliera,2010-07-18,2026-12-07,5987
-coinmetrics,AdrActCnt,coinmetrics/AdrActCnt.csv,onchain_attivita,Indirizzi attivi,giornaliera,2009-01-03,2026-12-07,6548
-coinmetrics,TxCnt,coinmetrics/TxCnt.csv,onchain_attivita,Transazioni,giornaliera,2009-01-03,2026-12-07,6548
-coinmetrics,TxTfrCnt,coinmetrics/TxTfrCnt.csv,onchain_attivita,Trasferimenti,giornaliera,2009-01-03,2026-12-07,6548
-coinmetrics,FlowInExNtv,coinmetrics/FlowInExNtv.csv,onchain_exchange,Afflussi verso exchange (BTC),giornaliera,2011-04-24,2026-12-07,5707
-coinmetrics,FlowOutExNtv,coinmetrics/FlowOutExNtv.csv,onchain_exchange,Deflussi dagli exchange (BTC),giornaliera,2011-04-24,2026-12-07,5707
-coinmetrics,SplyExNtv,coinmetrics/SplyExNtv.csv,onchain_exchange,BTC detenuti sugli exchange,giornaliera,2011-04-24,2026-12-07,5707
-coinmetrics,AdrBalCnt,coinmetrics/AdrBalCnt.csv,onchain_holder,Indirizzi con saldo > 0,giornaliera,2009-01-03,2026-12-07,6548
-coinmetrics,BlkCnt,coinmetrics/BlkCnt.csv,onchain_mining,Blocchi al giorno,giornaliera,2009-01-03,2026-12-07,6548
-coinmetrics,FeeTotNtv,coinmetrics/FeeTotNtv.csv,onchain_mining,Fee totali (BTC),giornaliera,2009-01-03,2026-12-07,6548
-coinmetrics,HashRate,coinmetrics/HashRate.csv,onchain_mining,Hashrate,giornaliera,2009-01-09,2026-12-07,6542
-coinmetrics,IssTotNtv,coinmetrics/IssTotNtv.csv,onchain_supply,Nuova emissione (BTC),giornaliera,2009-01-09,2026-12-07,6542
-coinmetrics,SplyCur,coinmetrics/SplyCur.csv,onchain_supply,Supply corrente,giornaliera,2009-01-03,2026-12-07,6548
-coinmetrics,CapMVRVCur,coinmetrics/CapMVRVCur.csv,onchain_valutazione,MVRV,giornaliera,2010-07-18,2026-12-07,5987
-defillama,defi_tvl_total,defillama/defi_tvl_total.csv,crypto,Valore totale bloccato nella DeFi (TVL),giornaliera,2017-09-27,2026-12-08,3360
-defillama,stablecoin_USDC,defillama/stablecoin_USDC.csv,stablecoin,Capitalizzazione USDC,giornaliera,2018-09-11,2026-12-08,3011
-defillama,stablecoin_USDT,defillama/stablecoin_USDT.csv,stablecoin,Capitalizzazione USDT,giornaliera,2017-11-29,2026-12-08,3297
-defillama,stablecoins_total,defillama/stablecoins_total.csv,stablecoin,Capitalizzazione totale stablecoin in USD,giornaliera,2017-11-29,2026-12-08,3297
-fred,NASDAQCOM,fred/NASDAQCOM.csv,azionario,Nasdaq Composite,giornaliera,2005-01-03,2026-12-07,5518
-fred,BAMLC0A0CM,fred/BAMLC0A0CM.csv,credito,Investment grade OAS,giornaliera,2023-12-08,2026-12-04,783
-fred,BAMLEMCBPIOAS,fred/BAMLEMCBPIOAS.csv,credito,Spread obbligazioni emergenti,giornaliera,2023-12-08,2026-12-04,784
-fred,BAMLH0A0HYM2,fred/BAMLH0A0HYM2.csv,credito,High yield OAS,giornaliera,2023-12-08,2026-12-04,784
-fred,NFCI,fred/NFCI.csv,credito,Chicago Fed NFCI,settimanale,2005-01-07,2026-11-27,1143
-fred,STLFSI4,fred/STLFSI4.csv,credito,St. Louis Fed Financial Stress Index,settimanale,2005-01-07,2026-11-27,1143
-fred,TOTLL,fred/TOTLL.csv,credito,Prestiti bancari totali USA,settimanale,2005-01-05,2026-11-25,1143
-fred,GDPC1,fred/GDPC1.csv,crescita,PIL reale USA,trimestrale,2005-01-01,2026-07-01,87
-fred,INDPRO,fred/INDPRO.csv,crescita,Produzione industriale,mensile,2005-01-01,2026-10-01,262
-fred,PSAVERT,fred/PSAVERT.csv,crescita,Tasso di risparmio delle famiglie,mensile,2005-01-01,2026-10-01,262
-fred,RECPROUSM156N,fred/RECPROUSM156N.csv,crescita,Probabilità di recessione (smoothed),mensile,2005-01-01,2026-10-01,262
-fred,RSAFS,fred/RSAFS.csv,crescita,Vendite al dettaglio,mensile,2005-01-01,2026-10-01,262
-fred,TOTALSA,fred/TOTALSA.csv,crescita,Vendite di auto,mensile,2005-01-01,2026-11-01,263
-fred,APU000072610,fred/APU000072610.csv,energia,Prezzo medio elettricità retail USA (kWh),mensile,2005-01-01,2026-10-01,261
-fred,DCOILBRENTEU,fred/DCOILBRENTEU.csv,energia,Petrolio Brent,giornaliera,2005-01-04,2026-12-01,5485
-fred,DCOILWTICO,fred/DCOILWTICO.csv,energia,Petrolio WTI,giornaliera,2005-01-03,2026-12-01,5370
-fred,DHHNGSP,fred/DHHNGSP.csv,energia,Gas naturale Henry Hub,giornaliera,2005-01-03,2026-12-01,5070
-fred,GASREGW,fred/GASREGW.csv,energia,Benzina USA,settimanale,2005-01-03,2026-11-30,1144
-fred,PCOALAUUSDM,fred/PCOALAUUSDM.csv,energia,Carbone Australia (mensile),mensile,2005-01-01,2026-10-01,262
-fred,PNGASEUUSDM,fred/PNGASEUUSDM.csv,energia,Gas naturale Europa (mensile),mensile,2005-01-01,2026-10-01,262
-fred,PURANUSDM,fred/PURANUSDM.csv,energia,Uranio (mensile),mensile,2005-01-01,2026-10-01,262
-fred,GFDEBTN,fred/GFDEBTN.csv,fiscale,Debito federale,trimestrale,2005-01-01,2026-04-01,86
-fred,GFDEGDQ188S,fred/GFDEGDQ188S.csv,fiscale,Debito/PIL,trimestrale,2005-01-01,2026-04-01,86
-fred,MTSDS133FMS,fred/MTSDS133FMS.csv,fiscale,Deficit/surplus federale mensile,mensile,2005-01-01,2026-10-01,262
-fred,CSUSHPINSA,fred/CSUSHPINSA.csv,immobiliare,Case-Shiller national,mensile,2005-01-01,2026-09-01,261
-fred,HOUST,fred/HOUST.csv,immobiliare,Housing starts,mensile,2005-01-01,2026-10-01,262
-fred,MORTGAGE30US,fred/MORTGAGE30US.csv,immobiliare,Mutuo 30 anni,settimanale,2005-01-06,2026-12-03,1144
-fred,PERMIT,fred/PERMIT.csv,immobiliare,Permessi di costruzione,mensile,2005-01-01,2026-10-01,262
-fred,CHIEPUINDXM,fred/CHIEPUINDXM.csv,incertezza,Economic Policy Uncertainty Cina,mensile,2005-01-01,2019-04-01,172
-fred,EUEPUINDXM,fred/EUEPUINDXM.csv,incertezza,Economic Policy Uncertainty Europa,mensile,2005-01-01,2026-11-01,263
-fred,GEPUCURRENT,fred/GEPUCURRENT.csv,incertezza,Global Economic Policy Uncertainty,mensile,2005-01-01,2026-07-01,259
-fred,JPNEPUINDXM,fred/JPNEPUINDXM.csv,incertezza,Economic Policy Uncertainty Giappone,mensile,2005-01-01,2016-04-01,136
-fred,USEPUINDXD,fred/USEPUINDXD.csv,incertezza,Economic Policy Uncertainty USA (giornaliero),giornaliera,2005-01-01,2026-12-06,8010
-fred,WLEMUINDXD,fred/WLEMUINDXD.csv,incertezza,Equity Market Uncertainty,giornaliera,2005-01-01,2026-12-06,8010
-fred,CPIAUCSL,fred/CPIAUCSL.csv,inflazione,CPI headline,mensile,2005-01-01,2026-10-01,261
-fred,CPILFESL,fred/CPILFESL.csv,inflazione,CPI core,mensile,2005-01-01,2026-10-01,261
-fred,MICH,fred/MICH.csv,inflazione,Aspettative di inflazione 1 anno (Michigan),mensile,2005-01-01,2026-10-01,262
-fred,PCEPI,fred/PCEPI.csv,inflazione,PCE headline,mensile,2005-01-01,2026-10-01,262
-fred,PCEPILFE,fred/PCEPILFE.csv,inflazione,PCE core,mensile,2005-01-01,2026-10-01,262
-fred,PPIFIS,fred/PPIFIS.csv,inflazione,PPI final demand,mensile,2009-11-01,2026-10-01,204
-fred,T10YIE,fred/T10YIE.csv,inflazione,Breakeven inflation 10 anni,giornaliera,2005-01-03,2026-12-07,5486
-fred,T5YIE,fred/T5YIE.csv,inflazione,Breakeven inflation 5 anni,giornaliera,2005-01-03,2026-12-07,5486
-fred,T5YIFR,fred/T5YIFR.csv,inflazione,Inflazione attesa 5y5y forward,giornaliera,2005-01-03,2026-12-07,5486
-fred,CCSA,fred/CCSA.csv,lavoro,Continuing claims,settimanale,2005-01-01,2026-11-21,1143
-fred,CES0500000003,fred/CES0500000003.csv,lavoro,Average hourly earnings,mensile,2006-03-01,2026-11-01,249
-fred,ECIALLCIV,fred/ECIALLCIV.csv,lavoro,Employment Cost Index,trimestrale,2005-01-01,2026-07-01,87
-fred,ICSA,fred/ICSA.csv,lavoro,Initial jobless claims,settimanale,2005-01-01,2026-11-28,1144
-fred,JTSJOL,fred/JTSJOL.csv,lavoro,JOLTS job openings,mensile,2005-01-01,2026-10-01,262
-fred,PAYEMS,fred/PAYEMS.csv,lavoro,Non-farm payrolls,mensile,2005-01-01,2026-11-01,263
-fred,UNRATE,fred/UNRATE.csv,lavoro,Tasso di disoccupazione,mensile,2005-01-01,2026-11-01,262
-fred,BOGMBASE,fred/BOGMBASE.csv,liquidita,Base monetaria USA,mensile,2005-01-01,2026-10-01,262
-fred,ECBASSETSW,fred/ECBASSETSW.csv,liquidita,Bilancio BCE,settimanale,2005-01-07,2026-11-27,1143
-fred,JPNASSETS,fred/JPNASSETS.csv,liquidita,Bilancio BoJ,mensile,2005-01-01,2026-11-01,263
-fred,M2SL,fred/M2SL.csv,liquidita,M2 USA,mensile,2005-01-01,2026-10-01,262
-fred,M2V,fred/M2V.csv,liquidita,Velocità di M2,trimestrale,2005-01-01,2026-07-01,87
-fred,MYAGM2CNM189N,fred/MYAGM2CNM189N.csv,liquidita,M2 Cina,mensile,2005-01-01,2019-08-01,176
-fred,MYAGM2EZM196N,fred/MYAGM2EZM196N.csv,liquidita,M2 area euro,mensile,2005-01-01,2017-03-01,147
-fred,MYAGM2JPM189S,fred/MYAGM2JPM189S.csv,liquidita,M2 Giappone,mensile,2005-01-01,2017-02-01,146
-fred,RRPONTSYD,fred/RRPONTSYD.csv,liquidita,Overnight Reverse Repo,giornaliera,2007-04-26,2026-12-07,3370
-fred,WALCL,fred/WALCL.csv,liquidita,"Bilancio Fed, totale attivo",settimanale,2005-01-05,2026-12-02,1144
-fred,WRESBAL,fred/WRESBAL.csv,liquidita,Riserve bancarie presso la Fed,settimanale,2005-01-05,2026-12-02,1144
-fred,WRMFNS,fred/WRMFNS.csv,liquidita,Fondi monetari retail (cash in attesa),settimanale,2005-01-03,2026-11-02,1140
-fred,WTREGEN,fred/WTREGEN.csv,liquidita,Treasury General Account (TGA),settimanale,2005-01-05,2026-12-02,1144
-fred,PALUMUSDM,fred/PALUMUSDM.csv,metalli,Alluminio (mensile),mensile,2005-01-01,2026-10-01,262
-fred,PCOPPUSDM,fred/PCOPPUSDM.csv,metalli,Rame (mensile),mensile,2005-01-01,2026-10-01,262
-fred,PIORECRUSDM,fred/PIORECRUSDM.csv,metalli,Minerale di ferro (mensile),mensile,2005-01-01,2026-10-01,262
-fred,DFEDTARU,fred/DFEDTARU.csv,politica_monetaria,"Fed funds target, limite superiore",giornaliera,2008-12-16,2026-12-07,6566
-fred,DFF,fred/DFF.csv,politica_monetaria,Fed funds effective rate,giornaliera,2005-01-01,2026-12-04,8008
-fred,ECBDFR,fred/ECBDFR.csv,politica_monetaria,BCE deposit facility rate,giornaliera,2005-01-01,2026-12-07,8011
-fred,IRSTCI01JPM156N,fred/IRSTCI01JPM156N.csv,politica_monetaria,"Giappone, tasso a breve (call rate)",mensile,2005-01-01,2026-10-01,262
-fred,SOFR,fred/SOFR.csv,politica_monetaria,SOFR,giornaliera,2018-04-03,2026-12-04,2166
-fred,UMCSENT,fred/UMCSENT.csv,sentiment_macro,Fiducia consumatori Michigan,mensile,2005-01-01,2026-10-01,262
-fred,DFII10,fred/DFII10.csv,tassi,TIPS 10 anni (tasso reale),giornaliera,2005-01-03,2026-12-04,5485
-fred,DFII5,fred/DFII5.csv,tassi,TIPS 5 anni (tasso reale),giornaliera,2005-01-03,2026-12-04,5485
-fred,DGS1,fred/DGS1.csv,tassi,Treasury 1 anno,giornaliera,2005-01-03,2026-12-04,5485
-fred,DGS10,fred/DGS10.csv,tassi,Treasury 10 anni,giornaliera,2005-01-03,2026-12-04,5485
-fred,DGS1MO,fred/DGS1MO.csv,tassi,Treasury 1 mese,giornaliera,2005-01-03,2026-12-04,5485
-fred,DGS2,fred/DGS2.csv,tassi,Treasury 2 anni,giornaliera,2005-01-03,2026-12-04,5485
-fred,DGS20,fred/DGS20.csv,tassi,Treasury 20 anni,giornaliera,2005-01-03,2026-12-04,5485
-fred,DGS3,fred/DGS3.csv,tassi,Treasury 3 anni,giornaliera,2005-01-03,2026-12-04,5485
-fred,DGS30,fred/DGS30.csv,tassi,Treasury 30 anni,giornaliera,2005-01-03,2026-12-04,5485
-fred,DGS3MO,fred/DGS3MO.csv,tassi,Treasury 3 mesi,giornaliera,2005-01-03,2026-12-04,5485
-fred,DGS5,fred/DGS5.csv,tassi,Treasury 5 anni,giornaliera,2005-01-03,2026-12-04,5485
-fred,DGS6MO,fred/DGS6MO.csv,tassi,Treasury 6 mesi,giornaliera,2005-01-03,2026-12-04,5485
-fred,DGS7,fred/DGS7.csv,tassi,Treasury 7 anni,giornaliera,2005-01-03,2026-12-04,5485
-fred,IRLTLT01DEM156N,fred/IRLTLT01DEM156N.csv,tassi,"Germania, rendimento 10 anni (mensile)",mensile,2005-01-01,2026-10-01,262
-fred,IRLTLT01GBM156N,fred/IRLTLT01GBM156N.csv,tassi,"UK, rendimento 10 anni (mensile)",mensile,2005-01-01,2026-10-01,262
-fred,IRLTLT01ITM156N,fred/IRLTLT01ITM156N.csv,tassi,"Italia, rendimento 10 anni (mensile)",mensile,2005-01-01,2026-10-01,262
-fred,IRLTLT01JPM156N,fred/IRLTLT01JPM156N.csv,tassi,"Giappone, rendimento 10 anni (mensile)",mensile,2005-01-01,2026-10-01,262
-fred,T10Y2Y,fred/T10Y2Y.csv,tassi,Spread 10y-2y,giornaliera,2005-01-03,2026-12-07,5486
-fred,T10Y3M,fred/T10Y3M.csv,tassi,Spread 10y-3m,giornaliera,2005-01-03,2026-12-07,5486
-fred,THREEFYTP10,fred/THREEFYTP10.csv,tassi,Term premium 10 anni (Kim-Wright),giornaliera,2005-01-03,2026-11-27,5480
-fred,DEXBZUS,fred/DEXBZUS.csv,valute,USD/BRL,giornaliera,2005-01-03,2026-11-23,5485
-fred,DEXCHUS,fred/DEXCHUS.csv,valute,USD/CNY,giornaliera,2005-01-03,2026-11-23,5486
-fred,DEXINUS,fred/DEXINUS.csv,valute,USD/INR,giornaliera,2005-01-03,2026-11-23,5484
-fred,DEXJPUS,fred/DEXJPUS.csv,valute,USD/JPY,giornaliera,2005-01-03,2026-11-23,5485
-fred,DEXKOUS,fred/DEXKOUS.csv,valute,USD/KRW,giornaliera,2005-01-03,2026-11-23,5485
-fred,DEXMXUS,fred/DEXMXUS.csv,valute,USD/MXN,giornaliera,2005-01-03,2026-11-23,5485
-fred,DEXSZUS,fred/DEXSZUS.csv,valute,USD/CHF,giornaliera,2005-01-03,2026-11-23,5485
-fred,DEXUSEU,fred/DEXUSEU.csv,valute,EUR/USD,giornaliera,2005-01-03,2026-11-23,5485
-fred,DEXUSUK,fred/DEXUSUK.csv,valute,GBP/USD,giornaliera,2005-01-03,2026-11-23,5485
-fred,DTWEXBGS,fred/DTWEXBGS.csv,valute,Dollaro broad index,giornaliera,2006-01-02,2026-12-04,5245
-fred,GVZCLS,fred/GVZCLS.csv,volatilita,Volatilità implicita dell'oro,giornaliera,2008-06-03,2026-12-04,4659
-fred,OVXCLS,fred/OVXCLS.csv,volatilita,Volatilità implicita del petrolio,giornaliera,2007-05-10,2026-12-04,4927
-fred,VIXCLS,fred/VIXCLS.csv,volatilita,VIX,giornaliera,2005-01-03,2026-12-04,5550
-placebo,moon_phase,placebo/moon_phase.csv,placebo,"Fase lunare 0-1 (0 = luna nuova, 0.5 = luna piena; variabile placebo)",giornaliera,2005-01-01,2026-12-08,8012
-placebo,sunspots_daily,placebo/sunspots_daily.csv,placebo,Numero giornaliero di macchie solari (variabile placebo),giornaliera,2005-01-01,2026-11-30,8004
-yahoo,ZC=F,yahoo/ZC_F.csv,agricole,Mais,giornaliera,2005-01-03,2026-12-08,5517
-yahoo,ZS=F,yahoo/ZS_F.csv,agricole,Soia,giornaliera,2005-01-03,2026-12-08,5519
-yahoo,ZW=F,yahoo/ZW_F.csv,agricole,Grano,giornaliera,2005-01-03,2026-12-08,5519
-yahoo,ARKK,yahoo/ARKK.csv,azionario,Growth speculativo (ARK),giornaliera,2014-10-31,2026-12-07,3042
-yahoo,KRE,yahoo/KRE.csv,azionario,Banche regionali USA,giornaliera,2006-06-22,2026-12-07,5147
-yahoo,NVDA,yahoo/NVDA.csv,azionario,Nvidia,giornaliera,2005-01-03,2026-12-07,5517
-yahoo,SMH,yahoo/SMH.csv,azionario,Semiconduttori ETF,giornaliera,2005-01-03,2026-12-07,5517
-yahoo,TSLA,yahoo/TSLA.csv,azionario,Tesla,giornaliera,2010-06-29,2026-12-07,4136
-yahoo,XLF,yahoo/XLF.csv,azionario,Finanziari,giornaliera,2005-01-03,2026-12-07,5517
-yahoo,XLK,yahoo/XLK.csv,azionario,Tecnologia,giornaliera,2005-01-03,2026-12-07,5517
-yahoo,^DJI,yahoo/_DJI.csv,azionario,Dow Jones,giornaliera,2005-01-03,2026-12-07,5517
-yahoo,^GSPC,yahoo/_GSPC.csv,azionario,S&P 500,giornaliera,2005-01-03,2026-12-07,5517
-yahoo,^NDX,yahoo/_NDX.csv,azionario,Nasdaq 100,giornaliera,2005-01-03,2026-12-07,5517
-yahoo,^RUT,yahoo/_RUT.csv,azionario,Russell 2000,giornaliera,2005-01-03,2026-12-07,5517
-yahoo,^SOX,yahoo/_SOX.csv,azionario,Semiconduttori (SOX),giornaliera,2005-01-03,2026-12-07,5517
-yahoo,000001.SS,yahoo/000001.SS.csv,azionario_estero,Shanghai Composite,giornaliera,2005-01-04,2026-12-08,5322
-yahoo,ACWI,yahoo/ACWI.csv,azionario_estero,ETF MSCI All Country World,giornaliera,2008-03-28,2026-12-07,4704
-yahoo,ASHR,yahoo/ASHR.csv,azionario_estero,ETF CSI 300 (Cina continentale),giornaliera,2013-11-06,2026-12-07,3290
-yahoo,EEM,yahoo/EEM.csv,azionario_estero,ETF mercati emergenti,giornaliera,2005-01-03,2026-12-07,5517
-yahoo,FTSEMIB.MI,yahoo/FTSEMIB.MI.csv,azionario_estero,FTSE MIB,giornaliera,2005-01-03,2026-12-07,5574
-yahoo,^AXJO,yahoo/_AXJO.csv,azionario_estero,ASX 200,giornaliera,2005-01-03,2026-12-08,5540
-yahoo,^BVSP,yahoo/_BVSP.csv,azionario_estero,Bovespa,giornaliera,2005-01-03,2026-12-07,5432
-yahoo,^FCHI,yahoo/_FCHI.csv,azionario_estero,CAC 40,giornaliera,2005-01-03,2026-12-07,5609
-yahoo,^FTSE,yahoo/_FTSE.csv,azionario_estero,FTSE 100,giornaliera,2005-01-04,2026-12-07,5540
-yahoo,^GDAXI,yahoo/_GDAXI.csv,azionario_estero,DAX,giornaliera,2005-01-03,2026-12-07,5570
-yahoo,^GSPTSE,yahoo/_GSPTSE.csv,azionario_estero,TSX,giornaliera,2005-01-04,2026-12-07,5506
-yahoo,^HSI,yahoo/_HSI.csv,azionario_estero,Hang Seng,giornaliera,2005-01-03,2026-12-08,5403
-yahoo,^IBEX,yahoo/_IBEX.csv,azionario_estero,IBEX 35,giornaliera,2005-01-03,2026-12-07,5602
-yahoo,^KS11,yahoo/_KS11.csv,azionario_estero,KOSPI,giornaliera,2005-01-03,2026-12-08,5405
-yahoo,^MXX,yahoo/_MXX.csv,azionario_estero,Messico IPC,giornaliera,2005-01-03,2026-12-07,5503
-yahoo,^N225,yahoo/_N225.csv,azionario_estero,Nikkei 225,giornaliera,2005-01-04,2026-12-08,5364
-yahoo,^NSEI,yahoo/_NSEI.csv,azionario_estero,Nifty 50,giornaliera,2007-09-17,2026-12-08,4716
-yahoo,^SSMI,yahoo/_SSMI.csv,azionario_estero,SMI,giornaliera,2005-01-03,2026-12-07,5505
-yahoo,^STOXX50E,yahoo/_STOXX50E.csv,azionario_estero,Euro Stoxx 50,giornaliera,2007-03-30,2026-12-07,4937
-yahoo,^TWII,yahoo/_TWII.csv,azionario_estero,Taiwan,giornaliera,2005-01-03,2026-12-08,5366
-yahoo,DOGE-USD,yahoo/DOGE-USD.csv,crypto,Dogecoin,giornaliera,2017-11-09,2026-12-08,3316
-yahoo,ETH-USD,yahoo/ETH-USD.csv,crypto,Ethereum,giornaliera,2017-11-09,2026-12-08,3316
-yahoo,LTC-USD,yahoo/LTC-USD.csv,crypto,Litecoin,giornaliera,2014-09-17,2026-12-08,4465
-yahoo,SOL-USD,yahoo/SOL-USD.csv,crypto,Solana,giornaliera,2020-04-10,2026-12-08,2433
-yahoo,USDT-USD,yahoo/USDT-USD.csv,crypto,Tether (scostamento da 1 $),giornaliera,2017-11-09,2026-12-08,3316
-yahoo,XRP-USD,yahoo/XRP-USD.csv,crypto,XRP,giornaliera,2017-11-09,2026-12-08,3316
-yahoo,COIN,yahoo/COIN.csv,crypto_equity,Coinbase,giornaliera,2021-04-14,2026-12-07,1420
-yahoo,HOOD,yahoo/HOOD.csv,crypto_equity,Robinhood,giornaliera,2021-07-29,2026-12-07,1346
-yahoo,MSTR,yahoo/MSTR.csv,crypto_equity,Strategy (MicroStrategy),giornaliera,2005-01-03,2026-12-07,5517
-yahoo,PYPL,yahoo/PYPL.csv,crypto_equity,PayPal,giornaliera,2015-07-06,2026-12-07,2874
-yahoo,XYZ,yahoo/XYZ.csv,crypto_equity,Block (ex Square),giornaliera,2015-11-19,2026-12-07,2777
-yahoo,BTC=F,yahoo/BTC_F.csv,derivati,Futures BTC CME (contratto continuo),giornaliera,2017-12-18,2026-12-08,2258
-yahoo,BZ=F,yahoo/BZ_F.csv,energia,Petrolio Brent,giornaliera,2007-07-30,2026-12-08,4820
-yahoo,CEG,yahoo/CEG.csv,energia,Constellation Energy,giornaliera,2022-01-19,2026-12-07,1226
-yahoo,CL=F,yahoo/CL_F.csv,energia,Petrolio WTI,giornaliera,2005-01-03,2026-12-08,5517
-yahoo,HO=F,yahoo/HO_F.csv,energia,Gasolio,giornaliera,2005-01-03,2026-12-08,5517
-yahoo,NG=F,yahoo/NG_F.csv,energia,Gas naturale,giornaliera,2005-01-03,2026-12-08,5518
-yahoo,RB=F,yahoo/RB_F.csv,energia,Benzina RBOB,giornaliera,2005-01-03,2026-12-08,5520
-yahoo,URA,yahoo/URA.csv,energia,ETF uranio,giornaliera,2010-11-05,2026-12-07,4045
-yahoo,VST,yahoo/VST.csv,energia,"Vistra (produttore elettrico, Texas)",giornaliera,2016-10-05,2026-12-07,2557
-yahoo,XLE,yahoo/XLE.csv,energia,Settore energia USA,giornaliera,2005-01-03,2026-12-07,5517
-yahoo,XLU,yahoo/XLU.csv,energia,Utility USA,giornaliera,2005-01-03,2026-12-07,5517
-yahoo,BITO,yahoo/BITO.csv,etf_btc,ETF futures BTC,giornaliera,2021-10-20,2026-12-07,1288
-yahoo,FBTC,yahoo/FBTC.csv,etf_btc,Fidelity Wise Origin Bitcoin,giornaliera,2024-01-11,2026-12-07,729
-yahoo,GBTC,yahoo/GBTC.csv,etf_btc,Grayscale Bitcoin Trust,giornaliera,2015-05-11,2026-12-07,2912
-yahoo,IBIT,yahoo/IBIT.csv,etf_btc,iShares Bitcoin Trust,giornaliera,2024-01-11,2026-12-07,729
-yahoo,BTDR,yahoo/BTDR.csv,hardware_mining,Bitdeer,giornaliera,2021-07-28,2026-12-07,1347
-yahoo,CAN,yahoo/CAN.csv,hardware_mining,Canaan,giornaliera,2019-11-20,2026-12-07,1768
-yahoo,EBON,yahoo/EBON.csv,hardware_mining,Ebang,giornaliera,2020-06-26,2026-12-07,1620
-yahoo,TSM,yahoo/TSM.csv,hardware_mining,TSMC,giornaliera,2005-01-03,2026-12-07,5517
-yahoo,DBC,yahoo/DBC.csv,materie_prime,ETF paniere materie prime,giornaliera,2006-02-06,2026-12-07,5242
-yahoo,GC=F,yahoo/GC_F.csv,metalli,Oro,giornaliera,2005-01-03,2026-12-08,5514
-yahoo,GDX,yahoo/GDX.csv,metalli,Minatori d'oro,giornaliera,2006-05-22,2026-12-07,5169
-yahoo,GLD,yahoo/GLD.csv,metalli,ETF oro,giornaliera,2005-01-03,2026-12-07,5517
-yahoo,HG=F,yahoo/HG_F.csv,metalli,Rame,giornaliera,2005-01-03,2026-12-08,5517
-yahoo,PA=F,yahoo/PA_F.csv,metalli,Palladio,giornaliera,2005-01-03,2026-12-08,5071
-yahoo,PL=F,yahoo/PL_F.csv,metalli,Platino,giornaliera,2005-01-03,2026-12-08,4956
-yahoo,SI=F,yahoo/SI_F.csv,metalli,Argento,giornaliera,2005-01-03,2026-12-08,5514
-yahoo,SLV,yahoo/SLV.csv,metalli,ETF argento,giornaliera,2006-04-28,2026-12-07,5185
-yahoo,CIFR,yahoo/CIFR.csv,mining,Cipher Mining,giornaliera,2020-10-20,2026-12-07,1540
-yahoo,CLSK,yahoo/CLSK.csv,mining,CleanSpark,giornaliera,2016-11-16,2026-12-07,2527
-yahoo,CORZ,yahoo/CORZ.csv,mining,Core Scientific,giornaliera,2024-01-24,2026-12-07,721
-yahoo,HUT,yahoo/HUT.csv,mining,Hut 8,giornaliera,2018-03-08,2026-12-07,2200
-yahoo,IREN,yahoo/IREN.csv,mining,IREN,giornaliera,2021-11-17,2026-12-07,1268
-yahoo,MARA,yahoo/MARA.csv,mining,MARA Holdings,giornaliera,2012-05-04,2026-12-07,3669
-yahoo,RIOT,yahoo/RIOT.csv,mining,Riot Platforms,giornaliera,2016-03-31,2026-12-07,2688
-yahoo,WGMI,yahoo/WGMI.csv,mining,ETF miner,giornaliera,2022-02-08,2026-12-07,1212
-yahoo,WULF,yahoo/WULF.csv,mining,TeraWulf,giornaliera,2005-01-03,2026-12-07,5517
-yahoo,BIL,yahoo/BIL.csv,obbligazioni,T-bill,giornaliera,2007-05-30,2026-12-07,4913
-yahoo,EMB,yahoo/EMB.csv,obbligazioni,Debito emergente,giornaliera,2007-12-19,2026-12-07,4771
-yahoo,HYG,yahoo/HYG.csv,obbligazioni,High yield,giornaliera,2007-04-11,2026-12-07,4947
-yahoo,IEF,yahoo/IEF.csv,obbligazioni,Treasury 7-10 anni,giornaliera,2005-01-03,2026-12-07,5517
-yahoo,LQD,yahoo/LQD.csv,obbligazioni,Investment grade,giornaliera,2005-01-03,2026-12-07,5517
-yahoo,SHY,yahoo/SHY.csv,obbligazioni,Treasury 1-3 anni,giornaliera,2005-01-03,2026-12-07,5517
-yahoo,TIP,yahoo/TIP.csv,obbligazioni,TIPS,giornaliera,2005-01-03,2026-12-07,5517
-yahoo,TLT,yahoo/TLT.csv,obbligazioni,Treasury 20+ anni,giornaliera,2005-01-03,2026-12-07,5517
-yahoo,ARS=X,yahoo/ARS_X.csv,valute,USD/ARS (peso argentino),giornaliera,2005-01-03,2026-12-08,5709
-yahoo,AUDUSD=X,yahoo/AUDUSD_X.csv,valute,AUD/USD,giornaliera,2006-05-15,2026-12-08,5349
-yahoo,BRL=X,yahoo/BRL_X.csv,valute,USD/BRL,giornaliera,2006-03-24,2026-12-08,5361
-yahoo,CHF=X,yahoo/CHF_X.csv,valute,USD/CHF,giornaliera,2005-01-03,2026-12-08,5702
-yahoo,CNY=X,yahoo/CNY_X.csv,valute,USD/CNY,giornaliera,2005-01-03,2026-12-08,5707
-yahoo,DX-Y.NYB,yahoo/DX-Y.NYB.csv,valute,Dollar index DXY,giornaliera,2005-01-03,2026-12-08,5524
-yahoo,EURUSD=X,yahoo/EURUSD_X.csv,valute,EUR/USD,giornaliera,2005-01-03,2026-12-08,5689
-yahoo,GBPUSD=X,yahoo/GBPUSD_X.csv,valute,GBP/USD,giornaliera,2005-01-03,2026-12-08,5701
-yahoo,INR=X,yahoo/INR_X.csv,valute,USD/INR,giornaliera,2005-01-03,2026-12-08,5687
-yahoo,JPY=X,yahoo/JPY_X.csv,valute,USD/JPY,giornaliera,2005-01-03,2026-12-08,5689
-yahoo,KRW=X,yahoo/KRW_X.csv,valute,USD/KRW,giornaliera,2005-01-03,2026-12-08,5687
-yahoo,NGN=X,yahoo/NGN_X.csv,valute,USD/NGN (naira),giornaliera,2005-01-03,2026-12-08,5702
-yahoo,RUB=X,yahoo/RUB_X.csv,valute,USD/RUB,giornaliera,2005-01-03,2026-12-08,5591
-yahoo,TRY=X,yahoo/TRY_X.csv,valute,USD/TRY (lira turca),giornaliera,2005-01-03,2026-12-08,5702
-yahoo,ZAR=X,yahoo/ZAR_X.csv,valute,USD/ZAR,giornaliera,2005-01-03,2026-12-08,5703
-yahoo,^MOVE,yahoo/_MOVE.csv,volatilita,MOVE (volatilità Treasury),giornaliera,2005-01-03,2026-12-07,5424
-yahoo,^SKEW,yahoo/_SKEW.csv,volatilita,CBOE SKEW (rischio di coda),giornaliera,2005-01-03,2026-12-07,5454
-yahoo,^VIX,yahoo/_VIX.csv,volatilita,VIX,giornaliera,2005-01-03,2026-12-07,5520
-yahoo,^VIX3M,yahoo/_VIX3M.csv,volatilita,VIX 3 mesi,giornaliera,2006-07-17,2026-12-07,5131
-yahoo,^VVIX,yahoo/_VVIX.csv,volatilita,Volatilità del VIX,giornaliera,2007-01-03,2026-12-07,5005
+source,series,file,category,description,frequency,first,last,rows,availability_rule,revised,hindsight_risk,pit_status
+alternative_me,fear_greed,alternative_me/fear_greed.csv,sentiment,Crypto Fear & Greed Index (0-100),giornaliera,2018-02-01,2026-12-08,3229,daily_end/1,False,False,ok
+altri,wikipedia_en_Bitcoin,altri/wikipedia_en_Bitcoin.csv,attenzione,Visualizzazioni Wikipedia en: Bitcoin,giornaliera,2015-07-01,2026-12-06,4177,daily_end/1,False,False,ok
+altri,wikipedia_en_Cryptocurrency,altri/wikipedia_en_Cryptocurrency.csv,attenzione,Visualizzazioni Wikipedia en: Cryptocurrency,giornaliera,2015-07-01,2026-12-07,4178,daily_end/1,False,False,ok
+altri,wikipedia_it_Bitcoin,altri/wikipedia_it_Bitcoin.csv,attenzione,Visualizzazioni Wikipedia it: Bitcoin,giornaliera,2015-07-01,2026-12-07,4178,daily_end/1,False,False,ok
+altri,fdic_bank_failures,altri/fdic_bank_failures.csv,crisi_bancarie,"Fallimenti bancari USA (FDIC), un evento per riga",giornaliera,2007-02-02,2026-11-27,555,daily_end/1,False,False,ok
+altri,geopolitical_risk_daily,altri/geopolitical_risk_daily.csv,geopolitica,"Geopolitical Risk Index giornaliero (totale, atti, minacce)",giornaliera,2005-01-01,2026-12-07,8011,daily_end/7,True,False,rivista_senza_vintage
+altri,lightning_network,altri/lightning_network.csv,onchain_infrastruttura,"Lightning Network: canali, nodi, capacità (sat)",giornaliera,2018-03-21,2026-10-21,2060,daily_end/1,False,False,ok
+blockchain_com,market-cap,blockchain_com/market-cap.csv,mercato,Capitalizzazione,giornaliera,2009-01-03,2026-12-07,940180,daily_end/1,False,False,ok
+blockchain_com,trade-volume,blockchain_com/trade-volume.csv,mercato,Volume scambiato sugli exchange (USD),giornaliera,2009-01-03,2026-12-07,6548,daily_end/1,False,False,ok
+blockchain_com,avg-block-size,blockchain_com/avg-block-size.csv,onchain_attivita,Dimensione media dei blocchi,giornaliera,2009-01-17,2026-12-07,6531,daily_end/1,False,False,ok
+blockchain_com,cost-per-transaction,blockchain_com/cost-per-transaction.csv,onchain_attivita,Costo per transazione,giornaliera,2009-01-17,2026-12-07,6534,daily_end/1,False,False,ok
+blockchain_com,estimated-transaction-volume-usd,blockchain_com/estimated-transaction-volume-usd.csv,onchain_attivita,Volume trasferito stimato (USD),giornaliera,2010-08-28,2026-12-07,5924,daily_end/1,False,False,ok
+blockchain_com,mempool-size,blockchain_com/mempool-size.csv,onchain_attivita,Dimensione mempool,giornaliera,2016-06-14,2026-12-08,367423,daily_end/1,False,False,ok
+blockchain_com,n-transactions,blockchain_com/n-transactions.csv,onchain_attivita,Numero di transazioni,giornaliera,2009-01-17,2026-12-07,6531,daily_end/1,False,False,ok
+blockchain_com,n-unique-addresses,blockchain_com/n-unique-addresses.csv,onchain_attivita,Indirizzi unici usati,giornaliera,2009-01-03,2026-12-07,6517,daily_end/1,False,False,ok
+blockchain_com,output-volume,blockchain_com/output-volume.csv,onchain_attivita,Volume in output (BTC),giornaliera,2009-01-03,2026-12-07,6546,daily_end/1,False,False,ok
+blockchain_com,difficulty,blockchain_com/difficulty.csv,onchain_mining,Difficulty,giornaliera,2009-01-03,2026-12-07,6545,daily_end/1,False,False,ok
+blockchain_com,hash-rate,blockchain_com/hash-rate.csv,onchain_mining,Hashrate,giornaliera,2009-01-03,2026-12-07,6545,daily_end/1,False,False,ok
+blockchain_com,miners-revenue,blockchain_com/miners-revenue.csv,onchain_mining,Ricavi dei miner (USD),giornaliera,2009-01-17,2026-12-07,6534,daily_end/1,False,False,ok
+blockchain_com,transaction-fees-usd,blockchain_com/transaction-fees-usd.csv,onchain_mining,Fee totali (USD),giornaliera,2009-01-17,2026-12-07,6534,daily_end/1,False,False,ok
+blockchain_com,total-bitcoins,blockchain_com/total-bitcoins.csv,onchain_supply,BTC in circolazione,giornaliera,2009-01-03,2026-12-07,940176,daily_end/1,False,False,ok
+cftc,cot_cme_bitcoin,cftc/cot_cme_bitcoin.csv,derivati,COT BITCOIN - CHICAGO MERCANTILE EXCHANGE: posizioni per categoria di operatore,settimanale,2018-04-10,2026-12-01,452,venerdì 15:30 ET dopo il martedì di riferimento; lunedì se festività,False,False,ok
+cftc,cot_cme_jpy,cftc/cot_cme_jpy.csv,derivati,COT JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE: posizioni per categoria di operatore,settimanale,2006-06-13,2026-12-01,1069,venerdì 15:30 ET dopo il martedì di riferimento; lunedì se festività,False,False,ok
+cftc,cot_cme_micro_bitcoin,cftc/cot_cme_micro_bitcoin.csv,derivati,COT MICRO BITCOIN - CHICAGO MERCANTILE EXCHANGE: posizioni per categoria di operatore,settimanale,2021-05-04,2026-12-01,292,venerdì 15:30 ET dopo il martedì di riferimento; lunedì se festività,False,False,ok
+coinmetrics,CapMrktCurUSD,coinmetrics/CapMrktCurUSD.csv,mercato,Capitalizzazione,giornaliera,2010-07-18,2026-12-07,5987,daily_end/1,True,False,rivista_senza_vintage
+coinmetrics,ROI30d,coinmetrics/ROI30d.csv,mercato,Rendimento 30 giorni,giornaliera,2010-08-17,2026-12-07,5957,daily_end/1,True,False,rivista_senza_vintage
+coinmetrics,volume_reported_spot_usd_1d,coinmetrics/volume_reported_spot_usd_1d.csv,mercato,Volume spot riportato,giornaliera,2010-07-18,2026-12-07,5987,daily_end/1,True,False,rivista_senza_vintage
+coinmetrics,AdrActCnt,coinmetrics/AdrActCnt.csv,onchain_attivita,Indirizzi attivi,giornaliera,2009-01-03,2026-12-07,6548,daily_end/1,True,False,rivista_senza_vintage
+coinmetrics,TxCnt,coinmetrics/TxCnt.csv,onchain_attivita,Transazioni,giornaliera,2009-01-03,2026-12-07,6548,daily_end/1,True,False,rivista_senza_vintage
+coinmetrics,TxTfrCnt,coinmetrics/TxTfrCnt.csv,onchain_attivita,Trasferimenti,giornaliera,2009-01-03,2026-12-07,6548,daily_end/1,True,False,rivista_senza_vintage
+coinmetrics,FlowInExNtv,coinmetrics/FlowInExNtv.csv,onchain_exchange,Afflussi verso exchange (BTC),giornaliera,2011-04-24,2026-12-07,5707,daily_end/1,True,True,rischio_hindsight
+coinmetrics,FlowOutExNtv,coinmetrics/FlowOutExNtv.csv,onchain_exchange,Deflussi dagli exchange (BTC),giornaliera,2011-04-24,2026-12-07,5707,daily_end/1,True,True,rischio_hindsight
+coinmetrics,SplyExNtv,coinmetrics/SplyExNtv.csv,onchain_exchange,BTC detenuti sugli exchange,giornaliera,2011-04-24,2026-12-07,5707,daily_end/1,True,True,rischio_hindsight
+coinmetrics,AdrBalCnt,coinmetrics/AdrBalCnt.csv,onchain_holder,Indirizzi con saldo > 0,giornaliera,2009-01-03,2026-12-07,6548,daily_end/1,True,False,rivista_senza_vintage
+coinmetrics,BlkCnt,coinmetrics/BlkCnt.csv,onchain_mining,Blocchi al giorno,giornaliera,2009-01-03,2026-12-07,6548,daily_end/1,True,False,rivista_senza_vintage
+coinmetrics,FeeTotNtv,coinmetrics/FeeTotNtv.csv,onchain_mining,Fee totali (BTC),giornaliera,2009-01-03,2026-12-07,6548,daily_end/1,True,False,rivista_senza_vintage
+coinmetrics,HashRate,coinmetrics/HashRate.csv,onchain_mining,Hashrate,giornaliera,2009-01-09,2026-12-07,6542,daily_end/1,True,False,rivista_senza_vintage
+coinmetrics,IssTotNtv,coinmetrics/IssTotNtv.csv,onchain_supply,Nuova emissione (BTC),giornaliera,2009-01-09,2026-12-07,6542,daily_end/1,True,False,rivista_senza_vintage
+coinmetrics,SplyCur,coinmetrics/SplyCur.csv,onchain_supply,Supply corrente,giornaliera,2009-01-03,2026-12-07,6548,daily_end/1,True,False,rivista_senza_vintage
+coinmetrics,CapMVRVCur,coinmetrics/CapMVRVCur.csv,onchain_valutazione,MVRV,giornaliera,2010-07-18,2026-12-07,5987,daily_end/1,True,False,rivista_senza_vintage
+defillama,defi_tvl_total,defillama/defi_tvl_total.csv,crypto,Valore totale bloccato nella DeFi (TVL),giornaliera,2017-09-27,2026-12-08,3360,daily_end/1,True,True,rischio_hindsight
+defillama,stablecoin_USDC,defillama/stablecoin_USDC.csv,stablecoin,Capitalizzazione USDC,giornaliera,2018-09-11,2026-12-08,3011,daily_end/1,True,False,rivista_senza_vintage
+defillama,stablecoin_USDT,defillama/stablecoin_USDT.csv,stablecoin,Capitalizzazione USDT,giornaliera,2017-11-29,2026-12-08,3297,daily_end/1,True,False,rivista_senza_vintage
+defillama,stablecoins_total,defillama/stablecoins_total.csv,stablecoin,Capitalizzazione totale stablecoin in USD,giornaliera,2017-11-29,2026-12-08,3297,daily_end/1,True,False,rivista_senza_vintage
+fred,NASDAQCOM,fred/NASDAQCOM.csv,azionario,Nasdaq Composite,giornaliera,2005-01-03,2026-12-07,5518,next_bd/17:00,False,False,ok
+fred,BAMLC0A0CM,fred/BAMLC0A0CM.csv,credito,Investment grade OAS,giornaliera,2023-12-08,2026-12-04,783,next_bd/17:00,False,False,ok
+fred,BAMLEMCBPIOAS,fred/BAMLEMCBPIOAS.csv,credito,Spread obbligazioni emergenti,giornaliera,2023-12-08,2026-12-04,784,next_bd/17:00,False,False,ok
+fred,BAMLH0A0HYM2,fred/BAMLH0A0HYM2.csv,credito,High yield OAS,giornaliera,2023-12-08,2026-12-04,784,next_bd/17:00,False,False,ok
+fred,NFCI,fred/NFCI.csv,credito,Chicago Fed NFCI,settimanale,2005-01-07,2026-11-27,1143,weekly/5/08:30,True,False,serve_vintage
+fred,STLFSI4,fred/STLFSI4.csv,credito,St. Louis Fed Financial Stress Index,settimanale,2005-01-07,2026-11-27,1143,weekly/6/17:00,True,False,serve_vintage
+fred,TOTLL,fred/TOTLL.csv,credito,Prestiti bancari totali USA,settimanale,2005-01-05,2026-11-25,1143,weekly/9/17:00,True,False,serve_vintage
+fred,GDPC1,fred/GDPC1.csv,crescita,PIL reale USA,trimestrale,2005-01-01,2026-07-01,87,monthly/4/0/08:30,True,False,serve_vintage
+fred,INDPRO,fred/INDPRO.csv,crescita,Produzione industriale,mensile,2005-01-01,2026-10-01,262,monthly/1/20/10:00,True,False,serve_vintage
+fred,PSAVERT,fred/PSAVERT.csv,crescita,Tasso di risparmio delle famiglie,mensile,2005-01-01,2026-10-01,262,monthly/2/0/08:30,True,False,serve_vintage
+fred,RECPROUSM156N,fred/RECPROUSM156N.csv,crescita,Probabilità di recessione (smoothed),mensile,2005-01-01,2026-10-01,262,monthly/3/0/17:00,True,False,serve_vintage
+fred,RSAFS,fred/RSAFS.csv,crescita,Vendite al dettaglio,mensile,2005-01-01,2026-10-01,262,monthly/1/20/10:00,True,False,serve_vintage
+fred,TOTALSA,fred/TOTALSA.csv,crescita,Vendite di auto,mensile,2005-01-01,2026-11-01,263,monthly/1/5/17:00,True,False,serve_vintage
+fred,APU000072610,fred/APU000072610.csv,energia,Prezzo medio elettricità retail USA (kWh),mensile,2005-01-01,2026-10-01,261,monthly/1/19/08:30,False,False,ok
+fred,DCOILBRENTEU,fred/DCOILBRENTEU.csv,energia,Petrolio Brent,giornaliera,2005-01-04,2026-12-01,5485,eia,False,False,ok
+fred,DCOILWTICO,fred/DCOILWTICO.csv,energia,Petrolio WTI,giornaliera,2005-01-03,2026-12-01,5370,eia,False,False,ok
+fred,DHHNGSP,fred/DHHNGSP.csv,energia,Gas naturale Henry Hub,giornaliera,2005-01-03,2026-12-01,5070,eia,False,False,ok
+fred,GASREGW,fred/GASREGW.csv,energia,Benzina USA,settimanale,2005-01-03,2026-11-30,1144,weekly/0/17:00,False,False,ok
+fred,PCOALAUUSDM,fred/PCOALAUUSDM.csv,energia,Carbone Australia (mensile),mensile,2005-01-01,2026-10-01,262,monthly/1/10/17:00,False,False,ok
+fred,PNGASEUUSDM,fred/PNGASEUUSDM.csv,energia,Gas naturale Europa (mensile),mensile,2005-01-01,2026-10-01,262,monthly/1/10/17:00,False,False,ok
+fred,PURANUSDM,fred/PURANUSDM.csv,energia,Uranio (mensile),mensile,2005-01-01,2026-10-01,262,monthly/1/10/17:00,False,False,ok
+fred,GFDEBTN,fred/GFDEBTN.csv,fiscale,Debito federale,trimestrale,2005-01-01,2026-04-01,86,monthly/6/0/17:00,True,False,serve_vintage
+fred,GFDEGDQ188S,fred/GFDEGDQ188S.csv,fiscale,Debito/PIL,trimestrale,2005-01-01,2026-04-01,86,monthly/6/0/17:00,True,False,serve_vintage
+fred,MTSDS133FMS,fred/MTSDS133FMS.csv,fiscale,Deficit/surplus federale mensile,mensile,2005-01-01,2026-10-01,262,monthly/1/15/14:00,True,False,serve_vintage
+fred,CSUSHPINSA,fred/CSUSHPINSA.csv,immobiliare,Case-Shiller national,mensile,2005-01-01,2026-09-01,261,monthly/3/0/09:00,True,False,serve_vintage
+fred,HOUST,fred/HOUST.csv,immobiliare,Housing starts,mensile,2005-01-01,2026-10-01,262,monthly/1/22/08:30,True,False,serve_vintage
+fred,MORTGAGE30US,fred/MORTGAGE30US.csv,immobiliare,Mutuo 30 anni,settimanale,2005-01-06,2026-12-03,1144,weekly/0/12:00,False,False,ok
+fred,PERMIT,fred/PERMIT.csv,immobiliare,Permessi di costruzione,mensile,2005-01-01,2026-10-01,262,monthly/1/22/08:30,True,False,serve_vintage
+fred,CHIEPUINDXM,fred/CHIEPUINDXM.csv,incertezza,Economic Policy Uncertainty Cina,mensile,2005-01-01,2019-04-01,172,monthly/1/10/17:00,True,False,serve_vintage
+fred,EUEPUINDXM,fred/EUEPUINDXM.csv,incertezza,Economic Policy Uncertainty Europa,mensile,2005-01-01,2026-11-01,263,monthly/1/10/17:00,True,False,serve_vintage
+fred,GEPUCURRENT,fred/GEPUCURRENT.csv,incertezza,Global Economic Policy Uncertainty,mensile,2005-01-01,2026-07-01,259,monthly/1/10/17:00,True,False,serve_vintage
+fred,JPNEPUINDXM,fred/JPNEPUINDXM.csv,incertezza,Economic Policy Uncertainty Giappone,mensile,2005-01-01,2016-04-01,136,monthly/1/10/17:00,True,False,serve_vintage
+fred,USEPUINDXD,fred/USEPUINDXD.csv,incertezza,Economic Policy Uncertainty USA (giornaliero),giornaliera,2005-01-01,2026-12-06,8010,next_bd/17:00,True,False,serve_vintage
+fred,WLEMUINDXD,fred/WLEMUINDXD.csv,incertezza,Equity Market Uncertainty,giornaliera,2005-01-01,2026-12-06,8010,next_bd/17:00,True,False,serve_vintage
+fred,CPIAUCSL,fred/CPIAUCSL.csv,inflazione,CPI headline,mensile,2005-01-01,2026-10-01,261,monthly/1/19/08:30,True,False,serve_vintage
+fred,CPILFESL,fred/CPILFESL.csv,inflazione,CPI core,mensile,2005-01-01,2026-10-01,261,monthly/1/19/08:30,True,False,serve_vintage
+fred,MICH,fred/MICH.csv,inflazione,Aspettative di inflazione 1 anno (Michigan),mensile,2005-01-01,2026-10-01,262,monthly/1/0/10:00,True,False,serve_vintage
+fred,PCEPI,fred/PCEPI.csv,inflazione,PCE headline,mensile,2005-01-01,2026-10-01,262,monthly/2/0/08:30,True,False,serve_vintage
+fred,PCEPILFE,fred/PCEPILFE.csv,inflazione,PCE core,mensile,2005-01-01,2026-10-01,262,monthly/2/0/08:30,True,False,serve_vintage
+fred,PPIFIS,fred/PPIFIS.csv,inflazione,PPI final demand,mensile,2009-11-01,2026-10-01,204,monthly/1/19/08:30,True,False,serve_vintage
+fred,T10YIE,fred/T10YIE.csv,inflazione,Breakeven inflation 10 anni,giornaliera,2005-01-03,2026-12-07,5486,next_bd/17:00,False,False,ok
+fred,T5YIE,fred/T5YIE.csv,inflazione,Breakeven inflation 5 anni,giornaliera,2005-01-03,2026-12-07,5486,next_bd/17:00,False,False,ok
+fred,T5YIFR,fred/T5YIFR.csv,inflazione,Inflazione attesa 5y5y forward,giornaliera,2005-01-03,2026-12-07,5486,next_bd/17:00,False,False,ok
+fred,CCSA,fred/CCSA.csv,lavoro,Continuing claims,settimanale,2005-01-01,2026-11-21,1143,weekly/12/08:30,True,False,serve_vintage
+fred,CES0500000003,fred/CES0500000003.csv,lavoro,Average hourly earnings,mensile,2006-03-01,2026-11-01,249,monthly/1/10/08:30,True,False,serve_vintage
+fred,ECIALLCIV,fred/ECIALLCIV.csv,lavoro,Employment Cost Index,trimestrale,2005-01-01,2026-07-01,87,monthly/4/0/08:30,True,False,serve_vintage
+fred,ICSA,fred/ICSA.csv,lavoro,Initial jobless claims,settimanale,2005-01-01,2026-11-28,1144,weekly/5/08:30,True,False,serve_vintage
+fred,JTSJOL,fred/JTSJOL.csv,lavoro,JOLTS job openings,mensile,2005-01-01,2026-10-01,262,monthly/2/10/10:00,True,False,serve_vintage
+fred,PAYEMS,fred/PAYEMS.csv,lavoro,Non-farm payrolls,mensile,2005-01-01,2026-11-01,263,monthly/1/10/08:30,True,False,serve_vintage
+fred,UNRATE,fred/UNRATE.csv,lavoro,Tasso di disoccupazione,mensile,2005-01-01,2026-11-01,262,monthly/1/10/08:30,True,False,serve_vintage
+fred,BOGMBASE,fred/BOGMBASE.csv,liquidita,Base monetaria USA,mensile,2005-01-01,2026-10-01,262,monthly/1/28/13:00,True,False,serve_vintage
+fred,ECBASSETSW,fred/ECBASSETSW.csv,liquidita,Bilancio BCE,settimanale,2005-01-07,2026-11-27,1143,weekly/5/17:00,False,False,ok
+fred,JPNASSETS,fred/JPNASSETS.csv,liquidita,Bilancio BoJ,mensile,2005-01-01,2026-11-01,263,monthly/1/10/17:00,False,False,ok
+fred,M2SL,fred/M2SL.csv,liquidita,M2 USA,mensile,2005-01-01,2026-10-01,262,monthly/1/28/13:00,True,False,serve_vintage
+fred,M2V,fred/M2V.csv,liquidita,Velocità di M2,trimestrale,2005-01-01,2026-07-01,87,monthly/4/0/08:30,True,False,serve_vintage
+fred,MYAGM2CNM189N,fred/MYAGM2CNM189N.csv,liquidita,M2 Cina,mensile,2005-01-01,2019-08-01,176,monthly/3/0/17:00,True,False,serve_vintage
+fred,MYAGM2EZM196N,fred/MYAGM2EZM196N.csv,liquidita,M2 area euro,mensile,2005-01-01,2017-03-01,147,monthly/3/0/17:00,True,False,serve_vintage
+fred,MYAGM2JPM189S,fred/MYAGM2JPM189S.csv,liquidita,M2 Giappone,mensile,2005-01-01,2017-02-01,146,monthly/3/0/17:00,True,False,serve_vintage
+fred,RRPONTSYD,fred/RRPONTSYD.csv,liquidita,Overnight Reverse Repo,giornaliera,2007-04-26,2026-12-07,3370,next_bd/17:00,False,False,ok
+fred,WALCL,fred/WALCL.csv,liquidita,"Bilancio Fed, totale attivo",settimanale,2005-01-05,2026-12-02,1144,weekly/1/16:30,False,False,ok
+fred,WRESBAL,fred/WRESBAL.csv,liquidita,Riserve bancarie presso la Fed,settimanale,2005-01-05,2026-12-02,1144,weekly/1/16:30,False,False,ok
+fred,WRMFNS,fred/WRMFNS.csv,liquidita,Fondi monetari retail (cash in attesa),settimanale,2005-01-03,2026-11-02,1140,weekly/3/17:00,False,False,ok
+fred,WTREGEN,fred/WTREGEN.csv,liquidita,Treasury General Account (TGA),settimanale,2005-01-05,2026-12-02,1144,weekly/1/16:30,False,False,ok
+fred,PALUMUSDM,fred/PALUMUSDM.csv,metalli,Alluminio (mensile),mensile,2005-01-01,2026-10-01,262,monthly/1/10/17:00,False,False,ok
+fred,PCOPPUSDM,fred/PCOPPUSDM.csv,metalli,Rame (mensile),mensile,2005-01-01,2026-10-01,262,monthly/1/10/17:00,False,False,ok
+fred,PIORECRUSDM,fred/PIORECRUSDM.csv,metalli,Minerale di ferro (mensile),mensile,2005-01-01,2026-10-01,262,monthly/1/10/17:00,False,False,ok
+fred,DFEDTARU,fred/DFEDTARU.csv,politica_monetaria,"Fed funds target, limite superiore",giornaliera,2008-12-16,2026-12-07,6566,next_bd/17:00,False,False,ok
+fred,DFF,fred/DFF.csv,politica_monetaria,Fed funds effective rate,giornaliera,2005-01-01,2026-12-04,8008,next_bd/17:00,False,False,ok
+fred,ECBDFR,fred/ECBDFR.csv,politica_monetaria,BCE deposit facility rate,giornaliera,2005-01-01,2026-12-07,8011,next_bd/17:00,False,False,ok
+fred,IRSTCI01JPM156N,fred/IRSTCI01JPM156N.csv,politica_monetaria,"Giappone, tasso a breve (call rate)",mensile,2005-01-01,2026-10-01,262,monthly/2/0/17:00,False,False,ok
+fred,SOFR,fred/SOFR.csv,politica_monetaria,SOFR,giornaliera,2018-04-03,2026-12-04,2166,next_bd/17:00,False,False,ok
+fred,UMCSENT,fred/UMCSENT.csv,sentiment_macro,Fiducia consumatori Michigan,mensile,2005-01-01,2026-10-01,262,monthly/1/0/10:00,True,False,serve_vintage
+fred,DFII10,fred/DFII10.csv,tassi,TIPS 10 anni (tasso reale),giornaliera,2005-01-03,2026-12-04,5485,next_bd/17:00,False,False,ok
+fred,DFII5,fred/DFII5.csv,tassi,TIPS 5 anni (tasso reale),giornaliera,2005-01-03,2026-12-04,5485,next_bd/17:00,False,False,ok
+fred,DGS1,fred/DGS1.csv,tassi,Treasury 1 anno,giornaliera,2005-01-03,2026-12-04,5485,next_bd/17:00,False,False,ok
+fred,DGS10,fred/DGS10.csv,tassi,Treasury 10 anni,giornaliera,2005-01-03,2026-12-04,5485,next_bd/17:00,False,False,ok
+fred,DGS1MO,fred/DGS1MO.csv,tassi,Treasury 1 mese,giornaliera,2005-01-03,2026-12-04,5485,next_bd/17:00,False,False,ok
+fred,DGS2,fred/DGS2.csv,tassi,Treasury 2 anni,giornaliera,2005-01-03,2026-12-04,5485,next_bd/17:00,False,False,ok
+fred,DGS20,fred/DGS20.csv,tassi,Treasury 20 anni,giornaliera,2005-01-03,2026-12-04,5485,next_bd/17:00,False,False,ok
+fred,DGS3,fred/DGS3.csv,tassi,Treasury 3 anni,giornaliera,2005-01-03,2026-12-04,5485,next_bd/17:00,False,False,ok
+fred,DGS30,fred/DGS30.csv,tassi,Treasury 30 anni,giornaliera,2005-01-03,2026-12-04,5485,next_bd/17:00,False,False,ok
+fred,DGS3MO,fred/DGS3MO.csv,tassi,Treasury 3 mesi,giornaliera,2005-01-03,2026-12-04,5485,next_bd/17:00,False,False,ok
+fred,DGS5,fred/DGS5.csv,tassi,Treasury 5 anni,giornaliera,2005-01-03,2026-12-04,5485,next_bd/17:00,False,False,ok
+fred,DGS6MO,fred/DGS6MO.csv,tassi,Treasury 6 mesi,giornaliera,2005-01-03,2026-12-04,5485,next_bd/17:00,False,False,ok
+fred,DGS7,fred/DGS7.csv,tassi,Treasury 7 anni,giornaliera,2005-01-03,2026-12-04,5485,next_bd/17:00,False,False,ok
+fred,IRLTLT01DEM156N,fred/IRLTLT01DEM156N.csv,tassi,"Germania, rendimento 10 anni (mensile)",mensile,2005-01-01,2026-10-01,262,monthly/2/0/17:00,False,False,ok
+fred,IRLTLT01GBM156N,fred/IRLTLT01GBM156N.csv,tassi,"UK, rendimento 10 anni (mensile)",mensile,2005-01-01,2026-10-01,262,monthly/2/0/17:00,False,False,ok
+fred,IRLTLT01ITM156N,fred/IRLTLT01ITM156N.csv,tassi,"Italia, rendimento 10 anni (mensile)",mensile,2005-01-01,2026-10-01,262,monthly/2/0/17:00,False,False,ok
+fred,IRLTLT01JPM156N,fred/IRLTLT01JPM156N.csv,tassi,"Giappone, rendimento 10 anni (mensile)",mensile,2005-01-01,2026-10-01,262,monthly/2/0/17:00,False,False,ok
+fred,T10Y2Y,fred/T10Y2Y.csv,tassi,Spread 10y-2y,giornaliera,2005-01-03,2026-12-07,5486,next_bd/17:00,False,False,ok
+fred,T10Y3M,fred/T10Y3M.csv,tassi,Spread 10y-3m,giornaliera,2005-01-03,2026-12-07,5486,next_bd/17:00,False,False,ok
+fred,THREEFYTP10,fred/THREEFYTP10.csv,tassi,Term premium 10 anni (Kim-Wright),giornaliera,2005-01-03,2026-11-27,5480,weekly/7/17:00,True,False,serve_vintage
+fred,DEXBZUS,fred/DEXBZUS.csv,valute,USD/BRL,giornaliera,2005-01-03,2026-11-23,5485,h10,False,False,ok
+fred,DEXCHUS,fred/DEXCHUS.csv,valute,USD/CNY,giornaliera,2005-01-03,2026-11-23,5486,h10,False,False,ok
+fred,DEXINUS,fred/DEXINUS.csv,valute,USD/INR,giornaliera,2005-01-03,2026-11-23,5484,h10,False,False,ok
+fred,DEXJPUS,fred/DEXJPUS.csv,valute,USD/JPY,giornaliera,2005-01-03,2026-11-23,5485,h10,False,False,ok
+fred,DEXKOUS,fred/DEXKOUS.csv,valute,USD/KRW,giornaliera,2005-01-03,2026-11-23,5485,h10,False,False,ok
+fred,DEXMXUS,fred/DEXMXUS.csv,valute,USD/MXN,giornaliera,2005-01-03,2026-11-23,5485,h10,False,False,ok
+fred,DEXSZUS,fred/DEXSZUS.csv,valute,USD/CHF,giornaliera,2005-01-03,2026-11-23,5485,h10,False,False,ok
+fred,DEXUSEU,fred/DEXUSEU.csv,valute,EUR/USD,giornaliera,2005-01-03,2026-11-23,5485,h10,False,False,ok
+fred,DEXUSUK,fred/DEXUSUK.csv,valute,GBP/USD,giornaliera,2005-01-03,2026-11-23,5485,h10,False,False,ok
+fred,DTWEXBGS,fred/DTWEXBGS.csv,valute,Dollaro broad index,giornaliera,2006-01-02,2026-12-04,5245,h10,False,False,ok
+fred,GVZCLS,fred/GVZCLS.csv,volatilita,Volatilità implicita dell'oro,giornaliera,2008-06-03,2026-12-04,4659,next_bd/17:00,False,False,ok
+fred,OVXCLS,fred/OVXCLS.csv,volatilita,Volatilità implicita del petrolio,giornaliera,2007-05-10,2026-12-04,4927,next_bd/17:00,False,False,ok
+fred,VIXCLS,fred/VIXCLS.csv,volatilita,VIX,giornaliera,2005-01-03,2026-12-04,5550,next_bd/17:00,False,False,ok
+placebo,moon_phase,placebo/moon_phase.csv,placebo,"Fase lunare 0-1 (0 = luna nuova, 0.5 = luna piena; variabile placebo)",giornaliera,2005-01-01,2026-12-08,8012,deterministic,False,False,ok
+placebo,sunspots_daily,placebo/sunspots_daily.csv,placebo,Numero giornaliero di macchie solari (variabile placebo),giornaliera,2005-01-01,2026-11-30,8004,daily_end/1,True,False,rivista_senza_vintage
+yahoo,ZC=F,yahoo/ZC_F.csv,agricole,Mais,giornaliera,2005-01-03,2026-12-07,5516,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,ZS=F,yahoo/ZS_F.csv,agricole,Soia,giornaliera,2005-01-03,2026-12-07,5518,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,ZW=F,yahoo/ZW_F.csv,agricole,Grano,giornaliera,2005-01-03,2026-12-07,5518,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,ARKK,yahoo/ARKK.csv,azionario,Growth speculativo (ARK),giornaliera,2014-10-31,2026-12-07,3042,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,KRE,yahoo/KRE.csv,azionario,Banche regionali USA,giornaliera,2006-06-22,2026-12-07,5147,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,NVDA,yahoo/NVDA.csv,azionario,Nvidia,giornaliera,2005-01-03,2026-12-07,5517,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,SMH,yahoo/SMH.csv,azionario,Semiconduttori ETF,giornaliera,2005-01-03,2026-12-07,5517,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,TSLA,yahoo/TSLA.csv,azionario,Tesla,giornaliera,2010-06-29,2026-12-07,4136,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,XLF,yahoo/XLF.csv,azionario,Finanziari,giornaliera,2005-01-03,2026-12-07,5517,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,XLK,yahoo/XLK.csv,azionario,Tecnologia,giornaliera,2005-01-03,2026-12-07,5517,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^DJI,yahoo/_DJI.csv,azionario,Dow Jones,giornaliera,2005-01-03,2026-12-07,5517,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^GSPC,yahoo/_GSPC.csv,azionario,S&P 500,giornaliera,2005-01-03,2026-12-07,5517,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^NDX,yahoo/_NDX.csv,azionario,Nasdaq 100,giornaliera,2005-01-03,2026-12-07,5517,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^RUT,yahoo/_RUT.csv,azionario,Russell 2000,giornaliera,2005-01-03,2026-12-07,5517,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^SOX,yahoo/_SOX.csv,azionario,Semiconduttori (SOX),giornaliera,2005-01-03,2026-12-07,5517,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,000001.SS,yahoo/000001.SS.csv,azionario_estero,Shanghai Composite,giornaliera,2005-01-04,2026-12-07,5321,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,ACWI,yahoo/ACWI.csv,azionario_estero,ETF MSCI All Country World,giornaliera,2008-03-28,2026-12-07,4704,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,ASHR,yahoo/ASHR.csv,azionario_estero,ETF CSI 300 (Cina continentale),giornaliera,2013-11-06,2026-12-07,3290,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,EEM,yahoo/EEM.csv,azionario_estero,ETF mercati emergenti,giornaliera,2005-01-03,2026-12-07,5517,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,FTSEMIB.MI,yahoo/FTSEMIB.MI.csv,azionario_estero,FTSE MIB,giornaliera,2005-01-03,2026-12-07,5574,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^AXJO,yahoo/_AXJO.csv,azionario_estero,ASX 200,giornaliera,2005-01-04,2026-12-08,5540,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^BVSP,yahoo/_BVSP.csv,azionario_estero,Bovespa,giornaliera,2005-01-03,2026-12-07,5432,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^FCHI,yahoo/_FCHI.csv,azionario_estero,CAC 40,giornaliera,2005-01-03,2026-12-07,5609,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^FTSE,yahoo/_FTSE.csv,azionario_estero,FTSE 100,giornaliera,2005-01-04,2026-12-07,5540,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^GDAXI,yahoo/_GDAXI.csv,azionario_estero,DAX,giornaliera,2005-01-03,2026-12-07,5570,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^GSPTSE,yahoo/_GSPTSE.csv,azionario_estero,TSX,giornaliera,2005-01-04,2026-12-07,5506,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^HSI,yahoo/_HSI.csv,azionario_estero,Hang Seng,giornaliera,2005-01-03,2026-12-07,5402,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^IBEX,yahoo/_IBEX.csv,azionario_estero,IBEX 35,giornaliera,2005-01-03,2026-12-07,5602,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^KS11,yahoo/_KS11.csv,azionario_estero,KOSPI,giornaliera,2005-01-03,2026-12-07,5404,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^MXX,yahoo/_MXX.csv,azionario_estero,Messico IPC,giornaliera,2005-01-03,2026-12-07,5503,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^N225,yahoo/_N225.csv,azionario_estero,Nikkei 225,giornaliera,2005-01-04,2026-12-07,5363,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^NSEI,yahoo/_NSEI.csv,azionario_estero,Nifty 50,giornaliera,2007-09-17,2026-12-07,4715,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^SSMI,yahoo/_SSMI.csv,azionario_estero,SMI,giornaliera,2005-01-03,2026-12-07,5505,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^STOXX50E,yahoo/_STOXX50E.csv,azionario_estero,Euro Stoxx 50,giornaliera,2007-03-30,2026-12-07,4937,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^TWII,yahoo/_TWII.csv,azionario_estero,Taiwan,giornaliera,2005-01-03,2026-12-08,5366,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,DOGE-USD,yahoo/DOGE-USD.csv,crypto,Dogecoin,giornaliera,2017-11-09,2026-12-06,3315,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,ETH-USD,yahoo/ETH-USD.csv,crypto,Ethereum,giornaliera,2017-11-09,2026-12-06,3315,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,LTC-USD,yahoo/LTC-USD.csv,crypto,Litecoin,giornaliera,2014-09-17,2026-12-06,4464,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,SOL-USD,yahoo/SOL-USD.csv,crypto,Solana,giornaliera,2020-04-10,2026-12-06,2432,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,USDT-USD,yahoo/USDT-USD.csv,crypto,Tether (scostamento da 1 $),giornaliera,2017-11-09,2026-12-06,3315,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,XRP-USD,yahoo/XRP-USD.csv,crypto,XRP,giornaliera,2017-11-09,2026-12-06,3315,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,COIN,yahoo/COIN.csv,crypto_equity,Coinbase,giornaliera,2021-04-14,2026-12-07,1420,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,HOOD,yahoo/HOOD.csv,crypto_equity,Robinhood,giornaliera,2021-07-29,2026-12-07,1346,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,MSTR,yahoo/MSTR.csv,crypto_equity,Strategy (MicroStrategy),giornaliera,2005-01-03,2026-12-07,5517,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,PYPL,yahoo/PYPL.csv,crypto_equity,PayPal,giornaliera,2015-07-06,2026-12-07,2874,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,XYZ,yahoo/XYZ.csv,crypto_equity,Block (ex Square),giornaliera,2015-11-19,2026-12-07,2777,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,BTC=F,yahoo/BTC_F.csv,derivati,Futures BTC CME (contratto continuo),giornaliera,2017-12-18,2026-12-07,2257,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,BZ=F,yahoo/BZ_F.csv,energia,Petrolio Brent,giornaliera,2007-07-30,2026-12-07,4819,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,CEG,yahoo/CEG.csv,energia,Constellation Energy,giornaliera,2022-01-19,2026-12-07,1226,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,CL=F,yahoo/CL_F.csv,energia,Petrolio WTI,giornaliera,2005-01-03,2026-12-07,5516,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,HO=F,yahoo/HO_F.csv,energia,Gasolio,giornaliera,2005-01-03,2026-12-07,5516,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,NG=F,yahoo/NG_F.csv,energia,Gas naturale,giornaliera,2005-01-03,2026-12-07,5517,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,RB=F,yahoo/RB_F.csv,energia,Benzina RBOB,giornaliera,2005-01-03,2026-12-07,5519,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,URA,yahoo/URA.csv,energia,ETF uranio,giornaliera,2010-11-05,2026-12-07,4045,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,VST,yahoo/VST.csv,energia,"Vistra (produttore elettrico, Texas)",giornaliera,2016-10-05,2026-12-07,2557,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,XLE,yahoo/XLE.csv,energia,Settore energia USA,giornaliera,2005-01-03,2026-12-07,5517,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,XLU,yahoo/XLU.csv,energia,Utility USA,giornaliera,2005-01-03,2026-12-07,5517,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,BITO,yahoo/BITO.csv,etf_btc,ETF futures BTC,giornaliera,2021-10-20,2026-12-07,1288,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,FBTC,yahoo/FBTC.csv,etf_btc,Fidelity Wise Origin Bitcoin,giornaliera,2024-01-11,2026-12-07,729,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,GBTC,yahoo/GBTC.csv,etf_btc,Grayscale Bitcoin Trust,giornaliera,2015-05-11,2026-12-07,2912,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,IBIT,yahoo/IBIT.csv,etf_btc,iShares Bitcoin Trust,giornaliera,2024-01-11,2026-12-07,729,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,BTDR,yahoo/BTDR.csv,hardware_mining,Bitdeer,giornaliera,2021-07-28,2026-12-07,1347,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,CAN,yahoo/CAN.csv,hardware_mining,Canaan,giornaliera,2019-11-20,2026-12-07,1768,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,EBON,yahoo/EBON.csv,hardware_mining,Ebang,giornaliera,2020-06-26,2026-12-07,1620,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,TSM,yahoo/TSM.csv,hardware_mining,TSMC,giornaliera,2005-01-03,2026-12-07,5517,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,DBC,yahoo/DBC.csv,materie_prime,ETF paniere materie prime,giornaliera,2006-02-06,2026-12-07,5242,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,GC=F,yahoo/GC_F.csv,metalli,Oro,giornaliera,2005-01-03,2026-12-07,5513,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,GDX,yahoo/GDX.csv,metalli,Minatori d'oro,giornaliera,2006-05-22,2026-12-07,5169,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,GLD,yahoo/GLD.csv,metalli,ETF oro,giornaliera,2005-01-03,2026-12-07,5517,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,HG=F,yahoo/HG_F.csv,metalli,Rame,giornaliera,2005-01-03,2026-12-07,5516,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,PA=F,yahoo/PA_F.csv,metalli,Palladio,giornaliera,2005-01-03,2026-12-07,5070,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,PL=F,yahoo/PL_F.csv,metalli,Platino,giornaliera,2005-01-03,2026-12-07,4955,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,SI=F,yahoo/SI_F.csv,metalli,Argento,giornaliera,2005-01-03,2026-12-07,5513,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,SLV,yahoo/SLV.csv,metalli,ETF argento,giornaliera,2006-04-28,2026-12-07,5185,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,CIFR,yahoo/CIFR.csv,mining,Cipher Mining,giornaliera,2020-10-20,2026-12-07,1540,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,CLSK,yahoo/CLSK.csv,mining,CleanSpark,giornaliera,2016-11-16,2026-12-07,2527,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,CORZ,yahoo/CORZ.csv,mining,Core Scientific,giornaliera,2024-01-24,2026-12-07,721,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,HUT,yahoo/HUT.csv,mining,Hut 8,giornaliera,2018-03-08,2026-12-07,2200,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,IREN,yahoo/IREN.csv,mining,IREN,giornaliera,2021-11-17,2026-12-07,1268,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,MARA,yahoo/MARA.csv,mining,MARA Holdings,giornaliera,2012-05-04,2026-12-07,3669,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,RIOT,yahoo/RIOT.csv,mining,Riot Platforms,giornaliera,2016-03-31,2026-12-07,2688,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,WGMI,yahoo/WGMI.csv,mining,ETF miner,giornaliera,2022-02-08,2026-12-07,1212,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,WULF,yahoo/WULF.csv,mining,TeraWulf,giornaliera,2005-01-03,2026-12-07,5517,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,BIL,yahoo/BIL.csv,obbligazioni,T-bill,giornaliera,2007-05-30,2026-12-07,4913,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,EMB,yahoo/EMB.csv,obbligazioni,Debito emergente,giornaliera,2007-12-19,2026-12-07,4771,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,HYG,yahoo/HYG.csv,obbligazioni,High yield,giornaliera,2007-04-11,2026-12-07,4947,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,IEF,yahoo/IEF.csv,obbligazioni,Treasury 7-10 anni,giornaliera,2005-01-03,2026-12-07,5517,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,LQD,yahoo/LQD.csv,obbligazioni,Investment grade,giornaliera,2005-01-03,2026-12-07,5517,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,SHY,yahoo/SHY.csv,obbligazioni,Treasury 1-3 anni,giornaliera,2005-01-03,2026-12-07,5517,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,TIP,yahoo/TIP.csv,obbligazioni,TIPS,giornaliera,2005-01-03,2026-12-07,5517,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,TLT,yahoo/TLT.csv,obbligazioni,Treasury 20+ anni,giornaliera,2005-01-03,2026-12-07,5517,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,ARS=X,yahoo/ARS_X.csv,valute,USD/ARS (peso argentino),giornaliera,2005-01-03,2026-12-07,5708,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,AUDUSD=X,yahoo/AUDUSD_X.csv,valute,AUD/USD,giornaliera,2006-05-16,2026-12-07,5348,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,BRL=X,yahoo/BRL_X.csv,valute,USD/BRL,giornaliera,2006-03-24,2026-12-07,5360,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,CHF=X,yahoo/CHF_X.csv,valute,USD/CHF,giornaliera,2005-01-03,2026-12-07,5701,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,CNY=X,yahoo/CNY_X.csv,valute,USD/CNY,giornaliera,2005-01-03,2026-12-07,5706,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,DX-Y.NYB,yahoo/DX-Y.NYB.csv,valute,Dollar index DXY,giornaliera,2005-01-03,2026-12-07,5523,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,EURUSD=X,yahoo/EURUSD_X.csv,valute,EUR/USD,giornaliera,2005-01-03,2026-12-07,5688,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,GBPUSD=X,yahoo/GBPUSD_X.csv,valute,GBP/USD,giornaliera,2005-01-03,2026-12-07,5700,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,INR=X,yahoo/INR_X.csv,valute,USD/INR,giornaliera,2005-01-03,2026-12-07,5686,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,JPY=X,yahoo/JPY_X.csv,valute,USD/JPY,giornaliera,2005-01-03,2026-12-07,5688,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,KRW=X,yahoo/KRW_X.csv,valute,USD/KRW,giornaliera,2005-01-03,2026-12-07,5686,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,NGN=X,yahoo/NGN_X.csv,valute,USD/NGN (naira),giornaliera,2005-01-03,2026-12-07,5701,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,RUB=X,yahoo/RUB_X.csv,valute,USD/RUB,giornaliera,2005-01-03,2026-12-07,5590,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,TRY=X,yahoo/TRY_X.csv,valute,USD/TRY (lira turca),giornaliera,2005-01-03,2026-12-07,5701,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,ZAR=X,yahoo/ZAR_X.csv,valute,USD/ZAR,giornaliera,2005-01-03,2026-12-07,5702,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^MOVE,yahoo/_MOVE.csv,volatilita,MOVE (volatilità Treasury),giornaliera,2005-01-03,2026-12-07,5424,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^SKEW,yahoo/_SKEW.csv,volatilita,CBOE SKEW (rischio di coda),giornaliera,2005-01-03,2026-12-07,5454,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^VIX,yahoo/_VIX.csv,volatilita,VIX,giornaliera,2005-01-03,2026-12-07,5520,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^VIX3M,yahoo/_VIX3M.csv,volatilita,VIX 3 mesi,giornaliera,2006-07-17,2026-12-07,5131,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok
+yahoo,^VVIX,yahoo/_VVIX.csv,volatilita,Volatilità del VIX,giornaliera,2007-01-03,2026-12-07,5005,"chiusura della borsa locale (+15 min), calcolata al download",False,False,ok

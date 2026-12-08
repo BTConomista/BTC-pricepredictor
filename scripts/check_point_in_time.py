@@ -1,0 +1,89 @@
+"""Controlli automatici contro il look-ahead bias nei dati esterni.
+
+Da eseguire dopo ogni download:  python scripts/check_point_in_time.py
+Termina con errore se un controllo fallisce.
+"""
+
+from __future__ import annotations
+
+import sys
+
+import numpy as np
+import pandas as pd
+
+from point_in_time import ROOT, asof, cftc_release, load_pit
+
+FAIL: list[str] = []
+
+
+def check(cond: bool, msg: str) -> None:
+    print(("OK   " if cond else "FAIL ") + msg)
+    if not cond:
+        FAIL.append(msg)
+
+
+def main() -> None:
+    cat = pd.read_csv(ROOT / "catalog.csv")
+    now = pd.Timestamp.now(tz="UTC")
+
+    # 1. ogni dato diventa disponibile DOPO (o insieme a) la sua data di riferimento
+    bad = []
+    for f in cat["file"]:
+        df = load_pit(f)
+        if df["available_at"].isna().any():
+            bad.append(f"{f}: available_at mancante")
+            continue
+        if not f.startswith("placebo/moon"):
+            # data di riferimento = inizio del periodo -> disponibilità strettamente successiva
+            early = (df["available_at"] <= df["date"]).sum()
+            if early:
+                bad.append(f"{f}: {early} righe disponibili prima/alla data di riferimento")
+        if f.startswith("yahoo/") and (df["available_at"] > now).any():
+            bad.append(f"{f}: candela non ancora chiusa salvata")
+    check(not bad, f"disponibilità coerente per tutte le {len(cat)} serie" + ("" if not bad else f": {bad[:5]}"))
+
+    # 2. regola COT confrontata con il calendario ufficiale CFTC 2026
+    sched = {1: [5, 9, 16, 23, 30], 2: [6, 13, 20, 27], 3: [6, 13, 20, 27], 4: [3, 10, 17, 24],
+             5: [1, 8, 15, 22, 29], 6: [5, 12, 22, 26], 7: [6, 10, 17, 24, 31], 8: [7, 14, 21, 28],
+             9: [4, 11, 18, 25], 10: [2, 9, 16, 23, 30], 11: [6, 16, 20, 30], 12: [4, 11, 18, 28]}
+    official = sorted(pd.Timestamp(2026, m, d) for m, ds in sched.items() for d in ds)
+    tues = pd.Series(pd.date_range("2025-12-30", "2026-12-22", freq="W-TUE"))
+    got = cftc_release(tues)[0].dt.tz_convert("America/New_York").dt.tz_localize(None).dt.normalize()
+    check(list(got) == official, "date di uscita COT = calendario ufficiale CFTC 2026 (52 settimane)")
+
+    # 3. Yahoo: data di seduta locale (Sydney, estate australe)
+    ax = load_pit("yahoo/_AXJO.csv").set_index("date")
+    d = pd.Timestamp("2025-01-06", tz="UTC")
+    check(d in ax.index and ax.loc[d, "available_at"] == pd.Timestamp("2025-01-06 05:25", tz="UTC"),
+          "ASX 200 del 06/01/2025 datato 06/01 e disponibile alle 05:25 UTC")
+
+    # 4. COT: il dato del martedì non è mai visibile prima del venerdì
+    cot = load_pit("cftc/cot_cme_bitcoin.csv")
+    check((cot["available_at"] - cot["date"] >= pd.Timedelta(days=3)).all(),
+          "COT bitcoin: almeno 3 giorni tra data dei dati e pubblicazione")
+
+    # 5. as-of join: su istanti casuali, nessun valore usato è disponibile dopo l'istante
+    rng = np.random.default_rng(0)
+    times = pd.to_datetime(rng.integers(pd.Timestamp("2011-01-01").value, now.value, 2000), utc=True)
+    leaks = 0
+    for f in ["fred/CPIAUCSL.csv", "fred/DGS10.csv", "cftc/cot_cme_bitcoin.csv", "yahoo/_GSPC.csv"]:
+        df = load_pit(f)
+        col = "value" if "value" in df else df.columns[1]
+        out = asof(df, times, [col])
+        leaks += int((out["available_at"] > out.index).sum())
+    check(leaks == 0, "as-of join: nessun valore preso dal futuro su 2.000 istanti casuali")
+
+    # 6. esempio leggibile: CPI di ottobre 2026
+    cpi = load_pit("fred/CPIAUCSL.csv").set_index("date")
+    oct26 = pd.Timestamp("2026-10-01", tz="UTC")
+    if oct26 in cpi.index:
+        print(f"     esempio: CPI di ottobre 2026 -> disponibile dal {cpi.loc[oct26, 'available_at']:%d/%m/%Y %H:%M} UTC")
+
+    print("\nStato point-in-time del catalogo:")
+    print(cat["pit_status"].value_counts().to_string())
+    if FAIL:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
