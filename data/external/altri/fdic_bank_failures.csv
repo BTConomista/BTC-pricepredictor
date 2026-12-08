@@ -1,0 +1,556 @@
+date,Bank Name,City,State
+2007-02-02,Metropolitan Savings Bank,Pittsburgh,PA
+2007-09-28,NetBank,Alpharetta,GA
+2007-10-04,Miami Valley Bank,Lakeview,OH
+2008-01-25,Douglass National Bank,Kansas City,MO
+2008-03-07,Hume Bank,Hume,MO
+2008-05-09,"ANB Financial, NA",Bentonville,AR
+2008-05-30,"First Integrity Bank, NA",Staples,MN
+2008-07-11,IndyMac Bank,Pasadena,CA
+2008-07-25,First National Bank of Nevada,Reno,NV
+2008-07-25,"First Heritage Bank, NA",Newport Beach,CA
+2008-08-01,First Priority Bank,Bradenton,FL
+2008-08-22,The Columbian Bank and Trust Company,Topeka,KS
+2008-08-29,Integrity Bank,Alpharetta,GA
+2008-09-05,Silver State Bank,Henderson,NV
+2008-09-19,Ameribank,Northfork,WV
+2008-09-25,Washington Mutual Bank (Including its subsidiary Washington Mutual Bank FSB),Henderson,NV
+2008-10-10,Meridian Bank,Eldred,IL
+2008-10-10,Main Street Bank,Northville,MI
+2008-10-24,Alpha Bank & Trust,Alpharetta,GA
+2008-10-31,Freedom Bank,Bradenton,FL
+2008-11-07,"Franklin Bank, SSB",Houston,TX
+2008-11-07,Security Pacific Bank,Los Angeles,CA
+2008-11-21,The Community Bank,Loganville,GA
+2008-11-21,"Downey Savings and Loan Association, F.A.",Newport Beach,CA
+2008-11-21,PFF Bank & Trust,Pomona,CA
+2008-12-05,First Georgia Community Bank,Jackson,GA
+2008-12-12,Haven Trust Bank,Duluth,GA
+2008-12-12,Sanderson State Bank,Sanderson,TX
+2009-01-16,National Bank of Commerce,Berkeley,IL
+2009-01-16,Bank of Clark County,Vancouver,WA
+2009-01-23,1st Centennial Bank,Redlands,CA
+2009-01-30,Ocala National Bank,Ocala,FL
+2009-01-30,MagnetBank,Salt Lake City,UT
+2009-01-30,Suburban Federal Savings Bank,Crofton,MD
+2009-02-06,FirstBank Financial Services,McDonough,GA
+2009-02-06,Alliance Bank,Culver City,CA
+2009-02-06,County Bank,Merced,CA
+2009-02-13,Sherman County Bank,Loup City,NE
+2009-02-13,Riverside Bank of the Gulf Coast,Cape Coral,FL
+2009-02-13,Corn Belt Bank and Trust Company,Pittsfield,IL
+2009-02-13,Pinnacle Bank,Beaverton,OR
+2009-02-20,Silver Falls Bank,Silverton,OR
+2009-02-27,Security Savings Bank,Henderson,NV
+2009-02-27,Heritage Community Bank,Glenwood,IL
+2009-03-06,Freedom Bank of Georgia,Commerce,GA
+2009-03-20,FirstCity Bank,Stockbridge,GA
+2009-03-20,Colorado National Bank,Colorado Springs,CO
+2009-03-20,"TeamBank, N.A.",Paola,KS
+2009-03-27,Omni National Bank,Atlanta,GA
+2009-04-10,New Frontier Bank,Greeley,CO
+2009-04-10,Cape Fear Bank,Wilmington,NC
+2009-04-17,American Sterling Bank,Sugar Creek,MO
+2009-04-17,Great Basin Bank of Nevada,Elko,NV
+2009-04-24,American Southern Bank,Kennesaw,GA
+2009-04-24,Michigan Heritage Bank,Farmington Hills,MI
+2009-04-24,First Bank of Beverly Hills,Calabasas,CA
+2009-04-24,First Bank of Idaho,Ketchum,ID
+2009-05-01,"Silverton Bank, NA",Atlanta,GA
+2009-05-01,Citizens Community Bank,Ridgewood,NJ
+2009-05-01,America West Bank,Layton,UT
+2009-05-08,Westsound Bank,Bremerton,WA
+2009-05-21,"BankUnited, FSB",Coral Gables,FL
+2009-05-22,Citizens National Bank,Macomb,IL
+2009-05-22,Strategic Capital Bank,Champaign,IL
+2009-06-05,Bank of Lincolnwood,Lincolnwood,IL
+2009-06-19,Southern Community Bank,Fayetteville,GA
+2009-06-19,Cooperative Bank,Wilmington,NC
+2009-06-19,First National Bank of Anthony,Anthony,KS
+2009-06-26,Mirae Bank,Los Angeles,CA
+2009-06-26,MetroPacific Bank,Irvine,CA
+2009-06-26,Horizon Bank,Pine City,MN
+2009-06-26,Neighborhood Community Bank,Newnan,GA
+2009-06-26,Community Bank of West Georgia,Villa Rica,GA
+2009-07-02,The John Warner Bank,Clinton,IL
+2009-07-02,First State Bank of Winchester,Winchester,IL
+2009-07-02,Rock River Bank,Oregon,IL
+2009-07-02,The Elizabeth State Bank,Elizabeth,IL
+2009-07-02,First National Bank of Danville,Danville,IL
+2009-07-02,Millennium State Bank of Texas,Dallas,TX
+2009-07-02,Founders Bank,Worth,IL
+2009-07-10,Bank of Wyoming,Thermopolis,WY
+2009-07-17,BankFirst,Sioux Falls,SD
+2009-07-17,"Vineyard Bank, National Association",Rancho Cucamonga,CA
+2009-07-17,Temecula Valley Bank,Temecula,CA
+2009-07-17,First Piedmont Bank,Winder,GA
+2009-07-24,Security Bank of Jones County,Gray,GA
+2009-07-24,Security Bank of Houston County,Perry,GA
+2009-07-24,Security Bank of Bibb County,Macon,GA
+2009-07-24,Security Bank of Gwinnett County,Suwanee,GA
+2009-07-24,Security Bank of North Fulton,Alpharetta,GA
+2009-07-24,Security Bank of North Metro,Woodstock,GA
+2009-07-24,Waterford Village Bank,Williamsville,NY
+2009-07-31,Integrity Bank,Jupiter,FL
+2009-07-31,Peoples Community Bank,West Chester,OH
+2009-07-31,First BankAmericano,Elizabeth,NJ
+2009-07-31,Mutual Bank,Harvey,IL
+2009-07-31,First State Bank of Altus,Altus,OK
+2009-08-07,First State Bank,Sarasota,FL
+2009-08-07,Community National Bank of Sarasota County,Venice,FL
+2009-08-07,Community First Bank,Prineville,OR
+2009-08-14,Dwelling House Savings and Loan Association,Pittsburgh,PA
+2009-08-14,Colonial Bank,Montgomery,AL
+2009-08-14,"Union Bank, National Association",Gilbert,AZ
+2009-08-14,Community Bank of Arizona,Phoenix,AZ
+2009-08-14,Community Bank of Nevada,Las Vegas,NV
+2009-08-21,Guaranty Bank,Austin,TX
+2009-08-21,First Coweta Bank,Newnan,GA
+2009-08-21,CapitalSouth Bank,Birmingham,AL
+2009-08-21,ebank,Atlanta,GA
+2009-08-28,Bradford Bank,Baltimore,MD
+2009-08-28,Mainstreet Bank,Forest Lake,MN
+2009-08-28,Affinity Bank,Ventura,CA
+2009-09-04,First Bank of Kansas City,Kansas City,MO
+2009-09-04,InBank,Oak Forest,IL
+2009-09-04,Vantus Bank,Sioux City,IA
+2009-09-04,Platinum Community Bank,Rolling Meadows,IL
+2009-09-04,First State Bank,Flagstaff,AZ
+2009-09-11,Venture Bank,Lacey,WA
+2009-09-11,"Corus Bank, N.A.",Chicago,IL
+2009-09-11,Brickwell Community Bank,Woodbury,MN
+2009-09-18,"Irwin Union Bank, F.S.B.",Louisville,KY
+2009-09-18,Irwin Union Bank and Trust Company,Columbus,IN
+2009-09-25,Georgian Bank,Atlanta,GA
+2009-10-02,Jennings State Bank,Spring Grove,MN
+2009-10-02,Southern Colorado National Bank,Pueblo,CO
+2009-10-02,Warren Bank,Warren,MI
+2009-10-16,San Joaquin Bank,Bakersfield,CA
+2009-10-23,Partners Bank,Naples,FL
+2009-10-23,American United Bank,Lawrenceville,GA
+2009-10-23,Hillcrest Bank Florida,Naples,FL
+2009-10-23,Flagship National Bank,Bradenton,FL
+2009-10-23,Bank of Elmwood,Racine,WI
+2009-10-23,Riverview Community Bank,Otsego,MN
+2009-10-23,First DuPage Bank,Westmont,IL
+2009-10-30,North Houston Bank,Houston,TX
+2009-10-30,Madisonville State Bank,Madisonville,TX
+2009-10-30,Citizens National Bank,Teague,TX
+2009-10-30,Park National Bank,Chicago,IL
+2009-10-30,California National Bank,Los Angeles,CA
+2009-10-30,San Diego National Bank,San Diego,CA
+2009-10-30,Community Bank of Lemont,Lemont,IL
+2009-10-30,"Bank USA, N.A.",Phoenix,AZ
+2009-10-30,Pacific National Bank,San Francisco,CA
+2009-11-06,United Security Bank,Sparta,GA
+2009-11-06,Home Federal Savings Bank,Detroit,MI
+2009-11-06,Prosperan Bank,Oakdale,MN
+2009-11-06,Gateway Bank of St. Louis,St. Louis,MO
+2009-11-06,United Commercial Bank,San Francisco,CA
+2009-11-13,"Century Bank, F.S.B.",Sarasota,FL
+2009-11-13,Orion Bank,Naples,FL
+2009-11-13,Pacific Coast National Bank,San Clemente,CA
+2009-11-20,Commerce Bank of Southwest Florida,Fort Myers,FL
+2009-12-04,Benchmark Bank,Aurora,IL
+2009-12-04,AmTrust Bank,Cleveland,OH
+2009-12-04,Greater Atlantic Bank,Reston,VA
+2009-12-04,First Security National Bank,Norcross,GA
+2009-12-04,The Buckhead Community Bank,Atlanta,GA
+2009-12-04,The Tattnall Bank,Reidsville,GA
+2009-12-11,"Republic Federal Bank, N.A.",Miami,FL
+2009-12-11,"Valley Capital Bank, N.A.",Mesa,AZ
+2009-12-11,SolutionsBank,Overland Park,KS
+2009-12-18,"First Federal Bank of California, F.S.B.",Santa Monica,CA
+2009-12-18,Imperial Capital Bank,La Jolla,CA
+2009-12-18,Independent Bankers' Bank,Springfield,IL
+2009-12-18,Citizens State Bank,New Baltimore,MI
+2009-12-18,Peoples First Community Bank,Panama City,FL
+2009-12-18,RockBridge Commercial Bank,Atlanta,GA
+2009-12-18,New South Federal Savings Bank,Irondale,AL
+2010-01-08,Horizon Bank,Bellingham,WA
+2010-01-15,Town Community Bank and Trust,Antioch,IL
+2010-01-15,St. Stephen State Bank,St. Stephen,MN
+2010-01-15,Barnes Banking Company,Kaysville,UT
+2010-01-22,Columbia River Bank,The Dalles,OR
+2010-01-22,Evergreen Bank,Seattle,WA
+2010-01-22,Bank of Leeton,Leeton,MO
+2010-01-22,Premier American Bank,Miami,FL
+2010-01-22,Charter Bank,Santa Fe,NM
+2010-01-29,First National Bank of Georgia,Carrollton,GA
+2010-01-29,Florida Community Bank,Immokalee,FL
+2010-01-29,"Marshall Bank, N.A.",Hallock,MN
+2010-01-29,Community Bank & Trust,Cornelia,GA
+2010-01-29,First Regional Bank,Los Angeles,CA
+2010-01-29,American Marine Bank,Bainbridge Island,WA
+2010-02-05,1st American State Bank of Minnesota,Hancock,MN
+2010-02-19,Marco Community Bank,Marco Island,FL
+2010-02-19,The La Coste National Bank,La Coste,TX
+2010-02-19,George Washington Savings Bank,Orland Park,IL
+2010-02-19,"La Jolla Bank, FSB",La Jolla,CA
+2010-02-26,Carson River Community Bank,Carson City,NV
+2010-02-26,Rainier Pacific Bank,Tacoma,WA
+2010-03-05,Waterfield Bank,Germantown,MD
+2010-03-05,Centennial Bank,Ogden,UT
+2010-03-05,Bank of Illinois,Normal,IL
+2010-03-05,Sun American Bank,Boca Raton,FL
+2010-03-11,LibertyPointe Bank,New York,NY
+2010-03-12,Old Southern Bank,Orlando,FL
+2010-03-12,Statewide Bank,Covington,LA
+2010-03-12,The Park Avenue Bank,New York,NY
+2010-03-19,First Lowndes Bank,Fort Deposit,AL
+2010-03-19,Bank of Hiawassee,Hiawassee,GA
+2010-03-19,State Bank of Aurora,Aurora,MN
+2010-03-19,Advanta Bank Corp.,Draper,UT
+2010-03-19,Century Security Bank,Duluth,GA
+2010-03-19,American National Bank,Parma,OH
+2010-03-19,Appalachian Community Bank,Ellijay,GA
+2010-03-26,McIntosh Commercial Bank,Carrollton,GA
+2010-03-26,Key West Bank,Key West,FL
+2010-03-26,Unity National Bank,Cartersville,GA
+2010-03-26,Desert Hills Bank,Phoenix,AZ
+2010-04-09,Beach First National Bank,Myrtle Beach,SC
+2010-04-16,Tamalpais Bank,San Rafael,CA
+2010-04-16,City Bank,Lynnwood,WA
+2010-04-16,Innovative Bank,Oakland,CA
+2010-04-16,First Federal Bank of North Florida,Palatka,FL
+2010-04-16,Riverside National Bank of Florida,Fort Pierce,FL
+2010-04-16,AmericanFirst Bank,Clermont,FL
+2010-04-16,Butler Bank,Lowell,MA
+2010-04-16,Lakeside Community Bank,Sterling Heights,MI
+2010-04-23,"Amcore Bank, National Association",Rockford,IL
+2010-04-23,Broadway Bank,Chicago,IL
+2010-04-23,Citizens Bank and Trust Company of Chicago,Chicago,IL
+2010-04-23,New Century Bank,Chicago,IL
+2010-04-23,Lincoln Park Savings Bank,Chicago,IL
+2010-04-23,Peotone Bank and Trust Company,Peotone,IL
+2010-04-23,Wheatland Bank,Naperville,IL
+2010-04-30,BC National Banks,Butler,MO
+2010-04-30,Frontier Bank,Everett,WA
+2010-04-30,Champion Bank,Creve Coeur,MO
+2010-04-30,Westernbank Puerto Rico,Mayaguez,PR
+2010-04-30,Eurobank,San Juan,PR
+2010-04-30,CF Bancorp,Port Huron,MI
+2010-04-30,R-G Premier Bank of Puerto Rico,Hato Rey,PR
+2010-05-07,The Bank of Bonifay,Bonifay,FL
+2010-05-07,Access Bank,Champlin,MN
+2010-05-07,Towne Bank of Arizona,Mesa,AZ
+2010-05-07,1st Pacific Bank of California,San Diego,CA
+2010-05-14,Satilla Community Bank,Saint Marys,GA
+2010-05-14,New Liberty Bank,Plymouth,MI
+2010-05-14,Midwest Bank and Trust Company,Elmwood Park,IL
+2010-05-14,Southwest Community Bank,Springfield,MO
+2010-05-21,Pinehurst Bank,Saint Paul,MN
+2010-05-28,Bank of Florida - Southeast,Fort Lauderdale,FL
+2010-05-28,Bank of Florida - Southwest,Naples,FL
+2010-05-28,Bank of Florida - Tampa,Tampa,FL
+2010-05-28,"Granite Community Bank, NA",Granite Bay,CA
+2010-05-28,Sun West Bank,Las Vegas,NV
+2010-06-04,TierOne Bank,Lincoln,NE
+2010-06-04,Arcola Homestead Savings Bank,Arcola,IL
+2010-06-04,First National Bank,Rosedale,MS
+2010-06-11,Washington First International Bank,Seattle,WA
+2010-06-18,Nevada Security Bank,Reno,NV
+2010-06-25,Peninsula Bank,Englewood,FL
+2010-06-25,First National Bank,Savannah,GA
+2010-06-25,High Desert State Bank,Albuquerque,NM
+2010-07-09,USA Bank,Port Chester,NY
+2010-07-09,Home National Bank,Blackwell,OK
+2010-07-09,Bay National Bank,Baltimore,MD
+2010-07-09,Ideal Federal Savings Bank,Baltimore,MD
+2010-07-16,Woodlands Bank,Bluffton,SC
+2010-07-16,First National Bank of the South,Spartanburg,SC
+2010-07-16,Metro Bank of Dade County,Miami,FL
+2010-07-16,Turnberry Bank,Aventura,FL
+2010-07-16,Olde Cypress Community Bank,Clewiston,FL
+2010-07-16,"Mainstreet Savings Bank, FSB",Hastings,MI
+2010-07-23,Sterling Bank,Lantana,FL
+2010-07-23,Crescent Bank and Trust Company,Jasper,GA
+2010-07-23,Thunder Bank,Sylvan Grove,KS
+2010-07-23,Home Valley Bank,Cave Junction,OR
+2010-07-23,Williamsburg First National Bank,Kingstree,SC
+2010-07-23,Community Security Bank,New Prague,MN
+2010-07-23,SouthwestUSA Bank,Las Vegas,NV
+2010-07-30,Bayside Savings Bank,Port Saint Joe,FL
+2010-07-30,LibertyBank,Eugene,OR
+2010-07-30,Northwest Bank & Trust,Acworth,GA
+2010-07-30,Coastal Community Bank,Panama City Beach,FL
+2010-07-30,The Cowlitz Bank,Longview,WA
+2010-08-06,Ravenswood Bank,Chicago,IL
+2010-08-13,Palos Bank and Trust Company,Palos Heights,IL
+2010-08-20,Community National Bank at Bartow,Bartow,FL
+2010-08-20,Independent National Bank,Ocala,FL
+2010-08-20,Imperial Savings and Loan Association,Martinsville,VA
+2010-08-20,ShoreBank,Chicago,IL
+2010-08-20,Pacific State Bank,Stockton,CA
+2010-08-20,Butte Community Bank,Chico,CA
+2010-08-20,Los Padres Bank,Solvang,CA
+2010-08-20,Sonoma Valley Bank,Sonoma,CA
+2010-09-10,Horizon Bank,Bradenton,FL
+2010-09-17,Maritime Savings Bank,West Allis,WI
+2010-09-17,Bramble Savings Bank,Milford,OH
+2010-09-17,Bank of Ellijay,Ellijay,GA
+2010-09-17,First Commerce Community Bank,Douglasville,GA
+2010-09-17,The Peoples Bank,Winder,GA
+2010-09-17,ISN Bank,Cherry Hill,NJ
+2010-09-24,Haven Trust Bank Florida,Ponte Vedra Beach,FL
+2010-09-24,North County Bank,Arlington,WA
+2010-10-01,Wakulla Bank,Crawfordville,FL
+2010-10-01,Shoreline Bank,Shoreline,WA
+2010-10-15,"Security Savings Bank, F.S.B.",Olathe,KS
+2010-10-15,WestBridge Bank and Trust Company,Chesterfield,MO
+2010-10-15,Premier Bank,Jefferson City,MO
+2010-10-22,Hillcrest Bank,Overland Park,KS
+2010-10-22,"First Arizona Savings, A FSB",Scottsdale,AZ
+2010-10-22,First Suburban National Bank,Maywood,IL
+2010-10-22,The Gordon Bank,Gordon,GA
+2010-10-22,First Bank of Jacksonville,Jacksonville,FL
+2010-10-22,The First National Bank of Barnesville,Barnesville,GA
+2010-10-22,Progress Bank of Florida,Tampa,FL
+2010-11-05,K Bank,Randallstown,MD
+2010-11-05,Western Commercial Bank,Woodland Hills,CA
+2010-11-05,Pierce Commercial Bank,Tacoma,WA
+2010-11-05,First Vietnamese American Bank,Westminster,CA
+2010-11-12,Tifton Banking Company,Tifton,GA
+2010-11-12,Darby Bank & Trust Co.,Vidalia,GA
+2010-11-12,Copper Star Bank,Scottsdale,AZ
+2010-11-19,Gulf State Community Bank,Carrabelle,FL
+2010-11-19,Allegiance Bank of North America,Bala Cynwyd,PA
+2010-11-19,First Banking Center,Burlington,WI
+2010-12-10,Paramount Bank,Farmington Hills,MI
+2010-12-10,Earthstar Bank,Southampton,PA
+2010-12-17,Community National Bank,Lino Lakes,MN
+2010-12-17,First Southern Bank,Batesville,AR
+2010-12-17,"Appalachian Community Bank, FSB",McCaysville,GA
+2010-12-17,"The Bank of Miami, N.A.",Coral Gables,FL
+2010-12-17,"United Americas Bank, N.A.",Atlanta,GA
+2010-12-17,Chestatee State Bank,Dawsonville,GA
+2011-01-07,First Commercial Bank of Florida,Orlando,FL
+2011-01-07,Legacy Bank,Scottsdale,AZ
+2011-01-14,Oglethorpe Bank,Brunswick,GA
+2011-01-21,Enterprise Banking Company,McDonough,GA
+2011-01-21,CommunitySouth Bank and Trust,Easley,SC
+2011-01-21,The Bank of Asheville,Asheville,NC
+2011-01-21,United Western Bank,Denver,CO
+2011-01-28,First Community Bank,Taos,NM
+2011-01-28,The First State Bank,Camargo,OK
+2011-01-28,Evergreen State Bank,Stoughton,WI
+2011-01-28,FirsTier Bank,Louisville,CO
+2011-02-04,Community First Bank - Chicago,Chicago,IL
+2011-02-04,North Georgia Bank,Watkinsville,GA
+2011-02-04,American Trust Bank,Roswell,GA
+2011-02-11,Canyon National Bank,Palm Springs,CA
+2011-02-11,Peoples State Bank,Hamtramck,MI
+2011-02-11,Sunshine State Community Bank,Port Orange,FL
+2011-02-11,Badger State Bank,Cassville,WI
+2011-02-18,Habersham Bank,Clarkesville,GA
+2011-02-18,Citizens Bank of Effingham,Springfield,GA
+2011-02-18,Charter Oak Bank,Napa,CA
+2011-02-18,"San Luis Trust Bank, FSB",San Luis Obispo,CA
+2011-02-25,Valley Community Bank,St. Charles,IL
+2011-03-11,First National Bank of Davis,Davis,OK
+2011-03-11,Legacy Bank,Milwaukee,WI
+2011-03-25,The Bank of Commerce,Wood Dale,IL
+2011-04-08,Western Springs National Bank and Trust,Western Springs,IL
+2011-04-08,Nevada Commerce Bank,Las Vegas,NV
+2011-04-15,Rosemount National Bank,Rosemount,MN
+2011-04-15,Heritage Banking Group,Carthage,MS
+2011-04-15,Superior Bank,Birmingham,AL
+2011-04-15,New Horizons Bank,East Ellijay,GA
+2011-04-15,Bartow County Bank,Cartersville,GA
+2011-04-15,Nexity Bank,Birmingham,AL
+2011-04-29,First National Bank of Central Florida,Winter Park,FL
+2011-04-29,Cortez Community Bank,Brooksville,FL
+2011-04-29,First Choice Community Bank,Dallas,GA
+2011-04-29,The Park Avenue Bank,Valdosta,GA
+2011-04-29,Community Central Bank,Mount Clemens,MI
+2011-05-06,Coastal Bank,Cocoa Beach,FL
+2011-05-20,Summit Bank,Burlington,WA
+2011-05-20,Atlantic Southern Bank,Macon,GA
+2011-05-20,First Georgia Banking Company,Franklin,GA
+2011-05-27,First Heritage Bank,Snohomish,WA
+2011-06-03,Atlantic Bank and Trust,Charleston,SC
+2011-06-17,McIntosh State Bank,Jackson,GA
+2011-06-17,First Commercial Bank of Tampa Bay,Tampa,FL
+2011-06-24,Mountain Heritage Bank,Clayton,GA
+2011-07-08,Signature Bank,Windsor,CO
+2011-07-08,Colorado Capital Bank,Castle Rock,CO
+2011-07-08,First Chicago Bank & Trust,Chicago,IL
+2011-07-15,Summit Bank,Prescott,AZ
+2011-07-15,One Georgia Bank,Atlanta,GA
+2011-07-15,High Trust Bank,Stockbridge,GA
+2011-07-15,First Peoples Bank,Port St. Lucie,FL
+2011-07-22,Southshore Community Bank,Apollo Beach,FL
+2011-07-22,LandMark Bank of Florida,Sarasota,FL
+2011-07-22,Bank of Choice,Greeley,CO
+2011-07-29,Virginia Business Bank,Richmond,VA
+2011-07-29,Integra Bank National Association,Evansville,IN
+2011-07-29,"BankMeridian, N.A.",Columbia,SC
+2011-08-05,Bank of Shorewood,Shorewood,IL
+2011-08-05,Bank of Whitman,Colfax,WA
+2011-08-12,The First National Bank of Olathe,Olathe,KS
+2011-08-18,Public Savings Bank,Huntingdon Valley,PA
+2011-08-19,First Choice Bank,Geneva,IL
+2011-08-19,Lydian Private Bank,Palm Beach,FL
+2011-08-19,First Southern National Bank,Statesboro,GA
+2011-09-02,Patriot Bank of Georgia,Cumming,GA
+2011-09-02,CreekSide Bank,Woodstock,GA
+2011-09-09,The First National Bank of Florida,Milton,FL
+2011-09-23,Bank of the Commonwealth,Norfolk,VA
+2011-09-23,Citizens Bank of Northern California,Nevada City,CA
+2011-09-30,First International Bank,Plano,TX
+2011-10-07,The RiverBank,Wyoming,MN
+2011-10-07,Sun Security Bank,Ellington,MO
+2011-10-14,Piedmont Community Bank,Gray,GA
+2011-10-14,"Blue Ridge Savings Bank, Inc.",Asheville,NC
+2011-10-14,First State Bank,Cranford,NJ
+2011-10-14,Country Bank,Aledo,IL
+2011-10-21,Old Harbor Bank,Clearwater,FL
+2011-10-21,Decatur First Bank,Decatur,GA
+2011-10-21,Community Capital Bank,Jonesboro,GA
+2011-10-21,Community Banks of Colorado,Greenwood Village,CO
+2011-10-28,All American Bank,Des Plaines,IL
+2011-11-04,SunFirst Bank,Saint George,UT
+2011-11-04,"Mid City Bank, Inc.",Omaha,NE
+2011-11-10,Community Bank of Rockmart,Rockmart,GA
+2011-11-18,Central Progressive Bank,Lacombe,LA
+2011-11-18,Polk County Bank,Johnston,IA
+2011-12-16,Western National Bank,Phoenix,AZ
+2011-12-16,Premier Community Bank of the Emerald Coast,Crestview,FL
+2012-01-20,Central Florida State Bank,Belleview,FL
+2012-01-20,The First State Bank,Stockbridge,GA
+2012-01-20,American Eagle Savings Bank,Boothwyn,PA
+2012-01-27,First Guaranty Bank and Trust Company of Jacksonville,Jacksonville,FL
+2012-01-27,Tennessee Commerce Bank,Franklin,TN
+2012-01-27,Patriot Bank Minnesota,Forest Lake,MN
+2012-01-27,BankEast,Knoxville,TN
+2012-02-10,Charter National Bank and Trust,Hoffman Estates,IL
+2012-02-10,SCB Bank,Shelbyville,IN
+2012-02-24,Central Bank of Georgia,Ellaville,GA
+2012-02-24,Home Savings of America,Little Falls,MN
+2012-03-02,Global Commerce Bank,Doraville,GA
+2012-03-09,New City Bank,Chicago,IL
+2012-03-23,Premier Bank,Wilmette,IL
+2012-03-23,Covenant Bank & Trust,Rock Spring,GA
+2012-03-30,Fidelity Bank,Dearborn,MI
+2012-04-20,"Fort Lee Federal Savings Bank, FSB",Fort Lee,NJ
+2012-04-27,Bank of the Eastern Shore,Cambridge,MD
+2012-04-27,HarVest Bank of Maryland,Gaithersburg,MD
+2012-04-27,"Inter Savings Bank, fsb D/B/A InterBank, fsb",Maple Grove,MN
+2012-04-27,Plantation Federal Bank,Pawleys Island,SC
+2012-04-27,Palm Desert National Bank,Palm Desert,CA
+2012-05-04,"Security Bank, National Association",North Lauderdale,FL
+2012-05-18,"Alabama Trust Bank, National Association",Sylacauga,AL
+2012-06-08,First Capital Bank,Kingfisher,OK
+2012-06-08,Carolina Federal Savings Bank,Charleston,SC
+2012-06-08,Farmers' and Traders' State Bank,Shabbona,IL
+2012-06-08,Waccamaw Bank,Whiteville,NC
+2012-06-15,The Farmers Bank of Lynchburg,Lynchburg,TN
+2012-06-15,Security Exchange Bank,Marietta,GA
+2012-06-15,Putnam State Bank,Palatka,FL
+2012-07-06,Montgomery Bank & Trust,Ailey,GA
+2012-07-13,Glasgow Savings Bank,Glasgow,MO
+2012-07-20,The Royal Palm Bank of Florida,Naples,FL
+2012-07-20,Georgia Trust Bank,Buford,GA
+2012-07-20,First Cherokee State Bank,Woodstock,GA
+2012-07-20,Heartland Bank,Leawood,KS
+2012-07-20,Second Federal Savings and Loan Association of Chicago,Chicago,IL
+2012-07-27,Jasper Banking Company,Jasper,GA
+2012-08-03,Waukegan Savings Bank,Waukegan,IL
+2012-09-07,First Commercial Bank,Bloomington,MN
+2012-09-14,Truman Bank,St. Louis,MO
+2012-09-28,First United Bank,Crete,IL
+2012-10-19,GulfSouth Private Bank,Destin,FL
+2012-10-19,First East Side Savings Bank,Tamarac,FL
+2012-10-19,Excel Bank,Sedalia,MO
+2012-10-26,NOVA Bank,Berwyn,PA
+2012-11-02,Citizens First National Bank,Princeton,IL
+2012-11-02,Heritage Bank of Florida,Lutz,FL
+2012-11-16,Hometown Community Bank,Braselton,GA
+2012-12-14,Community Bank of the Ozarks,Sunrise Beach,MO
+2013-01-11,Westside Community Bank,University Place,WA
+2013-01-18,1st Regents Bank,Andover,MN
+2013-02-15,Covenant Bank,Chicago,IL
+2013-03-08,Frontier Bank,LaGrange,GA
+2013-04-05,Gold Canyon Bank,Gold Canyon,AZ
+2013-04-19,Chipola Community Bank,Marianna,FL
+2013-04-19,Heritage Bank of North Florida,Orange Park,FL
+2013-04-19,First Federal Bank,Lexington,KY
+2013-04-26,Parkway Bank,Lenoir,NC
+2013-04-26,Douglas County Bank,Douglasville,GA
+2013-05-10,Pisgah Community Bank,Asheville,NC
+2013-05-10,Sunrise Bank,Valdosta,GA
+2013-05-14,Central Arizona Bank,Scottsdale,AZ
+2013-05-31,Banks of Wisconsin d/b/a Bank of Kenosha,Kenosha,WI
+2013-06-06,1st Commerce Bank,North Las Vegas,NV
+2013-06-07,Mountain National Bank,Sevierville,TN
+2013-08-02,First Community Bank of Southwest Florida (also operating as Community Bank of Cape Coral),Fort Myers,FL
+2013-08-09,Bank of Wausau,Wausau,WI
+2013-08-23,Sunrise Bank of Arizona,Phoenix,AZ
+2013-08-23,Community South Bank,Parsons,TN
+2013-09-13,The Community's Bank,Bridgeport,CT
+2013-09-13,First National Bank also operating as The National Bank of El Paso,Edinburg,TX
+2013-10-30,Bank of Jackson County,Graceville,FL
+2013-12-13,"Texas Community Bank, National Association",The Woodlands,TX
+2014-01-17,DuPage National Bank,West Chicago,IL
+2014-01-24,The Bank of Union,El Reno,OK
+2014-01-31,Syringa Bank,Boise,ID
+2014-02-28,"Millennium Bank, National Association",Sterling,VA
+2014-02-28,Vantage Point Bank,Horsham,PA
+2014-04-25,Allendale County Bank,Fairfax,SC
+2014-05-16,AztecAmerica Bank,Berwyn,IL
+2014-05-23,Columbia Savings Bank,Cincinnati,OH
+2014-05-30,Slavie Federal Savings Bank,Bel Air,MD
+2014-06-20,Valley Bank,Fort Lauderdale,FL
+2014-06-20,Valley Bank,Moline,IL
+2014-06-27,The Freedom State Bank,Freedom,OK
+2014-07-18,Eastside Commercial Bank,Conyers,GA
+2014-07-25,"GreenChoice Bank, fsb",Chicago,IL
+2014-10-17,NBRS Financial,Rising Sun,MD
+2014-10-24,The National Republic Bank of Chicago,Chicago,IL
+2014-11-07,"Frontier Bank, FSB D/B/A El Paseo Bank",Palm Desert,CA
+2014-12-19,Northern Star Bank,Mankato,MN
+2015-01-16,First National Bank of Crestview,Crestview,FL
+2015-01-23,Highland Community Bank,Chicago,IL
+2015-02-13,Capitol City Bank & Trust Company,Atlanta,GA
+2015-02-27,Doral Bank,San Juan,PR
+2015-05-08,Edgebrook Bank,Chicago,IL
+2015-07-10,Premier Bank,Denver,CO
+2015-10-02,The Bank of Georgia,Peachtree City,GA
+2015-10-02,Hometown National Bank,Longview,WA
+2016-03-11,North Milwaukee State Bank,Milwaukee,WI
+2016-04-29,Trust Company Bank,Memphis,TN
+2016-05-06,First CornerStone Bank,King of Prussia,PA
+2016-08-19,The Woodbury Banking Company,Woodbury,GA
+2016-09-23,Allied Bank,Mulberry,AR
+2017-01-13,Harvest Community Bank,Pennsville,NJ
+2017-01-27,Seaway Bank and Trust Company,Chicago,IL
+2017-03-03,Proficio Bank,Cottonwood Heights,UT
+2017-04-28,First NBC Bank,New Orleans,LA
+2017-05-05,"Guaranty Bank, (d/b/a BestBank in Georgia & Michigan)",Milwaukee,WI
+2017-05-26,Fayette County Bank,Saint Elmo,IL
+2017-10-13,The Farmers and Merchants State Bank of Argonia,Argonia,KS
+2017-12-15,Washington Federal Bank for Savings,Chicago,IL
+2019-05-31,The Enloe State Bank,Cooper,TX
+2019-10-25,Louisa Community Bank,Louisa,KY
+2019-10-25,Resolute Bank,Maumee,OH
+2019-11-01,City National Bank of New Jersey,Newark,NJ
+2020-02-14,Ericson State Bank,Ericson,NE
+2020-04-03,The First State Bank,Barboursville,WV
+2020-10-16,First City Bank of Florida,Fort Walton Beach,FL
+2020-10-23,Almena State Bank,Almena,KS
+2023-03-10,Silicon Valley Bank,Santa Clara,CA
+2023-03-12,Signature Bank,New York,NY
+2023-05-01,First Republic Bank,San Francisco,CA
+2023-07-28,Heartland Tri-State Bank,Elkhart,KS
+2023-11-03,Citizens Bank,Sac City,IA
+2024-04-26,Republic First Bank dba Republic Bank,Philadelphia,PA
+2024-10-18,The First National Bank of Lindsay,Lindsay,OK
+2025-01-17,Pulaski Savings Bank,Chicago,IL
+2025-06-27,The Santa Anna National Bank,Santa Anna,TX
+2026-01-30,Metropolitan Capital Bank & Trust,Chicago,IL
+2026-05-01,Community Bank and Trust - West Georgia,LaGrange,GA
+2026-07-10,Kentland Federal Savings and Loan Association,Kentland,IN
+2026-07-17,Small Business Bank,Lenexa,KS
+2026-08-21,Tioga-Franklin Savings Bank,Philadelphia,PA
+2026-09-25,Nano Banc,Irvine,CA
+2026-11-27,"United Fidelity Bank, fsb",Evansville,IN

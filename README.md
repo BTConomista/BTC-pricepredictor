@@ -16,10 +16,11 @@ Progetto per costruire un modello di forecast del prezzo di Bitcoin (BTC) combin
 5. [Micro: struttura del mercato BTC](#5-micro-struttura-del-mercato-btc)
 6. [Fondamentali di Bitcoin: mining, energia, on-chain](#6-fondamentali-di-bitcoin-mining-energia-on-chain)
 7. [Sentiment e dati alternativi](#7-sentiment-e-dati-alternativi)
-8. [Analisi tecnica](#8-analisi-tecnica)
-9. [Studio storico: cosa ha mosso BTC in passato](#9-studio-storico-cosa-ha-mosso-btc-in-passato)
-10. [Priorità proposta](#10-priorità-proposta)
-11. [Domande aperte e prossimi passi](#11-domande-aperte-e-prossimi-passi)
+8. [Altri fattori: offerta, eventi, geopolitica, attenzione, calendario](#8-altri-fattori-offerta-eventi-geopolitica-attenzione-calendario)
+9. [Analisi tecnica](#9-analisi-tecnica)
+10. [Studio storico: cosa ha mosso BTC in passato](#10-studio-storico-cosa-ha-mosso-btc-in-passato)
+11. [Priorità proposta](#11-priorità-proposta)
+12. [Domande aperte e prossimi passi](#12-domande-aperte-e-prossimi-passi)
 
 ---
 
@@ -414,11 +415,98 @@ Domanda da studiare: le aziende legate al mining **anticipano** BTC, lo **seguon
 
 ---
 
-## 8. Analisi tecnica
+## 8. Altri fattori: offerta, eventi, geopolitica, attenzione, calendario
+
+Seconda tornata di brainstorming: fattori che non rientrano nelle sezioni precedenti ma che in passato hanno mosso BTC, o che potrebbero anche solo mostrare una piccola correlazione. Il criterio è largo per scelta: è lo studio storico (sezione 10) che dirà cosa tenere.
+
+### 8.1 Finestra temporale della raccolta
+
+- **Analisi dal 2010**, come da scelta di progetto.
+- **Download dal 2005** per le variabili esterne. Il motivo è tecnico: molte feature si calcolano su finestre passate. Per avere il CPI su base annua a gennaio 2010 serve il CPI di gennaio 2009; per uno z-score a 5 anni del rendimento del 10y a gennaio 2010 servono i dati dal 2005. Senza questo "riscaldamento" i primi anni dell'analisi andrebbero persi.
+
+### 8.2 Offerta: grandi detentori e vendite forzate
+
+Il prezzo si muove anche quando grandi quantità di BTC "dormienti" tornano sul mercato. Sono eventi rari ma pesanti, e spesso annunciati in anticipo.
+
+- **Stati che vendono o comprano BTC sequestrati**: governo USA (Silk Road, hack di Bitfinex), Germania (circa 50.000 BTC venduti tra giugno e luglio 2024), Regno Unito, Bhutan, El Salvador (acquisti), riserve strategiche.
+- **Procedure fallimentari che restituiscono BTC**: rimborsi di Mt. Gox (2024), FTX, Genesis, Celsius.
+- **Truffe e hack con vendite successive**: PlusToken (2019), hack di exchange.
+- **Tesorerie aziendali**: acquisti settimanali di Strategy (annunciati con documenti SEC, di solito il lunedì) e delle altre società con BTC in bilancio. Il loro premio sul valore dei BTC detenuti (mNAV) conta: se scende sotto 1, queste società potrebbero diventare venditrici invece che compratrici.
+- **Monete di Satoshi** (circa 1 milione di BTC mai mosse) e wallet storici "dormienti" che si risvegliano.
+- **Fonti gratuite possibili**: archivio SEC EDGAR per gli acquisti delle società quotate, elenchi pubblici delle tesorerie, movimenti di wallet noti ricavabili dalla blockchain.
+
+### 8.3 Ecosistema crypto
+
+- **Premio/sconto di Grayscale GBTC (2015–2024)**: prima degli ETF era il principale veicolo istituzionale. Il premio enorme del 2017 e del 2020, poi lo sconto del 2022, raccontano la domanda istituzionale; anche le scadenze dei vincoli di vendita (*lock-up* di 6 mesi) hanno creato pressione in vendita.
+- **Basis dei futures CME** (dal dicembre 2017): differenza tra futures e spot, segnale della domanda istituzionale con leva.
+- **Rischio di controparte degli exchange**: crollo dei token degli exchange (es. FTT prima del fallimento di FTX), blocchi dei prelievi, *proof of reserves*.
+- **Appetito per il rischio dentro il mondo crypto**: rapporto ETH/BTC, DeFi TVL, volumi NFT (2021), manie su memecoin, "altcoin season".
+- **Stablecoin oltre la capitalizzazione**: premio dell'USDT sui mercati P2P di paesi con controlli sui capitali (Cina, Argentina, Nigeria). Un USDT pagato più di 1 dollaro in valuta locale segnala fuga di capitali verso il dollaro digitale.
+- **Infrastruttura di Bitcoin**: capacità della Lightning Network, fee legate a Ordinals/Runes (dal 2023), attività degli sviluppatori sul codice di Bitcoin Core.
+
+### 8.4 Regolamentazione, politica e diritto
+
+Più che serie numeriche, sono eventi da raccogliere in un **archivio datato** (con data, paese, tipo, segno atteso):
+
+- divieti cinesi (dicembre 2013, settembre 2017, maggio–settembre 2021);
+- restrizioni in Corea (gennaio 2018) e India;
+- decisioni SEC e CFTC (cause contro exchange, approvazione degli ETF spot a gennaio 2024);
+- leggi sulle stablecoin (es. GENIUS Act, luglio 2025) e MiCA in Europa;
+- ordine esecutivo USA sulla riserva strategica di bitcoin (marzo 2025) e proposte di riserve statali;
+- El Salvador moneta a corso legale (settembre 2021);
+- elezioni e nomine rilevanti (presidenza SEC, Fed, Tesoro);
+- cambi di regole fiscali (es. tassazione delle plusvalenze crypto in vari paesi).
+
+### 8.5 Geopolitica, crisi bancarie e valutarie
+
+BTC è nato dopo una crisi bancaria e ha più volte reagito a crisi locali. Da misurare:
+
+- **Indici di rischio geopolitico e incertezza**: Geopolitical Risk Index (giornaliero, gratuito), Economic Policy Uncertainty per USA, Europa, Cina, Giappone, Trade Policy Uncertainty.
+- **Crisi bancarie**: bail-in di Cipro (marzo 2013, forte rialzo di BTC), fallimenti bancari USA (SVB, marzo 2023: BTC +40% in poche settimane). Fonte gratuita: elenco dei fallimenti bancari della FDIC.
+- **Controlli sui capitali e svalutazioni**: Grecia 2015, svalutazione dello yuan nel 2015–2016, Turchia 2018 e 2021, Argentina, Libano 2019, Nigeria, Venezuela.
+- **Guerre e sanzioni**: invasione dell'Ucraina (febbraio 2022) ed esclusione della Russia da SWIFT, conflitti in Medio Oriente.
+- **Guerre commerciali e dazi**: escalation USA-Cina del 2018–2019, dazi di aprile 2025.
+
+### 8.6 Mining ed energia (estensione della sezione 6)
+
+- **Prezzi dell'elettricità ad alta frequenza**: prezzi orari e giornalieri del mercato ERCOT in Texas (archivi pubblici dal 2010 circa), prezzi industriali per stato USA (EIA, gratuito con registrazione).
+- **Meteo nelle aree di mining**: ondate di calore e gelate in Texas (dati NOAA gratuiti) causano spegnimenti e cali di hashrate.
+- **Distribuzione geografica dell'hashrate**: indice di Cambridge (CBECI), disponibile per 2019–2022.
+- **Shock all'infrastruttura**: blackout di internet in Kazakistan (gennaio 2022), alluvioni nel Sichuan.
+- **Prezzo del carbonio** (EU ETS) e pressione ESG: a maggio 2021 Tesla smise di accettare BTC per ragioni ambientali, e il prezzo crollò.
+- **Concorrenza dell'AI per l'energia**: domanda dei data center, titoli dei produttori di energia (Vistra, Constellation) e di Nvidia.
+
+### 8.7 Attenzione e adozione
+
+- **Ricerche e consultazioni**: Google Trends ("bitcoin", "buy bitcoin", ma anche "inflation", "bank run", "recession"), visualizzazioni della pagina Wikipedia (dal 2015).
+- **Volume di notizie**: GDELT (archivio gratuito di notizie globali, dal 2015), con conteggio degli articoli e tono.
+- **Social**: iscritti e attività dei subreddit, menzioni su X (a pagamento, quindi per ora escluso).
+- **Segnali di euforia**: pubblicità crypto al Super Bowl (febbraio 2022, a ridosso del top), copertine dei giornali, celebrità e loro post (es. tweet di Elon Musk su BTC e Dogecoin nel 2021).
+- **Adozione reale**: numero di ATM Bitcoin nel mondo, numero di indirizzi con saldo, esercenti che accettano BTC.
+
+### 8.8 Calendario
+
+- giorno della settimana, mese, fine trimestre e fine anno (ribilanciamenti dei portafogli);
+- festività USA (Wall Street chiusa, BTC aperto);
+- **Capodanno cinese**: storicamente associato a debolezza di BTC nelle settimane precedenti (vendite di miner e trader cinesi per esigenze di liquidità);
+- scadenza delle tasse USA (aprile) e vendite di fine anno per motivi fiscali;
+- scadenze delle opzioni (Deribit, CME) e dei futures CME;
+- cambio dell'ora legale USA ed europea (sposta di un'ora l'apertura di Wall Street rispetto all'UTC);
+- giorni di aggiustamento della difficulty e conto alla rovescia all'halving;
+- giorni degli annunci di Strategy e dei flussi ETF (solo giorni lavorativi USA);
+- ribilanciamenti degli indici azionari (es. decisioni MSCI sulle società con tesorerie in BTC).
+
+### 8.9 Variabili placebo
+
+Proposta metodologica: inserire di proposito alcune variabili **senza alcun legame plausibile** con BTC, come le fasi lunari, le macchie solari o serie generate a caso. Se lo studio storico trova "correlazioni significative" anche per queste, capiamo quanto spesso il nostro metodo produce falsi positivi, e possiamo alzare l'asticella per le variabili vere.
+
+---
+
+## 9. Analisi tecnica
 
 Osservazione importante: gli indicatori tecnici sono trasformazioni del prezzo e del volume stessi, quindi non aggiungono informazione *nuova*. Possono però aiutare il modello a catturare relazioni non lineari, e contano anche perché molti trader li usano (effetto autorealizzante su livelli molto seguiti). L'obiettivo non è "credere" all'analisi tecnica né scartarla a priori, ma **misurare** sullo storico se ciascuno strumento ha funzionato davvero, e su quali timeframe.
 
-### 8.1 Cosa testare
+### 9.1 Cosa testare
 
 - **Supporti e resistenze**:
   - massimi e minimi locali (*swing high/low*) su più timeframe;
@@ -446,7 +534,7 @@ Osservazione importante: gli indicatori tecnici sono trasformazioni del prezzo e
 - **Multi-timeframe**: gli stessi strumenti su 1h, 4h, 1d, 1w, 1M. Un livello visibile sul settimanale dovrebbe pesare più di uno sull'orario.
 - **Esclusi per ora**: onde di Elliott e Wyckoff, perché troppo soggettivi per essere tradotti in regole automatiche senza enormi margini di interpretazione.
 
-### 8.2 Come testarli in modo oggettivo
+### 9.2 Come testarli in modo oggettivo
 
 1. **Tradurre ogni strumento in una regola automatica.** Esempio: uno swing high è un massimo più alto degli N massimi precedenti e successivi, oppure un punto di inversione dello *ZigZag* con soglia X%. Un pattern armonico è valido se ogni rapporto tra le gambe cade entro una tolleranza fissata dei valori teorici.
 2. **Fissare i parametri prima del test** (N, soglia ZigZag, tolleranze): ogni parametro libero aumenta il rischio di trovare risultati che funzionano solo sul passato. Questo vale soprattutto per i pattern armonici, che hanno moltissimi gradi di libertà.
@@ -458,11 +546,11 @@ Osservazione importante: gli indicatori tecnici sono trasformazioni del prezzo e
 
 ---
 
-## 9. Studio storico: cosa ha mosso BTC in passato
+## 10. Studio storico: cosa ha mosso BTC in passato
 
 Prima di costruire il modello, l'idea è studiare per ogni variabile delle sezioni precedenti **se**, **quando** e **come** ha influenzato BTC. Questo studio serve anche a scartare le variabili inutili prima di darle al modello.
 
-### 9.1 Domande da porsi per ogni variabile
+### 10.1 Domande da porsi per ogni variabile
 
 - **Correlazione:** si muove insieme a BTC? Con che segno e che intensità?
 - **Stabilità nel tempo:** la relazione è costante o cambia? Esempio: la correlazione BTC–Nasdaq era vicina a zero prima del 2020 ed è diventata forte dopo; con BTC–oro è successo il contrario in vari periodi.
@@ -470,7 +558,7 @@ Prima di costruire il modello, l'idea è studiare per ogni variabile delle sezio
 - **Asimmetria:** l'effetto è uguale quando la variabile sale e quando scende? (Es. stress del credito: forse conta solo quando esplode.)
 - **Dipendenza dal regime:** l'effetto cambia tra fasi del ciclo, tra bull e bear market, tra periodi di tassi alti e bassi?
 
-### 9.2 Strumenti di analisi
+### 10.2 Strumenti di analisi
 
 - **Rolling correlation** su più finestre (30, 90, 365 giorni).
 - **Cross-correlation** a diversi ritardi, per gli effetti lead-lag.
@@ -480,18 +568,18 @@ Prima di costruire il modello, l'idea è studiare per ogni variabile delle sezio
 - **Regressioni per regime** e modelli a cambio di regime (*Markov switching*).
 - **Test di rottura strutturale** per individuare i momenti in cui le relazioni cambiano.
 
-### 9.3 Rotture strutturali e periodi da distinguere
+### 10.3 Rotture strutturali e periodi da distinguere
 
 - **2010–2013:** mercato minuscolo, dati poco affidabili (era Mt. Gox).
 - **2014–2019:** mercato retail, BTC poco legato ai mercati tradizionali.
 - **2020–2023:** ingresso istituzionale, Covid e liquidità record, poi rialzo dei tassi; correlazione forte con l'azionario tech.
 - **Dal 2024:** ETF spot USA, nuovi grandi acquirenti (ETF, tesorerie aziendali), svolta AI dei miner.
 
-### 9.4 Archivio degli eventi eccezionali
+### 10.4 Archivio degli eventi eccezionali
 
 Un elenco datato di shock da etichettare nel dataset, per non confonderli con relazioni normali: crollo di Mt. Gox (2014), ban cinesi (2017 e 2021), crollo del marzo 2020 (Covid), collasso di Terra/Luna e Celsius (2022), fallimento di FTX (novembre 2022), crisi bancaria USA (marzo 2023), approvazione degli ETF spot (gennaio 2024), unwind del carry trade sullo yen (agosto 2024).
 
-### 9.5 Rischi da evitare
+### 10.5 Rischi da evitare
 
 - **Data snooping / multiple testing:** testando centinaia di variabili, alcune risulteranno correlate con BTC per puro caso. Contromisure: tenere da parte un periodo di test mai guardato durante l'analisi, correggere per test multipli, preferire relazioni con una spiegazione economica.
 - **Correlazioni spurie tra trend:** lavorare su rendimenti e variazioni, non su livelli.
@@ -499,7 +587,7 @@ Un elenco datato di shock da etichettare nel dataset, per non confonderli con re
 
 ---
 
-## 10. Priorità proposta
+## 11. Priorità proposta
 
 Per non partire con centinaia di variabili, una prima classificazione (da discutere).
 
@@ -509,14 +597,14 @@ Per non partire con centinaia di variabili, una prima classificazione (da discut
 
 ---
 
-## 11. Domande aperte e prossimi passi
+## 12. Domande aperte e prossimi passi
 
 - **Orizzonti:** proposta attuale 4h, 1d, 1w (+ 1M e il ciclo come livello lungo), partendo dal 1d. Da confermare.
 - **Target per ciascun orizzonte:** rendimento, direzione (su/giù) o volatilità?
 - **Profondità storica:** da quando? (ETF spot solo dal 2024, molte metriche di derivati solo dal 2019–2020.)
 - **Storico prezzi BTC: fatto.** Candele 1M, 1w, 1d, 4h e 1h da 8 piattaforme gratuite: CoinMarketCap dal 2010, Bitstamp dal 2011, Bitfinex dal 2013, Coinbase dal 2015, Binance dal 2017, OKX dal 2018, più Coin Metrics, Blockchain.com e Yahoo. Il confronto tra piattaforme distingue gli errori di una singola piattaforma dai movimenti reali del mercato. Dettagli e risultati in [`data/btc/README.md`](data/btc/README.md).
-- **Prossimo: analisi tecnica** secondo il metodo della sezione 8.2, partendo da supporti/resistenze e Fibonacci.
-- **Poi: variabili esterne** (sezioni 3–7), da raccogliere con lo storico più lungo possibile.
+- **Prossimo: analisi tecnica** secondo il metodo della sezione 9.2, partendo da supporti/resistenze e Fibonacci.
+- **Poi: variabili esterne** (sezioni 3–8), da raccogliere con lo storico più lungo possibile. **Prima raccolta fatta**: 262 serie da fonti gratuite (FRED, Yahoo, Blockchain.com, Coin Metrics, DefiLlama, CFTC, Fear & Greed, Wikipedia, rischio geopolitico, fallimenti bancari, placebo), dal 2005. Contenuto, limiti e cosa manca ancora in [`data/external/README.md`](data/external/README.md).
 - **Nodo Bitcoin proprio**: escluso. I dati on-chain verranno da fonti pubbliche gratuite.
 - **Uso del modello**: trading su tutti i timeframe (breve, medio, lungo), sia spot sia a leva. Il quadro di lungo periodo serve anche al trading di breve: evita, per esempio, di aprire short su timeframe alti vicino ai minimi del ciclo.
 - **Target**: quali range di prezzo verranno toccati e in che direzione si muoverà il mercato, per ogni orizzonte. In pratica: una distribuzione di probabilità dei prezzi futuri (es. quantili), più la probabilità di toccare un livello prima di un altro.
