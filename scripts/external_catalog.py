@@ -149,7 +149,7 @@ YAHOO = {
     "^SSMI": ("azionario_estero", "SMI"),
     "^N225": ("azionario_estero", "Nikkei 225"),
     "000001.SS": ("azionario_estero", "Shanghai Composite"),
-    "ASHR": ("azionario_estero", "ETF CSI 300 (Cina continentale)"),
+    "ASHR": ("azionario_estero", "ETF che cerca di replicare il CSI 300 (proxy, dal 2013)"),
     "^HSI": ("azionario_estero", "Hang Seng"),
     "^KS11": ("azionario_estero", "KOSPI"),
     "^TWII": ("azionario_estero", "Taiwan"),
@@ -174,7 +174,7 @@ YAHOO = {
     "ZC=F": ("agricole", "Mais"),
     "ZW=F": ("agricole", "Grano"),
     "ZS=F": ("agricole", "Soia"),
-    "DBC": ("materie_prime", "ETF paniere materie prime"),
+    "DBC": ("materie_prime", "ETF materie prime su indice DBIQ (proxy, NON il Bloomberg Commodity Index)"),
     "URA": ("energia", "ETF uranio"),
     "XLU": ("energia", "Utility USA"),
     "XLE": ("energia", "Settore energia USA"),
@@ -247,6 +247,22 @@ YAHOO = {
     "LTC-USD": ("crypto", "Litecoin"),
     "DOGE-USD": ("crypto", "Dogecoin"),
     "USDT-USD": ("crypto", "Tether (scostamento da 1 $)"),
+}
+
+# ------------------------------------------------------------------ Proxy
+# Serie usate al posto di un indicatore non disponibile gratis. Restano nel catalogo
+# come variabili a sé: NON vanno usate per prolungare o ricostruire la serie originale.
+PROXIES = {
+    "yahoo/ASHR.csv": ("CSI 300", "ETF che cerca di replicare il CSI 300: costi, tracking error "
+                       "e orari di quotazione USA lo rendono diverso dall'indice; esiste solo dal 2013."),
+    "yahoo/DBC.csv": ("Bloomberg Commodity Index", "segue un indice diverso (DBIQ Optimum Yield "
+                      "Diversified Commodity), con pesi e regole di roll propri: non è un sostituto del BCOM."),
+    "yahoo/HYG.csv": ("Spread high yield ICE BofA (BAMLH0A0HYM2)", "la differenza con un ETF Treasury può "
+                      "segnalare stress, ma risente anche di duration e tassi: non ricostruisce lo spread ICE."),
+    "yahoo/LQD.csv": ("Spread investment grade ICE BofA (BAMLC0A0CM)", "come HYG: indicatore di stress, "
+                      "non ricostruzione dello spread ICE."),
+    "yahoo/EMB.csv": ("Spread emergenti ICE BofA (BAMLEMCBPIOAS)", "come HYG: indicatore di stress, "
+                      "non ricostruzione dello spread ICE."),
 }
 
 # ------------------------------------------------------------------ Blockchain.com charts

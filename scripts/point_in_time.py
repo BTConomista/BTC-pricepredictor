@@ -345,6 +345,11 @@ def annotate_catalog() -> pd.DataFrame:
             status = "ok"
         rows.append({"availability_rule": rule_txt, "revised": revised, "hindsight_risk": hindsight,
                      "pit_status": status})
+    from external_catalog import PROXIES
+    for r, f in zip(rows, cat["file"]):
+        p = PROXIES.get(f)
+        r["proxy_of"] = p[0] if p else ""
+        r["proxy_note"] = p[1] if p else ""
     extra = pd.DataFrame(rows)
     cat = pd.concat([cat.drop(columns=[c for c in extra.columns if c in cat]), extra], axis=1)
     cat.to_csv(ROOT / "catalog.csv", index=False)

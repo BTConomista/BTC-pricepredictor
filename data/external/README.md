@@ -94,11 +94,14 @@ Controlli automatici (da rilanciare dopo ogni download): `python scripts/check_p
 
 ## Limiti e buchi noti
 
-- **Spread creditizi ICE BofA** (high yield, investment grade, emergenti): FRED ora fornisce solo gli ultimi 3 anni per limiti di licenza. Alternativa per lo storico: differenza di rendimento tra ETF creditizi (HYG, LQD) e Treasury (IEF).
+- **Spread creditizi ICE BofA** (high yield, investment grade, emergenti): FRED ora fornisce solo gli ultimi 3 anni per limiti di licenza. Gli ETF creditizi (HYG, LQD, EMB) confrontati con un ETF Treasury possono segnalare stress, ma risentono anche di duration e tassi: **non ricostruiscono lo spread ICE**.
 - **M2 di area euro, Giappone e Cina**: le serie su FRED si fermano tra il 2017 e il 2019. Per costruire l'M2 globale servono le fonti delle banche centrali (BCE Data Portal, BoJ, PBoC).
 - **Economic Policy Uncertainty Cina e Giappone**: su FRED si fermano (2019, 2016). Le versioni aggiornate sono sul sito degli autori.
-- **Bloomberg Commodity Index**: non disponibile gratis; usato l'ETF DBC.
-- **Indici e valute cinesi**: lo storico Yahoo del CSI 300 e dello yuan offshore non è disponibile; sostituiti da ETF ASHR (dal 2013) e USD/CNY.
+- **Bloomberg Commodity Index**: non disponibile gratis. L'ETF DBC segue un indice **diverso** (DBIQ Optimum Yield Diversified Commodity), con pesi e roll propri: è una variabile a sé, non un sostituto.
+- **Indici e valute cinesi**: lo storico Yahoo del CSI 300 e dello yuan offshore non è disponibile.
+  - L'ETF ASHR *cerca di replicare* il CSI 300, ma costi, tracking error e quotazione in orario USA lo rendono diverso dall'indice; esiste solo dal 2013.
+  - USD/CNY (yuan onshore) non è lo yuan offshore CNH.
+- **Regola sui proxy**: le serie sostitutive (colonne `proxy_of` e `proxy_note` del catalogo) restano variabili a sé. **Non vanno usate per prolungare o ricostruire artificialmente la serie originale**, né incollate a essa.
 - **Bitfarms (BITF)**: nessun dato da Yahoo.
 - **Crypto su Yahoo** (ETH, SOL, ecc.): solo dal novembre 2017. Per lo storico precedente usare CoinMarketCap.
 - **Partenza tardiva per natura**: molte serie iniziano dopo il 2010 perché lo strumento non esisteva prima (ETF spot dal 2024, Coinbase in borsa dal 2021, Fear & Greed dal 2018, stablecoin dal 2017).

@@ -612,4 +612,22 @@ Per non partire con centinaia di variabili, una prima classificazione (da discut
 - **Exchange di riferimento**: non ancora scelto. Per questo confrontiamo più piattaforme (vedi `data/btc/README.md`).
 - **Dove girerà il progetto**: da decidere. Per ora la priorità è capire quali e quanti dati gratuiti si possono raccogliere.
 - **Fonti dei dati**: prossimo step, mappare per ogni variabile una fonte gratuita o a pagamento, frequenza, storico disponibile e ritardo di pubblicazione.
+
+### Piano concordato per il primo modello (rendimento BTC/USD del giorno dopo)
+
+Nessun backtest finché non c'è un'ipotesi concreta da provare. Quando ci sarà, si procede in quest'ordine.
+
+1. **Date di rilascio e revisioni, su poche serie.** Per ogni osservazione si salvano tre campi:
+   - il periodo a cui si riferisce il dato;
+   - il momento in cui era disponibile;
+   - la versione del valore nota in quel momento.
+
+   Spostare il CPI alla data di uscita risolve il primo problema; usare il valore rivisto mesi dopo reintroduce il senno di poi. Per le serie coperte si usa ALFRED: le versioni storiche sono scaricabili gratis, anche senza chiave API. Poi si costruisce il backtest di base, prima di raccogliere altro.
+2. **Primo gruppo da aggiungere: funding rate e open interest**, testati insieme su una finestra comune e confrontati con lo stesso modello senza derivati. Subito dopo i **flussi degli ETF spot**, solo sul periodo in cui esistono e dal momento in cui sono effettivamente noti.
+3. **Il resto in coda.**
+   - L'M2 globale va in un modello a settimane o mesi, non nel giornaliero.
+   - Il premio di GBTC e l'archivio degli eventi meritano un'analisi dedicata.
+   - Elettricità del Texas, Google Trends e Polymarket restano fuori dalla prima versione.
+
+**Proxy**: le serie sostitutive (ASHR per il CSI 300, DBC al posto del Bloomberg Commodity Index, ETF creditizi al posto degli spread ICE) restano nel catalogo come variabili a sé. Non si usano per prolungare artificialmente la serie originale.
 - **Storage e pipeline**: formato, frequenza di aggiornamento, gestione dei vintage.
