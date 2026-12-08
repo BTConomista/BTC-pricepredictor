@@ -631,3 +631,8 @@ Nessun backtest finché non c'è un'ipotesi concreta da provare. Quando ci sarà
 
 **Proxy**: le serie sostitutive (ASHR per il CSI 300, DBC al posto del Bloomberg Commodity Index, ETF creditizi al posto degli spread ICE) restano nel catalogo come variabili a sé. Non si usano per prolungare artificialmente la serie originale.
 - **Storage e pipeline**: formato, frequenza di aggiornamento, gestione dei vintage.
+
+### Dove sono i dati e la prima esplorazione
+
+- **Inventario completo** dei dati raccolti, per area: [`data/INVENTARIO.md`](data/INVENTARIO.md).
+- **Prima esplorazione delle correlazioni** (descrittiva, non un backtest; ultimi 12 mesi esclusi): [`analysis/correlazioni.md`](analysis/correlazioni.md), con il grafico [`analysis/correlazione_mobile_52s.png`](analysis/correlazione_mobile_52s.png). Si rigenera con `python scripts/explore_correlations.py` e `python scripts/plot_rolling_corr.py`.

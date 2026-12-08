@@ -7,7 +7,7 @@ lunghe e z-score già nel 2010.
 Output: data/external/<fonte>/<serie>.csv e data/external/catalog.csv
 (una riga per serie: fonte, categoria, descrizione, frequenza, prima e ultima data).
 
-Uso:  python scripts/download_external.py [--only fred,yahoo,blockchain,coinmetrics,llama,fng,cftc,alt]
+Uso:  python scripts/download_external.py [--only fred,yahoo,blockchain,coinmetrics,llama,fng,cftc,alt,rates,treasury,mcap]
 """
 
 from __future__ import annotations
@@ -21,7 +21,8 @@ from pathlib import Path
 import pandas as pd
 import requests
 
-from external_catalog import BLOCKCHAIN_COM, COINMETRICS, FRED, YAHOO
+from external_catalog import (BLOCKCHAIN_COM, CFTC_DISAGG, CFTC_TFF, COINMETRICS, ECB_YC, FRED,
+                              GOLD_STOCK_T, MOF_JGB, SEC_CIK, YAHOO)
 from point_in_time import annotate_catalog, cftc_release, yahoo_available_at
 
 ROOT = Path(__file__).resolve().parent.parent / "data" / "external"
@@ -175,29 +176,153 @@ def fng() -> None:
     store("alternative_me", "fear_greed", df, "sentiment", "Crypto Fear & Greed Index (0-100)")
 
 
+def _cot(dataset: str, code: str, cols: list[str], key: str, cat: str, desc: str) -> None:
+    url = f"https://publicreporting.cftc.gov/resource/{dataset}.json"
+    d = get(url, {"cftc_contract_market_code": code, "$limit": 50000,
+                  "$select": ",".join(["report_date_as_yyyy_mm_dd"] + cols)}).json()
+    df = pd.DataFrame(d)
+    if df.empty:
+        print(f"  ! cftc {code}: vuoto")
+        return
+    df = df.rename(columns={"report_date_as_yyyy_mm_dd": "date"})
+    df["date"] = pd.to_datetime(df["date"], utc=True)
+    for c in df.columns[1:]:
+        df[c] = pd.to_numeric(df[c], errors="coerce")
+    df = df.groupby("date", as_index=False).sum(min_count=1)  # eventuali righe doppie
+    # i dati sono del martedì ma escono il venerdì (o dopo): vedi point_in_time.py
+    df["available_at"], df["release_uncertain"] = cftc_release(df["date"])
+    store("cftc", key, df, cat, f"COT {desc}: open interest e posizioni per categoria di operatore")
+
+
 def cftc() -> None:
-    url = "https://publicreporting.cftc.gov/resource/gpe5-46if.json"  # Traders in Financial Futures
-    markets = {"BITCOIN - CHICAGO MERCANTILE EXCHANGE": "cot_cme_bitcoin",
-               "MICRO BITCOIN - CHICAGO MERCANTILE EXCHANGE": "cot_cme_micro_bitcoin",
-               "JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE": "cot_cme_jpy"}
-    cols = ["report_date_as_yyyy_mm_dd", "open_interest_all",
-            "asset_mgr_positions_long", "asset_mgr_positions_short",
-            "lev_money_positions_long", "lev_money_positions_short",
-            "dealer_positions_long_all", "dealer_positions_short_all"]
-    for name, key in markets.items():
-        d = get(url, {"$where": f"market_and_exchange_names='{name}'", "$limit": 50000,
-                      "$select": ",".join(cols)}).json()
-        df = pd.DataFrame(d)
-        if df.empty:
-            print(f"  ! cftc {name}: vuoto")
+    tff = ["open_interest_all", "asset_mgr_positions_long", "asset_mgr_positions_short",
+           "lev_money_positions_long", "lev_money_positions_short",
+           "dealer_positions_long_all", "dealer_positions_short_all"]
+    for code, (key, cat, desc) in CFTC_TFF.items():
+        safe(_cot, "gpe5-46if", code, tff, key, cat, desc)
+    dis = ["open_interest_all", "prod_merc_positions_long", "prod_merc_positions_short",
+           "swap_positions_long_all", "swap__positions_short_all",
+           "m_money_positions_long_all", "m_money_positions_short_all"]
+    for code, (key, desc) in CFTC_DISAGG.items():
+        safe(_cot, "72hh-3qpy", code, dis, key, "posizionamento", desc)
+
+
+def rates() -> None:
+    """Rendimenti dei titoli di Stato esteri, giornalieri."""
+    for tenor, sr in ECB_YC.items():
+        r = get(f"https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.{sr}",
+                {"format": "csvdata", "startPeriod": START})
+        e = pd.read_csv(io.StringIO(r.text))
+        df = pd.DataFrame({"date": pd.to_datetime(e["TIME_PERIOD"], utc=True), "value": e["OBS_VALUE"]})
+        store("ecb", f"yc_aaa_{tenor}", df, "tassi_esteri", f"Area euro: curva AAA, scadenza {tenor} (BCE)")
+    r = get("https://api.statistiken.bundesbank.de/rest/data/BBSIS/"
+            "D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A", {"format": "csv", "lang": "en"})
+    b = pd.read_csv(io.StringIO(r.content.decode("utf-8-sig")), skiprows=9, header=None,
+                    usecols=[0, 1], names=["date", "value"], na_values=["."])
+    b["date"] = pd.to_datetime(b["date"], utc=True, errors="coerce")
+    store("bundesbank", "bund_10y", b.dropna(), "tassi_esteri", "Germania: Bund 10 anni (Bundesbank, Svensson)")
+    base = "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/"
+    parts = []
+    for url in [base + "historical/jgbcme_all.csv", base + "jgbcme.csv"]:
+        t = get(url).text
+        parts.append(pd.read_csv(io.StringIO(t), skiprows=1, na_values=["-"]))
+    j = pd.concat(parts)
+    j["date"] = pd.to_datetime(j["Date"], format="%Y/%m/%d", utc=True, errors="coerce")
+    j = j.dropna(subset=["date"]).drop_duplicates("date", keep="last")
+    for tenor in MOF_JGB:
+        df = j[["date", tenor]].rename(columns={tenor: "value"})
+        df["value"] = pd.to_numeric(df["value"], errors="coerce")
+        store("mof_japan", f"jgb_{tenor}", df, "tassi_esteri", f"Giappone: JGB {tenor} (Ministero delle Finanze)")
+
+
+def treasury() -> None:
+    """Debito federale USA giornaliero (Debt to the Penny, dal 1993)."""
+    url = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny"
+    rows, page = [], 1
+    while True:
+        d = get(url, {"fields": "record_date,tot_pub_debt_out_amt,debt_held_public_amt,intragov_hold_amt",
+                      "filter": f"record_date:gte:{START}", "page[size]": 10000, "page[number]": page}).json()
+        rows += d["data"]
+        if page >= d["meta"]["total-pages"]:
+            break
+        page += 1
+    df = pd.DataFrame(rows).rename(columns={"record_date": "date", "tot_pub_debt_out_amt": "total",
+                                            "debt_held_public_amt": "held_by_public",
+                                            "intragov_hold_amt": "intragovernmental"})
+    df["date"] = pd.to_datetime(df["date"], utc=True)
+    for c in df.columns[1:]:
+        df[c] = pd.to_numeric(df[c], errors="coerce")
+    store("treasury", "debt_to_penny", df, "fiscale", "Debito federale USA giornaliero: totale, "
+          "detenuto dal pubblico, intragovernativo (USD)")
+
+
+def _yahoo_raw(ticker: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Prezzo di chiusura NON rettificato per gli split (Yahoo dà il close già rettificato)."""
+    df = pd.read_csv(ROOT / "yahoo" / f"{re.sub(r'[^A-Za-z0-9_.-]', '_', ticker)}.csv",
+                     usecols=["date", "close", "available_at"])
+    df["date"] = pd.to_datetime(df["date"], utc=True)
+    df["available_at"] = pd.to_datetime(df["available_at"], utc=True)
+    r = get(f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}",
+            {"period1": START_TS, "period2": int(time.time()), "interval": "1mo", "events": "splits"})
+    splits = r.json()["chart"]["result"][0].get("events", {}).get("splits", {}).values()
+    sp = pd.DataFrame(columns=["date", "ratio"]) if not splits else pd.DataFrame([{"date": pd.to_datetime(x["date"], unit="s", utc=True).normalize(),
+                        "ratio": x["numerator"] / x["denominator"]} for x in splits])
+    df["split_after"] = 1.0  # prodotto degli split avvenuti DOPO la data
+    for _, x in sp.iterrows():
+        df.loc[df["date"] < x["date"], "split_after"] *= x["ratio"]
+    df["close_raw"] = df["close"] * df["split_after"]
+    return df, sp
+
+
+def mcap() -> None:
+    """Capitalizzazioni di mercato: grandi aziende USA e oro (stima)."""
+    sec = {"User-Agent": "btc-pricepredictor research"}
+    for tk, cik in SEC_CIK.items():
+        try:
+            u = get(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:010d}/dei/"
+                    "EntityCommonStockSharesOutstanding.json", headers=sec, retries=2).json()["units"]["shares"]
+        except Exception:
+            print(f"  ! {tk}: azioni in circolazione non disponibili dalla SEC (più classi di azioni?)")
             continue
-        df = df.rename(columns={"report_date_as_yyyy_mm_dd": "date"})
-        df["date"] = pd.to_datetime(df["date"], utc=True)
-        for c in df.columns[1:]:
-            df[c] = pd.to_numeric(df[c], errors="coerce")
-        # i dati sono del martedì ma escono il venerdì (o dopo): vedi point_in_time.py
-        df["available_at"], df["release_uncertain"] = cftc_release(df["date"])
-        store("cftc", key, df, "derivati", f"COT {name}: posizioni per categoria di operatore")
+        sh = pd.DataFrame(u)
+        sh = sh.groupby(["accn", "end", "filed"], as_index=False)["val"].sum()  # somma eventuali classi
+        sh["end"] = pd.to_datetime(sh["end"], utc=True)
+        # noto il giorno dopo il deposito del documento
+        sh["known"] = pd.to_datetime(sh["filed"], utc=True) + pd.Timedelta(days=1)
+        sh = sh.sort_values(["known", "end"]).drop_duplicates("known", keep="last")
+        px, sp = _yahoo_raw(tk)
+        px = px.sort_values("available_at")
+        m = pd.merge_asof(px, sh[["known", "end", "val"]].rename(columns={"val": "shares"}),
+                          left_on="available_at", right_on="known", direction="backward")
+        m = m.dropna(subset=["shares"])
+        # split avvenuti dopo la data delle azioni ma prima del giorno di mercato: azioni da rettificare
+        adj = pd.Series(1.0, index=m.index)
+        for _, x in sp.iterrows():
+            adj[(m["end"] < x["date"]) & (m["date"] >= x["date"])] *= x["ratio"]
+        m["shares"] = m["shares"] * adj
+        m["value"] = m["close_raw"] * m["shares"]
+        store("mcap", tk, m[["date", "value", "close_raw", "shares", "available_at"]].sort_values("date"),
+              "capitalizzazione", f"Capitalizzazione di mercato {tk} (USD): azioni SEC x prezzo non rettificato")
+        time.sleep(0.3)
+    # Oro: prezzo del futures (USD/oncia) x stock sopra il suolo stimato (interpolato)
+    g = pd.read_csv(ROOT / "yahoo" / "GC_F.csv", usecols=["date", "close", "available_at"])
+    g["date"] = pd.to_datetime(g["date"], utc=True)
+    g["available_at"] = pd.to_datetime(g["available_at"], utc=True)
+    (d0, t0), (d1, t1) = [(pd.Timestamp(k, tz="UTC"), v) for k, v in GOLD_STOCK_T.items()]
+    g["tonnes"] = t0 + (g["date"] - d0).dt.days / (d1 - d0).days * (t1 - t0)
+    g["value"] = g["close"] * g["tonnes"] * 32_150.7466
+    store("mcap", "gold_estimate", g[["date", "value", "tonnes", "available_at"]], "capitalizzazione",
+          "Capitalizzazione stimata dell'oro (USD): prezzo x stock sopra il suolo WGC interpolato (stima)")
+    # Ether (Coin Metrics), per confronto con BTC
+    d = get("https://community-api.coinmetrics.io/v4/timeseries/asset-metrics",
+            {"assets": "eth", "metrics": "CapMrktCurUSD", "frequency": "1d", "page_size": 10000}).json()
+    rows = d["data"]
+    while d.get("next_page_url"):
+        d = get(d["next_page_url"]).json()
+        rows += d["data"]
+    e = pd.DataFrame(rows)
+    df = pd.DataFrame({"date": pd.to_datetime(e["time"], utc=True), "value": e["CapMrktCurUSD"].astype(float)})
+    store("coinmetrics", "eth_CapMrktCurUSD", df, "capitalizzazione", "Capitalizzazione Ether (USD)")
 
 
 def alt_data() -> None:
@@ -250,7 +375,8 @@ def alt_data() -> None:
 # ------------------------------------------------------------------ main
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", default="fred,yahoo,blockchain,coinmetrics,llama,fng,cftc,alt")
+    ap.add_argument("--only", default="fred,yahoo,blockchain,coinmetrics,llama,fng,cftc,alt,"
+                                       "rates,treasury,mcap")
     only = set(ap.parse_args().only.split(","))
     ROOT.mkdir(parents=True, exist_ok=True)
     if "fred" in only:
@@ -269,6 +395,12 @@ def main() -> None:
         print("CFTC"); safe(cftc)
     if "alt" in only:
         print("Dati alternativi"); safe(alt_data)
+    if "rates" in only:
+        print("Rendimenti esteri"); safe(rates)
+    if "treasury" in only:
+        print("Tesoro USA"); safe(treasury)
+    if "mcap" in only:  # dopo yahoo: usa i prezzi già scaricati
+        print("Capitalizzazioni"); safe(mcap)
 
     # aggiorna il catalogo (mantiene le righe delle fonti non riscaricate)
     cat_file = ROOT / "catalog.csv"

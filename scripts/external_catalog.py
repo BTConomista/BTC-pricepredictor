@@ -122,6 +122,24 @@ FRED = {
     "JPNEPUINDXM": ("incertezza", "Economic Policy Uncertainty Giappone"),
     # Azionario (storico completo su FRED)
     "NASDAQCOM": ("azionario", "Nasdaq Composite"),
+    # Seconda tornata: PIL e debito di altre economie, spesa per interessi, capitalizzazioni
+    "GDP": ("crescita", "PIL nominale USA"),
+    "CLVMNACSCAB1GQEA19": ("crescita", "PIL reale area euro (trimestrale)"),
+    "CLVMNACSCAB1GQDE": ("crescita", "PIL reale Germania (trimestrale)"),
+    "JPNRGDPEXP": ("crescita", "PIL reale Giappone (trimestrale)"),
+    "NGDPRSAXDCGBQ": ("crescita", "PIL reale Regno Unito (trimestrale)"),
+    "CHNGDPNQDSMEI": ("crescita", "PIL nominale Cina (trimestrale, OECD; si ferma al 2023)"),
+    "GGGDTAUSA188N": ("fiscale", "Debito pubblico/PIL USA (FMI, annuale)"),
+    "GGGDTAJPA188N": ("fiscale", "Debito pubblico/PIL Giappone (FMI, annuale)"),
+    "GGGDTAITA188N": ("fiscale", "Debito pubblico/PIL Italia (FMI, annuale)"),
+    "GGGDTADEA188N": ("fiscale", "Debito pubblico/PIL Germania (FMI, annuale)"),
+    "GGGDTAFRA188N": ("fiscale", "Debito pubblico/PIL Francia (FMI, annuale)"),
+    "GGGDTAGBA188N": ("fiscale", "Debito pubblico/PIL Regno Unito (FMI, annuale)"),
+    "GGGDTACNA188N": ("fiscale", "Debito pubblico/PIL Cina (FMI, annuale)"),
+    "A091RC1Q027SBEA": ("fiscale", "Spesa federale USA per interessi (trimestrale, annualizzata)"),
+    "FYOIGDA188S": ("fiscale", "Spesa federale USA per interessi in % del PIL (annuale)"),
+    "NCBEILQ027S": ("capitalizzazione", "Valore di mercato delle azioni delle società USA non finanziarie (Fed Z.1)"),
+    "BOGZ1FL073164003Q": ("capitalizzazione", "Azioni societarie emesse da società finanziarie USA, valore di mercato (Fed Z.1)"),
 }
 
 # ------------------------------------------------------------------ Yahoo Finance
@@ -247,7 +265,37 @@ YAHOO = {
     "LTC-USD": ("crypto", "Litecoin"),
     "DOGE-USD": ("crypto", "Dogecoin"),
     "USDT-USD": ("crypto", "Tether (scostamento da 1 $)"),
+    # Seconda tornata: grandi tecnologiche (USA, Europa, Asia)
+    "AAPL": ("azionario_tech", "Apple"),
+    "MSFT": ("azionario_tech", "Microsoft"),
+    "GOOGL": ("azionario_tech", "Alphabet (classe A)"),
+    "AMZN": ("azionario_tech", "Amazon"),
+    "META": ("azionario_tech", "Meta Platforms"),
+    "AVGO": ("azionario_tech", "Broadcom"),
+    "AMD": ("azionario_tech", "AMD"),
+    "ORCL": ("azionario_tech", "Oracle"),
+    "NFLX": ("azionario_tech", "Netflix"),
+    "INTC": ("azionario_tech", "Intel"),
+    "ASML": ("azionario_tech", "ASML (ADR USA)"),
+    "005930.KS": ("azionario_tech", "Samsung Electronics (Seul)"),
+    "9984.T": ("azionario_tech", "SoftBank Group (Tokyo)"),
+    "0700.HK": ("azionario_tech", "Tencent (Hong Kong)"),
+    "BABA": ("azionario_tech", "Alibaba (ADR USA)"),
+    # Futures su indici, Treasury e valute (contratto continuo; volume = solo contratto front)
+    "ES=F": ("futures", "Futures E-mini S&P 500"),
+    "NQ=F": ("futures", "Futures E-mini Nasdaq 100"),
+    "YM=F": ("futures", "Futures E-mini Dow"),
+    "RTY=F": ("futures", "Futures E-mini Russell 2000"),
+    "ZT=F": ("futures", "Futures Treasury 2 anni"),
+    "ZF=F": ("futures", "Futures Treasury 5 anni"),
+    "ZN=F": ("futures", "Futures Treasury 10 anni"),
+    "ZB=F": ("futures", "Futures Treasury Bond 30 anni"),
+    "6E=F": ("futures", "Futures euro"),
+    "6J=F": ("futures", "Futures yen"),
+    "6B=F": ("futures", "Futures sterlina"),
+    "ETH=F": ("derivati", "Futures Ether CME"),
 }
+
 
 # ------------------------------------------------------------------ Proxy
 # Serie usate al posto di un indicatore non disponibile gratis. Restano nel catalogo
@@ -303,3 +351,52 @@ COINMETRICS = {
     "ROI30d": ("mercato", "Rendimento 30 giorni"),
     "volume_reported_spot_usd_1d": ("mercato", "Volume spot riportato"),
 }
+
+# ------------------------------------------------------------------ CFTC (COT settimanale)
+# Mercati scelti per codice contratto (i nomi cambiano negli anni, il codice no).
+# Traders in Financial Futures: asset manager, leveraged funds (hedge fund), dealer.
+CFTC_TFF = {
+    "133741": ("cot_cme_bitcoin", "derivati", "Futures BTC CME"),
+    "133742": ("cot_cme_micro_bitcoin", "derivati", "Futures Micro BTC CME"),
+    "146021": ("cot_cme_ether", "derivati", "Futures Ether CME"),
+    "13874A": ("cot_sp500_emini", "posizionamento", "Futures E-mini S&P 500"),
+    "209742": ("cot_nasdaq_mini", "posizionamento", "Futures E-mini Nasdaq 100"),
+    "1170E1": ("cot_vix", "posizionamento", "Futures VIX (Cboe)"),
+    "042601": ("cot_ust_2y", "posizionamento", "Futures Treasury 2 anni"),
+    "044601": ("cot_ust_5y", "posizionamento", "Futures Treasury 5 anni"),
+    "043602": ("cot_ust_10y", "posizionamento", "Futures Treasury 10 anni"),
+    "020601": ("cot_ust_bond", "posizionamento", "Futures Treasury Bond"),
+    "098662": ("cot_dxy", "posizionamento", "Futures Dollar Index (ICE)"),
+    "099741": ("cot_eur", "posizionamento", "Futures euro"),
+    "097741": ("cot_cme_jpy", "posizionamento", "Futures yen (carry trade)"),
+    "096742": ("cot_gbp", "posizionamento", "Futures sterlina"),
+    "092741": ("cot_chf", "posizionamento", "Futures franco svizzero"),
+}
+# Disaggregated (materie prime): produttori, swap dealer, managed money (fondi speculativi).
+CFTC_DISAGG = {
+    "088691": ("cot_gold", "Futures oro (COMEX)"),
+    "084691": ("cot_silver", "Futures argento (COMEX)"),
+    "085692": ("cot_copper", "Futures rame (COMEX)"),
+    "076651": ("cot_platinum", "Futures platino (NYMEX)"),
+    "067651": ("cot_wti", "Futures petrolio WTI (NYMEX)"),
+    "023651": ("cot_natgas", "Futures gas naturale (NYMEX)"),
+    "002602": ("cot_corn", "Futures mais (CBOT)"),
+    "001602": ("cot_wheat", "Futures grano (CBOT)"),
+    "005602": ("cot_soybeans", "Futures soia (CBOT)"),
+}
+
+# ------------------------------------------------------------------ Curve dei rendimenti estere
+# BCE: curva AAA dell'area euro (titoli di Stato con rating AAA, metodo Svensson), giornaliera dal 2004.
+ECB_YC = {"2Y": "SR_2Y", "5Y": "SR_5Y", "10Y": "SR_10Y", "30Y": "SR_30Y"}
+# Ministero delle Finanze giapponese: JGB a scadenza costante, giornaliera dal 1974.
+MOF_JGB = ["2Y", "5Y", "10Y", "30Y"]
+
+# ------------------------------------------------------------------ Capitalizzazioni
+# Azioni USA a classe unica: azioni in circolazione dalla SEC (copertina di 10-K/10-Q) x prezzo.
+# Alphabet, Meta, Coinbase, Strategy hanno più classi di azioni: la SEC non dà il totale in forma semplice.
+SEC_CIK = {
+    "AAPL": 320193, "MSFT": 789019, "NVDA": 1045810, "AMZN": 1018724, "TSLA": 1318605,
+    "AVGO": 1730168, "ORCL": 1341439, "NFLX": 1065280, "AMD": 2488, "MSTR": 1050446, "COIN": 1679788,
+}
+# Oro sopra il suolo (World Gold Council), tonnellate: interpolazione lineare tra due stime.
+GOLD_STOCK_T = {"2010-12-31": 171_300, "2024-12-31": 216_265}

@@ -1,0 +1,282 @@
+file,r_2011-13,n_2011-13,r_2014-19,n_2014-19,r_2020-23,n_2020-23,r_2024-holdout,n_2024-holdout,r_anticipo_2014-holdout,r_2014-holdout,n_2014-holdout,category,description,kind,pit_status,legata_a_btc,roll52_mediana,roll52_min,roll52_max,roll52_quota_positiva,roll52_ultima
+alternative_me/fear_greed.csv,,0,0.4592,98,0.5401,191,0.505,98,0.0589,0.4869,387,sentiment,Crypto Fear & Greed Index (0-100),log,ok,False,0.5315,0.2754,0.6988,1.0,0.5883
+altri/wikipedia_en_Bitcoin.csv,,0,0.3316,234,0.0714,209,0.1789,101,0.0242,0.203,544,attenzione,Visualizzazioni Wikipedia en: Bitcoin,log,ok,False,0.2488,-0.5639,0.4934,0.7881,-0.0025
+altri/wikipedia_en_Cryptocurrency.csv,,0,0.2725,234,0.1196,209,0.1869,101,-0.0204,0.1929,544,attenzione,Visualizzazioni Wikipedia en: Cryptocurrency,log,ok,False,0.2265,-0.4336,0.6235,0.8119,-0.0047
+altri/wikipedia_it_Bitcoin.csv,,0,0.1204,233,0.0971,208,0.2735,100,0.0299,0.1299,541,attenzione,Visualizzazioni Wikipedia it: Bitcoin,log,ok,False,0.117,-0.492,0.6299,0.6851,0.1335
+blockchain_com/market-cap.csv,0.2744,157,0.5617,313,0.6483,209,0.694,101,-0.0135,0.4587,623,mercato,Capitalizzazione,diff,ok,True,0.7158,0.4386,0.8905,1.0,0.6354
+blockchain_com/trade-volume.csv,,48,-0.0593,313,-0.0307,209,0.1598,101,0.0842,-0.0275,623,mercato,Volume scambiato sugli exchange (USD),diff,ok,True,0.0115,-0.4944,0.5797,0.5329,-0.0438
+blockchain_com/avg-block-size.csv,0.2716,157,0.0997,313,-0.0407,209,-0.1111,101,0.0092,0.0463,623,onchain_attivita,Dimensione media dei blocchi,log,ok,False,0.0563,-0.329,0.4378,0.5987,-0.119
+blockchain_com/cost-per-transaction.csv,0.3857,157,0.2877,313,0.3864,209,0.2346,101,-0.0297,0.2666,623,onchain_attivita,Costo per transazione,diff,ok,True,0.3535,-0.0248,0.7055,0.9984,0.1102
+blockchain_com/estimated-transaction-volume-usd.csv,0.1107,156,0.1868,313,0.0044,209,0.2422,101,-0.0018,0.1273,623,onchain_attivita,Volume trasferito stimato (USD),log,ok,True,0.1933,-0.276,0.5784,0.7785,0.1389
+blockchain_com/mempool-size.csv,,0,0.1539,184,0.002,209,0.0078,101,-0.0356,0.0753,494,onchain_attivita,Dimensione mempool,log,ok,False,0.0422,-0.2385,0.3204,0.6549,-0.0136
+blockchain_com/n-transactions.csv,0.2701,157,0.122,313,0.1526,209,0.0094,101,-0.0407,0.1007,623,onchain_attivita,Numero di transazioni,log,ok,False,0.0814,-0.4441,0.5115,0.6501,0.0715
+blockchain_com/n-unique-addresses.csv,0.3062,157,0.215,313,0.2284,209,0.2492,101,-0.0508,0.2189,623,onchain_attivita,Indirizzi unici usati,log,ok,False,0.2633,-0.3157,0.4696,0.8732,0.2194
+blockchain_com/output-volume.csv,-0.0282,157,0.0089,313,-0.1612,209,0.1126,101,-0.0243,-0.0388,623,onchain_attivita,Volume in output (BTC),log,ok,False,0.0231,-0.4704,0.404,0.5457,-0.0344
+blockchain_com/difficulty.csv,0.2401,88,0.0107,187,-0.1489,124,0.0519,63,-0.0375,-0.0391,374,onchain_mining,Difficulty,log,ok,False,,,,,
+blockchain_com/hash-rate.csv,0.1061,157,0.0198,310,0.0832,202,0.0952,99,-0.1013,0.0485,611,onchain_mining,Hashrate,log,ok,False,0.0321,-0.3342,0.2621,0.5955,0.1142
+blockchain_com/miners-revenue.csv,0.2493,157,0.4173,313,0.4259,209,0.4143,101,-0.0804,0.3515,623,onchain_mining,Ricavi dei miner (USD),diff,ok,True,0.4464,0.0482,0.6532,1.0,0.374
+blockchain_com/transaction-fees-usd.csv,0.244,157,0.1046,313,0.0651,209,0.2102,101,-0.0254,0.0928,623,onchain_mining,Fee totali (USD),diff,ok,True,0.2543,-0.2523,0.6397,0.9005,0.1905
+blockchain_com/total-bitcoins.csv,0.0734,157,-0.0815,313,0.0245,209,0.1504,101,-0.0472,-0.0399,623,onchain_supply,BTC in circolazione,log,ok,False,0.0727,-0.2738,0.4473,0.6774,0.2046
+bundesbank/bund_10y.csv,0.0724,154,-0.0316,303,-0.1346,198,-0.0906,100,-0.0386,-0.0778,601,tassi_esteri,"Germania: Bund 10 anni (Bundesbank, Svensson)",diff,ok,False,-0.0362,-0.4362,0.3307,0.3933,0.0629
+cftc/cot_cme_bitcoin.csv,,0,-0.1299,70,-0.0666,196,0.0751,85,-0.0482,-0.0687,351,derivati,COT Futures BTC CME - hedge fund netti / OI,diff,ok,True,0.0118,-0.2563,0.3373,0.5327,-0.0061
+cftc/cot_cme_ether.csv,,0,,0,-0.125,133,0.0604,85,-0.0028,-0.0774,218,derivati,COT Futures Ether CME - hedge fund netti / OI,diff,ok,False,-0.0576,-0.2477,0.1348,0.2563,-0.0173
+cftc/cot_cme_micro_bitcoin.csv,,0,,0,-0.1294,129,0.0736,85,0.0558,-0.0657,214,derivati,COT Futures Micro BTC CME - hedge fund netti / OI,diff,ok,True,0.0192,-0.3277,0.2999,0.5538,0.0427
+cftc/cot_chf.csv,-0.0377,139,0.0373,282,-0.1218,196,-0.0013,85,0.0698,-0.0137,563,posizionamento,COT Futures franco svizzero - hedge fund netti / OI,diff,ok,False,-0.0136,-0.6032,0.2742,0.4655,0.0582
+cftc/cot_cme_jpy.csv,0.1618,139,0.0562,282,-0.0046,196,-0.0537,85,-0.0346,0.029,563,posizionamento,COT Futures yen (carry trade) - hedge fund netti / OI,diff,ok,False,0.0292,-0.3661,0.4659,0.5959,0.0662
+cftc/cot_copper.csv,-0.0516,139,0.028,282,0.0664,196,-0.0042,85,0.0574,0.0374,563,posizionamento,COT Futures rame (COMEX) - managed money netti / OI,diff,ok,False,0.0177,-0.2645,0.2857,0.5791,0.2272
+cftc/cot_corn.csv,0.0057,139,-0.0077,282,0.0381,196,0.0206,85,0.0873,0.0083,563,posizionamento,COT Futures mais (CBOT) - managed money netti / OI,diff,ok,False,0.0313,-0.2827,0.4973,0.6052,-0.1321
+cftc/cot_dxy.csv,-0.0173,139,-0.1277,282,-0.1287,196,-0.0922,85,-0.0402,-0.1188,563,posizionamento,COT Futures Dollar Index (ICE) - hedge fund netti / OI,diff,ok,False,-0.1293,-0.3863,0.1851,0.1322,-0.0946
+cftc/cot_eur.csv,-0.171,139,0.0503,282,-0.1612,196,-0.005,85,-0.0351,0.0041,563,posizionamento,COT Futures euro - hedge fund netti / OI,diff,ok,False,-0.0733,-0.3497,0.3057,0.3687,-0.2075
+cftc/cot_gbp.csv,-0.1509,139,0.0516,282,0.0625,196,-0.1506,85,-0.0234,0.0356,563,posizionamento,COT Futures sterlina - hedge fund netti / OI,diff,ok,False,0.0445,-0.2555,0.3902,0.622,-0.2555
+cftc/cot_gold.csv,-0.0235,139,-0.0305,282,0.0517,196,0.01,85,0.0242,-0.0022,563,posizionamento,COT Futures oro (COMEX) - managed money netti / OI,diff,ok,False,-0.0471,-0.2729,0.4599,0.4376,0.002
+cftc/cot_nasdaq_mini.csv,0.0375,139,0.062,282,-0.1326,196,-0.1333,85,-0.0091,-0.021,563,posizionamento,COT Futures E-mini Nasdaq 100 - hedge fund netti / OI,diff,ok,False,-0.0198,-0.4008,0.3307,0.4544,-0.1064
+cftc/cot_natgas.csv,0.0922,139,-0.0855,282,0.0522,196,0.0607,85,-0.1065,-0.0323,563,posizionamento,COT Futures gas naturale (NYMEX) - managed money netti / OI,diff,ok,False,0.0239,-0.4364,0.2828,0.5866,0.1161
+cftc/cot_platinum.csv,-0.0383,139,0.042,282,0.0965,196,-0.0226,85,0.0377,0.0544,563,posizionamento,COT Futures platino (NYMEX) - managed money netti / OI,diff,ok,False,0.0565,-0.2514,0.3741,0.6872,0.0028
+cftc/cot_silver.csv,-0.0597,139,-0.0795,282,0.0327,196,-0.1152,85,0.0027,-0.0425,563,posizionamento,COT Futures argento (COMEX) - managed money netti / OI,diff,ok,False,-0.0102,-0.3621,0.3148,0.432,0.0371
+cftc/cot_soybeans.csv,-0.0331,139,0.0245,282,-0.0559,196,-0.0557,85,0.0632,-0.0084,563,posizionamento,COT Futures soia (CBOT) - managed money netti / OI,diff,ok,False,0.0089,-0.268,0.3614,0.527,0.0271
+cftc/cot_sp500_emini.csv,-0.102,139,0.0177,282,-0.0155,196,-0.1877,85,-0.0417,-0.0153,563,posizionamento,COT Futures E-mini S&P 500 - hedge fund netti / OI,diff,ok,False,0.0066,-0.3445,0.3569,0.5158,-0.1875
+cftc/cot_ust_10y.csv,-0.0131,139,-0.0714,282,-0.037,196,0.0718,85,0.0089,-0.0449,563,posizionamento,COT Futures Treasury 10 anni - hedge fund netti / OI,diff,ok,False,-0.0217,-0.433,0.2197,0.4209,-0.0201
+cftc/cot_ust_2y.csv,0.1207,139,-0.1652,282,0.024,196,-0.0448,85,0.0108,-0.0877,563,posizionamento,COT Futures Treasury 2 anni - hedge fund netti / OI,diff,ok,False,-0.0963,-0.4815,0.4833,0.2309,-0.2443
+cftc/cot_ust_5y.csv,0.0621,139,0.0774,282,-0.0968,196,0.0808,85,0.1425,0.0206,563,posizionamento,COT Futures Treasury 5 anni - hedge fund netti / OI,diff,ok,False,0.0046,-0.4578,0.3731,0.5121,0.0121
+cftc/cot_ust_bond.csv,0.0855,139,-0.0004,282,0.0347,196,-0.0685,85,0.1422,0.0045,563,posizionamento,COT Futures Treasury Bond - hedge fund netti / OI,diff,ok,False,-0.0133,-0.2579,0.2891,0.4562,-0.1116
+cftc/cot_vix.csv,0.1388,139,-0.1448,282,0.0077,196,0.1915,85,0.0042,-0.0692,563,posizionamento,COT Futures VIX (Cboe) - hedge fund netti / OI,diff,ok,False,-0.0901,-0.3135,0.3895,0.3054,0.0514
+cftc/cot_wheat.csv,0.009,139,-0.0927,282,0.0474,196,0.1417,85,0.0559,-0.0342,563,posizionamento,COT Futures grano (CBOT) - managed money netti / OI,diff,ok,False,0.0227,-0.3656,0.3016,0.5736,0.0903
+cftc/cot_wti.csv,-0.032,139,0.0389,282,-0.0696,196,0.1036,85,0.0492,0.012,563,posizionamento,COT Futures petrolio WTI (NYMEX) - managed money netti / OI,diff,ok,False,-0.0152,-0.2401,0.2428,0.4451,0.2202
+coinmetrics/eth_CapMrktCurUSD.csv,,0,0.3402,228,0.7768,209,0.5714,101,-0.0108,0.4971,538,capitalizzazione,Capitalizzazione Ether (USD),log,rivista_senza_vintage,True,0.6478,-0.0338,0.8728,0.99,0.6186
+coinmetrics/CapMrktCurUSD.csv,0.8958,157,0.8592,313,0.885,209,0.8197,101,0.0545,0.8657,623,mercato,Capitalizzazione,log,rivista_senza_vintage,True,0.8591,0.7034,0.9613,1.0,0.8045
+coinmetrics/ROI30d.csv,0.5601,157,0.5752,313,0.5945,209,0.4654,101,0.036,0.5744,623,mercato,Rendimento 30 giorni,diff,rivista_senza_vintage,True,0.5872,0.2509,0.777,1.0,0.3836
+coinmetrics/volume_reported_spot_usd_1d.csv,-0.0035,157,0.2912,313,-0.0257,209,0.1151,101,0.0231,0.0529,623,mercato,Volume spot riportato,diff,rivista_senza_vintage,True,0.1086,-0.387,0.5564,0.6388,-0.0777
+coinmetrics/AdrActCnt.csv,0.3159,157,0.182,313,0.1676,209,0.2728,101,-0.0732,0.1848,623,onchain_attivita,Indirizzi attivi,log,rivista_senza_vintage,False,0.2387,-0.3955,0.481,0.8234,0.1177
+coinmetrics/TxCnt.csv,0.2765,157,0.1284,313,0.1558,209,0.0089,101,-0.0455,0.1046,623,onchain_attivita,Transazioni,log,rivista_senza_vintage,False,0.0843,-0.4604,0.5435,0.6356,0.0832
+coinmetrics/TxTfrCnt.csv,0.28,157,0.1365,313,0.1487,209,0.0346,101,-0.0322,0.121,623,onchain_attivita,Trasferimenti,log,rivista_senza_vintage,False,0.1123,-0.372,0.5002,0.7191,0.0579
+coinmetrics/FlowInExNtv.csv,0.0496,138,0.0392,313,-0.2958,209,0.2124,101,-0.0372,-0.0735,623,onchain_exchange,Afflussi verso exchange (BTC),diff,rischio_hindsight,False,0.0149,-0.6431,0.473,0.5265,-0.046
+coinmetrics/FlowOutExNtv.csv,0.0725,137,0.0376,313,-0.252,209,0.3043,101,-0.0309,-0.0525,623,onchain_exchange,Deflussi dagli exchange (BTC),diff,rischio_hindsight,False,0.0299,-0.5826,0.4593,0.5441,0.0159
+coinmetrics/SplyExNtv.csv,0.088,138,0.0267,313,-0.1304,209,-0.0707,101,-0.0404,-0.0138,623,onchain_exchange,BTC detenuti sugli exchange,log,rischio_hindsight,False,-0.0149,-0.4333,0.353,0.451,-0.2082
+coinmetrics/AdrBalCnt.csv,-0.0922,157,0.1094,313,0.0139,209,-0.1446,101,0.0519,0.0703,623,onchain_holder,Indirizzi con saldo > 0,log,rivista_senza_vintage,False,-0.0291,-0.3348,0.4618,0.3756,-0.1273
+coinmetrics/BlkCnt.csv,0.0431,155,0.0411,309,0.1139,198,0.084,97,-0.0984,0.0721,604,onchain_mining,Blocchi al giorno,log,rivista_senza_vintage,False,0.0524,-0.3312,0.3275,0.5971,0.0712
+coinmetrics/FeeTotNtv.csv,0.1205,157,0.146,313,-0.012,209,0.1373,101,-0.0149,0.0952,623,onchain_mining,Fee totali (BTC),diff,rivista_senza_vintage,False,0.1223,-0.3574,0.6048,0.679,0.1147
+coinmetrics/HashRate.csv,0.1418,156,0.0411,312,0.0836,202,0.0968,99,-0.1148,0.0602,613,onchain_mining,Hashrate,log,rivista_senza_vintage,False,0.0332,-0.3082,0.2787,0.5875,0.1157
+coinmetrics/IssTotNtv.csv,0.0453,155,0.0414,309,0.1182,198,0.081,97,-0.0856,0.074,604,onchain_supply,Nuova emissione (BTC),log,rivista_senza_vintage,False,0.0653,-0.3312,0.3275,0.6067,0.0712
+coinmetrics/SplyCur.csv,0.0768,157,-0.0821,313,0.0333,209,0.157,101,-0.0478,-0.0396,623,onchain_supply,Supply corrente,log,rivista_senza_vintage,False,0.0667,-0.2556,0.4138,0.6581,0.1842
+coinmetrics/CapMVRVCur.csv,0.7545,157,0.8297,313,0.8712,209,0.8082,101,0.0361,0.8432,623,onchain_valutazione,MVRV,log,rivista_senza_vintage,True,0.8476,0.6096,0.9491,1.0,0.8008
+defillama/defi_tvl_total.csv,,0,0.3719,97,0.4328,209,0.4757,101,-0.0378,0.3716,407,crypto,Valore totale bloccato nella DeFi (TVL),diff,rischio_hindsight,False,0.503,-0.0758,0.6992,0.962,0.4488
+defillama/stablecoin_USDC.csv,,0,-0.0202,66,-0.0459,209,0.1563,101,-0.0095,-0.014,376,stablecoin,Capitalizzazione USDC,log,rivista_senza_vintage,False,-0.0111,-0.4714,0.2856,0.4718,0.0439
+defillama/stablecoin_USDT.csv,,0,,51,0.1946,209,0.2344,101,-0.0694,-0.1099,361,stablecoin,Capitalizzazione USDT,log,rivista_senza_vintage,False,0.2079,-0.2603,0.4385,0.9587,0.0649
+defillama/stablecoins_total.csv,,0,-0.2524,73,0.189,209,0.2587,101,-0.0792,-0.1137,383,stablecoin,Capitalizzazione totale stablecoin in USD,log,rivista_senza_vintage,False,0.1938,-0.2933,0.403,0.8304,0.1208
+ecb/yc_aaa_10Y.csv,-0.1003,157,0.0,313,-0.1422,209,-0.0418,101,-0.0538,-0.0692,623,tassi_esteri,"Area euro: curva AAA, scadenza 10Y (BCE)",diff,ok,False,-0.0266,-0.4168,0.2616,0.4222,0.1051
+ecb/yc_aaa_2Y.csv,-0.0838,157,-0.0859,313,-0.1799,209,0.0334,101,-0.0317,-0.1096,623,tassi_esteri,"Area euro: curva AAA, scadenza 2Y (BCE)",diff,ok,False,-0.0581,-0.5372,0.3427,0.3852,0.1635
+ecb/yc_aaa_30Y.csv,-0.0343,157,-0.0093,313,-0.0875,209,-0.0268,101,-0.0324,-0.0423,623,tassi_esteri,"Area euro: curva AAA, scadenza 30Y (BCE)",diff,ok,False,-0.0326,-0.3977,0.3563,0.435,0.1798
+ecb/yc_aaa_5Y.csv,-0.1399,157,-0.0337,313,-0.1534,209,0.0099,101,-0.0483,-0.0858,623,tassi_esteri,"Area euro: curva AAA, scadenza 5Y (BCE)",diff,ok,False,-0.048,-0.4519,0.2307,0.39,0.1519
+fred/NASDAQCOM.csv,0.0565,157,0.0653,313,0.4237,209,0.222,101,0.043,0.2401,623,azionario,Nasdaq Composite,log,ok,False,0.1424,-0.233,0.6538,0.7929,0.4179
+fred/BAMLC0A0CM.csv,,0,,0,,2,-0.1476,84,-0.1898,-0.1329,86,credito,Investment grade OAS,diff,ok,False,,,,,
+fred/BAMLEMCBPIOAS.csv,,0,,0,,2,-0.2469,93,-0.0762,-0.2483,95,credito,Spread obbligazioni emergenti,diff,ok,False,,,,,
+fred/BAMLH0A0HYM2.csv,,0,,0,,2,-0.2154,99,-0.1963,-0.2115,101,credito,High yield OAS,diff,ok,False,,,,,
+fred/NFCI.csv,-0.1684,140,-0.2282,286,-0.1733,204,-0.2607,85,-0.1155,-0.1746,575,credito,Chicago Fed NFCI,diff,serve_vintage,False,-0.1636,-0.5164,0.374,0.1862,-0.2477
+fred/STLFSI4.csv,0.177,145,-0.1252,299,-0.0454,209,-0.2098,91,-0.0327,-0.085,599,credito,St. Louis Fed Financial Stress Index,diff,serve_vintage,False,-0.1091,-0.4003,0.283,0.2027,-0.3459
+fred/TOTLL.csv,-0.0216,145,0.0848,299,-0.0496,209,-0.0614,91,-0.0004,-0.0022,599,credito,Prestiti bancari totali USA,diff,serve_vintage,False,-0.039,-0.3387,0.3338,0.4313,0.1702
+fred/DCOILBRENTEU.csv,-0.2376,145,0.1259,293,-0.0761,209,0.0386,91,0.0029,0.0234,593,energia,Petrolio Brent,log,ok,False,0.0317,-0.2644,0.52,0.6603,0.0544
+fred/DCOILWTICO.csv,-0.11,145,0.0841,297,-0.0491,209,0.0527,91,0.0007,0.0112,597,energia,Petrolio WTI,log,ok,False,0.0267,-0.2418,0.3238,0.5404,0.157
+fred/DHHNGSP.csv,0.1153,139,-0.0843,283,-0.0457,203,-0.2207,90,-0.0925,-0.0654,576,energia,Gas naturale Henry Hub,log,ok,False,-0.0946,-0.3038,0.2436,0.256,-0.271
+fred/GASREGW.csv,0.0159,146,-0.0279,297,-0.1005,208,-0.047,92,0.0102,-0.0562,597,energia,Benzina USA,log,ok,False,-0.0797,-0.361,0.3181,0.3144,-0.1492
+fred/MORTGAGE30US.csv,-0.0208,134,-0.0367,278,-0.2255,200,-0.0565,88,0.0019,-0.1272,566,immobiliare,Mutuo 30 anni,log,ok,False,-0.1244,-0.3748,0.3082,0.2726,0.0326
+fred/USEPUINDXD.csv,-0.2035,157,0.0504,313,-0.1068,209,0.0776,101,0.0391,0.0002,623,incertezza,Economic Policy Uncertainty USA (giornaliero),log,serve_vintage,False,0.0056,-0.41,0.2649,0.5152,0.0165
+fred/WLEMUINDXD.csv,-0.0919,156,0.0948,311,0.0493,209,-0.2106,101,0.0057,0.0394,621,incertezza,Equity Market Uncertainty,log,serve_vintage,False,0.0465,-0.2913,0.2673,0.6292,-0.1209
+fred/T10YIE.csv,0.0778,148,0.0535,293,0.2832,198,0.1745,89,0.0299,0.1709,580,inflazione,Breakeven inflation 10 anni,diff,ok,False,0.136,-0.2067,0.4757,0.7657,0.2218
+fred/T5YIE.csv,0.0773,149,0.0667,299,0.2531,196,0.1462,98,0.047,0.1591,593,inflazione,Breakeven inflation 5 anni,diff,ok,False,0.0984,-0.1816,0.4657,0.6629,0.1956
+fred/T5YIFR.csv,0.0555,149,0.0191,298,0.2501,199,0.1422,91,-0.0014,0.1323,588,inflazione,Inflazione attesa 5y5y forward,diff,ok,False,0.1112,-0.228,0.5229,0.7897,0.1404
+fred/CCSA.csv,-0.0352,143,0.0757,295,0.0238,205,0.0097,90,0.0154,0.0249,590,lavoro,Continuing claims,log,serve_vintage,False,0.0385,-0.2937,0.3388,0.5913,-0.0947
+fred/ICSA.csv,0.0913,142,-0.0573,294,0.0101,199,0.001,86,0.0048,-0.0045,579,lavoro,Initial jobless claims,log,serve_vintage,False,-0.0231,-0.2796,0.2712,0.3975,0.0693
+fred/ECBASSETSW.csv,0.0344,145,0.0967,299,0.0286,209,-0.0505,91,0.0023,0.0554,599,liquidita,Bilancio BCE,log,ok,False,0.0567,-0.2439,0.3018,0.7251,-0.1864
+fred/RRPONTSYD.csv,,27,-0.0011,313,-0.1197,204,-0.0472,101,-0.0084,-0.0593,618,liquidita,Overnight Reverse Repo,diff,ok,False,-0.0307,-0.4366,0.2504,0.3977,-0.1486
+fred/WALCL.csv,0.1743,145,-0.1253,299,0.0651,209,-0.0603,91,-0.0118,0.0071,599,liquidita,"Bilancio Fed, totale attivo",log,ok,False,-0.078,-0.3648,0.4739,0.3402,0.0782
+fred/WRESBAL.csv,0.0706,145,-0.1145,299,0.1981,209,0.0642,91,0.0155,0.0153,599,liquidita,Riserve bancarie presso la Fed,log,ok,False,0.0329,-0.3274,0.4101,0.5464,-0.0744
+fred/WRMFNS.csv,-0.1224,143,-0.0938,297,-0.0436,209,0.0747,90,0.015,-0.0666,596,liquidita,Fondi monetari retail (cash in attesa),log,ok,False,0.0124,-0.5059,0.2735,0.5218,-0.0789
+fred/WTREGEN.csv,0.068,145,-0.1509,299,-0.0602,209,0.0153,91,0.0313,-0.1116,599,liquidita,Treasury General Account (TGA),log,ok,False,-0.084,-0.3648,0.2478,0.2766,0.1437
+fred/DFEDTARU.csv,,0,,12,,13,,5,0.0267,-0.4003,30,politica_monetaria,"Fed funds target, limite superiore",diff,ok,False,,,,,
+fred/DFF.csv,-0.1417,100,-0.0491,106,-0.258,54,,10,-0.0622,-0.1633,170,politica_monetaria,Fed funds effective rate,diff,ok,False,,,,,
+fred/ECBDFR.csv,,5,,5,,10,,8,-0.067,-0.0656,23,politica_monetaria,BCE deposit facility rate,diff,ok,False,,,,,
+fred/SOFR.csv,,0,-0.0545,77,-0.2002,126,-0.1314,83,-0.0158,-0.1472,286,politica_monetaria,SOFR,diff,ok,False,-0.2026,-0.2954,0.0874,0.1136,-0.0234
+fred/DFII10.csv,-0.0106,149,-0.0004,295,-0.2763,200,-0.0225,95,-0.0169,-0.1326,590,tassi,TIPS 10 anni (tasso reale),diff,ok,False,-0.1,-0.5056,0.3889,0.3531,-0.0529
+fred/DFII5.csv,-0.0812,149,-0.0019,297,-0.3266,202,0.0128,97,-0.0328,-0.1552,596,tassi,TIPS 5 anni (tasso reale),diff,ok,False,-0.0913,-0.4439,0.4323,0.3307,-0.0319
+fred/DGS1.csv,0.0243,117,0.1326,268,-0.2428,177,0.1073,96,0.0388,-0.0697,541,tassi,Treasury 1 anno,diff,ok,False,0.0794,-0.5419,0.4429,0.6843,0.0118
+fred/DGS10.csv,0.0408,150,0.0304,294,-0.0958,200,0.0523,93,0.0019,-0.0213,587,tassi,Treasury 10 anni,diff,ok,False,0.0252,-0.3949,0.4796,0.5233,0.0397
+fred/DGS1MO.csv,0.0012,119,-0.0712,267,0.0068,176,-0.1031,80,0.0043,-0.0155,523,tassi,Treasury 1 mese,diff,ok,False,-0.068,-0.3527,0.4727,0.3219,-0.0759
+fred/DGS2.csv,-0.0423,139,0.08,289,-0.1848,185,0.1037,97,-0.0076,-0.0486,571,tassi,Treasury 2 anni,diff,ok,False,0.0225,-0.4643,0.5156,0.5651,0.0661
+fred/DGS20.csv,0.0685,153,0.0143,301,-0.0694,195,0.0093,98,-0.011,-0.0203,594,tassi,Treasury 20 anni,diff,ok,False,0.0041,-0.3906,0.396,0.5072,0.0252
+fred/DGS3.csv,-0.0269,144,0.062,293,-0.171,195,0.1028,97,-0.008,-0.0443,585,tassi,Treasury 3 anni,diff,ok,False,-0.0132,-0.3962,0.513,0.4815,0.0514
+fred/DGS30.csv,0.0699,153,0.0167,298,-0.0452,199,0.0028,97,-0.0115,-0.0103,594,tassi,Treasury 30 anni,diff,ok,False,0.0099,-0.3475,0.379,0.512,0.0166
+fred/DGS3MO.csv,-0.0703,117,-0.0468,258,-0.0928,172,-0.0485,88,0.0895,-0.0698,518,tassi,Treasury 3 mesi,diff,ok,False,-0.0937,-0.4172,0.201,0.245,-0.0724
+fred/DGS5.csv,-0.0238,146,0.0495,300,-0.15,198,0.0805,101,0.0031,-0.0351,599,tassi,Treasury 5 anni,diff,ok,False,-0.024,-0.3728,0.5116,0.4109,0.0695
+fred/DGS6MO.csv,0.0014,114,0.0735,250,-0.198,160,0.0796,89,0.0698,-0.0709,499,tassi,Treasury 6 mesi,diff,ok,False,0.0495,-0.576,0.3993,0.5605,-0.0539
+fred/DGS7.csv,-0.003,153,0.0365,302,-0.1319,202,0.0687,99,0.0042,-0.0317,603,tassi,Treasury 7 anni,diff,ok,False,-0.0106,-0.3645,0.4954,0.4687,0.064
+fred/T10Y2Y.csv,0.0692,150,-0.0427,297,0.1339,195,-0.0954,94,0.0128,0.0376,586,tassi,Spread 10y-2y,diff,ok,False,0.0165,-0.4377,0.3932,0.5329,-0.0523
+fred/T10Y3M.csv,0.0509,150,0.0461,303,-0.0263,199,0.0771,99,-0.0489,0.0175,601,tassi,Spread 10y-3m,diff,ok,False,0.0023,-0.2813,0.4399,0.5056,0.0764
+fred/THREEFYTP10.csv,-0.1265,146,0.0007,299,-0.1429,209,-0.0897,92,0.0331,-0.0666,600,tassi,Term premium 10 anni (Kim-Wright),diff,serve_vintage,False,-0.0286,-0.4535,0.2908,0.4278,-0.0259
+fred/DEXBZUS.csv,-0.0559,145,-0.047,299,0.0299,209,0.0018,92,-0.0411,-0.0122,600,valute,USD/BRL,log,ok,False,-0.0031,-0.3872,0.2582,0.4863,0.042
+fred/DEXCHUS.csv,-0.1167,144,-0.0362,290,-0.0207,204,0.2441,91,-0.0172,-0.0117,585,valute,USD/CNY,log,ok,False,-0.0031,-0.2937,0.4918,0.4905,0.395
+fred/DEXINUS.csv,0.0182,144,-0.0491,297,-0.0345,206,0.1446,91,0.0056,-0.0328,594,valute,USD/INR,log,ok,False,-0.0186,-0.3101,0.3551,0.4399,0.2551
+fred/DEXJPUS.csv,-0.1366,145,0.0384,299,-0.0113,209,0.1328,91,-0.0517,0.0314,599,valute,USD/JPY,log,ok,False,0.0415,-0.2153,0.2982,0.6203,0.2344
+fred/DEXKOUS.csv,-0.0426,145,-0.098,299,0.0653,209,0.1534,92,-0.066,-0.0132,600,valute,USD/KRW,log,ok,False,0.0011,-0.4163,0.3215,0.5,0.2732
+fred/DEXMXUS.csv,-0.0818,146,-0.1199,299,0.0271,209,-0.113,92,-0.0052,-0.0632,600,valute,USD/MXN,log,ok,False,-0.0752,-0.3809,0.2793,0.2801,-0.059
+fred/DEXSZUS.csv,-0.1659,146,0.0033,298,0.0548,209,0.1937,91,-0.0338,0.0338,598,valute,USD/CHF,log,ok,False,0.0216,-0.3464,0.4654,0.5876,0.2134
+fred/DEXUSEU.csv,0.0312,145,0.0583,296,-0.0397,208,-0.11,92,0.0415,0.0088,596,valute,EUR/USD,log,ok,False,0.0133,-0.3995,0.3429,0.55,-0.2063
+fred/DEXUSUK.csv,0.0243,145,0.0682,298,-0.0153,209,-0.1632,92,0.0673,0.0207,599,valute,GBP/USD,log,ok,False,0.045,-0.3739,0.4084,0.5704,-0.373
+fred/DTWEXBGS.csv,-0.0839,146,-0.0652,299,-0.0167,209,0.0603,92,-0.0578,-0.035,600,valute,Dollaro broad index,log,ok,False,-0.0193,-0.3448,0.2064,0.4485,0.0699
+fred/GVZCLS.csv,-0.1101,157,0.1225,309,-0.1395,209,-0.0719,100,0.0483,0.0078,618,volatilita,Volatilità implicita dell'oro,log,ok,False,0.0551,-0.4435,0.3482,0.6629,-0.2482
+fred/OVXCLS.csv,-0.0098,157,0.0321,313,-0.2007,209,-0.2126,101,-0.0165,-0.0982,623,volatilita,Volatilità implicita del petrolio,log,ok,False,-0.0214,-0.4995,0.3861,0.4446,-0.1678
+fred/VIXCLS.csv,-0.1249,157,0.0009,313,-0.329,208,-0.2045,101,-0.0358,-0.1304,622,volatilita,VIX,log,ok,False,-0.0603,-0.595,0.2731,0.2697,-0.3562
+mcap/AAPL.csv,0.0217,157,0.0628,313,0.1932,209,-0.0365,101,0.0343,0.1018,623,capitalizzazione,Capitalizzazione di mercato AAPL (USD): azioni SEC x prezzo non rettificato,log,ok,True,0.0968,-0.2941,0.3868,0.7512,0.0827
+mcap/AMD.csv,0.0347,154,0.0634,306,0.2518,209,0.167,101,-0.0356,0.1359,616,capitalizzazione,Capitalizzazione di mercato AMD (USD): azioni SEC x prezzo non rettificato,log,ok,True,0.1041,-0.2536,0.4277,0.8652,0.2663
+mcap/AMZN.csv,0.0045,157,0.1007,313,0.2444,209,0.199,101,0.0777,0.1667,623,capitalizzazione,Capitalizzazione di mercato AMZN (USD): azioni SEC x prezzo non rettificato,log,ok,True,0.16,-0.2658,0.4912,0.7544,0.4137
+mcap/AVGO.csv,,0,0.0578,80,0.1657,209,0.1522,101,0.0122,0.1346,390,capitalizzazione,Capitalizzazione di mercato AVGO (USD): azioni SEC x prezzo non rettificato,log,ok,True,0.1662,-0.2513,0.4196,0.6952,0.3358
+mcap/MSFT.csv,0.0375,157,0.0319,311,0.2199,209,0.1753,101,0.0642,0.1239,621,capitalizzazione,Capitalizzazione di mercato MSFT (USD): azioni SEC x prezzo non rettificato,log,ok,True,0.0961,-0.278,0.4353,0.7913,0.4179
+mcap/NFLX.csv,0.0877,157,0.0121,313,0.1976,209,0.1626,101,-0.0223,0.0508,623,capitalizzazione,Capitalizzazione di mercato NFLX (USD): azioni SEC x prezzo non rettificato,log,ok,True,0.0895,-0.1146,0.353,0.7464,0.1018
+mcap/NVDA.csv,0.0821,156,0.0642,311,0.2536,209,0.2046,101,0.0312,0.1523,621,capitalizzazione,Capitalizzazione di mercato NVDA (USD): azioni SEC x prezzo non rettificato,log,ok,True,0.1356,-0.2266,0.5167,0.7287,0.2741
+mcap/ORCL.csv,-0.0026,156,0.0199,310,0.0551,209,0.2164,101,0.0954,0.063,620,capitalizzazione,Capitalizzazione di mercato ORCL (USD): azioni SEC x prezzo non rettificato,log,ok,True,0.0304,-0.3158,0.3536,0.5795,0.3381
+mcap/TSLA.csv,-0.1048,123,0.004,313,0.3541,209,0.2479,101,-0.0151,0.1805,623,capitalizzazione,Capitalizzazione di mercato TSLA (USD): azioni SEC x prezzo non rettificato,log,ok,True,0.1234,-0.3571,0.4936,0.7432,0.4379
+mcap/gold_estimate.csv,0.0999,157,-0.0146,313,0.2078,209,-0.0034,101,-0.0597,0.0743,623,capitalizzazione,Capitalizzazione stimata dell'oro (USD): prezzo x stock sopra il suolo WGC interpolato (stima),log,rivista_senza_vintage,True,0.0526,-0.4812,0.528,0.6276,0.0745
+mof_japan/jgb_10Y.csv,-0.09,155,0.0144,307,-0.1048,207,0.0145,101,-0.003,-0.027,615,tassi_esteri,Giappone: JGB 10Y (Ministero delle Finanze),diff,ok,False,0.0091,-0.4458,0.3586,0.5425,0.0019
+mof_japan/jgb_2Y.csv,0.0004,133,0.02,302,-0.0272,205,0.0757,100,0.0399,0.0156,607,tassi_esteri,Giappone: JGB 2Y (Ministero delle Finanze),diff,ok,False,0.0453,-0.3943,0.2948,0.6051,0.043
+mof_japan/jgb_30Y.csv,-0.2101,155,0.0047,302,-0.0794,203,0.0163,100,0.0003,-0.0211,605,tassi_esteri,Giappone: JGB 30Y (Ministero delle Finanze),diff,ok,False,-0.0005,-0.4512,0.3422,0.4976,0.0594
+mof_japan/jgb_5Y.csv,-0.0118,154,0.0186,305,-0.0652,206,0.0187,101,0.0126,-0.0099,612,tassi_esteri,Giappone: JGB 5Y (Ministero delle Finanze),diff,ok,False,0.0358,-0.3955,0.3538,0.5891,0.018
+placebo/moon_phase.csv,-0.0046,157,0.0145,313,-0.036,209,0.181,101,-0.0281,0.0158,623,placebo,"Fase lunare 0-1 (0 = luna nuova, 0.5 = luna piena; variabile placebo)",log,ok,False,0.0421,-0.24,0.3022,0.6292,0.2544
+placebo/sunspots_daily.csv,-0.1501,156,0.046,253,-0.096,187,-0.0626,101,0.0056,-0.0237,541,placebo,Numero giornaliero di macchie solari (variabile placebo),diff,rivista_senza_vintage,False,-0.0163,-0.4357,0.2555,0.4636,-0.1041
+treasury/debt_to_penny.csv,-0.0929,157,0.0039,313,0.104,209,0.063,101,-0.0181,0.0493,623,fiscale,"Debito federale USA giornaliero: totale, detenuto dal pubblico, intragovernativo (USD)",log,ok,False,0.0315,-0.2642,0.3507,0.61,0.2508
+yahoo/ZC_F.csv,0.0017,157,0.1044,311,0.1028,209,0.0571,100,-0.0321,0.0981,620,agricole,Mais,log,ok,False,0.0787,-0.2411,0.3785,0.7961,0.03
+yahoo/ZS_F.csv,0.0658,157,0.1412,312,0.1524,209,0.0588,101,-0.0392,0.1375,622,agricole,Soia,log,ok,False,0.1341,-0.2235,0.456,0.9069,0.0754
+yahoo/ZW_F.csv,-0.0204,157,0.0858,311,0.1082,207,-0.212,101,-0.0536,0.0684,619,agricole,Grano,log,ok,False,0.0876,-0.3581,0.4016,0.703,-0.0223
+yahoo/ARKK.csv,,0,0.1208,266,0.3502,208,0.4686,101,0.0248,0.2674,575,azionario,Growth speculativo (ARK),log,ok,False,0.2841,-0.2241,0.5283,0.8796,0.487
+yahoo/KRE.csv,-0.0563,156,0.0642,312,0.1876,208,0.3168,100,0.0756,0.1437,620,azionario,Banche regionali USA,log,ok,False,0.1332,-0.2989,0.4848,0.7721,0.2277
+yahoo/NVDA.csv,0.0879,156,0.0605,311,0.2539,209,0.203,101,0.0327,0.1506,621,azionario,Nvidia,log,ok,False,0.1364,-0.1954,0.5181,0.7287,0.2701
+yahoo/SMH.csv,0.007,157,0.0405,312,0.2725,207,0.2364,101,0.0197,0.16,620,azionario,Semiconduttori ETF,log,ok,False,0.0982,-0.327,0.5396,0.6966,0.4441
+yahoo/TSLA.csv,-0.0958,157,-0.0046,313,0.3455,209,0.2462,101,-0.0136,0.1735,623,azionario,Tesla,log,ok,False,0.1236,-0.3594,0.4864,0.7255,0.4301
+yahoo/XLF.csv,0.0209,154,0.08,308,0.2171,208,0.214,101,0.0786,0.1532,617,azionario,Finanziari,log,ok,False,0.1381,-0.3076,0.4445,0.7849,0.1738
+yahoo/XLK.csv,0.0154,157,0.061,312,0.2559,209,0.2275,101,0.0626,0.1625,622,azionario,Tecnologia,log,ok,False,0.1125,-0.2839,0.4971,0.8058,0.4007
+yahoo/_DJI.csv,0.0286,157,0.0697,313,0.2479,209,0.23,101,0.0547,0.1645,623,azionario,Dow Jones,log,ok,False,0.1215,-0.2099,0.4606,0.8026,0.2825
+yahoo/_GSPC.csv,0.0196,157,0.0516,313,0.2876,209,0.2359,101,0.0509,0.176,623,azionario,S&P 500,log,ok,False,0.107,-0.2212,0.5252,0.764,0.3495
+yahoo/_NDX.csv,0.0146,157,0.063,313,0.2983,209,0.2146,101,0.0522,0.1796,623,azionario,Nasdaq 100,log,ok,False,0.1497,-0.2796,0.5227,0.7994,0.4056
+yahoo/_RUT.csv,0.0059,157,0.0592,313,0.3456,209,0.4023,101,0.039,0.2243,623,azionario,Russell 2000,log,ok,False,0.1325,-0.1743,0.62,0.8299,0.3816
+yahoo/_SOX.csv,0.0201,157,0.0548,313,0.2664,209,0.2547,101,0.0067,0.1652,623,azionario,Semiconduttori (SOX),log,ok,False,0.1243,-0.2847,0.5239,0.7303,0.4565
+yahoo/000001.SS.csv,0.058,153,-0.0123,307,0.1357,204,0.0879,100,-0.0726,0.0379,611,azionario_estero,Shanghai Composite,log,ok,False,0.0278,-0.3683,0.4684,0.5827,0.3288
+yahoo/ACWI.csv,0.0453,157,0.0382,312,0.3178,208,0.2715,101,0.0421,0.187,621,azionario_estero,ETF MSCI All Country World,log,ok,False,0.0991,-0.2088,0.5412,0.7239,0.4064
+yahoo/ASHR.csv,,7,0.0204,312,0.1066,206,0.0826,101,-0.0399,0.0539,619,azionario_estero,ETF CSI 300 (Cina continentale),log,ok,False,0.0449,-0.3534,0.4428,0.6362,0.3527
+yahoo/EEM.csv,0.0288,157,-0.0133,310,0.2861,206,0.2456,100,-0.0004,0.129,616,azionario_estero,ETF mercati emergenti,log,ok,False,0.0444,-0.3035,0.515,0.6051,0.5119
+yahoo/FTSEMIB.MI.csv,0.0098,157,0.0268,313,0.3162,209,0.2569,101,0.0545,0.1699,623,azionario_estero,FTSE MIB,log,ok,False,0.0861,-0.2633,0.6225,0.695,0.3108
+yahoo/_AXJO.csv,0.0332,157,0.0103,313,0.2771,209,0.3068,101,0.0671,0.1504,623,azionario_estero,ASX 200,log,ok,False,0.1116,-0.2994,0.5947,0.695,0.3689
+yahoo/_BVSP.csv,-0.0039,157,-0.0511,313,0.2796,209,0.0753,101,0.0288,0.0939,623,azionario_estero,Bovespa,log,ok,False,0.0176,-0.3118,0.458,0.5554,0.205
+yahoo/_FCHI.csv,0.0609,157,0.0264,313,0.3366,209,0.2461,101,0.0395,0.1815,623,azionario_estero,CAC 40,log,ok,False,0.1079,-0.2299,0.5801,0.703,0.3781
+yahoo/_FTSE.csv,0.0288,157,0.0012,312,0.3361,209,0.1868,101,0.026,0.1653,622,azionario_estero,FTSE 100,log,ok,False,0.0761,-0.3166,0.5574,0.6196,0.35
+yahoo/_GDAXI.csv,0.0876,157,0.0463,313,0.3057,209,0.2986,101,0.0558,0.1788,623,azionario_estero,DAX,log,ok,False,0.1122,-0.2443,0.5641,0.7753,0.4464
+yahoo/_GSPTSE.csv,0.0194,157,0.0162,313,0.3681,209,0.3121,101,0.0156,0.2051,623,azionario_estero,TSX,log,ok,False,0.059,-0.2604,0.6819,0.6934,0.3185
+yahoo/_HSI.csv,0.073,157,-0.0494,313,0.1719,209,0.1102,101,-0.0182,0.0588,623,azionario_estero,Hang Seng,log,ok,False,0.0116,-0.3645,0.4918,0.5602,0.4875
+yahoo/_IBEX.csv,-0.0093,157,0.0505,313,0.2909,209,0.2065,101,0.0247,0.166,623,azionario_estero,IBEX 35,log,ok,False,0.1158,-0.318,0.5696,0.7014,0.2472
+yahoo/_KS11.csv,-0.0101,157,0.0402,312,0.3213,209,0.1513,101,-0.0263,0.1751,622,azionario_estero,KOSPI,log,ok,False,0.0724,-0.2499,0.5159,0.7496,0.4259
+yahoo/_MXX.csv,-0.0314,157,0.0392,313,0.3164,209,0.1163,101,0.0279,0.1621,623,azionario_estero,Messico IPC,log,ok,False,0.1091,-0.2499,0.5066,0.6693,0.3631
+yahoo/_N225.csv,0.1066,157,0.0306,312,0.2736,209,0.1554,101,0.051,0.1373,622,azionario_estero,Nikkei 225,log,ok,False,0.0917,-0.2966,0.5587,0.703,0.2824
+yahoo/_NSEI.csv,-0.0572,157,-0.028,313,0.2759,209,0.1682,101,0.0408,0.122,623,azionario_estero,Nifty 50,log,ok,False,0.0275,-0.2396,0.5863,0.5843,0.1669
+yahoo/_SSMI.csv,0.0324,157,0.0807,313,0.3323,209,0.1625,101,0.0154,0.187,623,azionario_estero,SMI,log,ok,False,0.113,-0.2674,0.6155,0.7207,0.1613
+yahoo/_STOXX50E.csv,0.0376,157,0.0257,313,0.3224,209,0.2409,101,0.0489,0.1738,623,azionario_estero,Euro Stoxx 50,log,ok,False,0.1085,-0.2649,0.5725,0.7127,0.3952
+yahoo/_TWII.csv,0.0936,154,-0.018,310,0.2675,206,0.193,100,0.023,0.1234,616,azionario_estero,Taiwan,log,ok,False,0.045,-0.2368,0.5121,0.6051,0.3738
+yahoo/005930.KS.csv,-0.062,156,0.0823,308,0.2737,204,0.0128,99,0.0084,0.1317,611,azionario_tech,Samsung Electronics (Seul),log,ok,False,0.0994,-0.2523,0.4893,0.6998,0.194
+yahoo/0700.HK.csv,0.0105,156,-0.0059,309,0.1057,208,0.099,101,-0.0492,0.0497,618,azionario_tech,Tencent (Hong Kong),log,ok,False,0.0055,-0.2947,0.4341,0.5329,0.4192
+yahoo/9984.T.csv,0.0693,154,0.0517,312,0.1785,209,0.1954,101,0.0506,0.1181,622,azionario_tech,SoftBank Group (Tokyo),log,ok,False,0.1072,-0.206,0.4358,0.7239,0.2877
+yahoo/AAPL.csv,0.0208,157,0.0693,313,0.2005,209,-0.0348,101,0.032,0.1076,623,azionario_tech,Apple,log,ok,False,0.0984,-0.2947,0.3715,0.7689,0.0823
+yahoo/AMD.csv,0.019,152,0.0543,305,0.2844,209,0.1671,101,-0.0245,0.1391,615,azionario_tech,AMD,log,ok,False,0.0999,-0.2548,0.5015,0.8427,0.2663
+yahoo/AMZN.csv,0.0007,157,0.1001,313,0.2438,209,0.1976,101,0.0768,0.166,623,azionario_tech,Amazon,log,ok,False,0.159,-0.2598,0.4909,0.7512,0.4127
+yahoo/ASML.csv,-0.0294,157,0.0628,312,0.2212,209,0.1324,101,0.0104,0.1349,622,azionario_tech,ASML (ADR USA),log,ok,False,0.0831,-0.2764,0.4944,0.756,0.3912
+yahoo/AVGO.csv,0.046,156,0.0766,313,0.1824,209,0.1533,101,0.0205,0.1182,623,azionario_tech,Broadcom,log,ok,False,0.1248,-0.3175,0.4214,0.7014,0.3365
+yahoo/BABA.csv,,0,0.0408,275,0.1256,209,0.1235,101,-0.0298,0.0865,585,azionario_tech,Alibaba (ADR USA),log,ok,False,0.059,-0.2918,0.3768,0.6886,0.3493
+yahoo/GOOGL.csv,-0.0239,157,0.0421,313,0.2562,209,-0.0028,101,0.0515,0.1218,623,azionario_tech,Alphabet (classe A),log,ok,False,0.1022,-0.347,0.4887,0.7239,0.2279
+yahoo/INTC.csv,-0.0129,157,-0.0408,312,0.124,209,0.2341,101,0.0461,0.0703,622,azionario_tech,Intel,log,ok,False,0.0162,-0.3246,0.3668,0.5554,0.2467
+yahoo/META.csv,-0.0607,84,0.0343,312,0.1427,209,0.0179,101,0.0701,0.0786,622,azionario_tech,Meta Platforms,log,ok,False,0.0374,-0.36,0.3607,0.5891,0.192
+yahoo/MSFT.csv,0.0389,157,0.0311,311,0.2222,209,0.1753,101,0.0646,0.1244,621,azionario_tech,Microsoft,log,ok,False,0.0965,-0.2796,0.4348,0.7897,0.4179
+yahoo/NFLX.csv,0.0955,157,0.0535,313,0.1984,209,0.1654,101,0.0575,0.1166,623,azionario_tech,Netflix,log,ok,False,0.0974,-0.1157,0.3538,0.8186,0.1071
+yahoo/ORCL.csv,-0.1062,156,0.0365,310,0.0628,209,0.2153,101,0.0924,0.0723,620,azionario_tech,Oracle,log,ok,False,0.0431,-0.3166,0.3523,0.6661,0.3368
+yahoo/DOGE-USD.csv,,0,0.5421,111,0.4627,209,0.8151,101,0.0241,0.5207,421,crypto,Dogecoin,log,ok,False,0.6855,0.2415,0.8557,1.0,0.7711
+yahoo/ETH-USD.csv,,0,0.6173,111,0.8373,209,0.7299,101,-0.0301,0.7445,421,crypto,Ethereum,log,ok,False,0.7871,0.5112,0.9397,1.0,0.7579
+yahoo/LTC-USD.csv,,0,0.622,275,0.8176,209,0.5825,101,0.0009,0.6892,585,crypto,Litecoin,log,ok,False,0.6745,0.4183,0.9131,1.0,0.6071
+yahoo/SOL-USD.csv,,0,,0,0.5249,194,0.766,101,-0.0075,0.5609,295,crypto,Solana,log,ok,False,0.7023,0.2836,0.8025,1.0,0.7591
+yahoo/USDT-USD.csv,,0,-0.0029,111,-0.0124,208,0.3178,101,0.044,0.0064,420,crypto,Tether (scostamento da 1 $),log,ok,False,0.0531,-0.2583,0.6205,0.5628,0.1457
+yahoo/XRP-USD.csv,,0,0.444,111,0.5453,209,0.6719,101,-0.0222,0.5179,421,crypto,XRP,log,ok,False,0.6418,0.2309,0.8382,1.0,0.7508
+yahoo/COIN.csv,,0,,0,0.5711,141,0.665,101,0.0491,0.5971,242,crypto_equity,Coinbase,log,ok,False,0.6095,0.4458,0.723,1.0,0.6095
+yahoo/HOOD.csv,,0,,0,0.3198,125,0.5545,101,0.1588,0.4064,226,crypto_equity,Robinhood,log,ok,False,0.4439,0.1818,0.6441,1.0,0.5534
+yahoo/MSTR.csv,0.0845,157,-0.0012,313,0.6947,209,0.8195,101,0.0408,0.4432,623,crypto_equity,Strategy (MicroStrategy),log,ok,True,0.2761,-0.1691,0.8828,0.7079,0.8064
+yahoo/PYPL.csv,,0,0.0826,231,0.159,209,0.3016,100,0.0572,0.1435,540,crypto_equity,PayPal,log,ok,False,0.1107,-0.1387,0.4733,0.8452,0.4687
+yahoo/XYZ.csv,,0,-0.006,214,0.3117,209,0.2554,101,0.053,0.1794,524,crypto_equity,Block (ex Square),log,ok,False,0.148,-0.2961,0.5244,0.7691,0.2831
+yahoo/BTC_F.csv,,0,0.9507,105,0.9708,209,0.9796,101,0.0537,0.9657,415,derivati,Futures BTC CME (contratto continuo),log,ok,True,0.973,0.9343,0.9925,1.0,0.9749
+yahoo/ETH_F.csv,,0,,0,0.8055,151,0.7154,101,-0.0759,0.7782,252,derivati,Futures Ether CME,log,ok,False,0.7765,0.6642,0.9315,1.0,0.7774
+yahoo/BZ_F.csv,0.0758,157,0.029,313,0.1854,208,0.0321,101,0.0251,0.1006,622,energia,Petrolio Brent,log,ok,False,0.0201,-0.3754,0.5332,0.5361,0.0063
+yahoo/CEG.csv,,0,,0,0.1319,101,0.2088,101,0.0996,0.1635,202,energia,Constellation Energy,log,ok,False,0.1165,-0.2211,0.3705,0.8773,0.2948
+yahoo/CL_F.csv,-0.0447,157,0.0239,313,0.1624,209,0.0441,101,0.0147,0.0889,623,energia,Petrolio WTI,log,ok,False,0.0419,-0.4238,0.5069,0.618,0.0078
+yahoo/HO_F.csv,0.0765,157,0.034,312,0.1492,209,-0.011,101,0.021,0.0844,622,energia,Gasolio,log,ok,False,0.0347,-0.3122,0.474,0.573,0.044
+yahoo/NG_F.csv,0.1606,157,-0.0062,313,0.0489,207,0.0338,100,-0.0573,0.0212,620,energia,Gas naturale,log,ok,False,0.013,-0.2122,0.3712,0.5377,0.0434
+yahoo/RB_F.csv,0.0557,157,0.056,313,0.2531,208,0.1813,101,-0.0064,0.1556,622,energia,Benzina RBOB,log,ok,False,0.1134,-0.2175,0.6004,0.7464,0.0467
+yahoo/URA.csv,0.0543,156,0.0792,312,0.3692,208,0.2672,101,0.0205,0.2144,621,energia,ETF uranio,log,ok,False,0.1697,-0.3205,0.5685,0.8748,0.3637
+yahoo/VST.csv,,0,-0.0949,166,0.3215,207,0.211,101,0.0143,0.1471,474,energia,"Vistra (produttore elettrico, Texas)",log,ok,False,0.129,-0.3906,0.5923,0.6233,0.276
+yahoo/XLE.csv,0.0264,157,0.0207,312,0.2447,209,0.1471,101,0.0214,0.1409,622,energia,Settore energia USA,log,ok,False,0.0535,-0.3612,0.5734,0.618,0.069
+yahoo/XLU.csv,0.0138,157,-0.0496,312,0.2021,208,0.1685,100,0.0021,0.0945,620,energia,Utility USA,log,ok,False,0.0827,-0.3242,0.474,0.6083,0.3047
+yahoo/BITO.csv,,0,,0,0.978,112,0.9491,101,-0.0232,0.9647,213,etf_btc,ETF futures BTC,log,ok,True,0.9695,0.9439,0.9878,1.0,0.9439
+yahoo/FBTC.csv,,0,,0,,0,0.9873,99,0.1157,0.9873,99,etf_btc,Fidelity Wise Origin Bitcoin,log,ok,True,,,,,
+yahoo/GBTC.csv,,0,0.7438,238,0.9365,208,0.9813,101,0.0879,0.8356,547,etf_btc,Grayscale Bitcoin Trust,log,ok,True,0.9043,0.5134,0.9903,1.0,0.9847
+yahoo/IBIT.csv,,0,,0,,0,0.9873,99,0.1157,0.9873,99,etf_btc,iShares Bitcoin Trust,log,ok,True,,,,,
+yahoo/6B_F.csv,0.0784,157,-0.0005,311,0.2468,209,0.1161,101,-0.0054,0.109,621,futures,Futures sterlina,log,ok,False,0.1064,-0.3466,0.434,0.7287,0.2437
+yahoo/6E_F.csv,0.0195,157,0.0816,313,0.1567,209,0.0679,101,-0.0212,0.107,623,futures,Futures euro,log,ok,False,0.0879,-0.2142,0.362,0.7913,0.2308
+yahoo/6J_F.csv,-0.0191,156,0.0588,311,0.051,206,0.0987,101,-0.0349,0.0593,618,futures,Futures yen,log,ok,False,0.0532,-0.2961,0.3308,0.6212,0.1681
+yahoo/ES_F.csv,0.0168,155,0.0638,311,0.3293,209,0.2114,101,0.0513,0.1955,621,futures,Futures E-mini S&P 500,log,ok,False,0.1211,-0.198,0.5298,0.817,0.3373
+yahoo/NQ_F.csv,0.0156,157,0.0811,312,0.3382,209,0.198,101,0.0488,0.202,622,futures,Futures E-mini Nasdaq 100,log,ok,False,0.1528,-0.2123,0.5456,0.8363,0.3912
+yahoo/RTY_F.csv,,0,0.0236,128,0.3761,209,0.3725,101,0.0367,0.2713,438,futures,Futures E-mini Russell 2000,log,ok,False,0.3167,-0.1173,0.6261,0.8922,0.3738
+yahoo/YM_F.csv,0.0238,157,0.0846,312,0.291,209,0.2096,101,0.052,0.1872,622,futures,Futures E-mini Dow,log,ok,False,0.1325,-0.2002,0.4661,0.8315,0.2707
+yahoo/ZB_F.csv,0.0072,157,-0.0225,313,-0.0157,208,-0.0585,100,0.0316,-0.0237,621,futures,Futures Treasury Bond 30 anni,log,ok,False,-0.0218,-0.3431,0.4266,0.4302,-0.0208
+yahoo/ZF_F.csv,0.0704,157,-0.0559,311,0.041,205,-0.1067,100,0.05,-0.02,616,futures,Futures Treasury 5 anni,log,ok,False,-0.0312,-0.3555,0.2614,0.435,-0.0765
+yahoo/ZN_F.csv,0.0335,156,-0.0287,311,0.042,208,-0.1018,101,0.0344,-0.0079,620,futures,Futures Treasury 10 anni,log,ok,False,-0.0142,-0.3636,0.3332,0.4623,-0.0608
+yahoo/ZT_F.csv,0.0694,150,-0.0749,304,0.0386,206,-0.1411,100,0.0668,-0.0267,610,futures,Futures Treasury 2 anni,log,ok,False,-0.0752,-0.3404,0.3227,0.2873,-0.041
+yahoo/BTDR.csv,,0,,0,0.0207,111,0.4233,101,0.0728,0.2074,212,hardware_mining,Bitdeer,log,ok,False,0.1015,-0.1555,0.6447,0.8077,0.4709
+yahoo/CAN.csv,,0,,5,0.4983,208,0.4608,100,0.0774,0.485,313,hardware_mining,Canaan,log,ok,False,0.5416,0.2109,0.7877,1.0,0.4941
+yahoo/EBON.csv,,0,,0,0.4855,180,0.5274,98,0.0437,0.4931,278,hardware_mining,Ebang,log,ok,False,0.5072,0.3337,0.6938,1.0,0.5573
+yahoo/TSM.csv,-0.03,155,-0.0361,310,0.2109,207,0.1857,101,0.0499,0.0929,618,hardware_mining,TSMC,log,ok,False,0.0191,-0.2275,0.4612,0.5618,0.4581
+yahoo/DBC.csv,0.1011,156,0.0506,308,0.2147,207,0.0692,100,-0.0069,0.1243,615,materie_prime,ETF paniere materie prime,log,ok,False,0.0851,-0.2972,0.5073,0.6469,0.1858
+yahoo/GC_F.csv,0.0999,157,-0.0146,313,0.2078,209,-0.0034,101,-0.0596,0.0743,623,metalli,Oro,log,ok,False,0.0525,-0.4812,0.528,0.6276,0.0744
+yahoo/GDX.csv,0.005,156,-0.0065,312,0.3582,209,0.0959,100,-0.0846,0.151,621,metalli,Minatori d'oro,log,ok,False,0.0903,-0.5222,0.6681,0.756,0.1237
+yahoo/GLD.csv,0.1019,157,0.0041,313,0.2275,209,0.0005,101,-0.0645,0.0901,623,metalli,ETF oro,log,ok,False,0.0749,-0.4755,0.5429,0.6613,0.0627
+yahoo/HG_F.csv,0.0391,157,0.0272,312,0.2152,209,0.0723,101,-0.0137,0.1001,622,metalli,Rame,log,ok,False,0.0576,-0.1743,0.3776,0.6372,0.2532
+yahoo/PA_F.csv,0.1386,157,0.0555,313,0.2101,209,0.0677,101,-0.0093,0.1253,623,metalli,Palladio,log,ok,False,0.0695,-0.2538,0.5113,0.634,0.2064
+yahoo/PL_F.csv,0.1436,157,0.0055,313,0.2216,209,0.1252,101,-0.0065,0.1148,623,metalli,Platino,log,ok,False,0.0464,-0.4043,0.518,0.6292,0.2548
+yahoo/SI_F.csv,0.0483,157,-0.0197,313,0.2089,209,0.0944,101,-0.0573,0.0934,623,metalli,Argento,log,ok,False,0.0554,-0.3558,0.4441,0.6035,0.158
+yahoo/SLV.csv,0.0512,154,-0.0095,308,0.2255,208,0.1035,100,-0.0615,0.1065,616,metalli,ETF argento,log,ok,False,0.0727,-0.347,0.453,0.6549,0.1703
+yahoo/CIFR.csv,,0,,0,0.3355,159,0.4191,101,0.0568,0.3511,260,mining,Cipher Mining,log,ok,False,0.4055,-0.0831,0.6231,0.9598,0.4383
+yahoo/CLSK.csv,,0,-0.103,101,0.4934,209,0.5443,101,0.0771,0.2678,411,mining,CleanSpark,log,ok,False,0.4856,-0.1735,0.6945,0.9052,0.5533
+yahoo/CORZ.csv,,0,,0,,0,0.2531,97,0.1255,0.2531,97,mining,Core Scientific,log,ok,False,,,,,
+yahoo/HUT.csv,,0,0.4548,94,0.6938,208,0.4935,101,0.0574,0.6096,403,mining,Hut 8,log,ok,False,0.6215,0.3168,0.8397,1.0,0.4946
+yahoo/IREN.csv,,0,,0,0.466,110,0.293,101,0.0632,0.4077,211,mining,IREN,log,ok,False,0.3649,0.1389,0.5605,1.0,0.4173
+yahoo/MARA.csv,-0.0656,56,0.1932,304,0.6573,208,0.6255,101,0.0337,0.4256,613,mining,MARA Holdings,log,ok,False,0.499,-0.2046,0.7842,0.9326,0.6416
+yahoo/RIOT.csv,,0,0.2363,193,0.6906,208,0.5011,101,0.0373,0.4735,502,mining,Riot Platforms,log,ok,False,0.5566,-0.0454,0.7924,0.9806,0.5566
+yahoo/WGMI.csv,,0,,0,0.717,98,0.4806,101,0.0739,0.6168,199,mining,ETF miner,log,ok,False,0.5949,0.3536,0.7876,1.0,0.5057
+yahoo/WULF.csv,-0.1844,141,-0.0119,301,0.2544,204,0.2157,101,0.0593,0.1508,606,mining,TeraWulf,log,ok,False,0.127,-0.4209,0.544,0.7014,0.3209
+yahoo/BIL.csv,-0.0523,69,-0.0147,234,-0.0234,155,0.1053,101,-0.0032,0.0101,490,obbligazioni,T-bill,log,ok,False,0.0013,-0.366,0.3554,0.5062,0.0169
+yahoo/EMB.csv,0.0217,157,0.0007,313,0.2721,208,0.0173,100,0.0424,0.1393,621,obbligazioni,Debito emergente,log,ok,False,0.0394,-0.2382,0.6484,0.6116,0.144
+yahoo/HYG.csv,0.0661,155,-0.033,313,0.1793,207,0.1436,100,0.0572,0.0875,620,obbligazioni,High yield,log,ok,False,0.0776,-0.2732,0.538,0.6453,0.2231
+yahoo/IEF.csv,0.0186,156,-0.0286,311,0.0231,209,-0.09,101,0.0324,-0.0136,621,obbligazioni,Treasury 7-10 anni,log,ok,False,-0.0303,-0.3296,0.3565,0.4189,-0.0644
+yahoo/LQD.csv,0.0614,157,-0.0329,312,0.1037,209,-0.0227,101,0.0396,0.0435,622,obbligazioni,Investment grade,log,ok,False,-0.0026,-0.325,0.5182,0.4976,0.0946
+yahoo/SHY.csv,0.0302,149,-0.0792,303,0.0292,197,-0.0709,99,0.0613,-0.0271,599,obbligazioni,Treasury 1-3 anni,log,ok,False,-0.0582,-0.3369,0.3797,0.3547,-0.068
+yahoo/TIP.csv,0.054,157,0.0009,313,0.214,209,-0.0035,100,0.0381,0.0993,622,obbligazioni,TIPS,log,ok,False,0.0227,-0.3322,0.6179,0.549,-0.0093
+yahoo/TLT.csv,0.0083,157,-0.0243,312,0.0294,207,-0.076,101,0.0197,-0.0072,620,obbligazioni,Treasury 20+ anni,log,ok,False,-0.0275,-0.3642,0.39,0.4238,-0.0466
+yahoo/ARS_X.csv,0.0594,157,-0.0421,312,-0.0654,209,0.1505,101,-0.0129,-0.0411,622,valute,USD/ARS (peso argentino),log,ok,False,-0.0081,-0.3532,0.4092,0.4687,0.2603
+yahoo/AUDUSD_X.csv,0.1168,157,-0.0911,313,0.2196,209,0.1023,101,-0.0048,0.0594,623,valute,AUD/USD,log,ok,False,-0.0358,-0.2789,0.4134,0.4398,0.4134
+yahoo/BRL_X.csv,-0.0536,156,0.0793,313,-0.0863,209,-0.0348,101,-0.0254,0.0052,623,valute,USD/BRL,log,ok,False,0.0426,-0.3549,0.2711,0.61,-0.199
+yahoo/CHF_X.csv,-0.0476,157,0.1285,313,-0.0528,209,0.0553,101,-0.0034,0.0642,623,valute,USD/CHF,log,ok,False,-0.0031,-0.2792,0.5883,0.4815,-0.0206
+yahoo/CNY_X.csv,0.0008,157,0.0708,310,-0.1652,209,0.0365,100,0.0237,-0.0315,619,valute,USD/CNY,log,ok,False,0.0258,-0.3667,0.367,0.5554,-0.2943
+yahoo/DX-Y.NYB.csv,-0.0186,156,-0.0501,311,-0.1878,209,-0.0804,100,0.0175,-0.1054,620,valute,Dollar index DXY,log,ok,False,-0.0874,-0.4393,0.2458,0.313,-0.2422
+yahoo/EURUSD_X.csv,0.0854,157,0.0323,313,0.1251,209,0.0128,101,-0.0039,0.0657,623,valute,EUR/USD,log,ok,False,0.0448,-0.183,0.3411,0.6437,0.1713
+yahoo/GBPUSD_X.csv,0.1279,157,-0.0579,313,0.1657,209,0.1112,101,0.0279,0.042,623,valute,GBP/USD,log,ok,False,0.0326,-0.3306,0.3176,0.5923,0.2432
+yahoo/INR_X.csv,-0.0726,157,0.0047,312,-0.1299,209,-0.0333,101,-0.0467,-0.0455,622,valute,USD/INR,log,ok,False,-0.0195,-0.2652,0.2869,0.4446,-0.0639
+yahoo/JPY_X.csv,-0.0275,157,-0.0083,313,0.0248,209,-0.1077,101,0.0486,-0.0072,623,valute,USD/JPY,log,ok,False,-0.0098,-0.2886,0.4256,0.4751,-0.2098
+yahoo/KRW_X.csv,-0.0094,156,0.0264,312,-0.1801,209,-0.07,101,-0.0098,-0.0619,622,valute,USD/KRW,log,ok,False,-0.0512,-0.3938,0.3377,0.3965,-0.242
+yahoo/NGN_X.csv,-0.0862,153,-0.0313,261,0.0395,180,0.1952,101,-0.0562,-0.0184,542,valute,USD/NGN (naira),log,ok,False,0.0012,-0.4349,0.3776,0.501,-0.0453
+yahoo/RUB_X.csv,-0.097,157,-0.0637,313,-0.0653,208,0.1698,101,0.0174,-0.0442,622,valute,USD/RUB,log,ok,False,0.0028,-0.5443,0.2962,0.5104,0.2057
+yahoo/TRY_X.csv,-0.0709,157,-0.0356,312,-0.195,209,0.1458,101,-0.0085,-0.1071,622,valute,USD/TRY (lira turca),log,ok,False,-0.0192,-0.4461,0.2536,0.4559,0.0552
+yahoo/ZAR_X.csv,-0.0378,157,0.0728,313,-0.1368,209,-0.1598,101,-0.0349,-0.0339,623,valute,USD/ZAR,log,ok,False,-0.0268,-0.3793,0.3465,0.4462,-0.2763
+yahoo/_MOVE.csv,-0.0391,156,-0.0658,311,-0.1119,209,-0.2905,101,-0.0542,-0.1056,621,volatilita,MOVE (volatilità Treasury),log,ok,False,-0.0706,-0.4498,0.3086,0.3034,-0.4438
+yahoo/_SKEW.csv,-0.1178,157,-0.1027,313,0.1205,209,0.007,101,0.0727,-0.019,623,volatilita,CBOE SKEW (rischio di coda),log,ok,False,-0.0122,-0.4138,0.4078,0.496,0.061
+yahoo/_VIX.csv,-0.0679,157,-0.0466,312,-0.2858,209,-0.2387,101,-0.0375,-0.1475,622,volatilita,VIX,log,ok,False,-0.1379,-0.4425,0.2368,0.2392,-0.3222
+yahoo/_VIX3M.csv,-0.1301,157,-0.0341,312,-0.2673,208,-0.2387,101,-0.0476,-0.1431,621,volatilita,VIX 3 mesi,log,ok,False,-0.1122,-0.4592,0.2453,0.2311,-0.317
+yahoo/_VVIX.csv,-0.041,157,0.0029,312,-0.2365,209,-0.2041,101,-0.0052,-0.098,622,volatilita,Volatilità del VIX,log,ok,False,-0.1064,-0.5042,0.3183,0.2841,-0.3106

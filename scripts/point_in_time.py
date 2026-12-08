@@ -180,6 +180,13 @@ _set("EUEPUINDXM CHIEPUINDXM JPNEPUINDXM GEPUCURRENT", ("monthly", 1, 10, "17:00
 _set("ECIALLCIV", ("monthly", 4, 0, "08:30"), revised=True)       # trimestrale
 _set("GDPC1 M2V", ("monthly", 4, 0, "08:30"), revised=True)       # trimestrale
 _set("GFDEBTN GFDEGDQ188S", ("monthly", 6, 0, "17:00"), revised=True)
+_set("GDP A091RC1Q027SBEA", ("monthly", 4, 0, "08:30"), revised=True)      # trimestrale (BEA)
+_set("CLVMNACSCAB1GQEA19 CLVMNACSCAB1GQDE JPNRGDPEXP NGDPRSAXDCGBQ", ("monthly", 5, 0, "17:00"), revised=True)
+_set("CHNGDPNQDSMEI", ("monthly", 6, 0, "17:00"), revised=True)
+_set("NCBEILQ027S BOGZ1FL073164003Q", ("monthly", 5, 15, "12:00"), revised=True)  # Fed Z.1
+# annuali FMI (World Economic Outlook di aprile dell'anno dopo) e OMB
+_set("GGGDTAUSA188N GGGDTAJPA188N GGGDTAITA188N GGGDTADEA188N GGGDTAFRA188N GGGDTAGBA188N "
+     "GGGDTACNA188N FYOIGDA188S", ("monthly", 16, 0, "17:00"), revised=True)
 
 # Fonti non FRED: (regola, rivista?, rischio hindsight?)
 OTHER_RULES = {
@@ -193,6 +200,11 @@ OTHER_RULES = {
     "altri/fdic_bank_failures": (("daily_end", 1), False, False),
     "altri/wikipedia": (("daily_end", 1), False, False),
     "altri/lightning_network": (("daily_end", 1), False, False),
+    # curve estere e debito USA: pubblicate in giornata o il giorno lavorativo dopo -> prudente
+    "ecb": (("next_bd", "17:00"), False, False),
+    "bundesbank": (("next_bd", "17:00"), False, False),
+    "mof_japan": (("next_bd", "17:00"), False, False),
+    "treasury": (("next_bd", "17:00"), False, False),
 }
 # Serie ricostruite "col senno di poi": indirizzi degli exchange etichettati in
 # seguito e applicati all'indietro, protocolli DeFi aggiunti e riempiti a ritroso.
@@ -211,6 +223,8 @@ def rule_for(file: str):
         return rule, revised, False
     if src in ("yahoo", "cftc"):
         return (("file",), False, False)
+    if src == "mcap":  # available_at nel file; l'oro usa uno stock stimato col senno di poi
+        return (("file",), name.startswith("gold"), False)
     for k, v in OTHER_RULES.items():
         if key.startswith(k):
             return v[0], v[1], key in HINDSIGHT or v[2]
@@ -333,6 +347,8 @@ def annotate_catalog() -> pd.DataFrame:
             rule_txt = "venerdì 15:30 ET dopo il martedì di riferimento; lunedì se festività"
         elif f.startswith("yahoo/"):
             rule_txt = "chiusura della borsa locale (+15 min), calcolata al download"
+        elif f.startswith("mcap/"):
+            rule_txt = "prezzo alla chiusura; azioni dal giorno dopo il deposito SEC"
         else:
             rule_txt = "/".join(str(x) for x in rule)
         if hindsight:

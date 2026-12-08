@@ -55,36 +55,46 @@ Come si calcola `available_at`:
 
 ### Stato delle serie (`pit_status` nel catalogo)
 
-- **`ok` (198)**: regola di disponibilità definita e dato non rivisto (prezzi di mercato, tassi, on-chain di base, COT).
+- **`ok` (265)**: regola di disponibilità definita e dato non rivisto (prezzi di mercato, tassi, on-chain di base, COT).
   - Attenzione: tranne il COT 2026, le regole sono *stime prudenti* dei ritardi di pubblicazione, non date di uscita verificate una per una.
-- **`serve_vintage` (42)**: serie FRED **riviste dopo la prima pubblicazione** (PIL, payrolls, CPI destagionalizzato, produzione industriale, M2, NFCI, ecc.). Il valore scaricato oggi non è quello noto all'epoca. Vanno sostituite con i *vintage* di ALFRED, che danno anche la data di pubblicazione esatta (richiede una chiave API FRED, gratuita). **Non usarle per addestrare finché non lo facciamo.**
-- **`rivista_senza_vintage` (18)**: serie riviste da fonti che non conservano le versioni passate (Coin Metrics, DefiLlama, Geopolitical Risk, macchie solari). Utilizzabili con cautela, sapendo che il passato può essere stato ritoccato.
+- **`serve_vintage` (59)**: serie FRED **riviste dopo la prima pubblicazione** (PIL, payrolls, CPI destagionalizzato, produzione industriale, M2, NFCI, ecc.). Il valore scaricato oggi non è quello noto all'epoca. Vanno sostituite con i *vintage* di ALFRED, che danno anche la data di pubblicazione esatta (richiede una chiave API FRED, gratuita). **Non usarle per addestrare finché non lo facciamo.**
+- **`rivista_senza_vintage` (20)**: serie riviste da fonti che non conservano le versioni passate (Coin Metrics, DefiLlama, Geopolitical Risk, macchie solari). Utilizzabili con cautela, sapendo che il passato può essere stato ritoccato.
 - **`rischio_hindsight` (4)**: serie ricostruite col senno di poi. Sono i flussi da e verso gli exchange e i BTC sugli exchange di Coin Metrics (gli indirizzi degli exchange vengono identificati in seguito e applicati all'indietro) e il TVL della DeFi (protocolli aggiunti e riempiti a ritroso). **Da escludere dall'addestramento** o da sostituire con dati raccolti in tempo reale.
 
 Controlli automatici (da rilanciare dopo ogni download): `python scripts/check_point_in_time.py`.
 
-## Contenuto (262 serie)
+## Contenuto (348 serie)
 
-- **FRED (105 serie)**:
+Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARIO.md) (generato da `scripts/make_inventory.py`).
+
+- **FRED (122 serie)**:
   - curva Treasury completa e tassi reali (TIPS), breakeven e term premium;
   - liquidità: bilancio Fed, TGA, Reverse Repo, riserve, M2, bilanci BCE e BoJ;
   - inflazione, lavoro, crescita, fiducia, immobiliare, fiscale;
   - spread creditizi e indici di stress;
   - valute, petrolio, gas, carbone, uranio, rame, elettricità retail USA;
-  - indici di incertezza; Nasdaq Composite.
-- **Yahoo Finance (111 serie)**:
+  - indici di incertezza; Nasdaq Composite;
+  - PIL di area euro, Germania, Giappone, Regno Unito, Cina; debito/PIL (FMI) di USA, Giappone, Italia, Germania, Francia, Regno Unito, Cina; spesa USA per interessi; valore di mercato delle azioni USA (Fed Z.1).
+- **Yahoo Finance (138 serie)**:
   - indici azionari USA ed esteri (Europa, Asia, America Latina), VIX, VVIX, SKEW, MOVE, DXY;
   - futures su metalli, energia e agricoltura;
   - valute, comprese quelle emergenti con forte adozione crypto;
   - ETF obbligazionari, ETF su oro e argento;
   - settori (tecnologia, banche regionali, semiconduttori, utility);
   - azioni legate a BTC, miner, produttori di ASIC, ETF su BTC, futures BTC del CME;
-  - altre crypto.
+  - altre crypto;
+  - grandi tecnologiche (Apple, Microsoft, Alphabet, Amazon, Meta, Broadcom, AMD, Oracle, Netflix, Intel, ASML, Samsung, SoftBank, Tencent, Alibaba);
+  - futures su indici (S&P 500, Nasdaq 100, Dow, Russell 2000), Treasury (2, 5, 10, 30 anni), valute (euro, yen, sterlina), Ether.
+- **Tassi esteri giornalieri (9 serie)**: curva AAA dell'area euro della BCE (2, 5, 10, 30 anni), Bund 10 anni (Bundesbank), JGB 2, 5, 10, 30 anni (Ministero delle Finanze giapponese).
+- **Tesoro USA**: debito federale giornaliero (Debt to the Penny): totale, detenuto dal pubblico, intragovernativo.
+- **Capitalizzazioni (11 serie)**: Apple, Microsoft, Nvidia, Amazon, Tesla, Broadcom, Oracle, Netflix, AMD (azioni in circolazione dai documenti SEC, note dal giorno dopo il deposito, x prezzo non rettificato), oro (stima), Ether. BTC è già in CoinMarketCap e Coin Metrics.
 - **Blockchain.com (14 serie)**: hashrate, difficulty, ricavi dei miner, fee, transazioni, indirizzi, mempool, supply, dal 2009.
 - **Coin Metrics (16 serie)**: indirizzi attivi, MVRV, flussi da e verso gli exchange, BTC sugli exchange, emissione, hashrate.
 - **DefiLlama (4 serie)**: capitalizzazione stablecoin (totale, USDT, USDC), TVL della DeFi.
 - **Alternative.me**: Crypto Fear & Greed Index (dal 2018).
-- **CFTC (3 serie)**: report COT settimanali sui futures BTC del CME e sullo yen (posizionamento del carry trade).
+- **CFTC (24 serie)**: report COT settimanali con **open interest** e posizioni per categoria di operatore.
+  - Finanziari (asset manager, hedge fund, dealer): BTC, Micro BTC, Ether, S&P 500, Nasdaq 100, VIX, Treasury 2/5/10/30 anni, Dollar Index, euro, yen, sterlina, franco svizzero.
+  - Materie prime (produttori, swap dealer, managed money): oro, argento, rame, platino, WTI, gas naturale, mais, grano, soia.
 - **Altri**:
   - Geopolitical Risk Index giornaliero;
   - fallimenti bancari USA (FDIC);
@@ -93,6 +103,11 @@ Controlli automatici (da rilanciare dopo ogni download): `python scripts/check_p
 - **Placebo**: macchie solari e fasi lunari (vedi sezione 8.9 del README principale).
 
 ## Limiti e buchi noti
+
+- **Open interest giornaliero e volumi totali dei futures**: non gratuiti. L'open interest è settimanale (COT); il volume Yahoo dei futures è quello del solo contratto continuo (front month), non del totale delle scadenze.
+- **Capitalizzazioni mancanti**: Alphabet, Meta, Coinbase e Strategy hanno più classi di azioni e la SEC non fornisce il totale in forma semplice. L'oro è una **stima** (stock WGC interpolato, `rivista_senza_vintage`).
+- **Rendimenti esteri**: BTP e altri titoli dell'area euro solo mensili (FRED, OCSE); gilt della BoE bloccati (403); nessuna fonte gratuita trovata per il decennale cinese.
+- **PIL**: trimestrale, quindi ~60 osservazioni dal 2010: poca potenza statistica. Il PIL cinese su FRED si ferma al 2023. Tutti rivisti: `serve_vintage`.
 
 - **Spread creditizi ICE BofA** (high yield, investment grade, emergenti): FRED ora fornisce solo gli ultimi 3 anni per limiti di licenza. Gli ETF creditizi (HYG, LQD, EMB) confrontati con un ETF Treasury possono segnalare stress, ma risentono anche di duration e tassi: **non ricostruiscono lo spread ICE**.
 - **M2 di area euro, Giappone e Cina**: le serie su FRED si fermano tra il 2017 e il 2019. Per costruire l'M2 globale servono le fonti delle banche centrali (BCE Data Portal, BoJ, PBoC).
@@ -117,3 +132,4 @@ Controlli automatici (da rilanciare dopo ogni download): `python scripts/check_p
 - **Polymarket**: storico delle probabilità dei mercati su BTC e sugli eventi macro.
 - **Archivio datato di eventi**: regolamentazione, hack, fallimenti, vendite governative, ecc. (sezioni 8.2–8.5 del README principale). Va costruito a mano.
 - **Date di pubblicazione dei dati macro**, per allineare correttamente CPI, payrolls, ecc. (ALFRED/FRED vintage).
+- **M2 delle altre banche centrali** (BCE, BoJ, PBoC) per l'M2 globale; capitalizzazione azionaria mondiale (World Bank, annuale).
