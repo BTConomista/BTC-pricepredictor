@@ -2,12 +2,13 @@
 
 Generato da `scripts/make_inventory.py` a partire da `data/external/catalog.csv`. Non modificarlo a mano.
 
-- **348 serie esterne** più i prezzi BTC da 9 fonti.
-- Stato point-in-time: ok 265, serve vintage 59, rivista 20, **hindsight** 4.
+- **356 serie esterne** più i prezzi BTC da 9 fonti.
+- Stato point-in-time: ok 269, serve vintage 59, rivista 20, tutte le versioni 4, **hindsight** 4.
   - *ok*: utilizzabile per addestrare.
   - *serve vintage*: rivista dopo l'uscita; prima di usarla servono le versioni storiche ALFRED.
   - *rivista*: rivista da una fonte che non conserva le versioni passate.
   - *hindsight*: ricostruita col senno di poi, da escludere.
+  - *tutte le versioni*: tabella delle versioni ALFRED, da leggere con `as_known_at()`.
 
 Colonne: serie, descrizione, frequenza, periodo coperto, stato.
 
@@ -15,6 +16,7 @@ Colonne: serie, descrizione, frequenza, periodo coperto, stato.
 
 - [Prezzi BTC](#prezzi-btc)
 - [Macro USA: inflazione](#macro-usa-inflazione)
+- [Versioni storiche ALFRED (CPI, M2, payrolls)](#versioni-storiche-alfred-cpi-m2-payrolls)
 - [Macro USA: lavoro](#macro-usa-lavoro)
 - [Crescita, PIL, fiducia, immobiliare](#crescita-pil-fiducia-immobiliare)
 - [Debito pubblico e conti pubblici](#debito-pubblico-e-conti-pubblici)
@@ -89,6 +91,17 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 - `fred/T10YIE.csv`: Breakeven inflation 10 anni (giornaliera, 2005-01-03 → 2026-12-07; ok)
 - `fred/T5YIE.csv`: Breakeven inflation 5 anni (giornaliera, 2005-01-03 → 2026-12-07; ok)
 - `fred/T5YIFR.csv`: Inflazione attesa 5y5y forward (giornaliera, 2005-01-03 → 2026-12-07; ok)
+
+## Versioni storiche ALFRED (CPI, M2, payrolls)
+
+- `alfred/CPIAUCSL_first_release.csv`: CPI, indice dei prezzi al consumo (destagionalizzato): prima pubblicazione di ogni mese (ALFRED) (mensile, 2005-01-01 → 2026-10-01; ok)
+- `alfred/CPIAUCSL_vintages.csv`: CPI, indice dei prezzi al consumo (destagionalizzato): tutte le versioni pubblicate (ALFRED) (giornaliera, 2005-01-01 → 2026-10-01; tutte le versioni)
+- `alfred/CPILFESL_first_release.csv`: CPI core, esclusi alimentari ed energia (destagionalizzato): prima pubblicazione di ogni mese (ALFRED) (mensile, 2005-01-01 → 2026-10-01; ok)
+- `alfred/CPILFESL_vintages.csv`: CPI core, esclusi alimentari ed energia (destagionalizzato): tutte le versioni pubblicate (ALFRED) (giornaliera, 2005-01-01 → 2026-10-01; tutte le versioni)
+- `alfred/M2SL_first_release.csv`: M2 USA (miliardi di USD, destagionalizzato): prima pubblicazione di ogni mese (ALFRED) (mensile, 2005-01-01 → 2026-10-01; ok)
+- `alfred/M2SL_vintages.csv`: M2 USA (miliardi di USD, destagionalizzato): tutte le versioni pubblicate (ALFRED) (giornaliera, 2005-01-01 → 2026-10-01; tutte le versioni)
+- `alfred/PAYEMS_first_release.csv`: Occupati non agricoli (payrolls, migliaia): prima pubblicazione di ogni mese (ALFRED) (mensile, 2005-01-01 → 2026-11-01; ok)
+- `alfred/PAYEMS_vintages.csv`: Occupati non agricoli (payrolls, migliaia): tutte le versioni pubblicate (ALFRED) (giornaliera, 2005-01-01 → 2026-11-01; tutte le versioni)
 
 ## Macro USA: lavoro
 

@@ -160,6 +160,10 @@ Ritardo k = la macro di k mesi prima. Le finestre di 12 mesi si sovrappongono: ~
 | S&P 500 | +0.47 | +0.37 | +0.20 | -0.06 | -0.31 | +0.55 (15) |
 | Debito federale (Debt to the Penny) | +0.04 | +0.05 | +0.13 | +0.18 | +0.17 | -0.01 (15) |
 | Liquidità netta Fed (WALCL - TGA - RRP) | +0.48 | +0.39 | +0.23 | +0.04 | -0.16 | +0.52 (15) |
+| M2 USA - versioni dell'epoca (ALFRED) | +0.17 | +0.13 | +0.08 | +0.02 | -0.05 | +0.22 (15) |
+| CPI - versioni dell'epoca (ALFRED) | -0.16 | -0.25 | -0.35 | -0.37 | -0.29 | -0.27 (15) |
+| CPI core - versioni dell'epoca (ALFRED) | -0.38 | -0.42 | -0.43 | -0.37 | -0.27 | -0.38 (15) |
+| Payrolls - versioni dell'epoca (ALFRED) | -0.07 | -0.16 | -0.26 | -0.28 | -0.18 | -0.11 (15) |
 
 ## 6. PIL: variazione annua di BTC contro variazione annua del PIL (trimestrale)
 

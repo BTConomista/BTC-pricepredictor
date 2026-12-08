@@ -16,6 +16,7 @@ BTC = ROOT / "data" / "btc"
 AREAS = {
     "Prezzi BTC": [],
     "Macro USA: inflazione": ["inflazione"],
+    "Versioni storiche ALFRED (CPI, M2, payrolls)": ["vintage"],
     "Macro USA: lavoro": ["lavoro"],
     "Crescita, PIL, fiducia, immobiliare": ["crescita", "immobiliare", "sentiment_macro"],
     "Debito pubblico e conti pubblici": ["fiscale"],
@@ -41,7 +42,7 @@ AREAS = {
     "Placebo (controllo dei falsi positivi)": ["placebo"],
 }
 STATUS = {"ok": "ok", "serve_vintage": "serve vintage", "rivista_senza_vintage": "rivista",
-          "rischio_hindsight": "**hindsight**"}
+          "rischio_hindsight": "**hindsight**", "vintage": "tutte le versioni"}
 
 
 def btc_section() -> list[str]:
@@ -72,6 +73,7 @@ def main() -> None:
         "  - *serve vintage*: rivista dopo l'uscita; prima di usarla servono le versioni storiche ALFRED.",
         "  - *rivista*: rivista da una fonte che non conserva le versioni passate.",
         "  - *hindsight*: ricostruita col senno di poi, da escludere.",
+        "  - *tutte le versioni*: tabella delle versioni ALFRED, da leggere con `as_known_at()`.",
         "",
         "Colonne: serie, descrizione, frequenza, periodo coperto, stato.",
         "",

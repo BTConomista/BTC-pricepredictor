@@ -223,6 +223,8 @@ def rule_for(file: str):
         return rule, revised, False
     if src in ("yahoo", "cftc"):
         return (("file",), False, False)
+    if src == "alfred":  # versioni storiche: available_at = data di pubblicazione di ogni versione
+        return (("file",), False, False)
     if src == "mcap":  # available_at nel file; l'oro usa uno stock stimato col senno di poi
         return (("file",), name.startswith("gold"), False)
     for k, v in OTHER_RULES.items():
@@ -337,6 +339,37 @@ def asof(df: pd.DataFrame, decision_times, cols: list[str],
     return out.set_index("decision_time")
 
 
+def as_known_at(file: str, decision_times, lags: tuple[int, ...] = (0, 12)) -> pd.DataFrame:
+    """Per ogni istante t, la serie COME ERA NOTA a t (tabella delle versioni ALFRED).
+
+    Restituisce, per ogni t: il periodo più recente già pubblicato (`ref_date`) e il suo
+    valore (`value_lag0`), più il valore di k periodi prima come noto ALLO STESSO istante
+    (`value_lag12`, ...): così una variazione annua usa solo numeri visibili a t, compreso
+    il valore di un anno prima nella versione rivista fino a quel momento.
+    """
+    if _status_of(file) != "vintage":
+        raise PointInTimeError(f"{file}: non è una tabella di versioni (stato 'vintage')")
+    v = pd.read_csv(ROOT / file, parse_dates=["date", "available_at"])
+    v["date"] = pd.to_datetime(v["date"], utc=True)
+    v["available_at"] = pd.to_datetime(v["available_at"], utc=True)
+    v = v.sort_values("available_at")
+    times = pd.to_datetime(decision_times, utc=True)
+    rows = []
+    for t in times:
+        known = v[v["available_at"] <= t]
+        if known.empty:
+            rows.append({"decision_time": t})
+            continue
+        cur = known.drop_duplicates("date", keep="last").set_index("date")["value"].sort_index()
+        ref = cur.index[-1]
+        r = {"decision_time": t, "ref_date": ref}
+        for k in lags:
+            d = ref - pd.DateOffset(months=k)
+            r[f"value_lag{k}"] = cur.get(d)
+        rows.append(r)
+    return pd.DataFrame(rows).set_index("decision_time")
+
+
 def annotate_catalog() -> pd.DataFrame:
     """Aggiunge al catalogo regola di disponibilità, revisioni e stato point-in-time."""
     cat = pd.read_csv(ROOT / "catalog.csv")
@@ -347,11 +380,15 @@ def annotate_catalog() -> pd.DataFrame:
             rule_txt = "venerdì 15:30 ET dopo il martedì di riferimento; lunedì se festività"
         elif f.startswith("yahoo/"):
             rule_txt = "chiusura della borsa locale (+15 min), calcolata al download"
+        elif f.startswith("alfred/"):
+            rule_txt = "data di pubblicazione di ogni versione (ALFRED), ora del comunicato ET"
         elif f.startswith("mcap/"):
             rule_txt = "prezzo alla chiusura; azioni dal giorno dopo il deposito SEC"
         else:
             rule_txt = "/".join(str(x) for x in rule)
-        if hindsight:
+        if f.startswith("alfred/") and f.endswith("_vintages.csv"):
+            status = "vintage"                # tabella di tutte le versioni: usare as_known_at()
+        elif hindsight:
             status = "rischio_hindsight"
         elif revised and f.startswith("fred/"):
             status = "serve_vintage"          # vintage disponibili su ALFRED

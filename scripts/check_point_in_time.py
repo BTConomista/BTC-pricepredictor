@@ -13,7 +13,7 @@ import pandas as pd
 
 from point_in_time import ROOT, asof, cftc_release, load_pit
 
-ALL_STATUSES = {"ok", "serve_vintage", "rivista_senza_vintage", "rischio_hindsight"}
+ALL_STATUSES = {"ok", "serve_vintage", "rivista_senza_vintage", "rischio_hindsight", "vintage"}
 
 FAIL: list[str] = []
 

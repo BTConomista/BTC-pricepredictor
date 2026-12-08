@@ -545,6 +545,31 @@ Osservazione importante: gli indicatori tecnici sono trasformazioni del prezzo e
 6. **Stabilità nel tempo e out-of-sample.** Il risultato deve reggere in periodi diversi (2014–2019, 2020–2023, dal 2024) e su un periodo finale tenuto da parte.
 7. **Gli strumenti che superano il test diventano feature** del modello: distanza dal supporto/resistenza più vicino, forza del livello (tocchi, timeframe), presenza di un pattern armonico completato, punteggio di confluenza.
 
+### 9.3 Primi risultati: medie mobili
+
+Studio descrittivo in [`analysis/medie_mobili.md`](analysis/medie_mobili.md) (indicatori in `data/btc/indicators/`, ultimi 12 mesi esclusi). In sintesi:
+
+- **Golden e death cross** (50/200 giorni): solo 10–13 eventi dal 2011. Arrivano quando il prezzo si è già mosso del 10–30% nei 90 giorni precedenti, e i rendimenti successivi non sono diversi da quelli di un giorno qualunque.
+- **Prezzo sopra la media 100 o 200 giorni**: nei 30 giorni successivi BTC è andato meglio che sotto la media. L'effetto però viene quasi tutto dal 2011–2017; dal 2018 la differenza è di pochi punti.
+- **Mayer multiple sopra 2,4** (prezzo più di 2,4 volte la media 200 giorni): ha preceduto rendimenti negativi a 6–12 mesi, ma in soli 7 anni diversi.
+- **Media 200 settimane**: vicina ai minimi del 2015 e del 2018; nel 2022 il prezzo è sceso del 35% sotto. Tre cicli soltanto.
+- **La media come supporto**: non tiene più di linee di controllo parallele. **Come resistenza sul 4h** tiene 6–8 punti in più delle linee di controllo, con lo stesso segno su 50, 100 e 200 candele. Solo il caso della media 50 (z = 3,6) supera la correzione per i test multipli: è il primo candidato da verificare.
+
+### 9.4 Piano per supporti e resistenze
+
+Stesso schema dello studio sulle medie, esteso ai livelli orizzontali:
+
+1. **Catalogo dei livelli, ognuno con l'istante da cui era noto.**
+   - Swing high/low con N candele di conferma (N = 3, 5, 10), su 4h, 1d, 1w.
+   - Numeri tondi (multipli di 1.000, 5.000, 10.000 $), massimo storico precedente, apertura di mese, trimestre e anno.
+   - Volume profile: POC e value area su finestre fisse (mese, trimestre).
+   - Ritracciamenti di Fibonacci tra gli ultimi due swing confermati.
+2. **Proprietà di ogni livello**: età, numero di tocchi precedenti, timeframe che lo ha generato, distanza dal prezzo, confluenza con altri livelli (entro lo 0,5–1%).
+3. **Event study su ogni avvicinamento**: rimbalzo o rottura dopo 1, 3, 5, 10 candele, ampiezza della reazione, velocità.
+4. **Livelli di controllo**: livelli finti alla stessa distanza dal prezzo, oppure gli stessi livelli spostati nel tempo. Conta solo la differenza tra livelli veri e livelli finti.
+5. **Correzione per i test multipli** (si registrano tutti i confronti fatti) e stabilità tra periodi diversi; l'holdout si apre una sola volta, alla fine.
+6. Ciò che supera i test diventa feature: distanza dal supporto e dalla resistenza più vicini, loro forza, confluenza.
+
 ---
 
 ## 10. Studio storico: cosa ha mosso BTC in passato
@@ -623,6 +648,7 @@ Nessun backtest finché non c'è un'ipotesi concreta da provare. Quando ci sarà
    - la versione del valore nota in quel momento.
 
    Spostare il CPI alla data di uscita risolve il primo problema; usare il valore rivisto mesi dopo reintroduce il senno di poi. Per le serie coperte si usa ALFRED: le versioni storiche sono scaricabili gratis, anche senza chiave API. Poi si costruisce il backtest di base, prima di raccogliere altro.
+   - **Fatto per CPI, CPI core, M2 e payrolls** (`data/external/alfred/`, vedi `data/external/README.md`).
 2. **Primo gruppo da aggiungere: funding rate e open interest**, testati insieme su una finestra comune e confrontati con lo stesso modello senza derivati. Subito dopo i **flussi degli ETF spot**, solo sul periodo in cui esistono e dal momento in cui sono effettivamente noti.
 3. **Il resto in coda.**
    - L'M2 globale va in un modello a settimane o mesi, non nel giornaliero.

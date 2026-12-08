@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from point_in_time import ROOT as EXT, asof, load_pit
+from point_in_time import ROOT as EXT, as_known_at, asof, load_pit
 
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 REPO = Path(__file__).resolve().parent.parent
@@ -203,9 +203,14 @@ def monthly_macro(btc: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     rr = asof(load_pit("fred/RRPONTSYD.csv"), times, ["value"])["value"]
     lv["Liquidità netta Fed (WALCL - TGA - RRP)"] = (w / 1000 - t / 1000 - rr.fillna(0), "log")
     by = np.log(btc_m).diff(12)
+    yoy = {name: (np.log(x).diff(12) if kind == "log" else x.diff(12)) for name, (x, kind) in lv.items()}
+    # stesse serie con i valori NOTI ALL'EPOCA (vintage ALFRED): variazione annua calcolata
+    # con il dato più recente pubblicato e quello di 12 mesi prima, nella versione di allora
+    for sid, name in [("M2SL", "M2 USA"), ("CPIAUCSL", "CPI"), ("CPILFESL", "CPI core"), ("PAYEMS", "Payrolls")]:
+        k = as_known_at(f"alfred/{sid}_vintages.csv", times)
+        yoy[f"{name} - versioni dell'epoca (ALFRED)"] = np.log(k["value_lag0"] / k["value_lag12"]).astype(float)
     rows, ann = [], []
-    for name, (x, kind) in lv.items():
-        xy = np.log(x).diff(12) if kind == "log" else x.diff(12)
+    for name, xy in yoy.items():
         r = {"serie": name, "n_mesi": int((xy.notna() & by.notna()).sum())}
         for k in range(0, 13, 3):
             r[f"r_lag{k}"] = by.corr(xy.shift(k))

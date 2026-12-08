@@ -55,15 +55,30 @@ Come si calcola `available_at`:
 
 ### Stato delle serie (`pit_status` nel catalogo)
 
-- **`ok` (265)**: regola di disponibilità definita e dato non rivisto (prezzi di mercato, tassi, on-chain di base, COT).
+- **`ok` (269)**: regola di disponibilità definita e dato non rivisto (prezzi di mercato, tassi, on-chain di base, COT).
   - Attenzione: tranne il COT 2026, le regole sono *stime prudenti* dei ritardi di pubblicazione, non date di uscita verificate una per una.
 - **`serve_vintage` (59)**: serie FRED **riviste dopo la prima pubblicazione** (PIL, payrolls, CPI destagionalizzato, produzione industriale, M2, NFCI, ecc.). Il valore scaricato oggi non è quello noto all'epoca. Vanno sostituite con i *vintage* di ALFRED, che danno anche la data di pubblicazione esatta (richiede una chiave API FRED, gratuita). **Non usarle per addestrare finché non lo facciamo.**
 - **`rivista_senza_vintage` (20)**: serie riviste da fonti che non conservano le versioni passate (Coin Metrics, DefiLlama, Geopolitical Risk, macchie solari). Utilizzabili con cautela, sapendo che il passato può essere stato ritoccato.
+- **`vintage` (4)**: tabelle di tutte le versioni pubblicate di CPI, CPI core, M2 e payrolls (ALFRED). Non si uniscono con `asof()` (l'ultima riga pubblicata può essere la revisione di un mese vecchio): si usa `as_known_at()`, che per ogni istante ricostruisce la serie come era nota allora.
 - **`rischio_hindsight` (4)**: serie ricostruite col senno di poi. Sono i flussi da e verso gli exchange e i BTC sugli exchange di Coin Metrics (gli indirizzi degli exchange vengono identificati in seguito e applicati all'indietro) e il TVL della DeFi (protocolli aggiunti e riempiti a ritroso). **Da escludere dall'addestramento** o da sostituire con dati raccolti in tempo reale.
 
 Controlli automatici (da rilanciare dopo ogni download): `python scripts/check_point_in_time.py`.
 
-## Contenuto (348 serie)
+## Versioni storiche (vintage ALFRED)
+
+`scripts/download_alfred.py` scarica tutte le versioni pubblicate dal 2004 di CPI, CPI core, M2 e payrolls (nessuna chiave API; massimo 12 versioni per richiesta).
+
+- `alfred/<ID>_vintages.csv`: una riga per ogni prima pubblicazione o revisione, con tre campi: periodo di riferimento (`date`), istante di pubblicazione (`available_at`, ora del comunicato in UTC), valore di quella versione (`value`).
+- `alfred/<ID>_first_release.csv`: solo la prima pubblicazione di ogni mese. È `ok`: si usa con `load_pit()` e `asof()`.
+- `as_known_at(file, istanti)`: per ogni istante, il mese più recente già pubblicato e il valore di 12 mesi prima **nella versione nota allora**, per calcolare variazioni annue senza senno di poi.
+
+Quanto contano le revisioni (dal 2005 al 2025):
+- CPI e CPI core: la variazione annua cambia di pochi centesimi di punto (al massimo 0,3).
+- M2: in mediana 0,3 punti sulla variazione annua, fino a 1,7.
+- Payrolls: la variazione mensile viene rivista in mediana di 70.000 occupati, fino a 1,4 milioni.
+- Il CPI di ottobre 2025 non è mai stato pubblicato (chiusura del governo): manca anche nelle versioni.
+
+## Contenuto (356 serie)
 
 Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARIO.md) (generato da `scripts/make_inventory.py`).
 

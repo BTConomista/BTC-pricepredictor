@@ -1,0 +1,122 @@
+"""Scarica da ALFRED le versioni storiche (vintage) di CPI, CPI core, M2 e payrolls.
+
+Per ogni osservazione si salvano tre informazioni:
+- `date`: il periodo di riferimento (inizio del mese);
+- `available_at`: l'istante (UTC) in cui quella versione del valore è stata pubblicata;
+- `value`: il valore come pubblicato in quel momento.
+
+Si salva una riga solo quando il valore cambia (prima pubblicazione o revisione), come
+il formato "realtime period" di ALFRED. Il valore noto all'istante t per il periodo d è
+l'ultima riga di (d) con available_at <= t: vedi point_in_time.as_known_at().
+
+Output:
+- data/external/alfred/<ID>_vintages.csv     tutte le versioni (stato pit: "vintage");
+- data/external/alfred/<ID>_first_release.csv solo la prima pubblicazione di ogni mese
+  (stato pit: "ok", utilizzabile con load_pit() e asof()).
+
+Nessuna chiave API: si usa l'export CSV pubblico di ALFRED.
+Uso:  python scripts/download_alfred.py
+"""
+
+from __future__ import annotations
+
+import io
+import re
+import time
+
+import pandas as pd
+import requests
+
+from download_external import ROOT, store, CATALOG
+from point_in_time import annotate_catalog
+
+UA = {"User-Agent": requests.utils.default_user_agent()}
+FROM_VINTAGE = "2004-01-01"   # versioni pubblicate da qui in poi (bastano per decisioni dal 2010)
+FROM_OBS = "1995-01-01"       # periodi di riferimento: servono anni prima per le variazioni annue
+# (descrizione, ora di pubblicazione ET)
+SERIES = {
+    "CPIAUCSL": ("CPI, indice dei prezzi al consumo (destagionalizzato)", "08:30"),
+    "CPILFESL": ("CPI core, esclusi alimentari ed energia (destagionalizzato)", "08:30"),
+    "PAYEMS": ("Occupati non agricoli (payrolls, migliaia)", "08:30"),
+    # H.6: settimanale (giovedì 16:30 ET) fino al 2021, poi mensile alle 13:00 ET -> prudente 16:30
+    "M2SL": ("M2 USA (miliardi di USD, destagionalizzato)", "16:30"),
+}
+
+
+def get(url: str, params: dict | None = None) -> requests.Response:
+    for attempt in range(5):
+        try:
+            r = requests.get(url, params=params, headers=UA, timeout=120)
+            r.raise_for_status()
+            return r
+        except requests.RequestException:
+            if attempt == 4:
+                raise
+            time.sleep(5 * 2 ** attempt)
+    raise RuntimeError(url)
+
+
+def vintage_dates(sid: str) -> list[str]:
+    html = get("https://alfred.stlouisfed.org/series/downloaddata", {"seid": sid}).text
+    dates = sorted(set(re.findall(r'<option value="(\d{4}-\d{2}-\d{2})"', html)))
+    return [d for d in dates if d >= FROM_VINTAGE]
+
+
+def fetch(sid: str, vintages: list[str], batch: int = 12) -> pd.DataFrame:
+    """Tabella larga: una colonna per versione. ALFRED restituisce al massimo 12 versioni per richiesta."""
+    parts = []
+    for i in range(0, len(vintages), batch):
+        vs = vintages[i:i + batch]
+        r = get("https://alfred.stlouisfed.org/graph/alfredgraph.csv",
+                {"id": ",".join([sid] * len(vs)), "vintage_date": ",".join(vs), "cosd": FROM_OBS})
+        w = pd.read_csv(io.StringIO(r.text), na_values=["."])
+        if w.shape[1] - 1 != len(vs):
+            raise RuntimeError(f"{sid}: chieste {len(vs)} versioni, ricevute {w.shape[1] - 1}")
+        parts.append(w.set_index("observation_date"))
+        time.sleep(1)
+    wide = pd.concat(parts, axis=1)
+    wide = wide.loc[:, ~wide.columns.duplicated()]
+    wide.index = pd.to_datetime(wide.index)
+    return wide
+
+
+def to_long(wide: pd.DataFrame, sid: str, hhmm: str) -> pd.DataFrame:
+    """Da una colonna per versione a una riga per (periodo, versione) quando il valore cambia."""
+    cols = sorted(wide.columns, key=lambda c: c.rsplit("_", 1)[1])
+    long = wide[cols].stack().dropna().rename("value").reset_index()
+    long.columns = ["date", "vintage", "value"]
+    long["vintage"] = pd.to_datetime(long["vintage"].str.rsplit("_", n=1).str[1], format="%Y%m%d")
+    long = long[long["date"] >= pd.Timestamp(FROM_OBS)]
+    long = long.sort_values(["date", "vintage"])
+    changed = long.groupby("date")["value"].diff().fillna(1) != 0
+    long = long[changed].copy()
+    h, m = map(int, hhmm.split(":"))
+    long["available_at"] = ((long["vintage"] + pd.Timedelta(hours=h, minutes=m))
+                            .dt.tz_localize("America/New_York").dt.tz_convert("UTC"))
+    long["date"] = long["date"].dt.tz_localize("UTC")
+    long["first_release"] = ~long.duplicated("date")
+    return long[["date", "value", "available_at", "first_release", "vintage"]]
+
+
+def main() -> None:
+    for sid, (desc, hhmm) in SERIES.items():
+        vs = vintage_dates(sid)
+        print(f"{sid}: {len(vs)} versioni dal {vs[0]} al {vs[-1]}")
+        long = to_long(fetch(sid, vs), sid, hhmm)
+        # le osservazioni già presenti nella prima versione scaricata non hanno la vera data di
+        # prima pubblicazione: quella del 2004 è solo la prima che conosciamo (prudente)
+        store("alfred", f"{sid}_vintages", long.drop(columns="first_release"), "vintage",
+              f"{desc}: tutte le versioni pubblicate (ALFRED)")
+        first = long[long["first_release"]].drop(columns="first_release")
+        store("alfred", f"{sid}_first_release", first, "vintage",
+              f"{desc}: prima pubblicazione di ogni mese (ALFRED)")
+    cat_file = ROOT / "catalog.csv"
+    new = pd.DataFrame(CATALOG)
+    old = pd.read_csv(cat_file)
+    old = old[~old["file"].isin(new["file"])]
+    pd.concat([old, new]).sort_values(["source", "category", "series"]).to_csv(cat_file, index=False)
+    annotate_catalog()
+
+
+if __name__ == "__main__":
+    main()

@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from point_in_time import PointInTimeError, asof, load_pit  # noqa: E402
+from point_in_time import PointInTimeError, as_known_at, asof, load_pit  # noqa: E402
 
 T = pd.date_range("2015-01-01", "2024-01-01", freq="7D", tz="UTC")
 
@@ -62,3 +62,36 @@ def test_serie_ammessa_passa_senza_valori_dal_futuro():
 
 def test_adj_close_scartato_per_default():
     assert "adj_close" not in load_pit("yahoo/_GSPC.csv").columns
+
+
+# ------------------------------------------------------------------ vintage ALFRED
+@pytest.mark.parametrize("sid", ["CPIAUCSL", "CPILFESL", "PAYEMS", "M2SL"])
+def test_prima_pubblicazione_ammessa_e_senza_futuro(sid):
+    """La serie di prima pubblicazione è point-in-time: ammessa e mai presa dal futuro."""
+    df = load_pit(f"alfred/{sid}_first_release.csv")
+    out = asof(df, T, ["value"])
+    assert out["value"].notna().all()
+    assert (out["available_at"] <= out.index).all()
+
+
+def test_tabella_versioni_rifiutata_da_asof():
+    """La tabella di tutte le versioni non va unita con asof(): l'ultima riga pubblicata
+    può essere la revisione di un mese vecchio, non il mese più recente."""
+    with pytest.raises(PointInTimeError, match="vintage"):
+        load_pit("alfred/PAYEMS_vintages.csv")
+
+
+def test_as_known_at_usa_la_versione_dell_epoca():
+    """Payrolls di marzo 2020 come noti a maggio 2020 = prima stima, non il valore rivisto di oggi."""
+    t = pd.Timestamp("2020-05-01", tz="UTC")
+    got = as_known_at("alfred/PAYEMS_vintages.csv", [t]).iloc[0]
+    assert got["ref_date"] == pd.Timestamp("2020-03-01", tz="UTC")  # aprile esce l'8 maggio
+    first = pd.read_csv(Path(__file__).resolve().parent.parent / "data/external/alfred/PAYEMS_first_release.csv")
+    assert got["value_lag0"] == first.loc[first["date"] == "2020-03-01", "value"].iloc[0]
+    today = pd.read_csv(Path(__file__).resolve().parent.parent / "data/external/fred/PAYEMS.csv")
+    assert got["value_lag0"] != today.loc[today["date"] == "2020-03-01", "value"].iloc[0]
+
+
+def test_as_known_at_rifiuta_serie_normali():
+    with pytest.raises(PointInTimeError):
+        as_known_at("fred/DGS10.csv", T[:3])
