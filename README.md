@@ -33,6 +33,8 @@ Prima ancora della lista dei dati, alcune regole che influenzano *quali* dati ha
 - **Frequenze miste.** Si va da tick/minuto (order book) a trimestrale (GDP). Serve una strategia di allineamento (forward-fill fino alla nuova release, modelli mixed-frequency, ecc.).
 - **BTC è 24/7, le borse no.** Weekend e festività creano buchi nei dati tradizionali; i fusi orari (sessione Asia / Europa / USA) vanno gestiti esplicitamente.
 - **Stazionarietà.** Lavorare su rendimenti, variazioni e spread più che su livelli assoluti: due serie che salgono entrambe nel tempo risultano "correlate" anche senza alcun legame (*spurious correlation*).
+- **Solo dati gratuiti.** Per scelta, il progetto usa esclusivamente fonti gratuite. Alcune metriche (on-chain avanzate, liquidazioni storiche) hanno quindi storici più corti o vanno ricostruite da noi.
+- **Periodo di verifica tenuto da parte (holdout).** Gli ultimi 12 mesi di dati non vengono usati per *scegliere* variabili, parametri o regole: servono solo alla verifica finale. Non significa ignorarli nel trading: significa non usarli per costruire il modello, così da avere un banco di prova "mai visto" che dica se il modello funziona davvero o se ha solo imparato a memoria il passato.
 - **Ridondanza e overfitting.** Molte variabili sono fortemente correlate tra loro (es. DAX e CAC 40). Più feature non significa modello migliore: servirà una fase di feature selection e validazione out-of-sample rigorosa.
 
 ---
@@ -282,6 +284,32 @@ Feature costruibili per dire al modello "dove siamo":
   - put/call ratio, open interest per strike, *max pain*;
   - date di scadenza mensili/trimestrali e stima della **gamma exposure** dei market maker.
 
+#### Come i derivati influenzano il prezzo spot
+
+- **Collegamento tramite arbitraggio.** Futures e perpetual non sono un mercato separato: se il perpetual quota sopra lo spot, gli arbitraggisti vendono il perpetual e comprano lo spot, trascinando lo spot verso l'alto (e viceversa). Una pressione che nasce sui derivati si trasmette quindi allo spot in pochi secondi o minuti.
+- **Dove si forma il prezzo.** I volumi sui perpetual sono un multiplo dei volumi spot, e diversi studi trovano che, su orizzonti di minuti, il prezzo si forma prima sui derivati (perpetual e CME) e poi sullo spot.
+- **Leva e funding.** I derivati non creano domanda netta (per ogni long c'è uno short), ma permettono di esprimere molta più domanda o offerta con poco capitale. Un funding molto positivo segnala un mercato affollato di long a leva: è fragile, perché basta un calo per innescare vendite forzate.
+- **Liquidazioni.** Sono l'unico punto in cui i derivati generano flussi direzionali *obbligati*: quando una posizione a leva viene liquidata, l'exchange chiude con un ordine a mercato. Un calo liquida i long, gli ordini di vendita fanno scendere ancora il prezzo, che liquida altri long (*cascata*). Esempio: il 10 ottobre 2025 sono state liquidate posizioni crypto per circa 19 miliardi di dollari in un giorno, il record storico. Dopo una cascata la leva è "ripulita" (open interest in forte calo) e spesso si forma un minimo locale.
+- **Open interest.** Da solo non dice la direzione. Va letto con il prezzo: prezzo e OI in salita = nuovi long entrano; prezzo in salita e OI in calo = short che chiudono (*short squeeze*). OI molto alto rispetto alla capitalizzazione = mercato fragile in entrambe le direzioni.
+- **Long/short ratio.** Misura il posizionamento degli account (spesso retail): valori estremi vengono usati come segnale contrarian.
+- **Basis trade e ETF.** Molti fondi comprano l'ETF spot e vendono il futures CME per incassare la differenza di prezzo, senza alcuna visione sul mercato. Parte dei flussi ETF non è quindi domanda "vera": quando la basis si comprime, questi fondi chiudono e gli ETF registrano deflussi senza che nessuno sia diventato ribassista.
+- **Opzioni e copertura dei market maker.** Chi vende opzioni si copre comprando o vendendo BTC (*delta hedging*):
+  - se i market maker sono *long gamma*, comprano sui cali e vendono sui rialzi, quindi smorzano la volatilità e tendono a "inchiodare" il prezzo vicino agli strike con molto open interest, soprattutto verso la scadenza;
+  - se sono *short gamma*, vendono sui cali e comprano sui rialzi, quindi amplificano i movimenti.
+
+  Le scadenze mensili e trimestrali di Deribit (ultimo venerdì del mese, 08:00 UTC) sono momenti da monitorare.
+- **Quanto pesano?** Non c'è un numero unico, dipende dall'orizzonte:
+  - nell'intraday (minuti-ore) i derivati sono spesso il fattore dominante;
+  - su settimane e mesi tendono più ad *amplificare* e a *dare il tempo* ai movimenti guidati da flussi e macro che a determinarne la direzione.
+
+  Lo misureremo noi con event study sulle cascate di liquidazione, sui crolli di open interest e sui funding estremi.
+- **Dati gratuiti disponibili:**
+  - archivio Binance futures: funding rate dal 2020; open interest, long/short ratio e taker buy/sell ratio a 5 minuti dal 2020;
+  - indice di volatilità implicita DVOL di Deribit dal 2021;
+  - statistiche di OKX (solo periodo recente);
+  - report COT della CFTC sui futures BTC del CME, settimanali dal 2017.
+- **Liquidazioni storiche:** non esiste una fonte gratuita affidabile. Si possono registrare da ora in avanti dai flussi in tempo reale degli exchange.
+
 ### 5.4 Flussi istituzionali
 
 - **ETF spot BTC USA** (IBIT, FBTC, GBTC, ecc.): flussi netti giornalieri, AUM, volumi, premio/sconto sul NAV. Dal 2024 è uno dei dati più seguiti.
@@ -377,7 +405,11 @@ Domanda da studiare: le aziende legate al mining **anticipano** BTC, lo **seguon
 - **News sentiment**: analisi testuale dei titoli finanziari e crypto.
 - **Ranking delle app** (Coinbase, Binance) negli store: proxy dell'ingresso di retail nuovo.
 - **Wikipedia pageviews** della voce Bitcoin.
-- **Mercati predittivi** (es. Polymarket) su eventi macro e politici.
+- **Mercati predittivi (Polymarket)**: da monitorare in futuro. Le API pubbliche sono gratuite, e lo storico dei prezzi è disponibile per ogni mercato. Usi possibili:
+  - **distribuzione di probabilità del prezzo di BTC**: i mercati del tipo "BTC sopra X $ il giorno Y" e "BTC tocca X $ entro il mese" danno, strike per strike, la probabilità che il mercato assegna a ogni livello. È confrontabile con quella implicita nelle opzioni;
+  - **eventi macro e politici**: decisioni della Fed, recessione, elezioni, regolamentazione crypto (es. riserva strategica USA di BTC);
+  - **eventi specifici di Bitcoin**: data dell'halving, aggiornamenti del protocollo, rischio quantistico, fallimenti di società con BTC in bilancio;
+  - **verifica storica**: le probabilità di Polymarket sono state ben calibrate? Hanno anticipato i movimenti di BTC?
 - **Discorsi e testi delle banche centrali**: tono *hawkish/dovish* misurato con NLP.
 
 ---
@@ -482,9 +514,13 @@ Per non partire con centinaia di variabili, una prima classificazione (da discut
 - **Orizzonti:** proposta attuale 4h, 1d, 1w (+ 1M e il ciclo come livello lungo), partendo dal 1d. Da confermare.
 - **Target per ciascun orizzonte:** rendimento, direzione (su/giù) o volatilità?
 - **Profondità storica:** da quando? (ETF spot solo dal 2024, molte metriche di derivati solo dal 2019–2020.)
-- **Storico prezzi BTC: fatto.** Candele 1M, 1w, 1d, 4h, 1h da Bitstamp (dal 2011) e Binance (dal 2017), più il close giornaliero di Coin Metrics dal 2010. Dettagli e problemi di qualità in [`data/btc/README.md`](data/btc/README.md).
+- **Storico prezzi BTC: fatto.** Candele 1M, 1w, 1d, 4h e 1h da 8 piattaforme gratuite: CoinMarketCap dal 2010, Bitstamp dal 2011, Bitfinex dal 2013, Coinbase dal 2015, Binance dal 2017, OKX dal 2018, più Coin Metrics, Blockchain.com e Yahoo. Il confronto tra piattaforme distingue gli errori di una singola piattaforma dai movimenti reali del mercato. Dettagli e risultati in [`data/btc/README.md`](data/btc/README.md).
 - **Prossimo: analisi tecnica** secondo il metodo della sezione 8.2, partendo da supporti/resistenze e Fibonacci.
 - **Poi: variabili esterne** (sezioni 3–7), da raccogliere con lo storico più lungo possibile.
-- **Nodo Bitcoin proprio** per i dati on-chain: conviene gestirne uno?
+- **Nodo Bitcoin proprio**: escluso. I dati on-chain verranno da fonti pubbliche gratuite.
+- **Uso del modello**: trading su tutti i timeframe (breve, medio, lungo), sia spot sia a leva. Il quadro di lungo periodo serve anche al trading di breve: evita, per esempio, di aprire short su timeframe alti vicino ai minimi del ciclo.
+- **Target**: quali range di prezzo verranno toccati e in che direzione si muoverà il mercato, per ogni orizzonte. In pratica: una distribuzione di probabilità dei prezzi futuri (es. quantili), più la probabilità di toccare un livello prima di un altro.
+- **Exchange di riferimento**: non ancora scelto. Per questo confrontiamo più piattaforme (vedi `data/btc/README.md`).
+- **Dove girerà il progetto**: da decidere. Per ora la priorità è capire quali e quanti dati gratuiti si possono raccogliere.
 - **Fonti dei dati**: prossimo step, mappare per ogni variabile una fonte gratuita o a pagamento, frequenza, storico disponibile e ritardo di pubblicazione.
 - **Storage e pipeline**: formato, frequenza di aggiornamento, gestione dei vintage.

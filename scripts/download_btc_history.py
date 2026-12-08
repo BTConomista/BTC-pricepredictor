@@ -81,9 +81,10 @@ def bitstamp(step: int) -> pd.DataFrame:
 
 def resample(daily: pd.DataFrame, rule: str) -> pd.DataFrame:
     """Ricostruisce candele settimanali (lunedì 00:00 UTC) o mensili dal 1d."""
-    agg = {"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"}
+    agg = {"open": "first", "high": "max", "low": "min", "close": "last"}
     extra = [c for c in daily.columns if c not in agg and c != "open_time"]
-    agg.update({c: "sum" for c in extra})
+    # volumi e conteggi si sommano; il resto (es. market cap) prende l'ultimo valore
+    agg.update({c: "sum" if ("volume" in c or c == "trades") else "last" for c in extra})
     out = (
         daily.set_index("open_time")
         .resample(rule, label="left", closed="left")
