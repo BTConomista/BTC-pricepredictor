@@ -248,8 +248,46 @@ def available_at(file: str, dates: pd.Series) -> tuple[pd.Series, pd.Series]:
     return out, uncertain
 
 
-def load_pit(file: str) -> pd.DataFrame:
-    """Carica una serie con la colonna available_at (UTC) ordinata per disponibilità."""
+class PointInTimeError(ValueError):
+    """Serie non ammessa: userebbe valori che all'epoca non erano noti."""
+
+
+# Unico stato ammesso per default: regola di disponibilità definita e dato mai rivisto.
+# Gli altri stati vanno sbloccati esplicitamente, e solo per analisi esplorative.
+BACKTEST_STATUSES = frozenset({"ok"})
+_CATALOG_CACHE: dict[str, str] | None = None
+
+
+def _status_of(file: str) -> str:
+    global _CATALOG_CACHE
+    if _CATALOG_CACHE is None:
+        cat = pd.read_csv(ROOT / "catalog.csv")
+        _CATALOG_CACHE = dict(zip(cat["file"], cat["pit_status"]))
+    if file not in _CATALOG_CACHE:
+        # fail-closed: una serie senza stato nel catalogo non è ammessa
+        raise PointInTimeError(f"{file}: assente dal catalogo, stato point-in-time sconosciuto")
+    return _CATALOG_CACHE[file]
+
+
+def load_pit(file: str, allow: frozenset[str] | set[str] = BACKTEST_STATUSES,
+             keep_adjusted: bool = False) -> pd.DataFrame:
+    """Carica una serie con available_at (UTC), ordinata per disponibilità.
+
+    RESTRITTIVO PER DEFAULT: accetta solo serie con pit_status "ok". Le serie riviste
+    (CPI, payrolls, ...) o ricostruite a posteriori vengono RIFIUTATE con un errore,
+    non con un avviso: un controllo sui timestamp non può accorgersi che il valore
+    stesso è stato rivisto mesi dopo.
+
+    `allow` permette di sbloccare altri stati, solo per esplorazione; anche in quel
+    caso asof() li rifiuta, a meno che non gli si passi lo stesso permesso.
+    `adj_close` (Yahoo) viene scartato: è ricalcolato all'indietro a ogni dividendo,
+    quindi i suoi LIVELLI passati cambiano nel tempo.
+    """
+    status = _status_of(file)
+    if status not in allow:
+        raise PointInTimeError(
+            f"{file}: pit_status='{status}' non ammesso (ammessi: {sorted(allow)}). "
+            "Serve la versione storica (vintage) del dato, non quella rivista di oggi.")
     df = pd.read_csv(ROOT / file)
     df["date"] = pd.to_datetime(df["date"], utc=True)
     if "available_at" in df:
@@ -257,11 +295,25 @@ def load_pit(file: str) -> pd.DataFrame:
     else:
         df["available_at"], unc = available_at(file, df["date"])
         df["release_uncertain"] = unc.values
-    return df.sort_values("available_at").reset_index(drop=True)
+    if "adj_close" in df and not keep_adjusted:
+        df = df.drop(columns="adj_close")
+    df = df.sort_values("available_at").reset_index(drop=True)
+    df.attrs.update(pit_file=file, pit_status=status)
+    return df
 
 
-def asof(df: pd.DataFrame, decision_times, cols: list[str]) -> pd.DataFrame:
-    """Per ogni istante di decisione, l'ultimo valore GIÀ disponibile (mai dal futuro)."""
+def asof(df: pd.DataFrame, decision_times, cols: list[str],
+         allow: frozenset[str] | set[str] = BACKTEST_STATUSES) -> pd.DataFrame:
+    """Per ogni istante di decisione, l'ultimo valore GIÀ disponibile (mai dal futuro).
+
+    Accetta solo DataFrame prodotti da load_pit() con uno stato ammesso: un CSV letto
+    direttamente o una serie sbloccata per esplorazione vengono rifiutati.
+    """
+    status = df.attrs.get("pit_status")
+    if status is None:
+        raise PointInTimeError("DataFrame non caricato con load_pit(): provenienza non verificabile")
+    if status not in allow:
+        raise PointInTimeError(f"{df.attrs.get('pit_file')}: pit_status='{status}' non ammesso nel join")
     t = pd.DataFrame({"decision_time": pd.to_datetime(decision_times, utc=True).astype("datetime64[ns, UTC]")})
     t = t.sort_values("decision_time")
     right = df[["available_at"] + cols].dropna(subset=["available_at"])
@@ -296,6 +348,8 @@ def annotate_catalog() -> pd.DataFrame:
     extra = pd.DataFrame(rows)
     cat = pd.concat([cat.drop(columns=[c for c in extra.columns if c in cat]), extra], axis=1)
     cat.to_csv(ROOT / "catalog.csv", index=False)
+    global _CATALOG_CACHE
+    _CATALOG_CACHE = None
     return cat
 
 

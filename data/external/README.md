@@ -17,6 +17,16 @@ Rilanciare lo script per aggiornare; `--only fred,yahoo,...` per scaricare solo 
 
 **Non usare il catalogo per addestrare modelli senza passare da `scripts/point_in_time.py`.**
 
+Il caricatore è **restrittivo per default (fail-closed)**:
+
+- `load_pit()` accetta solo serie con `pit_status = ok`. Il CPI, i payrolls e le altre serie riviste o ricostruite a posteriori fanno **fallire** il caricamento con un errore, non un semplice avviso.
+- Anche una serie assente dal catalogo viene rifiutata.
+- Per l'esplorazione si può sbloccare esplicitamente un altro stato (`allow={...}`). Anche così `asof()` la rifiuta, a meno di ripetere lo stesso permesso.
+- `asof()` rifiuta anche i DataFrame letti direttamente dal CSV invece che con `load_pit()`.
+- `adj_close` di Yahoo viene scartato, perché i suoi livelli passati vengono ricalcolati a ogni dividendo.
+
+Test: `python -m pytest tests/`.
+
 ```python
 from point_in_time import load_pit, asof
 df = load_pit("cftc/cot_cme_bitcoin.csv")     # aggiunge/legge available_at (UTC)

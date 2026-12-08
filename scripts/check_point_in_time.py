@@ -13,6 +13,8 @@ import pandas as pd
 
 from point_in_time import ROOT, asof, cftc_release, load_pit
 
+ALL_STATUSES = {"ok", "serve_vintage", "rivista_senza_vintage", "rischio_hindsight"}
+
 FAIL: list[str] = []
 
 
@@ -29,7 +31,7 @@ def main() -> None:
     # 1. ogni dato diventa disponibile DOPO (o insieme a) la sua data di riferimento
     bad = []
     for f in cat["file"]:
-        df = load_pit(f)
+        df = load_pit(f, allow=ALL_STATUSES)  # solo per controllare i timestamp di tutte le serie
         if df["available_at"].isna().any():
             bad.append(f"{f}: available_at mancante")
             continue
@@ -66,15 +68,15 @@ def main() -> None:
     rng = np.random.default_rng(0)
     times = pd.to_datetime(rng.integers(pd.Timestamp("2011-01-01").value, now.value, 2000), utc=True)
     leaks = 0
-    for f in ["fred/CPIAUCSL.csv", "fred/DGS10.csv", "cftc/cot_cme_bitcoin.csv", "yahoo/_GSPC.csv"]:
+    for f in ["fred/DGS10.csv", "fred/DEXUSEU.csv", "cftc/cot_cme_bitcoin.csv", "yahoo/_GSPC.csv"]:
         df = load_pit(f)
         col = "value" if "value" in df else df.columns[1]
         out = asof(df, times, [col])
         leaks += int((out["available_at"] > out.index).sum())
     check(leaks == 0, "as-of join: nessun valore preso dal futuro su 2.000 istanti casuali")
 
-    # 6. esempio leggibile: CPI di ottobre 2026
-    cpi = load_pit("fred/CPIAUCSL.csv").set_index("date")
+    # 6. esempio leggibile: CPI di ottobre 2026 (caricato solo in modalità esplorativa)
+    cpi = load_pit("fred/CPIAUCSL.csv", allow=ALL_STATUSES).set_index("date")
     oct26 = pd.Timestamp("2026-10-01", tz="UTC")
     if oct26 in cpi.index:
         print(f"     esempio: CPI di ottobre 2026 -> disponibile dal {cpi.loc[oct26, 'available_at']:%d/%m/%Y %H:%M} UTC")
