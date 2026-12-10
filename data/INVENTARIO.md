@@ -98,13 +98,13 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 ## Versioni storiche ALFRED (CPI, M2, payrolls)
 
 - `alfred/CPIAUCSL_first_release.csv`: CPI, indice dei prezzi al consumo (destagionalizzato): prima pubblicazione di ogni mese (ALFRED) (mensile, 2005-01-01 → 2026-10-01; ok)
-- `alfred/CPIAUCSL_vintages.csv`: CPI, indice dei prezzi al consumo (destagionalizzato): tutte le versioni pubblicate (ALFRED) (giornaliera, 2005-01-01 → 2026-10-01; tutte le versioni)
+- `alfred/CPIAUCSL_vintages.csv`: CPI, indice dei prezzi al consumo (destagionalizzato): tutte le versioni pubblicate (ALFRED) (mensile, 2005-01-01 → 2026-10-01; tutte le versioni)
 - `alfred/CPILFESL_first_release.csv`: CPI core, esclusi alimentari ed energia (destagionalizzato): prima pubblicazione di ogni mese (ALFRED) (mensile, 2005-01-01 → 2026-10-01; ok)
-- `alfred/CPILFESL_vintages.csv`: CPI core, esclusi alimentari ed energia (destagionalizzato): tutte le versioni pubblicate (ALFRED) (giornaliera, 2005-01-01 → 2026-10-01; tutte le versioni)
+- `alfred/CPILFESL_vintages.csv`: CPI core, esclusi alimentari ed energia (destagionalizzato): tutte le versioni pubblicate (ALFRED) (mensile, 2005-01-01 → 2026-10-01; tutte le versioni)
 - `alfred/M2SL_first_release.csv`: M2 USA (miliardi di USD, destagionalizzato): prima pubblicazione di ogni mese (ALFRED) (mensile, 2005-01-01 → 2026-10-01; ok)
-- `alfred/M2SL_vintages.csv`: M2 USA (miliardi di USD, destagionalizzato): tutte le versioni pubblicate (ALFRED) (giornaliera, 2005-01-01 → 2026-10-01; tutte le versioni)
+- `alfred/M2SL_vintages.csv`: M2 USA (miliardi di USD, destagionalizzato): tutte le versioni pubblicate (ALFRED) (mensile, 2005-01-01 → 2026-10-01; tutte le versioni)
 - `alfred/PAYEMS_first_release.csv`: Occupati non agricoli (payrolls, migliaia): prima pubblicazione di ogni mese (ALFRED) (mensile, 2005-01-01 → 2026-11-01; ok)
-- `alfred/PAYEMS_vintages.csv`: Occupati non agricoli (payrolls, migliaia): tutte le versioni pubblicate (ALFRED) (giornaliera, 2005-01-01 → 2026-11-01; tutte le versioni)
+- `alfred/PAYEMS_vintages.csv`: Occupati non agricoli (payrolls, migliaia): tutte le versioni pubblicate (ALFRED) (mensile, 2005-01-01 → 2026-11-01; tutte le versioni)
 
 ## Macro USA: lavoro
 

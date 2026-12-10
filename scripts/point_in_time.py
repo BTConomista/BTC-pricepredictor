@@ -159,8 +159,10 @@ _set("NFCI", ("weekly", 5, "08:30"), revised=True)
 _set("STLFSI4", ("weekly", 6, "17:00"), revised=True)
 _set("TOTLL", ("weekly", 9, "17:00"), revised=True)
 _set("THREEFYTP10", ("weekly", 7, "17:00"), revised=True)
-_set("CPIAUCSL CPILFESL PPIFIS", ("monthly", 1, 19, "08:30"), revised=True)
-_set("APU000072610", ("monthly", 1, 19, "08:30"))
+# CPI: l'uscita reale (ALFRED 2005-2026) cade tra il 10 e il 26 del mese dopo, fuori dalle
+# chiusure del governo; il 20 era in anticipo in 10 mesi su 261. Regola di riserva: il 27.
+_set("CPIAUCSL CPILFESL PPIFIS", ("monthly", 1, 26, "08:30"), revised=True)
+_set("APU000072610", ("monthly", 1, 26, "08:30"))
 _set("PAYEMS UNRATE CES0500000003", ("monthly", 1, 10, "08:30"), revised=True)
 _set("PCEPI PCEPILFE PSAVERT", ("monthly", 2, 0, "08:30"), revised=True)
 _set("JTSJOL", ("monthly", 2, 10, "10:00"), revised=True)
@@ -183,7 +185,7 @@ _set("GFDEBTN GFDEGDQ188S", ("monthly", 6, 0, "17:00"), revised=True)
 _set("EXPINF1YR EXPINF2YR EXPINF5YR EXPINF10YR", ("monthly", 0, 20, "17:00"), revised=True)  # ristimate
 _set("GACDFSA066MSFRBPHI GAFDFSA066MSFRBPHI", ("monthly", 0, 22, "08:30"), revised=True)
 _set("HSN1F MSACSR", ("monthly", 1, 26, "10:00"), revised=True)
-_set("CUSR0000SAH1", ("monthly", 1, 19, "08:30"), revised=True)
+_set("CUSR0000SAH1", ("monthly", 1, 26, "08:30"), revised=True)
 _set("MSPUS", ("monthly", 4, 0, "10:00"), revised=True)
 _set("GDP A091RC1Q027SBEA", ("monthly", 4, 0, "08:30"), revised=True)      # trimestrale (BEA)
 _set("CLVMNACSCAB1GQEA19 CLVMNACSCAB1GQDE JPNRGDPEXP NGDPRSAXDCGBQ", ("monthly", 5, 0, "17:00"), revised=True)
@@ -224,6 +226,28 @@ HINDSIGHT = {"coinmetrics/FlowInExNtv", "coinmetrics/FlowOutExNtv", "coinmetrics
 # Agenzie federali soggette alle chiusure del governo
 GOV_RELEASES = {"monthly", "weekly", "h10", "eia"}
 
+# Serie FRED con data di prima uscita nota da ALFRED: si usa quella al posto della regola.
+# Le serie dello stesso comunicato (stesso giorno e ora) prendono la data della serie madre.
+SAME_RELEASE = {
+    "CPIAUCSL": "CPIAUCSL", "CPILFESL": "CPILFESL", "CUSR0000SAH1": "CPIAUCSL", "APU000072610": "CPIAUCSL",
+    "PAYEMS": "PAYEMS", "UNRATE": "PAYEMS", "CES0500000003": "PAYEMS",
+    "M2SL": "M2SL",
+}
+_RELEASE_CACHE: dict[str, pd.Series] = {}
+
+
+def first_release_times(series_id: str) -> pd.Series | None:
+    """date di riferimento -> istante della prima pubblicazione (ALFRED), se scaricato."""
+    if series_id not in _RELEASE_CACHE:
+        f = ROOT / "alfred" / f"{series_id}_first_release.csv"
+        if not f.exists():
+            return None
+        df = pd.read_csv(f, usecols=["date", "available_at"])
+        rel = pd.to_datetime(df["available_at"], utc=True)
+        rel.index = pd.to_datetime(df["date"], utc=True)
+        _RELEASE_CACHE[series_id] = rel
+    return _RELEASE_CACHE[series_id]
+
 
 def rule_for(file: str):
     """Restituisce (regola, rivista?, hindsight?) per un file del catalogo."""
@@ -244,8 +268,9 @@ def rule_for(file: str):
     return ("daily_end", 1), True, False
 
 
-def available_at(file: str, dates: pd.Series) -> tuple[pd.Series, pd.Series]:
-    """Calcola available_at (UTC) e un flag di incertezza per ogni riga."""
+def available_at(file: str, dates: pd.Series, releases: bool = True) -> tuple[pd.Series, pd.Series]:
+    """Calcola available_at (UTC) e un flag di incertezza per ogni riga.
+    Con releases=True le serie in SAME_RELEASE usano la data reale di prima uscita (ALFRED)."""
     rule = rule_for(file)[0]
     d = pd.to_datetime(dates, utc=True)
     kind = rule[0]
@@ -272,6 +297,13 @@ def available_at(file: str, dates: pd.Series) -> tuple[pd.Series, pd.Series]:
     uncertain = pd.Series(False, index=d.index)
     if kind in GOV_RELEASES and file.startswith("fred/"):
         out, uncertain = _shutdown_guard(d, out)
+    sid = file.removeprefix("fred/").removesuffix(".csv")
+    if releases and file.startswith("fred/") and sid in SAME_RELEASE:
+        rel = first_release_times(SAME_RELEASE[sid])
+        if rel is not None:
+            actual = pd.to_datetime(d.map(rel), utc=True)
+            out = pd.to_datetime(actual.where(actual.notna(), out), utc=True)
+            uncertain = uncertain & actual.isna()
     return out, uncertain
 
 
@@ -397,6 +429,9 @@ def annotate_catalog() -> pd.DataFrame:
             rule_txt = "prezzo alla chiusura; azioni dal giorno dopo il deposito SEC"
         else:
             rule_txt = "/".join(str(x) for x in rule)
+            sid = f.removeprefix("fred/").removesuffix(".csv")
+            if f.startswith("fred/") and sid in SAME_RELEASE:
+                rule_txt = f"uscita reale ALFRED ({SAME_RELEASE[sid]}); riserva {rule_txt}"
         if f.startswith("alfred/") and f.endswith("_vintages.csv"):
             status = "vintage"                # tabella di tutte le versioni: usare as_known_at()
         elif hindsight:

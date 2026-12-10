@@ -102,7 +102,7 @@ Variazione dell'ultimo dato pubblicato contro il rendimento di BTC nel mese in c
 - **Mesi di offerta di case nuove** (n=164): mese in cui esce -0.12 (t -1.6); mese dopo -0.19 (t -2.4); livello contro i 3 mesi dopo -0.01
 - **Prezzi delle case Case-Shiller (destagionalizzato)** (n=177): mese in cui esce -0.16 (t -2.2); mese dopo -0.11 (t -1.4); livello contro i 3 mesi dopo -0.15
 - **Mutui a 30 anni** (n=175): mese in cui esce -0.09 (t -1.2); mese dopo +0.01 (t +0.1); livello contro i 3 mesi dopo -0.07
-- **CPI abitazione (shelter)** (n=176): mese in cui esce -0.19 (t -2.6); mese dopo -0.13 (t -1.8); livello contro i 3 mesi dopo -0.09
+- **CPI abitazione (shelter)** (n=182): mese in cui esce -0.23 (t -3.2); mese dopo -0.19 (t -2.6); livello contro i 3 mesi dopo -0.08
 
 ### 2c. Giorni di CPI, payrolls e FOMC
 

@@ -5,31 +5,6 @@ Rilanciare lo script per aggiornare; `--only fred,yahoo,...` per scaricare solo 
 
 `catalog.csv` contiene una riga per serie: fonte, file, categoria, descrizione, frequenza, prima e ultima data, numero di righe.
 
-## Aggiornamento quotidiano dei dati
-
-Il controllo quotidiano è pianificato fuori da GitHub. Gli script di download del repository sono riutilizzati dove possibile; questo repository non avvia il controllo tramite GitHub Actions. I download verificati restano in una copia di lavoro separata: la pianificazione non fa commit o push dei CSV.
-
-1. **Rileggere il perimetro a ogni esecuzione.** Usare il ramo principale e registrare il commit di riferimento; confrontare [l'inventario](../INVENTARIO.md), [il catalogo](catalog.csv) e i file presenti in `data/`, inclusi [i dati BTC](../btc/). Non usare una lista fissa presa il giorno prima. Se, per esempio, entra la dominance, iniziare a controllarla dal primo giro utile senza aspettare una modifica alla pianificazione.
-2. **Controllare tutte le serie già raccolte.** Il perimetro include M2 e liquidità, CPI, immobiliare, oro, prezzi e altre serie di mercato, on-chain, calendari e versioni storiche già presenti. Riutilizzare le fonti e gli script documentati (anche [ALFRED](../../scripts/download_alfred.py)); preferire download incrementali quando disponibili. Frequenza del controllo e frequenza della fonte sono diverse: un dato mensile non deve cambiare ogni giorno.
-3. **Registrare un esito per serie.** Distinguere *dato nuovo o revisione scaricata*, *nessuna nuova pubblicazione verificata* e *fonte non verificata o in errore*. Conservare l'ultimo file valido se il download non riesce. Nel riepilogo indicare il totale inventariato, la copertura effettiva, le eccezioni e l'ultima data utile per le fonti rimaste indietro.
-4. **Validare prima di usare.** Controllare duplicati, buchi e candele ancora aperte. Tenere separate la data di riferimento e la disponibilità effettiva (`available_at`), preservare prime uscite e revisioni e rilanciare [i controlli point-in-time](../../scripts/check_point_in_time.py). Non sovrascrivere una versione storica con l'ultima revisione né colmare una mancata pubblicazione con dati inventati.
-
-## Fonti candidate: aspettative sui tassi USA
-
-L'obiettivo è misurare il **cambiamento delle aspettative** sulla politica monetaria, non il livello del tasso già in vigore. Tenere separati serie giornaliere di aspettative, sorprese durante gli annunci e tassi osservati.
-
-| Fonte | Che cosa misura | Copertura verificata / uso |
-|---|---|---|
-| [Atlanta Fed – Market Probability Tracker](https://www.atlantafed.org/research-and-data/data/market-probability-tracker) · [XLSX](https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/data/market-probability-tracker/mpt_histdata.xlsx) | Distribuzioni implicite nelle opzioni CME sul SOFR a tre mesi, per data di osservazione e finestra futura | File verificato: 29/03/2023–09/12/2026. Candidato giornaliero: foglio `DATA`, campo `Rate: mean` in punti base. È SOFR atteso, non Fed Funds atteso; la media implicita non è una previsione certa né una probabilità fisica. |
-| [San Francisco Fed – USMPD](https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/) · [XLSX](https://www.frbsf.org/wp-content/uploads/USMPD.xlsx) | Variazioni intraday di futures Fed Funds (`FF1`–`FF6`), altre scadenze e sorprese `MP1`/`MP2`, in punti percentuali | Il foglio `Statements` inizia il 04/02/1994; versione verificata aggiornata il 30/10/2026. Adatto allo studio degli eventi FOMC, non a ricostruire livelli giornalieri. Non sommare `Monetary Events` con i fogli che lo compongono. |
-| [CME – Fed Funds Futures](https://www.cmegroup.com/markets/interest-rates/stirs/30-day-federal-fund/specs.html) · [DataMine](https://www.cmegroup.com/datamine.html) | Prezzi di regolamento per ciascun contratto mensile: tasso medio implicito del mese = `100 - prezzo` | Fonte diretta per la curva Fed Funds. Lo storico completo delle singole scadenze e i diritti di redistribuzione non sono stati verificati per una fonte gratuita; l'archivio CME è offerto in licenza. Non acquistato e non incluso. Un future continuo di prima scadenza non sostituisce la curva a tre e sei mesi. |
-
-**Primo test giornaliero.** Nel file Atlanta mantenere `date`, `reference_start`, `target_range`, `field`, `value`. Selezionare `Rate: mean` e calcolare la variazione tra due osservazioni sullo **stesso** `reference_start` prima di scegliere le finestre più vicine a tre e sei mesi. Esprimere la variazione in punti base; non usare un cambio di contratto come se fosse una revisione delle aspettative. Non trascinare l'ultima variazione nei giorni senza osservazioni. La data di osservazione non certifica l'orario di pubblicazione: l’uso predittivo resta escluso dal caricatore fino a una regola di disponibilità verificata e allineata in UTC.
-
-**Studio FOMC separato.** Misurare la reazione di BTC nella finestra coerente con l'evento e, se si testa il rendimento successivo, farlo partire *dopo* la fine della finestra che produce la sorpresa. Convertire gli orari con il fuso indicato dalla fonte; non assegnare la sorpresa alla mezzanotte del giorno dell'annuncio.
-
-Fonti scaricate e ispezionate il 10 dicembre 2026. I file originali non sono ripubblicati qui: prima di aggiungere copie o serie derivate pubbliche occorre verificare le condizioni di riuso. Non è stato eseguito un backtest.
-
 ## Convenzioni
 
 - Colonna `date` in UTC (formato `YYYY-MM-DD`).
@@ -72,8 +47,11 @@ Come si calcola `available_at`:
   - petrolio e gas EIA: mercoledì della settimana dopo;
   - bilancio Fed: giovedì 16:30 ET;
   - jobless claims: giovedì successivo;
-  - CPI: entro il 20 del mese successivo;
   - PIL: 4 mesi dopo l'inizio del trimestre.
+- **CPI, CPI core, payrolls, disoccupazione, salari orari, M2** e le serie dello stesso comunicato (CPI abitazione, prezzo dell'elettricità): **data e ora reali della prima uscita**, prese dalle versioni ALFRED (`SAME_RELEASE` in `point_in_time.py`).
+  - Prima si usava "entro il 20 del mese successivo" per il CPI: confrontata con le uscite reali 2005–2026, la regola era **in anticipo in 10 mesi su 261, fino a 6 giorni** (es. CPI di gennaio 2015, uscito il 26 febbraio).
+  - Per le serie senza versioni ALFRED (PPI e mesi non coperti) la regola di riserva è ora il 27 del mese successivo: mai in anticipo sulle uscite reali del CPI.
+  - `check_point_in_time.py` ripete il confronto regola contro uscita reale a ogni esecuzione.
 
   Anche qui, durante le chiusure del governo, margine di 10 settimane.
 - **On-chain, stablecoin, Fear & Greed, Wikipedia**: giorno successivo. **Geopolitical Risk**: 7 giorni (il file viene aggiornato settimanalmente). **Fasi lunari**: note in anticipo.
@@ -81,8 +59,8 @@ Come si calcola `available_at`:
 ### Stato delle serie (`pit_status` nel catalogo)
 
 - **`ok` (277)**: regola di disponibilità definita e dato non rivisto (prezzi di mercato, tassi, on-chain di base, COT).
-  - Attenzione: tranne il COT 2026, le regole sono *stime prudenti* dei ritardi di pubblicazione, non date di uscita verificate una per una.
-- **`serve_vintage` (70)**: serie FRED **riviste dopo la prima pubblicazione** (PIL, payrolls, CPI destagionalizzato, produzione industriale, M2, NFCI, ecc.). Il valore scaricato oggi non è quello noto all'epoca. Vanno sostituite con i *vintage* di ALFRED, che danno anche la data di pubblicazione esatta (richiede una chiave API FRED, gratuita). **Non usarle per addestrare finché non lo facciamo.**
+  - Attenzione: tranne il COT 2026 e le serie con data di uscita ALFRED, le regole sono *stime prudenti* dei ritardi di pubblicazione, non date di uscita verificate una per una.
+- **`serve_vintage` (70)**: serie FRED **riviste dopo la prima pubblicazione** (PIL, payrolls, CPI destagionalizzato, produzione industriale, M2, NFCI, ecc.). Il valore scaricato oggi non è quello noto all'epoca. Vanno sostituite con i *vintage* di ALFRED, che danno anche la data di pubblicazione esatta (scaricabili senza chiave API). **Fatto per CPI, CPI core, M2 e payrolls** (sezione seguente); le altre **non vanno usate per addestrare** finché non si scaricano le loro versioni.
 - **`rivista_senza_vintage` (21)**: serie riviste da fonti che non conservano le versioni passate (Coin Metrics, DefiLlama, Geopolitical Risk, macchie solari). Utilizzabili con cautela, sapendo che il passato può essere stato ritoccato.
 - **`vintage` (4)**: tabelle di tutte le versioni pubblicate di CPI, CPI core, M2 e payrolls (ALFRED). Non si uniscono con `asof()` (l'ultima riga pubblicata può essere la revisione di un mese vecchio): si usa `as_known_at()`, che per ogni istante ricostruisce la serie come era nota allora.
 - **`rischio_hindsight` (4)**: serie ricostruite col senno di poi. Sono i flussi da e verso gli exchange e i BTC sugli exchange di Coin Metrics (gli indirizzi degli exchange vengono identificati in seguito e applicati all'indietro) e il TVL della DeFi (protocolli aggiunti e riempiti a ritroso). **Da escludere dall'addestramento** o da sostituire con dati raccolti in tempo reale.
@@ -103,11 +81,40 @@ Quanto contano le revisioni (dal 2005 al 2025):
 - Payrolls: la variazione mensile viene rivista in mediana di 70.000 occupati, fino a 1,4 milioni.
 - Il CPI di ottobre 2025 non è mai stato pubblicato (chiusura del governo): manca anche nelle versioni.
 
+## Aggiornamento quotidiano dei dati
+
+Il controllo quotidiano è pianificato **fuori da GitHub**: niente GitHub Actions in questo repository.
+
+- Riusa gli script di download del repository dove possibile.
+- I download verificati restano in una copia di lavoro separata: la pianificazione **non fa commit né push dei CSV**.
+
+A ogni esecuzione, quattro passi.
+
+1. **Rileggere il perimetro.**
+   - Partire dal ramo di default del repository (oggi `claude/market-data-brainstorm-aui21l`: non esiste un ramo `main`) e registrare il commit usato.
+   - Confrontare [l'inventario](../INVENTARIO.md), [il catalogo](catalog.csv) e i file presenti in `data/`, compresi [i dati BTC](../btc/).
+   - Non usare una lista fissa presa il giorno prima: una serie nuova (per esempio la dominance) si controlla dal primo giro utile, senza modificare la pianificazione.
+2. **Controllare tutte le serie già raccolte.**
+   - Perimetro: M2 e liquidità, CPI, immobiliare, oro, prezzi e altre serie di mercato, on-chain, calendari, versioni storiche.
+   - Riusare fonti e script documentati, compreso [ALFRED](../../scripts/download_alfred.py); preferire i download incrementali.
+   - Frequenza del controllo e frequenza della fonte sono cose diverse: un dato mensile non deve cambiare ogni giorno.
+3. **Registrare un esito per serie**, uno di tre:
+   - *dato nuovo o revisione scaricata*;
+   - *nessuna nuova pubblicazione verificata*;
+   - *fonte non verificata o in errore*: si conserva l'ultimo file valido.
+
+   Nel riepilogo: totale inventariato, copertura effettiva, eccezioni, ultima data utile delle fonti rimaste indietro.
+4. **Validare prima di usare.**
+   - Controllare duplicati, buchi e candele ancora aperte.
+   - Tenere separate data di riferimento e disponibilità effettiva (`available_at`); conservare prime uscite e revisioni.
+   - Rilanciare [i controlli point-in-time](../../scripts/check_point_in_time.py).
+   - Non sovrascrivere una versione storica con l'ultima revisione, né colmare una pubblicazione mancata con dati inventati.
+
 ## Contenuto (376 serie)
 
 Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARIO.md) (generato da `scripts/make_inventory.py`).
 
-- **FRED (122 serie)**:
+- **FRED (133 serie)**:
   - curva Treasury completa e tassi reali (TIPS), breakeven e term premium;
   - liquidità: bilancio Fed, TGA, Reverse Repo, riserve, M2, bilanci BCE e BoJ;
   - inflazione, lavoro, crescita, fiducia, immobiliare, fiscale;
@@ -177,5 +184,39 @@ Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARI
 - **Attenzione**: Google Trends, volume di notizie GDELT.
 - **Polymarket**: storico delle probabilità dei mercati su BTC e sugli eventi macro.
 - **Archivio datato di eventi**: regolamentazione, hack, fallimenti, vendite governative, ecc. (sezioni 8.2–8.5 del README principale). Va costruito a mano.
-- **Date di pubblicazione dei dati macro**, per allineare correttamente CPI, payrolls, ecc. (ALFRED/FRED vintage).
+- **Versioni e date di pubblicazione delle altre serie macro** (ALFRED): PCE, PIL, jobless claims, produzione industriale, vendite al dettaglio. Fatto per CPI, CPI core, M2 e payrolls; disoccupazione e salari orari usano già la data dei payrolls.
+- **Aspettative sui tassi USA**: Atlanta Fed e SF Fed, vedi la sezione seguente.
 - **M2 delle altre banche centrali** (BCE, BoJ, PBoC) per l'M2 globale; capitalizzazione azionaria mondiale (World Bank, annuale).
+
+## Fonti candidate: aspettative sui tassi USA
+
+Obiettivo: misurare il **cambiamento delle aspettative** sulla politica monetaria, non il livello del tasso già in vigore. Tre cose da tenere separate: serie giornaliere di aspettative, sorprese al momento degli annunci, tassi osservati.
+
+- **Atlanta Fed, Market Probability Tracker** ([pagina](https://www.atlantafed.org/research-and-data/data/market-probability-tracker), [XLSX](https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/data/market-probability-tracker/mpt_histdata.xlsx)).
+  - Cosa misura: distribuzioni implicite nelle opzioni CME sul SOFR a tre mesi, per data di osservazione e finestra futura.
+  - Verificato: dal 29/03/2023 al 09/12/2026; fogli `LICENSE`, `DICTIONARY`, `DATA`.
+  - Uso: candidato giornaliero, foglio `DATA`, campo `Rate: mean` in punti base.
+  - Limiti: è il SOFR atteso, non il Fed Funds atteso. La media implicita non è una previsione certa né una probabilità fisica. Solo 3,7 anni di storia.
+- **San Francisco Fed, US Monetary Policy Event-Study Database (USMPD)** ([pagina](https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/), [XLSX](https://www.frbsf.org/wp-content/uploads/USMPD.xlsx)).
+  - Cosa misura: variazioni intraday dei futures Fed Funds (`FF1`–`FF6`), di altre scadenze e le sorprese `MP1`/`MP2`, in punti percentuali, orari di New York.
+  - Verificato: il foglio `Statements` parte dal 04/02/1994; versione aggiornata il 30/10/2026. Altri fogli: `Press Conferences`, `Minutes`, `Monetary Events`.
+  - Uso: studio degli eventi FOMC. Non serve a ricostruire livelli giornalieri.
+  - Attenzione: `Monetary Events` è l'unione degli altri fogli, non va sommato con loro.
+- **CME, futures sui Fed Funds a 30 giorni** ([specifiche](https://www.cmegroup.com/markets/interest-rates/stirs/30-day-federal-fund/specs.html), [DataMine](https://www.cmegroup.com/datamine.html)).
+  - Cosa misura: prezzo di regolamento di ogni contratto mensile; tasso medio implicito del mese = `100 - prezzo`.
+  - Fonte diretta della curva Fed Funds, ma lo storico completo delle singole scadenze è in licenza (DataMine) e i diritti di redistribuzione non sono verificati. Le pagine CME rifiutano le richieste automatiche (403).
+  - Non acquistato e non incluso. Un future continuo di prima scadenza non sostituisce la curva a tre e sei mesi.
+
+**Primo test giornaliero (Atlanta).**
+- Tenere le colonne `date`, `reference_start`, `target_range`, `field`, `value`; selezionare `Rate: mean`.
+- Calcolare la variazione tra due osservazioni dello **stesso** `reference_start`, poi scegliere le finestre più vicine a tre e sei mesi. Variazioni in punti base.
+- Un cambio di contratto non è una revisione delle aspettative.
+- Nei giorni senza osservazioni non trascinare l'ultima variazione.
+- La data di osservazione non dice l'ora di pubblicazione: finché non c'è una regola di disponibilità verificata in UTC, il caricatore point-in-time non la ammette per usi predittivi.
+
+**Studio FOMC separato (USMPD).**
+- Misurare la reazione di BTC nella finestra dell'evento, convertendo gli orari di New York in UTC (orari dei comunicati già in `eventi/fomc_meetings.csv`).
+- Se si studia il rendimento successivo, farlo partire *dopo* la fine della finestra che produce la sorpresa.
+- Non assegnare la sorpresa alla mezzanotte del giorno dell'annuncio.
+
+Fonti scaricate e ispezionate il 10/12/2026. I file originali non sono ripubblicati qui: prima di aggiungere copie o serie derivate in questo repository (pubblico) vanno verificate le condizioni di riuso. Nessun backtest eseguito.

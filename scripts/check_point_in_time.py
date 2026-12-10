@@ -11,7 +11,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-from point_in_time import ROOT, asof, cftc_release, load_pit
+from point_in_time import ROOT, SAME_RELEASE, asof, available_at, cftc_release, first_release_times, load_pit
 
 ALL_STATUSES = {"ok", "serve_vintage", "rivista_senza_vintage", "rischio_hindsight", "vintage"}
 
@@ -75,7 +75,17 @@ def main() -> None:
         leaks += int((out["available_at"] > out.index).sum())
     check(leaks == 0, "as-of join: nessun valore preso dal futuro su 2.000 istanti casuali")
 
-    # 6. esempio leggibile: CPI di ottobre 2026 (caricato solo in modalità esplorativa)
+    # 6. regole mensili confrontate con le uscite reali (ALFRED): la regola di riserva
+    #    non deve mai rendere un dato disponibile prima della sua prima pubblicazione
+    for sid in sorted(set(SAME_RELEASE.values())):
+        rel = first_release_times(sid)
+        if rel is None:
+            continue
+        rule = available_at(f"fred/{sid}.csv", pd.Series(rel.index), releases=False)[0]
+        early = int((rule.values < rel.values).sum())
+        check(early == 0, f"{sid}: regola mai in anticipo sull'uscita reale ALFRED ({early} mesi su {len(rel)})")
+
+    # 7. esempio leggibile: CPI di ottobre 2026 (caricato solo in modalità esplorativa)
     cpi = load_pit("fred/CPIAUCSL.csv", allow=ALL_STATUSES).set_index("date")
     oct26 = pd.Timestamp("2026-10-01", tz="UTC")
     if oct26 in cpi.index:

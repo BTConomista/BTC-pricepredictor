@@ -630,7 +630,7 @@ Per non partire con centinaia di variabili, una prima classificazione (da discut
 - **Profondità storica:** da quando? (ETF spot solo dal 2024, molte metriche di derivati solo dal 2019–2020.)
 - **Storico prezzi BTC: fatto.** Candele 1M, 1w, 1d, 4h e 1h da 8 piattaforme gratuite: CoinMarketCap dal 2010, Bitstamp dal 2011, Bitfinex dal 2013, Coinbase dal 2015, Binance dal 2017, OKX dal 2018, più Coin Metrics, Blockchain.com e Yahoo. Il confronto tra piattaforme distingue gli errori di una singola piattaforma dai movimenti reali del mercato. Dettagli e risultati in [`data/btc/README.md`](data/btc/README.md).
 - **Prossimo: analisi tecnica** secondo il metodo della sezione 9.2, partendo da supporti/resistenze e Fibonacci.
-- **Poi: variabili esterne** (sezioni 3–8), da raccogliere con lo storico più lungo possibile. **Prima raccolta fatta**: 262 serie da fonti gratuite (FRED, Yahoo, Blockchain.com, Coin Metrics, DefiLlama, CFTC, Fear & Greed, Wikipedia, rischio geopolitico, fallimenti bancari, placebo), dal 2005. Contenuto, limiti e cosa manca ancora in [`data/external/README.md`](data/external/README.md).
+- **Poi: variabili esterne** (sezioni 3–8), da raccogliere con lo storico più lungo possibile. **Raccolta fatta**: 376 serie da fonti gratuite (FRED e versioni ALFRED, Yahoo, Blockchain.com, Coin Metrics, DefiLlama, CoinMarketCap, CFTC, BCE, Bundesbank, Ministero delle Finanze giapponese, Tesoro USA, SEC, sondaggio della Fed di New York, calendario FOMC, Fear & Greed, Wikipedia, rischio geopolitico, fallimenti bancari, placebo), dal 2005. Contenuto, limiti e cosa manca ancora in [`data/external/README.md`](data/external/README.md).
 - **Nodo Bitcoin proprio**: escluso. I dati on-chain verranno da fonti pubbliche gratuite.
 - **Uso del modello**: trading su tutti i timeframe (breve, medio, lungo), sia spot sia a leva. Il quadro di lungo periodo serve anche al trading di breve: evita, per esempio, di aprire short su timeframe alti vicino ai minimi del ciclo.
 - **Target**: quali range di prezzo verranno toccati e in che direzione si muoverà il mercato, per ogni orizzonte. In pratica: una distribuzione di probabilità dei prezzi futuri (es. quantili), più la probabilità di toccare un livello prima di un altro.
@@ -649,6 +649,7 @@ Nessun backtest finché non c'è un'ipotesi concreta da provare. Quando ci sarà
 
    Spostare il CPI alla data di uscita risolve il primo problema; usare il valore rivisto mesi dopo reintroduce il senno di poi. Per le serie coperte si usa ALFRED: le versioni storiche sono scaricabili gratis, anche senza chiave API. Poi si costruisce il backtest di base, prima di raccogliere altro.
    - **Fatto per CPI, CPI core, M2 e payrolls** (`data/external/alfred/`, vedi `data/external/README.md`).
+   - Le date reali di uscita ora sostituiscono le regole stimate per queste serie e per quelle dello stesso comunicato. La vecchia regola del CPI (entro il 20 del mese dopo) era in anticipo in 10 mesi su 261, fino a 6 giorni.
 2. **Primo gruppo da aggiungere: funding rate e open interest**, testati insieme su una finestra comune e confrontati con lo stesso modello senza derivati. Subito dopo i **flussi degli ETF spot**, solo sul periodo in cui esistono e dal momento in cui sono effettivamente noti.
 3. **Il resto in coda.**
    - L'M2 globale va in un modello a settimane o mesi, non nel giornaliero.

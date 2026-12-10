@@ -52,7 +52,7 @@ def get(url: str, params: dict | None = None, retries: int = 5, timeout: int = 9
 
 
 def infer_freq(dates: pd.Series) -> str:
-    gap = dates.sort_values().diff().dt.days.median()
+    gap = pd.Series(dates.unique()).sort_values().diff().dt.days.median()  # vintage: date ripetute
     if gap <= 1.5:
         return "giornaliera"
     if gap <= 8:

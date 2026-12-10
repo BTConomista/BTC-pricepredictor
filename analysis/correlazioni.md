@@ -1,8 +1,8 @@
 # Correlazioni BTC: esplorazione descrittiva
 
-Generato da `scripts/explore_correlations.py` il 08/12/2026. **Non è un backtest.**
+Generato da `scripts/explore_correlations.py` il 10/12/2026. **Non è un backtest.**
 
-- Dati fino al 08/12/2025: gli ultimi 12 mesi (holdout) non sono stati letti.
+- Dati fino al 10/12/2025: gli ultimi 12 mesi (holdout) non sono stati letti.
 - Rendimenti settimanali, fotografia ogni sabato alle 00:00 UTC con i soli dati già pubblicati.
   - Prezzi, indici, cambi: variazione logaritmica. Tassi e spread: variazione in punti.
   - COT: variazione della posizione netta di hedge fund / managed money in % dell'open interest.
@@ -143,14 +143,14 @@ Ritardo k = la macro di k mesi prima. Le finestre di 12 mesi si sovrappongono: ~
 
 | Serie | lag 0 | lag 3 | lag 6 | lag 9 | lag 12 | annuale (n) |
 |---|---|---|---|---|---|---|
-| M2 USA (M2SL) | +0.18 | +0.16 | +0.14 | +0.09 | +0.02 | +0.15 (15) |
+| M2 USA (M2SL) | +0.19 | +0.17 | +0.15 | +0.09 | +0.02 | +0.23 (15) |
 | Base monetaria USA (BOGMBASE) | +0.52 | +0.35 | +0.14 | -0.10 | -0.26 | +0.51 (15) |
 | Bilancio Fed (WALCL) | +0.29 | +0.22 | +0.13 | +0.03 | -0.10 | +0.31 (15) |
 | CPI (CPIAUCSL) | -0.16 | -0.30 | -0.37 | -0.37 | -0.25 | -0.27 (15) |
-| CPI core (CPILFESL) | -0.38 | -0.41 | -0.39 | -0.29 | -0.18 | -0.41 (15) |
+| CPI core (CPILFESL) | -0.38 | -0.40 | -0.39 | -0.29 | -0.19 | -0.36 (15) |
 | PCE core (PCEPILFE) | -0.34 | -0.38 | -0.36 | -0.28 | -0.19 | -0.39 (15) |
-| Disoccupazione (UNRATE, punti) | -0.06 | +0.06 | +0.23 | +0.30 | +0.22 | +0.03 (15) |
-| Payrolls (PAYEMS) | -0.05 | -0.15 | -0.27 | -0.29 | -0.16 | -0.12 (15) |
+| Disoccupazione (UNRATE, punti) | -0.06 | +0.06 | +0.23 | +0.30 | +0.22 | +0.02 (15) |
+| Payrolls (PAYEMS) | -0.05 | -0.15 | -0.27 | -0.29 | -0.16 | -0.09 (15) |
 | Treasury 10y (DGS10, punti) | +0.02 | +0.01 | -0.04 | -0.25 | -0.37 | -0.09 (15) |
 | Tasso reale 10y (DFII10, punti) | -0.13 | -0.10 | -0.12 | -0.25 | -0.33 | -0.12 (15) |
 | Fed funds (DFF, punti) | -0.24 | -0.21 | -0.15 | -0.12 | -0.09 | -0.32 (15) |
@@ -182,21 +182,21 @@ Ritardo k = la macro di k mesi prima. Le finestre di 12 mesi si sovrappongono: ~
 | Asset | inizio holdout | oggi |
 |---|---|---|
 | Azioni USA società non finanziarie (Z.1) | 65,333 | 83,051 |
-| Debito federale USA | 38,389 | 40,808 |
-| Oro (stima) | 29,909 | 27,071 |
-| M2 USA | 22,066 | 23,533 |
-| AAPL | 4,119 | 5,078 |
-| MSFT | 3,591 | 3,405 |
-| NVDA | 4,433 | 3,154 |
-| AMZN | 2,454 | 2,760 |
-| AVGO | 1,843 | 1,481 |
-| TSLA | 1,513 | 1,455 |
-| Bitcoin | 1,805 | 956 |
-| AMD | 355 | 703 |
-| ORCL | 618 | 287 |
-| Stablecoin totali | 303 | 278 |
-| NFLX | 425 | 242 |
-| Ether | 368 | 175 |
+| Debito federale USA | 38,396 | 40,808 |
+| Oro (stima) | 29,865 | 27,071 |
+| M2 USA | 22,223 | 23,533 |
+| AAPL | 4,096 | 5,078 |
+| MSFT | 3,657 | 3,405 |
+| NVDA | 4,495 | 3,154 |
+| AMZN | 2,437 | 2,760 |
+| AVGO | 1,919 | 1,481 |
+| TSLA | 1,481 | 1,455 |
+| Bitcoin | 1,850 | 956 |
+| AMD | 361 | 703 |
+| ORCL | 630 | 287 |
+| Stablecoin totali | 303 | 279 |
+| NFLX | 410 | 242 |
+| Ether | 379 | 177 |
 
 Le capitalizzazioni di oggi sono mostrate solo come contesto: non entrano in nessuna correlazione.
 

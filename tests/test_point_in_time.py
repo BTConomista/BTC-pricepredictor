@@ -95,3 +95,22 @@ def test_as_known_at_usa_la_versione_dell_epoca():
 def test_as_known_at_rifiuta_serie_normali():
     with pytest.raises(PointInTimeError):
         as_known_at("fred/DGS10.csv", T[:3])
+
+
+def test_cpi_usa_uscita_reale_alfred():
+    """CPI di gennaio 2015: uscito il 26/02 (la vecchia regola del 20 lo anticipava di 6 giorni)."""
+    from point_in_time import first_release_times
+    cpi = load_pit("fred/CPIAUCSL.csv", allow={"serve_vintage"}).set_index("date")
+    assert cpi.loc[pd.Timestamp("2015-01-01", tz="UTC"), "available_at"] == pd.Timestamp("2015-02-26 13:30", tz="UTC")
+    # la disoccupazione esce con i payrolls: stessa data e ora
+    un = load_pit("fred/UNRATE.csv", allow={"serve_vintage"}).set_index("date")
+    rel = first_release_times("PAYEMS")
+    common = un.index.intersection(rel.index)
+    assert len(common) > 200 and (un.loc[common, "available_at"] == rel[common]).all()
+
+
+def test_regola_riserva_cpi_mai_in_anticipo():
+    from point_in_time import available_at, first_release_times
+    rel = first_release_times("CPIAUCSL")
+    rule = available_at("fred/CPIAUCSL.csv", pd.Series(rel.index), releases=False)[0]
+    assert (rule.values >= rel.values).all()
