@@ -18,6 +18,7 @@ import re
 import time
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import requests
 
@@ -274,6 +275,125 @@ def _yahoo_raw(ticker: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     return df, sp
 
 
+def dominance() -> None:
+    """Capitalizzazione totale crypto e dominance (CoinMarketCap, giornaliera dal 2013).
+
+    Colonne: total_mcap, btc_mcap, eth_mcap, alt_mcap (tutto tranne BTC), stable_mcap
+    (DefiLlama, dal 2017), e le quote in % del totale: btc_dom, eth_dom, stable_dom,
+    alt_dom (tutto tranne BTC, ETH e stablecoin).
+    """
+    url = "https://api.coinmarketcap.com/data-api/v3/global-metrics/quotes/historical"
+    rows, t0, end = [], int(pd.Timestamp("2013-04-28", tz="UTC").timestamp()), int(time.time())
+    while t0 < end:
+        t1 = min(t0 + 365 * 86400, end)
+        for attempt in range(6):
+            d = get(url, {"format": "chart", "interval": "1d", "timeStart": t0, "timeEnd": t1}).json()
+            if d.get("data"):
+                break
+            time.sleep(10 * (attempt + 1))  # "system is busy": riprova
+        for q in d["data"]["quotes"]:
+            u = q["quote"][0]
+            rows.append({"ts": q["timestamp"], "total_mcap": u["totalMarketCap"],
+                         "alt_mcap": u["altcoinMarketCap"], "btc_dom": q["btcDominance"],
+                         "eth_dom": q["ethDominance"]})
+        t0 = t1
+        time.sleep(2)
+    g = pd.DataFrame(rows)
+    g["ts"] = pd.to_datetime(g["ts"], utc=True)
+    g["date"] = g["ts"].dt.normalize()
+    g = g.drop_duplicates("date", keep="last").sort_values("date")
+    g["available_at"] = g["ts"] + pd.Timedelta(hours=1)  # istantanea delle 00:00 o 04:30 UTC
+    # btcDominance a volte vale 0 (errore di CMC): si ricava da totale - altcoin, che coincide
+    # con la dominance pubblicata nei giorni corretti
+    g["btc_mcap"] = g["total_mcap"] - g["alt_mcap"]
+    g["btc_dom"] = g["btc_mcap"] / g["total_mcap"] * 100
+    # ethDominance su CMC esiste solo da ottobre 2020: si usa la capitalizzazione di Coin Metrics
+    e = get("https://community-api.coinmetrics.io/v4/timeseries/asset-metrics",
+            {"assets": "eth", "metrics": "CapMrktCurUSD", "frequency": "1d", "page_size": 10000}).json()
+    er = e["data"]
+    while e.get("next_page_url"):
+        e = get(e["next_page_url"]).json()
+        er += e["data"]
+    em = pd.DataFrame({"date": pd.to_datetime([x["time"] for x in er], utc=True).normalize(),
+                       "eth_mcap": [float(x["CapMrktCurUSD"]) for x in er]})
+    g = g.drop(columns="eth_dom").merge(em, on="date", how="left")
+    g["eth_dom"] = g["eth_mcap"] / g["total_mcap"] * 100
+    s = get("https://stablecoins.llama.fi/stablecoincharts/all").json()
+    st = pd.DataFrame({"date": pd.to_datetime([int(x["date"]) for x in s], unit="s", utc=True).normalize(),
+                       "stable_mcap": [x["totalCirculatingUSD"].get("peggedUSD") for x in s]})
+    g = g.merge(st, on="date", how="left")
+    g["stable_dom"] = g["stable_mcap"] / g["total_mcap"] * 100
+    g["alt_dom"] = 100 - g["btc_dom"] - g["eth_dom"].fillna(0) - g["stable_dom"].fillna(0)
+    cols = ["date", "total_mcap", "btc_mcap", "eth_mcap", "alt_mcap", "stable_mcap",
+            "btc_dom", "eth_dom", "stable_dom", "alt_dom", "available_at"]
+    g = g[(g["btc_dom"] > 20) & (g["btc_dom"] < 100)]  # scarta eventuali righe ancora anomale
+    store("cmc_global", "dominance", g[cols], "dominance",
+          "Capitalizzazione totale crypto e dominance di BTC, ETH, stablecoin e altcoin (%)")
+
+
+SCE = {  # foglio -> {colonna: (nome file, descrizione)}
+    "Inflation expectations": {1: ("infl_1y", "inflazione attesa a 1 anno (mediana)"),
+                               2: ("infl_3y", "inflazione attesa a 3 anni (mediana)")},
+    "Home price expectations": {1: ("home_price_1y", "variazione attesa dei prezzi delle case a 1 anno (mediana)")},
+    "Unemployment Expectations": {1: ("unemp_higher_prob", "probabilità che la disoccupazione salga entro 1 anno (media)")},
+    "Interest rate expectations": {1: ("rates_higher_prob", "probabilità di tassi sui risparmi più alti entro 1 anno (media)")},
+    "Stock Prices": {1: ("stocks_higher_prob", "probabilità che le azioni USA salgano entro 1 anno (media)")},
+    "Government debt": {1: ("gov_debt_growth", "crescita attesa del debito pubblico USA (mediana)")},
+}
+
+
+def nyfed_sce() -> None:
+    """Survey of Consumer Expectations della Fed di New York (mensile, dal giugno 2013)."""
+    r = get("https://www.newyorkfed.org/medialibrary/interactives/sce/sce/downloads/data/frbny-sce-data.xlsx")
+    x = pd.ExcelFile(io.BytesIO(r.content))
+    for sheet, cols in SCE.items():
+        d = pd.read_excel(x, sheet, header=None)
+        d = d[d[0].astype(str).str.fullmatch(r"\d{6}")]
+        date = pd.to_datetime(d[0].astype(int).astype(str), format="%Y%m", utc=True)
+        for c, (key, desc) in cols.items():
+            df = pd.DataFrame({"date": date.reset_index(drop=True),
+                               "value": pd.to_numeric(d[c], errors="coerce").reset_index(drop=True)})
+            store("nyfed_sce", key, df, "aspettative", f"Sondaggio Fed di New York: {desc}")
+
+
+def fomc() -> None:
+    """Date delle riunioni programmate del FOMC (giorno del comunicato), dal 2005."""
+    mon = {m[:3]: i for i, m in enumerate("January February March April May June July August "
+                                           "September October November December".split(), 1)}
+
+    def last_month(txt: str) -> int | None:  # "Jan/Feb" -> 2, "Apr/May" -> 5
+        return mon.get(txt.split("/")[-1].strip()[:3])
+
+    rows = []
+    for y in range(2005, 2021):  # pagine storiche: "Jan/Feb 31-1 Meeting - 2017"
+        t = get(f"https://www.federalreserve.gov/monetarypolicy/fomchistorical{y}.htm").text
+        # anche "July 31-August 1  Meeting - 2012"
+        for m, d1, m2, d2 in re.findall(r"([A-Z][a-z]+(?:/[A-Z][a-z]+)?) (\d+)(?:-([A-Z][a-z]+ )?(\d+))?\s+Meeting - "
+                                        + str(y), t):
+            mm = last_month(m2 or m)
+            if mm:
+                rows.append((y, mm, int(d2 or d1)))
+        time.sleep(0.5)
+    t = get("https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm").text
+    for y, block in zip(re.findall(r"(\d{4}) FOMC Meetings", t), re.split(r"\d{4} FOMC Meetings", t)[1:]):
+        for m, day in re.findall(r'fomc-meeting__month[^>]*><strong>([^<]+)</strong>.*?fomc-meeting__date[^>]*>([^<]+)<',
+                                 block, flags=re.S):
+            dd = re.sub(r"[^0-9-]", "", day)
+            # le riunioni programmate durano due giorni ("27-28"); quelle straordinarie no
+            if "-" in dd and last_month(m) and int(y) > 2020:
+                rows.append((int(y), last_month(m), int(dd.split("-")[-1])))
+    df = pd.DataFrame(rows, columns=["y", "m", "d"]).drop_duplicates()
+    df["date"] = pd.to_datetime(dict(year=df["y"], month=df["m"], day=df["d"])).dt.tz_localize("UTC")
+    df = df.drop_duplicates("date").sort_values("date")
+    # comunicato alle 14:15 ET fino al 2012, alle 14:00 ET dal 2013
+    et = df["date"].dt.tz_localize(None) + pd.to_timedelta(np.where(df["date"].dt.year <= 2012, 14.25, 14.0), unit="h")
+    df["available_at"] = et.dt.tz_localize("America/New_York").dt.tz_convert("UTC")
+    df["value"] = 1
+    df = df[df["available_at"] <= pd.Timestamp.now(tz="UTC") + pd.Timedelta(days=400)]
+    store("eventi", "fomc_meetings", df[["date", "value", "available_at"]], "eventi_macro",
+          "Riunioni programmate del FOMC: giorno e ora del comunicato (le date future sono note in anticipo)")
+
+
 def mcap() -> None:
     """Capitalizzazioni di mercato: grandi aziende USA e oro (stima)."""
     sec = {"User-Agent": "btc-pricepredictor research"}
@@ -376,7 +496,7 @@ def alt_data() -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="fred,yahoo,blockchain,coinmetrics,llama,fng,cftc,alt,"
-                                       "rates,treasury,mcap")
+                                       "rates,treasury,mcap,dominance,sce,fomc")
     only = set(ap.parse_args().only.split(","))
     ROOT.mkdir(parents=True, exist_ok=True)
     if "fred" in only:
@@ -399,6 +519,12 @@ def main() -> None:
         print("Rendimenti esteri"); safe(rates)
     if "treasury" in only:
         print("Tesoro USA"); safe(treasury)
+    if "sce" in only:
+        print("NY Fed SCE"); safe(nyfed_sce)
+    if "fomc" in only:
+        print("FOMC"); safe(fomc)
+    if "dominance" in only:
+        print("Dominance"); safe(dominance)
     if "mcap" in only:  # dopo yahoo: usa i prezzi già scaricati
         print("Capitalizzazioni"); safe(mcap)
 

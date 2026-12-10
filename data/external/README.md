@@ -55,10 +55,10 @@ Come si calcola `available_at`:
 
 ### Stato delle serie (`pit_status` nel catalogo)
 
-- **`ok` (269)**: regola di disponibilità definita e dato non rivisto (prezzi di mercato, tassi, on-chain di base, COT).
+- **`ok` (277)**: regola di disponibilità definita e dato non rivisto (prezzi di mercato, tassi, on-chain di base, COT).
   - Attenzione: tranne il COT 2026, le regole sono *stime prudenti* dei ritardi di pubblicazione, non date di uscita verificate una per una.
-- **`serve_vintage` (59)**: serie FRED **riviste dopo la prima pubblicazione** (PIL, payrolls, CPI destagionalizzato, produzione industriale, M2, NFCI, ecc.). Il valore scaricato oggi non è quello noto all'epoca. Vanno sostituite con i *vintage* di ALFRED, che danno anche la data di pubblicazione esatta (richiede una chiave API FRED, gratuita). **Non usarle per addestrare finché non lo facciamo.**
-- **`rivista_senza_vintage` (20)**: serie riviste da fonti che non conservano le versioni passate (Coin Metrics, DefiLlama, Geopolitical Risk, macchie solari). Utilizzabili con cautela, sapendo che il passato può essere stato ritoccato.
+- **`serve_vintage` (70)**: serie FRED **riviste dopo la prima pubblicazione** (PIL, payrolls, CPI destagionalizzato, produzione industriale, M2, NFCI, ecc.). Il valore scaricato oggi non è quello noto all'epoca. Vanno sostituite con i *vintage* di ALFRED, che danno anche la data di pubblicazione esatta (richiede una chiave API FRED, gratuita). **Non usarle per addestrare finché non lo facciamo.**
+- **`rivista_senza_vintage` (21)**: serie riviste da fonti che non conservano le versioni passate (Coin Metrics, DefiLlama, Geopolitical Risk, macchie solari). Utilizzabili con cautela, sapendo che il passato può essere stato ritoccato.
 - **`vintage` (4)**: tabelle di tutte le versioni pubblicate di CPI, CPI core, M2 e payrolls (ALFRED). Non si uniscono con `asof()` (l'ultima riga pubblicata può essere la revisione di un mese vecchio): si usa `as_known_at()`, che per ogni istante ricostruisce la serie come era nota allora.
 - **`rischio_hindsight` (4)**: serie ricostruite col senno di poi. Sono i flussi da e verso gli exchange e i BTC sugli exchange di Coin Metrics (gli indirizzi degli exchange vengono identificati in seguito e applicati all'indietro) e il TVL della DeFi (protocolli aggiunti e riempiti a ritroso). **Da escludere dall'addestramento** o da sostituire con dati raccolti in tempo reale.
 
@@ -78,7 +78,7 @@ Quanto contano le revisioni (dal 2005 al 2025):
 - Payrolls: la variazione mensile viene rivista in mediana di 70.000 occupati, fino a 1,4 milioni.
 - Il CPI di ottobre 2025 non è mai stato pubblicato (chiusura del governo): manca anche nelle versioni.
 
-## Contenuto (356 serie)
+## Contenuto (376 serie)
 
 Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARIO.md) (generato da `scripts/make_inventory.py`).
 
@@ -101,6 +101,12 @@ Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARI
   - grandi tecnologiche (Apple, Microsoft, Alphabet, Amazon, Meta, Broadcom, AMD, Oracle, Netflix, Intel, ASML, Samsung, SoftBank, Tencent, Alibaba);
   - futures su indici (S&P 500, Nasdaq 100, Dow, Russell 2000), Treasury (2, 5, 10, 30 anni), valute (euro, yen, sterlina), Ether.
 - **Tassi esteri giornalieri (9 serie)**: curva AAA dell'area euro della BCE (2, 5, 10, 30 anni), Bund 10 anni (Bundesbank), JGB 2, 5, 10, 30 anni (Ministero delle Finanze giapponese).
+- **Dominance** (`cmc_global/dominance.csv`, giornaliera dal 2013): capitalizzazione totale crypto (CoinMarketCap), di BTC, ETH (Coin Metrics), stablecoin (DefiLlama, dal 2017) e altcoin, con le quote in %. `rivista_senza_vintage`: CoinMarketCap può ricalcolare il passato senza conservare le versioni.
+- **Aspettative**:
+  - sondaggio della Fed di New York (dal 2013): inflazione attesa a 1 e 3 anni, prezzi delle case, probabilità di disoccupazione, tassi e borsa più alti, crescita del debito pubblico;
+  - inflazione attesa della Fed di Cleveland (1, 2, 5, 10 anni) e attività attesa della Fed di Philadelphia (FRED);
+  - immobiliare in più: vendite di case nuove, mesi di offerta, prezzo mediano, Case-Shiller destagionalizzato, CPI abitazione.
+- **Calendario FOMC** (`eventi/fomc_meetings.csv`): giorno e ora di ogni comunicato delle riunioni programmate dal 2005 (le date future sono pubblicate in anticipo). Le date di uscita di CPI e payrolls sono nelle versioni ALFRED.
 - **Tesoro USA**: debito federale giornaliero (Debt to the Penny): totale, detenuto dal pubblico, intragovernativo.
 - **Capitalizzazioni (11 serie)**: Apple, Microsoft, Nvidia, Amazon, Tesla, Broadcom, Oracle, Netflix, AMD (azioni in circolazione dai documenti SEC, note dal giorno dopo il deposito, x prezzo non rettificato), oro (stima), Ether. BTC è già in CoinMarketCap e Coin Metrics.
 - **Blockchain.com (14 serie)**: hashrate, difficulty, ricavi dei miner, fee, transazioni, indirizzi, mempool, supply, dal 2009.

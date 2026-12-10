@@ -167,7 +167,7 @@ _set("JTSJOL", ("monthly", 2, 10, "10:00"), revised=True)
 _set("INDPRO RSAFS", ("monthly", 1, 20, "10:00"), revised=True)
 _set("HOUST PERMIT", ("monthly", 1, 22, "08:30"), revised=True)
 _set("UMCSENT MICH", ("monthly", 1, 0, "10:00"), revised=True)
-_set("CSUSHPINSA", ("monthly", 3, 0, "09:00"), revised=True)
+_set("CSUSHPINSA CSUSHPISA", ("monthly", 3, 0, "09:00"), revised=True)
 _set("M2SL BOGMBASE", ("monthly", 1, 28, "13:00"), revised=True)
 _set("TOTALSA", ("monthly", 1, 5, "17:00"), revised=True)
 _set("MTSDS133FMS", ("monthly", 1, 15, "14:00"), revised=True)
@@ -180,6 +180,11 @@ _set("EUEPUINDXM CHIEPUINDXM JPNEPUINDXM GEPUCURRENT", ("monthly", 1, 10, "17:00
 _set("ECIALLCIV", ("monthly", 4, 0, "08:30"), revised=True)       # trimestrale
 _set("GDPC1 M2V", ("monthly", 4, 0, "08:30"), revised=True)       # trimestrale
 _set("GFDEBTN GFDEGDQ188S", ("monthly", 6, 0, "17:00"), revised=True)
+_set("EXPINF1YR EXPINF2YR EXPINF5YR EXPINF10YR", ("monthly", 0, 20, "17:00"), revised=True)  # ristimate
+_set("GACDFSA066MSFRBPHI GAFDFSA066MSFRBPHI", ("monthly", 0, 22, "08:30"), revised=True)
+_set("HSN1F MSACSR", ("monthly", 1, 26, "10:00"), revised=True)
+_set("CUSR0000SAH1", ("monthly", 1, 19, "08:30"), revised=True)
+_set("MSPUS", ("monthly", 4, 0, "10:00"), revised=True)
 _set("GDP A091RC1Q027SBEA", ("monthly", 4, 0, "08:30"), revised=True)      # trimestrale (BEA)
 _set("CLVMNACSCAB1GQEA19 CLVMNACSCAB1GQDE JPNRGDPEXP NGDPRSAXDCGBQ", ("monthly", 5, 0, "17:00"), revised=True)
 _set("CHNGDPNQDSMEI", ("monthly", 6, 0, "17:00"), revised=True)
@@ -205,6 +210,12 @@ OTHER_RULES = {
     "bundesbank": (("next_bd", "17:00"), False, False),
     "mof_japan": (("next_bd", "17:00"), False, False),
     "treasury": (("next_bd", "17:00"), False, False),
+    # istantanea giornaliera CoinMarketCap: nota subito, ma CMC può ricalcolare il passato
+    # (monete aggiunte o tolte, supply corrette) e non conserva le versioni -> prudente
+    "cmc_global": (("daily_end", 1), True, False),
+    # SCE: pubblicato verso metà del mese successivo alle 11:00 ET; revisioni rare
+    "nyfed_sce": (("monthly", 1, 14, "11:00"), False, False),
+    "eventi/fomc": (("file",), False, False),
 }
 # Serie ricostruite "col senno di poi": indirizzi degli exchange etichettati in
 # seguito e applicati all'indietro, protocolli DeFi aggiunti e riempiti a ritroso.

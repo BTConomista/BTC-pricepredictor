@@ -2,8 +2,8 @@
 
 Generato da `scripts/make_inventory.py` a partire da `data/external/catalog.csv`. Non modificarlo a mano.
 
-- **356 serie esterne** più i prezzi BTC da 9 fonti.
-- Stato point-in-time: ok 269, serve vintage 59, rivista 20, tutte le versioni 4, **hindsight** 4.
+- **376 serie esterne** più i prezzi BTC da 9 fonti.
+- Stato point-in-time: ok 277, serve vintage 70, rivista 21, tutte le versioni 4, **hindsight** 4.
   - *ok*: utilizzabile per addestrare.
   - *serve vintage*: rivista dopo l'uscita; prima di usarla servono le versioni storiche ALFRED.
   - *rivista*: rivista da una fonte che non conserva le versioni passate.
@@ -19,12 +19,14 @@ Colonne: serie, descrizione, frequenza, periodo coperto, stato.
 - [Versioni storiche ALFRED (CPI, M2, payrolls)](#versioni-storiche-alfred-cpi-m2-payrolls)
 - [Macro USA: lavoro](#macro-usa-lavoro)
 - [Crescita, PIL, fiducia, immobiliare](#crescita-pil-fiducia-immobiliare)
+- [Aspettative (inflazione, tassi, case, lavoro, borsa)](#aspettative-inflazione-tassi-case-lavoro-borsa)
 - [Debito pubblico e conti pubblici](#debito-pubblico-e-conti-pubblici)
 - [Politica monetaria e liquidità](#politica-monetaria-e-liquidità)
 - [Tassi e obbligazioni USA](#tassi-e-obbligazioni-usa)
 - [Tassi esteri (Europa, Giappone)](#tassi-esteri-europa-giappone)
 - [Credito e stress finanziario](#credito-e-stress-finanziario)
 - [Volatilità e incertezza](#volatilità-e-incertezza)
+- [Calendario eventi macro (FOMC)](#calendario-eventi-macro-fomc)
 - [Azionario USA](#azionario-usa)
 - [Grandi tecnologiche](#grandi-tecnologiche)
 - [Azionario estero](#azionario-estero)
@@ -36,6 +38,7 @@ Colonne: serie, descrizione, frequenza, periodo coperto, stato.
 - [Energia e materie prime](#energia-e-materie-prime)
 - [Mining (aziende e hardware)](#mining-aziende-e-hardware)
 - [Crypto, ETF e azioni legate a BTC](#crypto-etf-e-azioni-legate-a-btc)
+- [Dominance (BTC, ETH, altcoin, stablecoin)](#dominance-btc-eth-altcoin-stablecoin)
 - [On-chain](#on-chain)
 - [Sentiment e attenzione](#sentiment-e-attenzione)
 - [Placebo (controllo dei falsi positivi)](#placebo-controllo-dei-falsi-positivi)
@@ -128,10 +131,31 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 - `fred/RSAFS.csv`: Vendite al dettaglio (mensile, 2005-01-01 → 2026-10-01; serve vintage)
 - `fred/TOTALSA.csv`: Vendite di auto (mensile, 2005-01-01 → 2026-11-01; serve vintage)
 - `fred/CSUSHPINSA.csv`: Case-Shiller national (mensile, 2005-01-01 → 2026-09-01; serve vintage)
+- `fred/CSUSHPISA.csv`: Prezzi delle case Case-Shiller (destagionalizzato) (mensile, 2005-01-01 → 2026-09-01; serve vintage)
+- `fred/CUSR0000SAH1.csv`: CPI: componente abitazione (shelter) (mensile, 2005-01-01 → 2026-11-01; serve vintage)
 - `fred/HOUST.csv`: Housing starts (mensile, 2005-01-01 → 2026-10-01; serve vintage)
+- `fred/HSN1F.csv`: Vendite di case nuove (annualizzate, migliaia) (mensile, 2005-01-01 → 2026-10-01; serve vintage)
 - `fred/MORTGAGE30US.csv`: Mutuo 30 anni (settimanale, 2005-01-06 → 2026-12-03; ok)
+- `fred/MSACSR.csv`: Mesi di offerta di case nuove (mensile, 2005-01-01 → 2026-10-01; serve vintage)
+- `fred/MSPUS.csv`: Prezzo mediano delle case vendute (trimestrale) (trimestrale, 2005-01-01 → 2026-07-01; serve vintage)
 - `fred/PERMIT.csv`: Permessi di costruzione (mensile, 2005-01-01 → 2026-10-01; serve vintage)
 - `fred/UMCSENT.csv`: Fiducia consumatori Michigan (mensile, 2005-01-01 → 2026-10-01; serve vintage)
+
+## Aspettative (inflazione, tassi, case, lavoro, borsa)
+
+- `fred/EXPINF10YR.csv`: Inflazione attesa a 10 anni (modello Fed di Cleveland) (mensile, 2005-01-01 → 2026-11-01; serve vintage)
+- `fred/EXPINF1YR.csv`: Inflazione attesa a 1 anno (modello Fed di Cleveland) (mensile, 2005-01-01 → 2026-11-01; serve vintage)
+- `fred/EXPINF2YR.csv`: Inflazione attesa a 2 anni (modello Fed di Cleveland) (mensile, 2005-01-01 → 2026-11-01; serve vintage)
+- `fred/EXPINF5YR.csv`: Inflazione attesa a 5 anni (modello Fed di Cleveland) (mensile, 2005-01-01 → 2026-11-01; serve vintage)
+- `fred/GACDFSA066MSFRBPHI.csv`: Fed di Philadelphia: attività manifatturiera attuale (diffusione) (mensile, 2005-01-01 → 2026-11-01; serve vintage)
+- `fred/GAFDFSA066MSFRBPHI.csv`: Fed di Philadelphia: attività manifatturiera attesa a 6 mesi (diffusione) (mensile, 2005-01-01 → 2026-11-01; serve vintage)
+- `nyfed_sce/gov_debt_growth.csv`: Sondaggio Fed di New York: crescita attesa del debito pubblico USA (mediana) (mensile, 2013-06-01 → 2026-11-01; ok)
+- `nyfed_sce/home_price_1y.csv`: Sondaggio Fed di New York: variazione attesa dei prezzi delle case a 1 anno (mediana) (mensile, 2013-06-01 → 2026-11-01; ok)
+- `nyfed_sce/infl_1y.csv`: Sondaggio Fed di New York: inflazione attesa a 1 anno (mediana) (mensile, 2013-06-01 → 2026-11-01; ok)
+- `nyfed_sce/infl_3y.csv`: Sondaggio Fed di New York: inflazione attesa a 3 anni (mediana) (mensile, 2013-06-01 → 2026-11-01; ok)
+- `nyfed_sce/rates_higher_prob.csv`: Sondaggio Fed di New York: probabilità di tassi sui risparmi più alti entro 1 anno (media) (mensile, 2013-06-01 → 2026-11-01; ok)
+- `nyfed_sce/stocks_higher_prob.csv`: Sondaggio Fed di New York: probabilità che le azioni USA salgano entro 1 anno (media) (mensile, 2013-06-01 → 2026-11-01; ok)
+- `nyfed_sce/unemp_higher_prob.csv`: Sondaggio Fed di New York: probabilità che la disoccupazione salga entro 1 anno (media) (mensile, 2013-06-01 → 2026-11-01; ok)
 
 ## Debito pubblico e conti pubblici
 
@@ -240,6 +264,10 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 - `yahoo/_VIX.csv`: VIX (giornaliera, 2005-01-03 → 2026-12-07; ok)
 - `yahoo/_VIX3M.csv`: VIX 3 mesi (giornaliera, 2006-07-17 → 2026-12-07; ok)
 - `yahoo/_VVIX.csv`: Volatilità del VIX (giornaliera, 2007-01-03 → 2026-12-07; ok)
+
+## Calendario eventi macro (FOMC)
+
+- `eventi/fomc_meetings.csv`: Riunioni programmate del FOMC: giorno e ora del comunicato (le date future sono note in anticipo) (trimestrale, 2005-02-02 → 2027-11-17; ok)
 
 ## Azionario USA
 
@@ -466,6 +494,10 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 - `defillama/stablecoin_USDC.csv`: Capitalizzazione USDC (giornaliera, 2018-09-11 → 2026-12-08; rivista)
 - `defillama/stablecoin_USDT.csv`: Capitalizzazione USDT (giornaliera, 2017-11-29 → 2026-12-08; rivista)
 - `defillama/stablecoins_total.csv`: Capitalizzazione totale stablecoin in USD (giornaliera, 2017-11-29 → 2026-12-08; rivista)
+
+## Dominance (BTC, ETH, altcoin, stablecoin)
+
+- `cmc_global/dominance.csv`: Capitalizzazione totale crypto e dominance di BTC, ETH, stablecoin e altcoin (%) (giornaliera, 2013-04-29 → 2026-12-10; rivista)
 
 ## On-chain
 

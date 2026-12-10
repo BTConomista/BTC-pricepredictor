@@ -1,0 +1,379 @@
+evento,data,btc,d_tasso_2y
+CPI,2014-01-16,-0.02979,0.0
+CPI,2014-02-20,-0.11357,0.01
+CPI,2014-03-18,-0.01219,-0.02
+CPI,2014-04-15,0.11672,0.02
+CPI,2014-05-15,0.00736,-0.01
+CPI,2014-06-17,0.03105,0.02
+CPI,2014-07-22,-0.00106,-0.02
+CPI,2014-08-19,0.05026,0.02
+CPI,2014-09-17,-0.01889,0.04
+CPI,2014-10-22,-0.00862,0.03
+CPI,2014-11-20,-0.06154,-0.01
+CPI,2014-12-17,-0.02253,0.04
+CPI,2015-01-16,-0.00836,0.05
+CPI,2015-02-26,-0.00441,0.05
+CPI,2015-03-24,-0.08259,-0.02
+CPI,2015-04-17,-0.02521,0.01
+CPI,2015-05-22,0.02104,0.04
+CPI,2015-06-18,-0.00111,-0.01
+CPI,2015-07-17,0.00496,0.01
+CPI,2015-08-19,0.07132,-0.07
+CPI,2015-09-16,-0.00528,0.0
+CPI,2015-10-15,0.00921,0.04
+CPI,2015-11-17,0.01305,-0.02
+CPI,2015-12-15,0.04649,0.01
+CPI,2016-01-20,0.10024,-0.03
+CPI,2016-02-19,-0.00377,0.05
+CPI,2016-03-16,0.00043,-0.11
+CPI,2016-04-14,0.00129,0.02
+CPI,2016-05-17,-0.00084,0.03
+CPI,2016-06-16,0.09844,0.01
+CPI,2016-07-15,0.00784,0.03
+CPI,2016-08-16,0.01782,0.04
+CPI,2016-09-16,-0.0003,0.03
+CPI,2016-10-18,-0.00193,0.01
+CPI,2016-11-17,-0.00434,0.04
+CPI,2016-12-15,-0.00435,0.02
+CPI,2017-01-18,-0.02376,0.06
+CPI,2017-02-15,0.00291,0.02
+CPI,2017-03-15,0.00772,-0.07
+CPI,2017-04-14,-0.00149,
+CPI,2017-05-12,-0.06963,-0.06
+CPI,2017-06-14,-0.0807,-0.03
+CPI,2017-07-14,-0.05427,-0.02
+CPI,2017-08-11,0.07664,-0.03
+CPI,2017-09-14,-0.20753,0.02
+CPI,2017-10-13,0.03611,0.0
+CPI,2017-11-15,0.09753,0.0
+CPI,2017-12-13,-0.05957,-0.04
+CPI,2018-01-12,0.04198,0.01
+CPI,2018-02-14,0.09916,0.07
+CPI,2018-03-13,-0.00112,-0.01
+CPI,2018-04-11,0.01935,0.0
+CPI,2018-05-10,-0.03062,0.0
+CPI,2018-06-12,-0.04813,0.02
+CPI,2018-07-12,-0.02629,0.02
+CPI,2018-08-10,-0.06016,-0.03
+CPI,2018-09-13,0.02572,0.02
+CPI,2018-10-11,-0.0513,-0.03
+CPI,2018-11-14,-0.10278,-0.03
+CPI,2018-12-12,0.01805,-0.01
+CPI,2019-01-11,0.00229,-0.01
+CPI,2019-02-13,-0.00589,0.03
+CPI,2019-03-12,0.00101,-0.02
+CPI,2019-04-10,0.02272,-0.04
+CPI,2019-05-10,0.03256,0.0
+CPI,2019-06-12,0.02714,-0.05
+CPI,2019-07-11,-0.06788,0.03
+CPI,2019-08-13,-0.04371,0.08
+CPI,2019-09-12,0.02251,0.04
+CPI,2019-10-10,-0.00108,0.06
+CPI,2019-11-13,-0.00084,-0.03
+CPI,2019-12-11,-0.00837,-0.04
+CPI,2020-01-14,0.0806,0.0
+CPI,2020-02-13,-0.01087,0.0
+CPI,2020-03-11,0.00021,0.0
+CPI,2020-04-10,-0.06165,
+CPI,2020-05-12,0.02329,0.0
+CPI,2020-06-10,0.00757,-0.03
+CPI,2020-07-14,-4e-05,-0.02
+CPI,2020-08-12,0.01517,0.0
+CPI,2020-09-11,0.00364,-0.01
+CPI,2020-10-13,-0.01127,0.0
+CPI,2020-11-12,0.03597,-0.02
+CPI,2020-12-10,-0.01569,-0.02
+CPI,2021-01-13,0.09534,0.0
+CPI,2021-02-10,-0.0342,0.0
+CPI,2021-03-10,0.02137,-0.01
+CPI,2021-04-13,0.05853,-0.02
+CPI,2021-05-12,-0.14297,0.0
+CPI,2021-06-10,-0.01735,-0.02
+CPI,2021-07-13,-0.01378,0.03
+CPI,2021-08-11,0.00019,-0.01
+CPI,2021-09-14,0.04627,0.0
+CPI,2021-10-13,0.02398,0.02
+CPI,2021-11-10,-0.02996,0.1
+CPI,2021-12-10,-0.00904,-0.03
+CPI,2022-01-12,0.02799,0.02
+CPI,2022-02-10,-0.0176,0.25
+CPI,2022-03-10,-0.06255,0.04
+CPI,2022-04-12,0.0152,-0.11
+CPI,2022-05-11,-0.06963,0.04
+CPI,2022-06-10,-0.03474,0.23
+CPI,2022-07-13,0.04494,0.1
+CPI,2022-08-10,0.03326,-0.05
+CPI,2022-09-13,-0.09728,0.17
+CPI,2022-10-13,0.0117,0.19
+CPI,2022-11-10,0.10204,-0.27
+CPI,2022-12-13,0.03286,-0.17
+CPI,2023-01-12,0.0503,-0.08
+CPI,2023-02-14,0.01875,0.08
+CPI,2023-03-14,0.02242,0.17
+CPI,2023-04-12,-0.00318,-0.08
+CPI,2023-05-10,-0.00134,-0.11
+CPI,2023-06-13,0.00063,0.12
+CPI,2023-07-12,-0.00752,-0.16
+CPI,2023-08-10,-0.00447,0.03
+CPI,2023-09-13,0.01517,-0.02
+CPI,2023-10-12,-0.00435,0.07
+CPI,2023-11-14,-0.02678,-0.22
+CPI,2023-12-12,0.00499,0.02
+CPI,2024-01-11,-0.00557,-0.11
+CPI,2024-02-13,-0.00433,0.18
+CPI,2024-03-12,-0.00895,0.07
+CPI,2024-04-10,0.02074,0.23
+CPI,2024-05-15,0.0738,-0.08
+CPI,2024-06-12,0.01341,-0.06
+CPI,2024-07-11,-0.00691,-0.12
+CPI,2024-08-14,-0.03138,0.01
+CPI,2024-09-11,-0.00531,0.03
+CPI,2024-10-10,-0.00509,-0.01
+CPI,2024-11-13,0.02944,-0.07
+CPI,2024-12-11,0.04547,0.0
+CPI,2025-01-15,0.04031,-0.1
+CPI,2025-02-12,0.02209,0.07
+CPI,2025-03-12,0.01033,0.07
+CPI,2025-04-10,-0.03635,-0.07
+CPI,2025-05-13,0.01311,0.04
+CPI,2025-06-11,-0.01435,-0.07
+CPI,2025-07-15,-0.01744,0.05
+CPI,2025-08-12,0.01207,-0.04
+CPI,2025-09-11,0.01353,-0.02
+CPI,2025-10-24,0.00872,0.0
+Payrolls (rapporto sul lavoro),2014-01-10,0.02521,-0.05
+Payrolls (rapporto sul lavoro),2014-02-07,-0.09264,-0.03
+Payrolls (rapporto sul lavoro),2014-03-07,-0.0537,0.01
+Payrolls (rapporto sul lavoro),2014-04-04,0.00629,-0.03
+Payrolls (rapporto sul lavoro),2014-05-02,-0.01848,0.01
+Payrolls (rapporto sul lavoro),2014-06-06,-0.00846,0.01
+Payrolls (rapporto sul lavoro),2014-07-03,-0.00883,0.03
+Payrolls (rapporto sul lavoro),2014-08-01,0.0147,-0.06
+Payrolls (rapporto sul lavoro),2014-09-05,-0.01299,-0.02
+Payrolls (rapporto sul lavoro),2014-10-03,-0.04237,0.04
+Payrolls (rapporto sul lavoro),2014-11-07,-0.01988,-0.03
+Payrolls (rapporto sul lavoro),2014-12-05,0.01943,0.1
+Payrolls (rapporto sul lavoro),2015-01-09,0.02461,-0.03
+Payrolls (rapporto sul lavoro),2015-02-06,0.02347,0.13
+Payrolls (rapporto sul lavoro),2015-03-06,-0.01259,0.08
+Payrolls (rapporto sul lavoro),2015-04-03,0.00519,-0.06
+Payrolls (rapporto sul lavoro),2015-05-08,0.02714,-0.04
+Payrolls (rapporto sul lavoro),2015-06-05,0.0028,0.07
+Payrolls (rapporto sul lavoro),2015-07-02,-0.01249,-0.05
+Payrolls (rapporto sul lavoro),2015-08-07,0.00361,0.02
+Payrolls (rapporto sul lavoro),2015-09-04,0.01362,0.0
+Payrolls (rapporto sul lavoro),2015-10-02,-0.00108,-0.06
+Payrolls (rapporto sul lavoro),2015-11-06,-0.03124,0.05
+Payrolls (rapporto sul lavoro),2015-12-04,0.0059,0.0
+Payrolls (rapporto sul lavoro),2016-01-08,-0.01057,-0.02
+Payrolls (rapporto sul lavoro),2016-02-05,-0.00785,0.04
+Payrolls (rapporto sul lavoro),2016-03-04,-0.02573,0.03
+Payrolls (rapporto sul lavoro),2016-04-01,0.00295,0.03
+Payrolls (rapporto sul lavoro),2016-05-06,0.02562,0.02
+Payrolls (rapporto sul lavoro),2016-06-03,0.05641,-0.11
+Payrolls (rapporto sul lavoro),2016-07-08,0.03973,0.03
+Payrolls (rapporto sul lavoro),2016-08-05,-0.00563,0.08
+Payrolls (rapporto sul lavoro),2016-09-02,0.00563,0.02
+Payrolls (rapporto sul lavoro),2016-10-07,0.00667,-0.03
+Payrolls (rapporto sul lavoro),2016-11-04,0.02089,-0.01
+Payrolls (rapporto sul lavoro),2016-12-02,0.02759,-0.03
+Payrolls (rapporto sul lavoro),2017-01-06,-0.11621,0.05
+Payrolls (rapporto sul lavoro),2017-02-03,0.01774,0.0
+Payrolls (rapporto sul lavoro),2017-03-10,-0.06229,-0.01
+Payrolls (rapporto sul lavoro),2017-04-07,-0.0049,0.05
+Payrolls (rapporto sul lavoro),2017-05-05,0.0115,0.0
+Payrolls (rapporto sul lavoro),2017-06-02,0.03295,0.0
+Payrolls (rapporto sul lavoro),2017-07-07,-0.03507,0.0
+Payrolls (rapporto sul lavoro),2017-08-04,0.03199,0.02
+Payrolls (rapporto sul lavoro),2017-09-01,0.03932,0.02
+Payrolls (rapporto sul lavoro),2017-10-06,0.00975,0.05
+Payrolls (rapporto sul lavoro),2017-11-03,0.0181,0.02
+Payrolls (rapporto sul lavoro),2017-12-08,-0.07723,0.0
+Payrolls (rapporto sul lavoro),2018-01-05,0.11094,0.0
+Payrolls (rapporto sul lavoro),2018-02-02,-0.03776,-0.01
+Payrolls (rapporto sul lavoro),2018-03-09,-0.00613,0.02
+Payrolls (rapporto sul lavoro),2018-04-06,-0.02605,-0.03
+Payrolls (rapporto sul lavoro),2018-05-04,-0.00443,0.02
+Payrolls (rapporto sul lavoro),2018-06-01,0.00629,0.07
+Payrolls (rapporto sul lavoro),2018-07-06,0.00516,-0.02
+Payrolls (rapporto sul lavoro),2018-08-03,-0.0177,-0.03
+Payrolls (rapporto sul lavoro),2018-09-07,-0.00956,0.07
+Payrolls (rapporto sul lavoro),2018-10-05,0.00694,0.01
+Payrolls (rapporto sul lavoro),2018-11-02,0.00167,0.07
+Payrolls (rapporto sul lavoro),2018-12-07,-0.02915,-0.03
+Payrolls (rapporto sul lavoro),2019-01-04,0.00545,0.11
+Payrolls (rapporto sul lavoro),2019-02-01,0.00868,0.07
+Payrolls (rapporto sul lavoro),2019-03-08,-0.00265,-0.02
+Payrolls (rapporto sul lavoro),2019-04-05,0.02287,0.02
+Payrolls (rapporto sul lavoro),2019-05-03,0.04667,-0.02
+Payrolls (rapporto sul lavoro),2019-06-07,0.02798,-0.03
+Payrolls (rapporto sul lavoro),2019-07-05,-0.02136,0.1
+Payrolls (rapporto sul lavoro),2019-08-02,0.01133,-0.01
+Payrolls (rapporto sul lavoro),2019-09-06,-0.02124,-0.02
+Payrolls (rapporto sul lavoro),2019-10-04,-0.00657,0.01
+Payrolls (rapporto sul lavoro),2019-11-01,0.00666,0.04
+Payrolls (rapporto sul lavoro),2019-12-06,0.01316,0.03
+Payrolls (rapporto sul lavoro),2020-01-10,0.03584,-0.02
+Payrolls (rapporto sul lavoro),2020-02-07,0.00677,-0.03
+Payrolls (rapporto sul lavoro),2020-03-06,0.00481,-0.1
+Payrolls (rapporto sul lavoro),2020-04-03,-0.00891,0.0
+Payrolls (rapporto sul lavoro),2020-05-08,-0.011,0.03
+Payrolls (rapporto sul lavoro),2020-06-05,-0.01388,0.03
+Payrolls (rapporto sul lavoro),2020-07-02,-0.01143,-0.01
+Payrolls (rapporto sul lavoro),2020-08-07,-0.01525,0.02
+Payrolls (rapporto sul lavoro),2020-09-04,0.02568,0.01
+Payrolls (rapporto sul lavoro),2020-10-02,-0.0041,-0.01
+Payrolls (rapporto sul lavoro),2020-11-06,-0.0009,0.02
+Payrolls (rapporto sul lavoro),2020-12-04,-0.0391,0.0
+Payrolls (rapporto sul lavoro),2021-01-08,0.03559,0.0
+Payrolls (rapporto sul lavoro),2021-02-05,0.03246,-0.02
+Payrolls (rapporto sul lavoro),2021-03-05,0.00751,0.0
+Payrolls (rapporto sul lavoro),2021-04-02,0.00487,0.02
+Payrolls (rapporto sul lavoro),2021-05-07,0.01688,-0.02
+Payrolls (rapporto sul lavoro),2021-06-04,-0.06084,-0.02
+Payrolls (rapporto sul lavoro),2021-07-02,0.00963,-0.01
+Payrolls (rapporto sul lavoro),2021-08-06,0.04654,0.0
+Payrolls (rapporto sul lavoro),2021-09-03,0.01404,0.01
+Payrolls (rapporto sul lavoro),2021-10-08,0.003,0.0
+Payrolls (rapporto sul lavoro),2021-11-05,-0.00533,-0.02
+Payrolls (rapporto sul lavoro),2021-12-03,-0.05233,-0.03
+Payrolls (rapporto sul lavoro),2022-01-07,-0.03785,-0.01
+Payrolls (rapporto sul lavoro),2022-02-04,0.11063,0.12
+Payrolls (rapporto sul lavoro),2022-03-04,-0.08129,-0.03
+Payrolls (rapporto sul lavoro),2022-04-01,0.01618,0.16
+Payrolls (rapporto sul lavoro),2022-05-06,-0.01471,0.01
+Payrolls (rapporto sul lavoro),2022-06-03,-0.02537,0.01
+Payrolls (rapporto sul lavoro),2022-07-08,0.00431,0.09
+Payrolls (rapporto sul lavoro),2022-08-05,0.02868,0.21
+Payrolls (rapporto sul lavoro),2022-09-02,-0.00785,-0.11
+Payrolls (rapporto sul lavoro),2022-10-07,-0.02069,0.07
+Payrolls (rapporto sul lavoro),2022-11-04,0.04533,-0.05
+Payrolls (rapporto sul lavoro),2022-12-02,0.00714,0.03
+Payrolls (rapporto sul lavoro),2023-01-06,0.00682,-0.21
+Payrolls (rapporto sul lavoro),2023-02-03,-0.00096,0.21
+Payrolls (rapporto sul lavoro),2023-03-10,-0.00867,-0.3
+Payrolls (rapporto sul lavoro),2023-04-07,-0.00423,0.15
+Payrolls (rapporto sul lavoro),2023-05-05,0.02352,0.17
+Payrolls (rapporto sul lavoro),2023-06-02,0.01589,0.17
+Payrolls (rapporto sul lavoro),2023-07-07,0.01437,-0.05
+Payrolls (rapporto sul lavoro),2023-08-04,-0.00359,-0.12
+Payrolls (rapporto sul lavoro),2023-09-01,-0.00505,0.02
+Payrolls (rapporto sul lavoro),2023-10-06,0.01917,0.05
+Payrolls (rapporto sul lavoro),2023-11-03,-0.00591,-0.15
+Payrolls (rapporto sul lavoro),2023-12-08,0.01999,0.13
+Payrolls (rapporto sul lavoro),2024-01-05,-0.00039,0.02
+Payrolls (rapporto sul lavoro),2024-02-02,0.00255,0.16
+Payrolls (rapporto sul lavoro),2024-03-08,0.02033,-0.02
+Payrolls (rapporto sul lavoro),2024-04-05,-0.00985,0.08
+Payrolls (rapporto sul lavoro),2024-05-03,0.06176,-0.06
+Payrolls (rapporto sul lavoro),2024-06-07,-0.02019,0.15
+Payrolls (rapporto sul lavoro),2024-07-05,-0.00555,-0.11
+Payrolls (rapporto sul lavoro),2024-08-02,-0.06222,-0.28
+Payrolls (rapporto sul lavoro),2024-09-06,-0.04018,-0.09
+Payrolls (rapporto sul lavoro),2024-10-04,0.0213,0.23
+Payrolls (rapporto sul lavoro),2024-11-01,-0.01049,0.05
+Payrolls (rapporto sul lavoro),2024-12-06,0.03386,-0.05
+Payrolls (rapporto sul lavoro),2025-01-10,0.02369,0.13
+Payrolls (rapporto sul lavoro),2025-02-07,-0.00067,0.08
+Payrolls (rapporto sul lavoro),2025-03-07,-0.03644,0.03
+Payrolls (rapporto sul lavoro),2025-04-04,0.00888,-0.03
+Payrolls (rapporto sul lavoro),2025-05-02,0.00432,0.13
+Payrolls (rapporto sul lavoro),2025-06-06,0.02733,0.12
+Payrolls (rapporto sul lavoro),2025-07-03,0.00722,0.1
+Payrolls (rapporto sul lavoro),2025-08-01,-0.02129,-0.25
+Payrolls (rapporto sul lavoro),2025-09-05,-0.00066,-0.08
+Payrolls (rapporto sul lavoro),2025-11-20,-0.0543,-0.03
+FOMC (comunicato della Fed),2014-01-29,0.01647,-0.02
+FOMC (comunicato della Fed),2014-03-19,-0.00807,0.11
+FOMC (comunicato della Fed),2014-04-30,0.00097,-0.02
+FOMC (comunicato della Fed),2014-06-18,-0.00477,-0.03
+FOMC (comunicato della Fed),2014-07-30,-0.03027,0.02
+FOMC (comunicato della Fed),2014-09-17,-0.01889,0.04
+FOMC (comunicato della Fed),2014-10-29,-0.06357,0.06
+FOMC (comunicato della Fed),2014-12-17,-0.02253,0.04
+FOMC (comunicato della Fed),2015-01-28,-0.119,-0.04
+FOMC (comunicato della Fed),2015-03-18,-0.10791,-0.13
+FOMC (comunicato della Fed),2015-04-29,-0.00021,0.0
+FOMC (comunicato della Fed),2015-06-17,-0.00644,-0.04
+FOMC (comunicato della Fed),2015-07-29,-0.01656,0.01
+FOMC (comunicato della Fed),2015-09-17,0.00313,-0.12
+FOMC (comunicato della Fed),2015-10-28,0.0362,0.08
+FOMC (comunicato della Fed),2015-12-16,-0.02258,0.04
+FOMC (comunicato della Fed),2016-01-27,0.00716,-0.01
+FOMC (comunicato della Fed),2016-03-16,0.00043,-0.11
+FOMC (comunicato della Fed),2016-04-27,-0.04701,-0.03
+FOMC (comunicato della Fed),2016-06-15,0.01291,-0.05
+FOMC (comunicato della Fed),2016-07-27,0.00393,-0.02
+FOMC (comunicato della Fed),2016-09-21,-0.01852,0.0
+FOMC (comunicato della Fed),2016-11-02,0.01501,-0.02
+FOMC (comunicato della Fed),2016-12-14,0.00118,0.1
+FOMC (comunicato della Fed),2017-02-01,0.01901,0.03
+FOMC (comunicato della Fed),2017-03-15,0.00772,-0.07
+FOMC (comunicato della Fed),2017-05-03,0.02533,0.03
+FOMC (comunicato della Fed),2017-06-14,-0.0807,-0.03
+FOMC (comunicato della Fed),2017-07-26,-0.01842,-0.04
+FOMC (comunicato della Fed),2017-09-20,-0.00486,0.05
+FOMC (comunicato della Fed),2017-11-01,0.04517,0.01
+FOMC (comunicato della Fed),2017-12-13,-0.05957,-0.04
+FOMC (comunicato della Fed),2018-01-31,0.0113,0.01
+FOMC (comunicato della Fed),2018-03-21,0.00177,-0.03
+FOMC (comunicato della Fed),2018-05-02,0.01274,-0.01
+FOMC (comunicato della Fed),2018-06-13,-0.03595,0.05
+FOMC (comunicato della Fed),2018-08-01,-0.02019,0.0
+FOMC (comunicato della Fed),2018-09-26,0.0075,0.0
+FOMC (comunicato della Fed),2018-11-08,-0.01177,0.02
+FOMC (comunicato della Fed),2018-12-19,0.01341,-0.02
+FOMC (comunicato della Fed),2019-01-30,0.01098,-0.04
+FOMC (comunicato della Fed),2019-03-20,0.00399,-0.06
+FOMC (comunicato della Fed),2019-05-01,0.00967,0.04
+FOMC (comunicato della Fed),2019-06-19,0.02089,-0.12
+FOMC (comunicato della Fed),2019-07-31,0.04858,0.04
+FOMC (comunicato della Fed),2019-09-18,-0.00421,0.05
+FOMC (comunicato della Fed),2019-10-30,-0.02383,-0.03
+FOMC (comunicato della Fed),2019-12-11,-0.00837,-0.04
+FOMC (comunicato della Fed),2020-01-29,-0.00449,-0.03
+FOMC (comunicato della Fed),2020-04-29,0.11984,0.0
+FOMC (comunicato della Fed),2020-06-10,0.00757,-0.03
+FOMC (comunicato della Fed),2020-07-29,0.01705,-0.02
+FOMC (comunicato della Fed),2020-09-16,0.01635,0.0
+FOMC (comunicato della Fed),2020-11-05,0.09742,0.0
+FOMC (comunicato della Fed),2020-12-16,0.09305,0.02
+FOMC (comunicato della Fed),2021-01-27,-0.06787,0.01
+FOMC (comunicato della Fed),2021-03-17,0.03572,-0.02
+FOMC (comunicato della Fed),2021-04-28,-0.00379,0.0
+FOMC (comunicato della Fed),2021-06-16,-0.05231,0.05
+FOMC (comunicato della Fed),2021-07-28,0.01484,0.0
+FOMC (comunicato della Fed),2021-09-22,0.0684,0.03
+FOMC (comunicato della Fed),2021-11-03,-0.00406,0.01
+FOMC (comunicato della Fed),2021-12-15,0.04784,0.02
+FOMC (comunicato della Fed),2022-01-26,-0.00276,0.11
+FOMC (comunicato della Fed),2022-03-16,0.04487,0.1
+FOMC (comunicato della Fed),2022-05-04,0.05031,-0.12
+FOMC (comunicato della Fed),2022-06-15,0.01635,-0.25
+FOMC (comunicato della Fed),2022-07-27,0.0766,-0.06
+FOMC (comunicato della Fed),2022-09-21,-0.01834,0.06
+FOMC (comunicato della Fed),2022-11-02,-0.01603,0.07
+FOMC (comunicato della Fed),2022-12-14,-0.00729,0.01
+FOMC (comunicato della Fed),2023-02-01,0.02495,-0.12
+FOMC (comunicato della Fed),2023-03-22,-0.0313,-0.21
+FOMC (comunicato della Fed),2023-05-03,0.01129,-0.08
+FOMC (comunicato della Fed),2023-06-14,-0.03112,0.07
+FOMC (comunicato della Fed),2023-07-26,0.00436,-0.03
+FOMC (comunicato della Fed),2023-09-20,-0.00291,0.04
+FOMC (comunicato della Fed),2023-11-01,0.02195,-0.12
+FOMC (comunicato della Fed),2023-12-13,0.03416,-0.27
+FOMC (comunicato della Fed),2024-01-31,-0.00865,-0.09
+FOMC (comunicato della Fed),2024-03-20,0.09251,-0.09
+FOMC (comunicato della Fed),2024-05-01,-0.04009,-0.08
+FOMC (comunicato della Fed),2024-06-12,0.01341,-0.06
+FOMC (comunicato della Fed),2024-07-31,-0.02418,-0.06
+FOMC (comunicato della Fed),2024-09-18,0.02199,0.02
+FOMC (comunicato della Fed),2024-11-07,0.00351,-0.06
+FOMC (comunicato della Fed),2024-12-18,-0.05918,0.1
+FOMC (comunicato della Fed),2025-01-29,0.02313,0.02
+FOMC (comunicato della Fed),2025-03-19,0.04879,-0.05
+FOMC (comunicato della Fed),2025-05-07,0.00237,0.0
+FOMC (comunicato della Fed),2025-06-18,0.00269,0.0
+FOMC (comunicato della Fed),2025-07-30,-0.00077,0.08
+FOMC (comunicato della Fed),2025-09-17,-0.00321,0.01
+FOMC (comunicato della Fed),2025-10-29,-0.02602,0.12

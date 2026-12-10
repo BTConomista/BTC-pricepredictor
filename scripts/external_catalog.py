@@ -139,6 +139,18 @@ FRED = {
     "A091RC1Q027SBEA": ("fiscale", "Spesa federale USA per interessi (trimestrale, annualizzata)"),
     "FYOIGDA188S": ("fiscale", "Spesa federale USA per interessi in % del PIL (annuale)"),
     "NCBEILQ027S": ("capitalizzazione", "Valore di mercato delle azioni delle società USA non finanziarie (Fed Z.1)"),
+    # Terza tornata: aspettative e immobiliare
+    "EXPINF1YR": ("aspettative", "Inflazione attesa a 1 anno (modello Fed di Cleveland)"),
+    "EXPINF2YR": ("aspettative", "Inflazione attesa a 2 anni (modello Fed di Cleveland)"),
+    "EXPINF5YR": ("aspettative", "Inflazione attesa a 5 anni (modello Fed di Cleveland)"),
+    "EXPINF10YR": ("aspettative", "Inflazione attesa a 10 anni (modello Fed di Cleveland)"),
+    "GACDFSA066MSFRBPHI": ("aspettative", "Fed di Philadelphia: attività manifatturiera attuale (diffusione)"),
+    "GAFDFSA066MSFRBPHI": ("aspettative", "Fed di Philadelphia: attività manifatturiera attesa a 6 mesi (diffusione)"),
+    "CSUSHPISA": ("immobiliare", "Prezzi delle case Case-Shiller (destagionalizzato)"),
+    "HSN1F": ("immobiliare", "Vendite di case nuove (annualizzate, migliaia)"),
+    "MSACSR": ("immobiliare", "Mesi di offerta di case nuove"),
+    "MSPUS": ("immobiliare", "Prezzo mediano delle case vendute (trimestrale)"),
+    "CUSR0000SAH1": ("immobiliare", "CPI: componente abitazione (shelter)"),
     "BOGZ1FL073164003Q": ("capitalizzazione", "Azioni societarie emesse da società finanziarie USA, valore di mercato (Fed Z.1)"),
 }
 
