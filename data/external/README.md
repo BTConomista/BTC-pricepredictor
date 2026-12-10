@@ -5,6 +5,15 @@ Rilanciare lo script per aggiornare; `--only fred,yahoo,...` per scaricare solo 
 
 `catalog.csv` contiene una riga per serie: fonte, file, categoria, descrizione, frequenza, prima e ultima data, numero di righe.
 
+## Aggiornamento quotidiano dei dati
+
+Il controllo quotidiano è pianificato fuori da GitHub. Gli script di download del repository sono riutilizzati dove possibile; questo repository non avvia il controllo tramite GitHub Actions. I download verificati restano in una copia di lavoro separata: la pianificazione non fa commit o push dei CSV.
+
+1. **Rileggere il perimetro a ogni esecuzione.** Usare il ramo principale e registrare il commit di riferimento; confrontare [l'inventario](../INVENTARIO.md), [il catalogo](catalog.csv) e i file presenti in `data/`, inclusi [i dati BTC](../btc/). Non usare una lista fissa presa il giorno prima. Se, per esempio, entra la dominance, iniziare a controllarla dal primo giro utile senza aspettare una modifica alla pianificazione.
+2. **Controllare tutte le serie già raccolte.** Il perimetro include M2 e liquidità, CPI, immobiliare, oro, prezzi e altre serie di mercato, on-chain, calendari e versioni storiche già presenti. Riutilizzare le fonti e gli script documentati (anche [ALFRED](../../scripts/download_alfred.py)); preferire download incrementali quando disponibili. Frequenza del controllo e frequenza della fonte sono diverse: un dato mensile non deve cambiare ogni giorno.
+3. **Registrare un esito per serie.** Distinguere *dato nuovo o revisione scaricata*, *nessuna nuova pubblicazione verificata* e *fonte non verificata o in errore*. Conservare l'ultimo file valido se il download non riesce. Nel riepilogo indicare il totale inventariato, la copertura effettiva, le eccezioni e l'ultima data utile per le fonti rimaste indietro.
+4. **Validare prima di usare.** Controllare duplicati, buchi e candele ancora aperte. Tenere separate la data di riferimento e la disponibilità effettiva (`available_at`), preservare prime uscite e revisioni e rilanciare [i controlli point-in-time](../../scripts/check_point_in_time.py). Non sovrascrivere una versione storica con l'ultima revisione né colmare una mancata pubblicazione con dati inventati.
+
 ## Convenzioni
 
 - Colonna `date` in UTC (formato `YYYY-MM-DD`).
