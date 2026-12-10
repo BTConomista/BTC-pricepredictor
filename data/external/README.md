@@ -14,6 +14,22 @@ Il controllo quotidiano è pianificato fuori da GitHub. Gli script di download d
 3. **Registrare un esito per serie.** Distinguere *dato nuovo o revisione scaricata*, *nessuna nuova pubblicazione verificata* e *fonte non verificata o in errore*. Conservare l'ultimo file valido se il download non riesce. Nel riepilogo indicare il totale inventariato, la copertura effettiva, le eccezioni e l'ultima data utile per le fonti rimaste indietro.
 4. **Validare prima di usare.** Controllare duplicati, buchi e candele ancora aperte. Tenere separate la data di riferimento e la disponibilità effettiva (`available_at`), preservare prime uscite e revisioni e rilanciare [i controlli point-in-time](../../scripts/check_point_in_time.py). Non sovrascrivere una versione storica con l'ultima revisione né colmare una mancata pubblicazione con dati inventati.
 
+## Fonti candidate: aspettative sui tassi USA
+
+L'obiettivo è misurare il **cambiamento delle aspettative** sulla politica monetaria, non il livello del tasso già in vigore. Tenere separati serie giornaliere di aspettative, sorprese durante gli annunci e tassi osservati.
+
+| Fonte | Che cosa misura | Copertura verificata / uso |
+|---|---|---|
+| [Atlanta Fed – Market Probability Tracker](https://www.atlantafed.org/research-and-data/data/market-probability-tracker) · [XLSX](https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/data/market-probability-tracker/mpt_histdata.xlsx) | Distribuzioni implicite nelle opzioni CME sul SOFR a tre mesi, per data di osservazione e finestra futura | File verificato: 29/03/2023–09/12/2026. Candidato giornaliero: foglio `DATA`, campo `Rate: mean` in punti base. È SOFR atteso, non Fed Funds atteso; la media implicita non è una previsione certa né una probabilità fisica. |
+| [San Francisco Fed – USMPD](https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/) · [XLSX](https://www.frbsf.org/wp-content/uploads/USMPD.xlsx) | Variazioni intraday di futures Fed Funds (`FF1`–`FF6`), altre scadenze e sorprese `MP1`/`MP2`, in punti percentuali | Il foglio `Statements` inizia il 04/02/1994; versione verificata aggiornata il 30/10/2026. Adatto allo studio degli eventi FOMC, non a ricostruire livelli giornalieri. Non sommare `Monetary Events` con i fogli che lo compongono. |
+| [CME – Fed Funds Futures](https://www.cmegroup.com/markets/interest-rates/stirs/30-day-federal-fund/specs.html) · [DataMine](https://www.cmegroup.com/datamine.html) | Prezzi di regolamento per ciascun contratto mensile: tasso medio implicito del mese = `100 - prezzo` | Fonte diretta per la curva Fed Funds. Lo storico completo delle singole scadenze e i diritti di redistribuzione non sono stati verificati per una fonte gratuita; l'archivio CME è offerto in licenza. Non acquistato e non incluso. Un future continuo di prima scadenza non sostituisce la curva a tre e sei mesi. |
+
+**Primo test giornaliero.** Nel file Atlanta mantenere `date`, `reference_start`, `target_range`, `field`, `value`. Selezionare `Rate: mean` e calcolare la variazione tra due osservazioni sullo **stesso** `reference_start` prima di scegliere le finestre più vicine a tre e sei mesi. Esprimere la variazione in punti base; non usare un cambio di contratto come se fosse una revisione delle aspettative. Non trascinare l'ultima variazione nei giorni senza osservazioni. La data di osservazione non certifica l'orario di pubblicazione: l’uso predittivo resta escluso dal caricatore fino a una regola di disponibilità verificata e allineata in UTC.
+
+**Studio FOMC separato.** Misurare la reazione di BTC nella finestra coerente con l'evento e, se si testa il rendimento successivo, farlo partire *dopo* la fine della finestra che produce la sorpresa. Convertire gli orari con il fuso indicato dalla fonte; non assegnare la sorpresa alla mezzanotte del giorno dell'annuncio.
+
+Fonti scaricate e ispezionate il 10 dicembre 2026. I file originali non sono ripubblicati qui: prima di aggiungere copie o serie derivate pubbliche occorre verificare le condizioni di riuso. Non è stato eseguito un backtest.
+
 ## Convenzioni
 
 - Colonna `date` in UTC (formato `YYYY-MM-DD`).
