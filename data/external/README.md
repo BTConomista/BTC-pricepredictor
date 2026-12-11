@@ -52,16 +52,20 @@ Come si calcola `available_at`:
   - Cambia solo *quando* il dato era noto, non il *valore*: il CSV FRED contiene i valori rivisti di oggi e resta `serve_vintage`. **Per i backtest si usano i file `alfred/`** (prima uscita o `as_known_at()`), non il CSV FRED con le date corrette.
   - Prima si usava "entro il 20 del mese successivo" per il CPI: confrontata con le uscite reali 2005–2026, la regola era **in anticipo in 10 mesi su 261, fino a 6 giorni** (es. CPI di gennaio 2015, uscito il 26 febbraio).
   - Per le serie senza versioni ALFRED (PPI e mesi non coperti) la regola di riserva è ora il 27 del mese successivo: mai in anticipo sulle uscite reali del CPI.
-  - `check_point_in_time.py` ripete il confronto regola contro uscita reale a ogni esecuzione.
+  - `check_point_in_time.py` ripete il confronto regola contro uscita reale a ogni esecuzione, per tutte le 11 serie. Correzioni nate da questo confronto:
+    - PCE: entro il 4 del secondo mese dopo, alle 10:00 (prima: il 1°, alle 08:30; in anticipo in 50 mesi su 262, quasi sempre di ore o pochi giorni);
+    - PIL: alle 10:00 invece delle 08:30;
+    - chiusure del governo: per le statistiche mensili il recupero è durato molto più di 10 settimane. Margine portato al 01/05/2019 (chiusura 2018–19: PCE di febbraio 2019 uscito il 29 aprile) e al 15/04/2026 (chiusura 2025: PCE di febbraio 2026 uscito il 9 aprile).
+  - Eccezione nota: ad ALFRED manca la versione dei claims del 22/03/2018. Lì la data ALFRED è in ritardo di una settimana (prudente): la data ALFRED è il giorno in cui FRED ha registrato la versione, di norma ma non sempre il giorno del comunicato.
 
-  Anche qui, durante le chiusure del governo, margine di 10 settimane.
+  Per le serie settimanali, durante le chiusure del governo, margine di 10 settimane.
 - **On-chain, stablecoin, Fear & Greed, Wikipedia**: giorno successivo. **Geopolitical Risk**: 7 giorni (il file viene aggiornato settimanalmente). **Fasi lunari**: note in anticipo.
 
 ### Stato delle serie (`pit_status` nel catalogo)
 
-- **`ok` (OK_N)**: regola di disponibilità definita e dato non rivisto (prezzi di mercato, tassi, on-chain di base, COT, funding e open interest di Binance, prime uscite ALFRED).
+- **`ok` (286)**: regola di disponibilità definita e dato non rivisto (prezzi di mercato, tassi, on-chain di base, COT, funding e open interest di Binance, prime uscite ALFRED).
   - Attenzione: tranne il COT 2026 e le serie con data di uscita ALFRED, le regole sono *stime prudenti* dei ritardi di pubblicazione, non date di uscita verificate una per una.
-- **`serve_vintage` (SV_N)**: serie FRED **riviste dopo la prima pubblicazione** (PIL, payrolls, CPI destagionalizzato, produzione industriale, M2, NFCI, ecc.). Il valore scaricato oggi non è quello noto all'epoca. Vanno sostituite con i *vintage* di ALFRED, che danno anche la data di pubblicazione esatta (scaricabili senza chiave API). **Fatto per 11 serie** (sezione seguente); le altre **non vanno usate per addestrare** finché non si scaricano le loro versioni.
+- **`serve_vintage` (70)**: serie FRED **riviste dopo la prima pubblicazione** (PIL, payrolls, CPI destagionalizzato, produzione industriale, M2, NFCI, ecc.). Il valore scaricato oggi non è quello noto all'epoca. Vanno sostituite con i *vintage* di ALFRED, che danno anche la data di pubblicazione esatta (scaricabili senza chiave API). **Fatto per 11 serie** (sezione seguente); le altre **non vanno usate per addestrare** finché non si scaricano le loro versioni.
 - **`rivista_senza_vintage` (21)**: serie riviste da fonti che non conservano le versioni passate (Coin Metrics, DefiLlama, Geopolitical Risk, macchie solari). Utilizzabili con cautela, sapendo che il passato può essere stato ritoccato.
 - **`vintage` (11)**: tabelle di tutte le versioni pubblicate delle 11 serie ALFRED. Non si uniscono con `asof()` (l'ultima riga pubblicata può essere la revisione di un mese vecchio): si usa `as_known_at()`, che per ogni istante ricostruisce la serie come era nota allora.
 - **`rischio_hindsight` (4)**: serie ricostruite col senno di poi. Sono i flussi da e verso gli exchange e i BTC sugli exchange di Coin Metrics (gli indirizzi degli exchange vengono identificati in seguito e applicati all'indietro) e il TVL della DeFi (protocolli aggiunti e riempiti a ritroso). **Da escludere dall'addestramento** o da sostituire con dati raccolti in tempo reale.
@@ -87,7 +91,15 @@ Controlli automatici (da rilanciare dopo ogni download): `python scripts/check_p
 - **Test intraday (4h)**: l'ora conta. Finché non è verificata uscita per uscita si usa `load_pit(..., unverified_time="end_of_day")` (o lo stesso argomento in `as_known_at()`): il dato diventa noto alla mezzanotte di New York del giorno di uscita.
 
 Quanto contano le revisioni (dal 2005 al 2025):
-REVISIONI
+- CPI e CPI core: la variazione annua cambia di pochi centesimi di punto (al massimo 0,3).
+- M2: in mediana 0,3 punti sulla variazione annua, fino a 1,7.
+- Payrolls: la variazione mensile viene rivista in mediana di 70.000 occupati, fino a 1,4 milioni.
+- Disoccupazione: quasi mai (in mediana 0, al massimo 0,2 punti).
+- PCE e PCE core: la variazione annua in mediana di 0,12–0,13 punti, fino a 1,1.
+- **PIL reale**: la crescita trimestrale annualizzata in mediana di **1 punto**, nel 10% dei casi oltre 2,1, fino a 4,9. È la serie più rivista.
+- Produzione industriale e vendite al dettaglio: la variazione mensile in mediana di 0,26 e 0,33 punti, fino a 2,3 e 2,7.
+- Jobless claims: in mediana 5.000 richieste a settimana, fino a 700.000 (2020, fattori stagionali ricalcolati).
+- **Jobless claims dal 28/05/2009**: ALFRED non ha versioni precedenti. Le settimane 2005–2009 sono nella tabella delle versioni come note da quella data, ma non hanno una "prima uscita".
 - Il CPI di ottobre 2025 non è mai stato pubblicato (chiusura del governo): manca anche nelle versioni.
 
 ## Aggiornamento quotidiano dei dati
@@ -136,7 +148,7 @@ python3 scripts/collect_btc_priority.py --out /percorso/privato/btc-priority
 
 Ogni esecuzione produce un ZIP distinto con risposte, `manifest.json`, timestamp UTC per risposta e hash SHA-256. Conservare il primo file valido e aggiungere copie successive senza sovrascrivere. `captured` indica che la risposta è stata archiviata, non che siano usciti dati nuovi o che tutta la storia sia completa. Confrontare per fonte, strumento e data dell'osservazione; registrare a parte revisioni, paginazione incompleta e buchi. Per un backtest non rendere disponibile una revisione prima dell'ora in cui è stata acquisita, salvo una prova indipendente della sua disponibilità. Le copie private non entrano ancora nel caricatore point-in-time. Prima di pubblicare dati grezzi o derivati, verificare i diritti di riuso delle singole fonti.
 
-## Contenuto (376 serie)
+## Contenuto (392 serie)
 
 Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARIO.md) (generato da `scripts/make_inventory.py`).
 
@@ -172,8 +184,8 @@ Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARI
 - **DefiLlama (4 serie)**: capitalizzazione stablecoin (totale, USDT, USDC), TVL della DeFi.
 - **Alternative.me**: Crypto Fear & Greed Index (dal 2018).
 - **Binance (2 file, archivio pubblico `data.binance.vision`)**, perpetuo BTCUSDT (USDⓈ-M):
-  - `funding_btcusdt.csv`: funding rate di ogni periodo di 8 ore, da gennaio 2020 (FUND_N periodi, nessuno mancante). `date` = inizio del periodo, `available_at` = istante del regolamento.
-  - `metrics_btcusdt_4h.csv`: open interest (in BTC e USD), rapporti long/short (conti e posizioni dei top trader, tutti i conti) e rapporto acquisti/vendite dei taker, in barre di 4 ore da settembre 2020 (MET_N barre).
+  - `funding_btcusdt.csv`: funding rate di ogni periodo di 8 ore, da gennaio 2020 (7.578 periodi, nessuno mancante). `date` = inizio del periodo, `available_at` = istante del regolamento.
+  - `metrics_btcusdt_4h.csv`: open interest (in BTC e USD), rapporti long/short (conti e posizioni dei top trader, tutti i conti) e rapporto acquisti/vendite dei taker, in barre di 4 ore da settembre 2020 (13.744 barre).
     - Binance pubblica una fotografia ogni 5 minuti; ognuna è considerata nota 5 minuti dopo, e la barra usa l'ultima nota alla chiusura. `n_obs` conta le fotografie (48 se la barra è completa).
     - Scartate le fotografie con valori a zero (errori dell'archivio, per esempio il 07/03/2022). Mancano 2 barre (16/02/2024); i rapporti dei top trader mancano in circa 1.900 barre.
   - Ogni file scaricato è verificato con il suo checksum sha256. Script: `scripts/download_binance.py` (incrementale, con cache locale).

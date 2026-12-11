@@ -2,13 +2,14 @@
 
 Generato da `scripts/make_inventory.py` a partire da `data/external/catalog.csv`. Non modificarlo a mano.
 
-- **376 serie esterne** più i prezzi BTC da 9 fonti.
-- Stato point-in-time: ok 277, serve vintage 70, rivista 21, tutte le versioni 4, **hindsight** 4.
+- **392 serie esterne** più i prezzi BTC da 9 fonti.
+- Stato point-in-time: ok 286, serve vintage 70, rivista 21, tutte le versioni 11, **hindsight** 4.
   - *ok*: utilizzabile per addestrare.
   - *serve vintage*: rivista dopo l'uscita; prima di usarla servono le versioni storiche ALFRED.
   - *rivista*: rivista da una fonte che non conserva le versioni passate.
   - *hindsight*: ricostruita col senno di poi, da escludere.
   - *tutte le versioni*: tabella delle versioni ALFRED, da leggere con `as_known_at()`.
+  - Versioni ALFRED: la data di uscita viene da ALFRED, l'ora è assegnata per serie e non verificata uscita per uscita (`release_time_verified = False`).
 
 Colonne: serie, descrizione, frequenza, periodo coperto, stato.
 
@@ -16,7 +17,7 @@ Colonne: serie, descrizione, frequenza, periodo coperto, stato.
 
 - [Prezzi BTC](#prezzi-btc)
 - [Macro USA: inflazione](#macro-usa-inflazione)
-- [Versioni storiche ALFRED (CPI, M2, payrolls)](#versioni-storiche-alfred-cpi-m2-payrolls)
+- [Versioni storiche ALFRED (macro USA)](#versioni-storiche-alfred-macro-usa)
 - [Macro USA: lavoro](#macro-usa-lavoro)
 - [Crescita, PIL, fiducia, immobiliare](#crescita-pil-fiducia-immobiliare)
 - [Aspettative (inflazione, tassi, case, lavoro, borsa)](#aspettative-inflazione-tassi-case-lavoro-borsa)
@@ -31,7 +32,7 @@ Colonne: serie, descrizione, frequenza, periodo coperto, stato.
 - [Grandi tecnologiche](#grandi-tecnologiche)
 - [Azionario estero](#azionario-estero)
 - [Futures (indici, Treasury, valute)](#futures-indici-treasury-valute)
-- [Posizionamento e open interest (CFTC COT)](#posizionamento-e-open-interest-cftc-cot)
+- [Posizionamento, open interest e funding (CFTC, Binance)](#posizionamento-open-interest-e-funding-cftc-binance)
 - [Capitalizzazioni di mercato](#capitalizzazioni-di-mercato)
 - [Valute](#valute)
 - [Metalli](#metalli)
@@ -95,16 +96,30 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 - `fred/T5YIE.csv`: Breakeven inflation 5 anni (giornaliera, 2005-01-03 → 2026-12-07; ok)
 - `fred/T5YIFR.csv`: Inflazione attesa 5y5y forward (giornaliera, 2005-01-03 → 2026-12-07; ok)
 
-## Versioni storiche ALFRED (CPI, M2, payrolls)
+## Versioni storiche ALFRED (macro USA)
 
-- `alfred/CPIAUCSL_first_release.csv`: CPI, indice dei prezzi al consumo (destagionalizzato): prima pubblicazione di ogni mese (ALFRED) (mensile, 2005-01-01 → 2026-10-01; ok)
-- `alfred/CPIAUCSL_vintages.csv`: CPI, indice dei prezzi al consumo (destagionalizzato): tutte le versioni pubblicate (ALFRED) (mensile, 2005-01-01 → 2026-10-01; tutte le versioni)
-- `alfred/CPILFESL_first_release.csv`: CPI core, esclusi alimentari ed energia (destagionalizzato): prima pubblicazione di ogni mese (ALFRED) (mensile, 2005-01-01 → 2026-10-01; ok)
-- `alfred/CPILFESL_vintages.csv`: CPI core, esclusi alimentari ed energia (destagionalizzato): tutte le versioni pubblicate (ALFRED) (mensile, 2005-01-01 → 2026-10-01; tutte le versioni)
-- `alfred/M2SL_first_release.csv`: M2 USA (miliardi di USD, destagionalizzato): prima pubblicazione di ogni mese (ALFRED) (mensile, 2005-01-01 → 2026-10-01; ok)
+- `alfred/CPIAUCSL_first_release.csv`: CPI, indice dei prezzi al consumo (destagionalizzato): prima pubblicazione di ogni periodo (ALFRED) (mensile, 2005-01-01 → 2026-11-01; ok)
+- `alfred/CPIAUCSL_vintages.csv`: CPI, indice dei prezzi al consumo (destagionalizzato): tutte le versioni pubblicate (ALFRED) (mensile, 2005-01-01 → 2026-11-01; tutte le versioni)
+- `alfred/CPILFESL_first_release.csv`: CPI core, esclusi alimentari ed energia (destagionalizzato): prima pubblicazione di ogni periodo (ALFRED) (mensile, 2005-01-01 → 2026-11-01; ok)
+- `alfred/CPILFESL_vintages.csv`: CPI core, esclusi alimentari ed energia (destagionalizzato): tutte le versioni pubblicate (ALFRED) (mensile, 2005-01-01 → 2026-11-01; tutte le versioni)
+- `alfred/GDPC1_first_release.csv`: PIL reale USA (miliardi di USD 2017, trimestrale, tasso annualizzato): prima pubblicazione di ogni periodo (ALFRED) (trimestrale, 2005-01-01 → 2026-07-01; ok)
+- `alfred/GDPC1_vintages.csv`: PIL reale USA (miliardi di USD 2017, trimestrale, tasso annualizzato): tutte le versioni pubblicate (ALFRED) (trimestrale, 2005-01-01 → 2026-07-01; tutte le versioni)
+- `alfred/ICSA_first_release.csv`: Richieste iniziali di sussidi di disoccupazione (settimanali, destagionalizzate): prima pubblicazione di ogni periodo (ALFRED) (settimanale, 2009-05-30 → 2026-12-05; ok)
+- `alfred/ICSA_vintages.csv`: Richieste iniziali di sussidi di disoccupazione (settimanali, destagionalizzate): tutte le versioni pubblicate (ALFRED) (settimanale, 2005-01-01 → 2026-12-05; tutte le versioni)
+- `alfred/INDPRO_first_release.csv`: Produzione industriale USA (indice): prima pubblicazione di ogni periodo (ALFRED) (mensile, 2005-01-01 → 2026-10-01; ok)
+- `alfred/INDPRO_vintages.csv`: Produzione industriale USA (indice): tutte le versioni pubblicate (ALFRED) (mensile, 2005-01-01 → 2026-10-01; tutte le versioni)
+- `alfred/M2SL_first_release.csv`: M2 USA (miliardi di USD, destagionalizzato): prima pubblicazione di ogni periodo (ALFRED) (mensile, 2005-01-01 → 2026-10-01; ok)
 - `alfred/M2SL_vintages.csv`: M2 USA (miliardi di USD, destagionalizzato): tutte le versioni pubblicate (ALFRED) (mensile, 2005-01-01 → 2026-10-01; tutte le versioni)
-- `alfred/PAYEMS_first_release.csv`: Occupati non agricoli (payrolls, migliaia): prima pubblicazione di ogni mese (ALFRED) (mensile, 2005-01-01 → 2026-11-01; ok)
+- `alfred/PAYEMS_first_release.csv`: Occupati non agricoli (payrolls, migliaia): prima pubblicazione di ogni periodo (ALFRED) (mensile, 2005-01-01 → 2026-11-01; ok)
 - `alfred/PAYEMS_vintages.csv`: Occupati non agricoli (payrolls, migliaia): tutte le versioni pubblicate (ALFRED) (mensile, 2005-01-01 → 2026-11-01; tutte le versioni)
+- `alfred/PCEPILFE_first_release.csv`: Deflatore PCE core, esclusi alimentari ed energia (indice): prima pubblicazione di ogni periodo (ALFRED) (mensile, 2005-01-01 → 2026-10-01; ok)
+- `alfred/PCEPILFE_vintages.csv`: Deflatore PCE core, esclusi alimentari ed energia (indice): tutte le versioni pubblicate (ALFRED) (mensile, 2005-01-01 → 2026-10-01; tutte le versioni)
+- `alfred/PCEPI_first_release.csv`: Deflatore dei consumi PCE (indice): prima pubblicazione di ogni periodo (ALFRED) (mensile, 2005-01-01 → 2026-10-01; ok)
+- `alfred/PCEPI_vintages.csv`: Deflatore dei consumi PCE (indice): tutte le versioni pubblicate (ALFRED) (mensile, 2005-01-01 → 2026-10-01; tutte le versioni)
+- `alfred/RSAFS_first_release.csv`: Vendite al dettaglio e ristorazione USA (milioni di USD): prima pubblicazione di ogni periodo (ALFRED) (mensile, 2005-01-01 → 2026-10-01; ok)
+- `alfred/RSAFS_vintages.csv`: Vendite al dettaglio e ristorazione USA (milioni di USD): tutte le versioni pubblicate (ALFRED) (mensile, 2005-01-01 → 2026-10-01; tutte le versioni)
+- `alfred/UNRATE_first_release.csv`: Tasso di disoccupazione USA (%): prima pubblicazione di ogni periodo (ALFRED) (mensile, 2005-01-01 → 2026-11-01; ok)
+- `alfred/UNRATE_vintages.csv`: Tasso di disoccupazione USA (%): tutte le versioni pubblicate (ALFRED) (mensile, 2005-01-01 → 2026-11-01; tutte le versioni)
 
 ## Macro USA: lavoro
 
@@ -340,13 +355,15 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 - `yahoo/ZN_F.csv`: Futures Treasury 10 anni (giornaliera, 2005-01-03 → 2026-12-07; ok)
 - `yahoo/ZT_F.csv`: Futures Treasury 2 anni (giornaliera, 2005-01-03 → 2026-12-07; ok)
 
-## Posizionamento e open interest (CFTC COT)
+## Posizionamento, open interest e funding (CFTC, Binance)
 
 - `cftc/cot_cme_bitcoin.csv`: COT Futures BTC CME: open interest e posizioni per categoria di operatore (settimanale, 2018-04-10 → 2026-12-01; ok)
 - `cftc/cot_cme_ether.csv`: COT Futures Ether CME: open interest e posizioni per categoria di operatore (settimanale, 2021-04-06 → 2026-12-01; ok)
 - `cftc/cot_cme_micro_bitcoin.csv`: COT Futures Micro BTC CME: open interest e posizioni per categoria di operatore (settimanale, 2021-05-04 → 2026-12-01; ok)
 - `yahoo/BTC_F.csv`: Futures BTC CME (contratto continuo) (giornaliera, 2017-12-18 → 2026-12-07; ok)
 - `yahoo/ETH_F.csv`: Futures Ether CME (giornaliera, 2021-02-05 → 2026-12-07; ok)
+- `binance/funding_btcusdt.csv`: Funding rate del perpetuo BTCUSDT di Binance (USDⓈ-M), per periodo di regolamento (8 ore, 2019-12-31 → 2026-11-30; ok)
+- `binance/metrics_btcusdt_4h.csv`: Open interest e rapporti long/short del perpetuo BTCUSDT di Binance, barre di 4 ore (4 ore, 2020-09-01 → 2026-12-09; ok)
 - `cftc/cot_chf.csv`: COT Futures franco svizzero: open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-01; ok)
 - `cftc/cot_cme_jpy.csv`: COT Futures yen (carry trade): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-01; ok)
 - `cftc/cot_copper.csv`: COT Futures rame (COMEX): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-01; ok)

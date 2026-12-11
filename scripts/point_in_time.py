@@ -64,6 +64,14 @@ def _next_business_day(d, n: int = 1):
 # uscite regolari dal 05/01/2026 (report del 30/12/2025). Per gli altri casi, margine prudente.
 CFTC_CATCH_UP_END = {"2025-10-01": pd.Timestamp("2026-01-05 15:30", tz=ET).tz_convert("UTC")}
 
+# Statistiche mensili (BLS, BEA, Census): dalle uscite reali ALFRED il recupero è durato molto più
+# di 10 settimane. PCE di febbraio 2019 uscito il 29/04/2019; vendite al dettaglio di febbraio 2026
+# il 01/04/2026, PCE di febbraio 2026 il 09/04/2026.
+MONTHLY_CATCH_UP_END = {
+    "2018-12-22": pd.Timestamp("2019-05-01 17:00", tz=ET).tz_convert("UTC"),
+    "2025-10-01": pd.Timestamp("2026-04-15 17:00", tz=ET).tz_convert("UTC"),
+}
+
 
 def _shutdown_guard(ref: pd.Series, avail: pd.Series, known_end: dict | None = None):
     """Se la pubblicazione prevista cade durante una chiusura del governo (o nel
@@ -164,7 +172,8 @@ _set("THREEFYTP10", ("weekly", 7, "17:00"), revised=True)
 _set("CPIAUCSL CPILFESL PPIFIS", ("monthly", 1, 26, "08:30"), revised=True)
 _set("APU000072610", ("monthly", 1, 26, "08:30"))
 _set("PAYEMS UNRATE CES0500000003", ("monthly", 1, 10, "08:30"), revised=True)
-_set("PCEPI PCEPILFE PSAVERT", ("monthly", 2, 0, "08:30"), revised=True)
+# PCE: uscita reale (ALFRED) fino al 3 del secondo mese dopo, fuori dalle chiusure del governo
+_set("PCEPI PCEPILFE PSAVERT", ("monthly", 2, 3, "10:00"), revised=True)
 _set("JTSJOL", ("monthly", 2, 10, "10:00"), revised=True)
 _set("INDPRO RSAFS", ("monthly", 1, 20, "10:00"), revised=True)
 _set("HOUST PERMIT", ("monthly", 1, 22, "08:30"), revised=True)
@@ -180,14 +189,14 @@ _set("IRSTCI01JPM156N IRLTLT01DEM156N IRLTLT01ITM156N IRLTLT01JPM156N IRLTLT01GB
 _set("PCOPPUSDM PALUMUSDM PIORECRUSDM PURANUSDM PNGASEUUSDM PCOALAUUSDM", ("monthly", 1, 10, "17:00"))
 _set("EUEPUINDXM CHIEPUINDXM JPNEPUINDXM GEPUCURRENT", ("monthly", 1, 10, "17:00"), revised=True)
 _set("ECIALLCIV", ("monthly", 4, 0, "08:30"), revised=True)       # trimestrale
-_set("GDPC1 M2V", ("monthly", 4, 0, "08:30"), revised=True)       # trimestrale
+_set("GDPC1 M2V", ("monthly", 4, 0, "10:00"), revised=True)       # trimestrale
 _set("GFDEBTN GFDEGDQ188S", ("monthly", 6, 0, "17:00"), revised=True)
 _set("EXPINF1YR EXPINF2YR EXPINF5YR EXPINF10YR", ("monthly", 0, 20, "17:00"), revised=True)  # ristimate
 _set("GACDFSA066MSFRBPHI GAFDFSA066MSFRBPHI", ("monthly", 0, 22, "08:30"), revised=True)
 _set("HSN1F MSACSR", ("monthly", 1, 26, "10:00"), revised=True)
 _set("CUSR0000SAH1", ("monthly", 1, 26, "08:30"), revised=True)
 _set("MSPUS", ("monthly", 4, 0, "10:00"), revised=True)
-_set("GDP A091RC1Q027SBEA", ("monthly", 4, 0, "08:30"), revised=True)      # trimestrale (BEA)
+_set("GDP A091RC1Q027SBEA", ("monthly", 4, 0, "10:00"), revised=True)      # trimestrale (BEA)
 _set("CLVMNACSCAB1GQEA19 CLVMNACSCAB1GQDE JPNRGDPEXP NGDPRSAXDCGBQ", ("monthly", 5, 0, "17:00"), revised=True)
 _set("CHNGDPNQDSMEI", ("monthly", 6, 0, "17:00"), revised=True)
 _set("NCBEILQ027S BOGZ1FL073164003Q", ("monthly", 5, 15, "12:00"), revised=True)  # Fed Z.1
@@ -316,7 +325,7 @@ def available_at(file: str, dates: pd.Series, releases: bool = True) -> tuple[pd
         raise ValueError(f"nessuna regola calcolabile per {file}")
     uncertain = pd.Series(False, index=d.index)
     if kind in GOV_RELEASES and file.startswith("fred/"):
-        out, uncertain = _shutdown_guard(d, out)
+        out, uncertain = _shutdown_guard(d, out, MONTHLY_CATCH_UP_END if kind == "monthly" else None)
     sid = file.removeprefix("fred/").removesuffix(".csv")
     if releases and file.startswith("fred/") and sid in SAME_RELEASE:
         rel = first_release_times(SAME_RELEASE[sid])

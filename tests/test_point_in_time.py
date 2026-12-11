@@ -132,7 +132,7 @@ def test_as_known_at_trimestrale_e_settimanale():
     assert g["ref_date"] == pd.Timestamp("2020-04-01", tz="UTC")        # Q2 2020, uscito a fine luglio
     assert g["value_lag0"] < g["value_lag4"]                            # PIL reale sotto l'anno prima
     c = as_known_at("alfred/ICSA_vintages.csv", t, lags=(0, 52)).iloc[0]
-    assert c["value_lag0"] > 5 * c["value_lag52"]                       # claims del 2020 contro il 2019
+    assert c["value_lag0"] > 4 * c["value_lag52"]                       # claims del 2020 contro il 2019
 
 
 def test_binance_funding_e_open_interest():

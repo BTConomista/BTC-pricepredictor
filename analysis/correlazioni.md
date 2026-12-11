@@ -1,13 +1,13 @@
 # Correlazioni BTC: esplorazione descrittiva
 
-Generato da `scripts/explore_correlations.py` il 10/12/2026. **Non è un backtest.**
+Generato da `scripts/explore_correlations.py` il 11/12/2026. **Non è un backtest.**
 
-- Dati fino al 10/12/2025: gli ultimi 12 mesi (holdout) non sono stati letti.
+- Dati fino al 11/12/2025: gli ultimi 12 mesi (holdout) non sono stati letti.
 - Rendimenti settimanali, fotografia ogni sabato alle 00:00 UTC con i soli dati già pubblicati.
   - Prezzi, indici, cambi: variazione logaritmica. Tassi e spread: variazione in punti.
   - COT: variazione della posizione netta di hedge fund / managed money in % dell'open interest.
 - Le serie riviste (CPI, M2, PIL, ...) sono usate qui con i valori di oggi: indicazione, non prova.
-- **Soglia di rumore** su ~616 settimane: |r| > 0.08 per una singola serie; **|r| > 0.20** considerando che ne testiamo 252 insieme (permutazioni). Sotto questa soglia, una correlazione può essere fortuna.
+- **Soglia di rumore** su ~616 settimane: |r| > 0.08 per una singola serie; **|r| > 0.20** considerando che ne testiamo 253 insieme (permutazioni). Sotto questa soglia, una correlazione può essere fortuna.
 
 ## 1. Fuori dal mondo crypto: le 30 variabili più correlate con BTC nella stessa settimana
 
@@ -48,7 +48,7 @@ Macro, tassi, azioni, materie prime, valute, posizionamento COT. Escluse le seri
 | Constellation Energy |  |  | +0.13 | +0.21 | +0.16 | 88% |
 | Fed funds effective rate | -0.14 | -0.05 | -0.26 |  | -0.16 |  |
 
-Sopra la soglia multipla (0.20) nel periodo 2014-holdout: **8** serie su 195.
+Sopra la soglia multipla (0.20) nel periodo 2014-holdout: **8** serie su 196.
 
 ## 1b. Mondo crypto (altre crypto, miner, azioni crypto, on-chain)
 
@@ -148,7 +148,7 @@ Ritardo k = la macro di k mesi prima. Le finestre di 12 mesi si sovrappongono: ~
 | Bilancio Fed (WALCL) | +0.29 | +0.22 | +0.13 | +0.03 | -0.10 | +0.31 (15) |
 | CPI (CPIAUCSL) | -0.16 | -0.30 | -0.37 | -0.37 | -0.25 | -0.27 (15) |
 | CPI core (CPILFESL) | -0.38 | -0.40 | -0.39 | -0.29 | -0.19 | -0.36 (15) |
-| PCE core (PCEPILFE) | -0.34 | -0.38 | -0.36 | -0.28 | -0.19 | -0.39 (15) |
+| PCE core (PCEPILFE) | -0.32 | -0.37 | -0.37 | -0.31 | -0.23 | -0.32 (15) |
 | Disoccupazione (UNRATE, punti) | -0.06 | +0.06 | +0.23 | +0.30 | +0.22 | +0.02 (15) |
 | Payrolls (PAYEMS) | -0.05 | -0.15 | -0.27 | -0.29 | -0.16 | -0.09 (15) |
 | Treasury 10y (DGS10, punti) | +0.02 | +0.01 | -0.04 | -0.25 | -0.37 | -0.09 (15) |
@@ -164,13 +164,18 @@ Ritardo k = la macro di k mesi prima. Le finestre di 12 mesi si sovrappongono: ~
 | CPI - versioni dell'epoca (ALFRED) | -0.16 | -0.25 | -0.35 | -0.37 | -0.29 | -0.27 (15) |
 | CPI core - versioni dell'epoca (ALFRED) | -0.38 | -0.42 | -0.43 | -0.37 | -0.27 | -0.38 (15) |
 | Payrolls - versioni dell'epoca (ALFRED) | -0.07 | -0.16 | -0.26 | -0.28 | -0.18 | -0.11 (15) |
+| Disoccupazione (punti) - versioni dell'epoca (ALFRED) | -0.06 | +0.04 | +0.19 | +0.26 | +0.20 | +0.01 (15) |
+| PCE - versioni dell'epoca (ALFRED) | -0.21 | -0.30 | -0.38 | -0.37 | -0.26 | -0.28 (15) |
+| PCE core - versioni dell'epoca (ALFRED) | -0.38 | -0.43 | -0.45 | -0.38 | -0.25 | -0.38 (15) |
+| Produzione industriale - versioni dell'epoca (ALFRED) | +0.09 | -0.03 | -0.15 | -0.20 | -0.13 | +0.04 (15) |
+| Vendite al dettaglio - versioni dell'epoca (ALFRED) | +0.12 | +0.03 | -0.08 | -0.21 | -0.23 | +0.01 (15) |
 
 ## 6. PIL: variazione annua di BTC contro variazione annua del PIL (trimestrale)
 
 | Paese | lag 0 | lag 1 trim | lag 2 trim | lag 4 trim | senza 2020-21 | n |
 |---|---|---|---|---|---|---|
-| USA (reale) | -0.12 | -0.30 | -0.38 | -0.25 | -0.41 | 57 |
-| USA (nominale) | -0.25 | -0.41 | -0.46 | -0.30 | -0.45 | 57 |
+| USA (reale) | -0.12 | -0.30 | -0.38 | -0.26 | -0.41 | 57 |
+| USA (nominale) | -0.26 | -0.41 | -0.46 | -0.31 | -0.46 | 57 |
 | Area euro (reale) | -0.08 | -0.31 | -0.47 | -0.32 | -0.30 | 57 |
 | Germania (reale) | +0.12 | -0.16 | -0.36 | -0.20 | +0.18 | 57 |
 | Giappone (reale) | +0.02 | -0.13 | -0.23 | -0.28 | -0.07 | 57 |
@@ -182,21 +187,21 @@ Ritardo k = la macro di k mesi prima. Le finestre di 12 mesi si sovrappongono: ~
 | Asset | inizio holdout | oggi |
 |---|---|---|
 | Azioni USA società non finanziarie (Z.1) | 65,333 | 83,051 |
-| Debito federale USA | 38,396 | 40,808 |
-| Oro (stima) | 29,865 | 27,071 |
+| Debito federale USA | 38,377 | 40,808 |
+| Oro (stima) | 29,786 | 27,071 |
 | M2 USA | 22,223 | 23,533 |
-| AAPL | 4,096 | 5,078 |
-| MSFT | 3,657 | 3,405 |
-| NVDA | 4,495 | 3,154 |
-| AMZN | 2,437 | 2,760 |
-| AVGO | 1,919 | 1,481 |
-| TSLA | 1,481 | 1,455 |
-| Bitcoin | 1,850 | 956 |
-| AMD | 361 | 703 |
-| ORCL | 630 | 287 |
+| AAPL | 4,119 | 5,078 |
+| MSFT | 3,557 | 3,405 |
+| NVDA | 4,466 | 3,154 |
+| AMZN | 2,478 | 2,760 |
+| AVGO | 1,950 | 1,481 |
+| TSLA | 1,501 | 1,455 |
+| Bitcoin | 1,837 | 956 |
+| AMD | 360 | 703 |
+| ORCL | 634 | 287 |
 | Stablecoin totali | 303 | 279 |
-| NFLX | 410 | 242 |
-| Ether | 379 | 177 |
+| NFLX | 393 | 242 |
+| Ether | 403 | 177 |
 
 Le capitalizzazioni di oggi sono mostrate solo come contesto: non entrano in nessuna correlazione.
 

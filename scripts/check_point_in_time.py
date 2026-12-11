@@ -77,13 +77,17 @@ def main() -> None:
 
     # 6. regole mensili confrontate con le uscite reali (ALFRED): la regola di riserva
     #    non deve mai rendere un dato disponibile prima della sua prima pubblicazione
+    #    Eccezione nota: ad ALFRED manca la versione dei claims del 22/03/2018, quindi la settimana
+    #    del 17/03/2018 risulta uscita il 29/03 (data ALFRED in ritardo, non regola in anticipo).
+    known_gaps = {"ICSA": [pd.Timestamp("2018-03-17", tz="UTC")]}
     for sid in sorted(set(SAME_RELEASE.values())):
         rel = first_release_times(sid)
         if rel is None:
             continue
+        rel = rel.drop(known_gaps.get(sid, []), errors="ignore")
         rule = available_at(f"fred/{sid}.csv", pd.Series(rel.index), releases=False)[0]
         early = int((rule.values < rel.values).sum())
-        check(early == 0, f"{sid}: regola mai in anticipo sull'uscita reale ALFRED ({early} mesi su {len(rel)})")
+        check(early == 0, f"{sid}: regola mai in anticipo sull'uscita reale ALFRED ({early} periodi su {len(rel)})")
 
     # 7. versioni ALFRED: ora segnata come assegnata (non verificata), in tutti i file
     alf = [f for f in cat["file"] if f.startswith("alfred/")]

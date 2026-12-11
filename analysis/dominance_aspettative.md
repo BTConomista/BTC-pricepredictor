@@ -1,8 +1,8 @@
 # Dominance e aspettative macro: cosa è successo a BTC in passato
 
-Generato da `scripts/study_dominance_expectations.py` il 10/12/2026. **Studio descrittivo, non un backtest.**
+Generato da `scripts/study_dominance_expectations.py` il 11/12/2026. **Studio descrittivo, non un backtest.**
 
-- Dati fino al 10/12/2025: gli ultimi 12 mesi (holdout) non sono usati.
+- Dati fino al 11/12/2025: gli ultimi 12 mesi (holdout) non sono usati.
 - `r` = correlazione (da -1 a +1); `t` = quanto è lontana dal caso: sotto 2 in valore assoluto è compatibile con il caso.
 - Confronti fatti in tutto: **94**. Su tanti confronti, circa 5 supereranno |t| = 2 per puro caso: conta ciò che è forte e coerente tra periodi.
 - Soglie indicative per una correlazione su un singolo confronto: |r| > 0,14 con ~200 settimane, > 0,08 con ~600 settimane, > 0,16 con ~150 mesi.
@@ -84,23 +84,23 @@ Variazione settimanale in punti percentuali contro rendimento settimanale di BTC
 
 Variazione dell'ultimo dato pubblicato contro il rendimento di BTC nel mese in cui è uscito e nel mese dopo. I sondaggi della Fed di New York partono dal 2013.
 
-- **Michigan: inflazione attesa a 1 anno** (n=143): mese in cui esce +0.05 (t +0.6); mese dopo +0.09 (t +1.0); livello contro i 3 mesi dopo -0.17
+- **Michigan: inflazione attesa a 1 anno** (n=143): mese in cui esce +0.05 (t +0.5); mese dopo +0.09 (t +1.1); livello contro i 3 mesi dopo -0.17
 - **NY Fed: inflazione attesa a 1 anno** (n=140): mese in cui esce -0.11 (t -1.3); mese dopo -0.01 (t -0.2); livello contro i 3 mesi dopo -0.21
 - **NY Fed: inflazione attesa a 3 anni** (n=138): mese in cui esce -0.12 (t -1.5); mese dopo -0.03 (t -0.3); livello contro i 3 mesi dopo -0.15
-- **Cleveland Fed: inflazione attesa a 1 anno** (n=177): mese in cui esce +0.05 (t +0.7); mese dopo -0.03 (t -0.4); livello contro i 3 mesi dopo -0.20
-- **Cleveland Fed: inflazione attesa a 10 anni** (n=177): mese in cui esce +0.09 (t +1.1); mese dopo -0.04 (t -0.5); livello contro i 3 mesi dopo -0.17
+- **Cleveland Fed: inflazione attesa a 1 anno** (n=176): mese in cui esce +0.05 (t +0.7); mese dopo -0.03 (t -0.4); livello contro i 3 mesi dopo -0.20
+- **Cleveland Fed: inflazione attesa a 10 anni** (n=176): mese in cui esce +0.07 (t +1.0); mese dopo -0.02 (t -0.3); livello contro i 3 mesi dopo -0.17
 - **NY Fed: probabilità di tassi più alti** (n=147): mese in cui esce -0.12 (t -1.5); mese dopo -0.08 (t -1.0); livello contro i 3 mesi dopo +0.13
 - **NY Fed: probabilità di disoccupazione più alta** (n=147): mese in cui esce +0.10 (t +1.2); mese dopo +0.01 (t +0.1); livello contro i 3 mesi dopo +0.18
 - **NY Fed: probabilità di azioni più alte** (n=147): mese in cui esce -0.11 (t -1.3); mese dopo +0.02 (t +0.2); livello contro i 3 mesi dopo +0.19
 - **NY Fed: crescita attesa del debito pubblico** (n=147): mese in cui esce +0.05 (t +0.6); mese dopo +0.07 (t +0.8); livello contro i 3 mesi dopo -0.13
 - **NY Fed: prezzi delle case attesi a 1 anno** (n=128): mese in cui esce -0.06 (t -0.7); mese dopo -0.01 (t -0.1); livello contro i 3 mesi dopo -0.18
-- **Michigan: fiducia dei consumatori** (n=176): mese in cui esce +0.03 (t +0.4); mese dopo +0.01 (t +0.1); livello contro i 3 mesi dopo -0.01
-- **Philadelphia Fed: attività attesa a 6 mesi** (n=175): mese in cui esce -0.01 (t -0.2); mese dopo -0.02 (t -0.3); livello contro i 3 mesi dopo +0.13
-- **Cantieri avviati** (n=175): mese in cui esce +0.09 (t +1.2); mese dopo -0.04 (t -0.6); livello contro i 3 mesi dopo +0.10
-- **Permessi di costruzione** (n=176): mese in cui esce +0.09 (t +1.1); mese dopo +0.07 (t +0.9); livello contro i 3 mesi dopo +0.17
-- **Vendite di case nuove** (n=173): mese in cui esce +0.06 (t +0.8); mese dopo +0.16 (t +2.2); livello contro i 3 mesi dopo +0.17
-- **Mesi di offerta di case nuove** (n=164): mese in cui esce -0.12 (t -1.6); mese dopo -0.19 (t -2.4); livello contro i 3 mesi dopo -0.01
-- **Prezzi delle case Case-Shiller (destagionalizzato)** (n=177): mese in cui esce -0.16 (t -2.2); mese dopo -0.11 (t -1.4); livello contro i 3 mesi dopo -0.15
+- **Michigan: fiducia dei consumatori** (n=175): mese in cui esce +0.03 (t +0.5); mese dopo +0.01 (t +0.1); livello contro i 3 mesi dopo -0.01
+- **Philadelphia Fed: attività attesa a 6 mesi** (n=174): mese in cui esce -0.02 (t -0.2); mese dopo -0.02 (t -0.2); livello contro i 3 mesi dopo +0.13
+- **Cantieri avviati** (n=174): mese in cui esce +0.09 (t +1.2); mese dopo -0.04 (t -0.5); livello contro i 3 mesi dopo +0.10
+- **Permessi di costruzione** (n=175): mese in cui esce +0.09 (t +1.2); mese dopo +0.07 (t +0.9); livello contro i 3 mesi dopo +0.17
+- **Vendite di case nuove** (n=172): mese in cui esce +0.07 (t +0.9); mese dopo +0.15 (t +2.0); livello contro i 3 mesi dopo +0.16
+- **Mesi di offerta di case nuove** (n=163): mese in cui esce -0.14 (t -1.8); mese dopo -0.17 (t -2.2); livello contro i 3 mesi dopo -0.01
+- **Prezzi delle case Case-Shiller (destagionalizzato)** (n=176): mese in cui esce -0.15 (t -2.0); mese dopo -0.11 (t -1.5); livello contro i 3 mesi dopo -0.15
 - **Mutui a 30 anni** (n=175): mese in cui esce -0.09 (t -1.2); mese dopo +0.01 (t +0.1); livello contro i 3 mesi dopo -0.07
 - **CPI abitazione (shelter)** (n=182): mese in cui esce -0.23 (t -3.2); mese dopo -0.19 (t -2.6); livello contro i 3 mesi dopo -0.08
 
