@@ -48,7 +48,8 @@ Come si calcola `available_at`:
   - bilancio Fed: giovedì 16:30 ET;
   - jobless claims: giovedì successivo;
   - PIL: 4 mesi dopo l'inizio del trimestre.
-- **CPI, CPI core, payrolls, disoccupazione, salari orari, M2** e le serie dello stesso comunicato (CPI abitazione, prezzo dell'elettricità): **data e ora reali della prima uscita**, prese dalle versioni ALFRED (`SAME_RELEASE` in `point_in_time.py`).
+- **Serie con versioni ALFRED** (CPI, CPI core, payrolls, disoccupazione, M2, PCE, PCE core, PIL reale, jobless claims, produzione industriale, vendite al dettaglio) e le serie dello stesso comunicato (CPI abitazione, prezzo dell'elettricità, salari orari, risparmio delle famiglie, PIL nominale): **data reale della prima uscita** presa da ALFRED (`SAME_RELEASE` in `point_in_time.py`), con l'**ora assegnata** per serie (vedi la sezione sulle versioni).
+  - Cambia solo *quando* il dato era noto, non il *valore*: il CSV FRED contiene i valori rivisti di oggi e resta `serve_vintage`. **Per i backtest si usano i file `alfred/`** (prima uscita o `as_known_at()`), non il CSV FRED con le date corrette.
   - Prima si usava "entro il 20 del mese successivo" per il CPI: confrontata con le uscite reali 2005–2026, la regola era **in anticipo in 10 mesi su 261, fino a 6 giorni** (es. CPI di gennaio 2015, uscito il 26 febbraio).
   - Per le serie senza versioni ALFRED (PPI e mesi non coperti) la regola di riserva è ora il 27 del mese successivo: mai in anticipo sulle uscite reali del CPI.
   - `check_point_in_time.py` ripete il confronto regola contro uscita reale a ogni esecuzione.
@@ -58,27 +59,35 @@ Come si calcola `available_at`:
 
 ### Stato delle serie (`pit_status` nel catalogo)
 
-- **`ok` (277)**: regola di disponibilità definita e dato non rivisto (prezzi di mercato, tassi, on-chain di base, COT).
+- **`ok` (OK_N)**: regola di disponibilità definita e dato non rivisto (prezzi di mercato, tassi, on-chain di base, COT, funding e open interest di Binance, prime uscite ALFRED).
   - Attenzione: tranne il COT 2026 e le serie con data di uscita ALFRED, le regole sono *stime prudenti* dei ritardi di pubblicazione, non date di uscita verificate una per una.
-- **`serve_vintage` (70)**: serie FRED **riviste dopo la prima pubblicazione** (PIL, payrolls, CPI destagionalizzato, produzione industriale, M2, NFCI, ecc.). Il valore scaricato oggi non è quello noto all'epoca. Vanno sostituite con i *vintage* di ALFRED, che danno anche la data di pubblicazione esatta (scaricabili senza chiave API). **Fatto per CPI, CPI core, M2 e payrolls** (sezione seguente); le altre **non vanno usate per addestrare** finché non si scaricano le loro versioni.
+- **`serve_vintage` (SV_N)**: serie FRED **riviste dopo la prima pubblicazione** (PIL, payrolls, CPI destagionalizzato, produzione industriale, M2, NFCI, ecc.). Il valore scaricato oggi non è quello noto all'epoca. Vanno sostituite con i *vintage* di ALFRED, che danno anche la data di pubblicazione esatta (scaricabili senza chiave API). **Fatto per 11 serie** (sezione seguente); le altre **non vanno usate per addestrare** finché non si scaricano le loro versioni.
 - **`rivista_senza_vintage` (21)**: serie riviste da fonti che non conservano le versioni passate (Coin Metrics, DefiLlama, Geopolitical Risk, macchie solari). Utilizzabili con cautela, sapendo che il passato può essere stato ritoccato.
-- **`vintage` (4)**: tabelle di tutte le versioni pubblicate di CPI, CPI core, M2 e payrolls (ALFRED). Non si uniscono con `asof()` (l'ultima riga pubblicata può essere la revisione di un mese vecchio): si usa `as_known_at()`, che per ogni istante ricostruisce la serie come era nota allora.
+- **`vintage` (11)**: tabelle di tutte le versioni pubblicate delle 11 serie ALFRED. Non si uniscono con `asof()` (l'ultima riga pubblicata può essere la revisione di un mese vecchio): si usa `as_known_at()`, che per ogni istante ricostruisce la serie come era nota allora.
 - **`rischio_hindsight` (4)**: serie ricostruite col senno di poi. Sono i flussi da e verso gli exchange e i BTC sugli exchange di Coin Metrics (gli indirizzi degli exchange vengono identificati in seguito e applicati all'indietro) e il TVL della DeFi (protocolli aggiunti e riempiti a ritroso). **Da escludere dall'addestramento** o da sostituire con dati raccolti in tempo reale.
 
 Controlli automatici (da rilanciare dopo ogni download): `python scripts/check_point_in_time.py`.
 
 ## Versioni storiche (vintage ALFRED)
 
-`scripts/download_alfred.py` scarica tutte le versioni pubblicate dal 2004 di CPI, CPI core, M2 e payrolls (nessuna chiave API; massimo 12 versioni per richiesta).
+`scripts/download_alfred.py` scarica tutte le versioni pubblicate dal 2004 di 11 serie macro USA (nessuna chiave API; massimo 12 versioni per richiesta): CPI, CPI core, payrolls, disoccupazione, M2, PCE, PCE core, PIL reale (trimestrale), jobless claims (settimanali), produzione industriale, vendite al dettaglio.
 
-- `alfred/<ID>_vintages.csv`: una riga per ogni prima pubblicazione o revisione, con tre campi: periodo di riferimento (`date`), istante di pubblicazione (`available_at`, ora del comunicato in UTC), valore di quella versione (`value`).
-- `alfred/<ID>_first_release.csv`: solo la prima pubblicazione di ogni mese. È `ok`: si usa con `load_pit()` e `asof()`.
-- `as_known_at(file, istanti)`: per ogni istante, il mese più recente già pubblicato e il valore di 12 mesi prima **nella versione nota allora**, per calcolare variazioni annue senza senno di poi.
+- `alfred/<ID>_vintages.csv`: una riga per ogni prima pubblicazione o revisione. Campi: periodo di riferimento (`date`), istante di pubblicazione (`available_at`, UTC), valore di quella versione (`value`), giorno della versione (`vintage`), `release_time_verified`.
+- `alfred/<ID>_first_release.csv`: solo la prima pubblicazione di ogni periodo. È `ok`: si usa con `load_pit()` e `asof()`.
+- `as_known_at(file, istanti, lags)`: per ogni istante, il periodo più recente già pubblicato e i valori di `lags` periodi prima **nella versione nota allora**, per calcolare variazioni senza senno di poi. I ritardi sono in periodi della serie: per la variazione annua 12 (mensili), 4 (PIL), 52 (claims).
+
+**Data verificata, ora assegnata.** Le due cose vanno tenute distinte.
+- La **data** viene da ALFRED: è il giorno in cui FRED ha registrato la versione, di norma il giorno del comunicato (controllato sul CPI: per esempio gennaio 2015 uscito il 26 febbraio).
+- L'**ora** non viene da ALFRED: è l'orario abituale del comunicato, **assegnato per serie** (`ALFRED_RELEASE_TIME` in `point_in_time.py`), non verificato uscita per uscita. Per questo ogni riga ha `release_time_verified = False`.
+  - 08:30 ET: CPI, CPI core, payrolls, disoccupazione, jobless claims, vendite al dettaglio.
+  - 09:15 ET: produzione industriale (Fed G.17).
+  - 10:00 ET: PCE, PCE core, PIL. Il comunicato BEA esce di norma alle 08:30: 10:00 è una scelta prudente.
+  - 16:30 ET: M2. Il comunicato H.6 usciva il giovedì alle 16:30 fino al 2021, poi alle 13:00: 16:30 è prudente.
+- **Decisioni giornaliere alle 00:00 UTC**: l'ora non cambia nulla, perché tutte queste serie escono entro le 16:30 ET, prima della mezzanotte UTC.
+- **Test intraday (4h)**: l'ora conta. Finché non è verificata uscita per uscita si usa `load_pit(..., unverified_time="end_of_day")` (o lo stesso argomento in `as_known_at()`): il dato diventa noto alla mezzanotte di New York del giorno di uscita.
 
 Quanto contano le revisioni (dal 2005 al 2025):
-- CPI e CPI core: la variazione annua cambia di pochi centesimi di punto (al massimo 0,3).
-- M2: in mediana 0,3 punti sulla variazione annua, fino a 1,7.
-- Payrolls: la variazione mensile viene rivista in mediana di 70.000 occupati, fino a 1,4 milioni.
+REVISIONI
 - Il CPI di ottobre 2025 non è mai stato pubblicato (chiusura del governo): manca anche nelle versioni.
 
 ## Aggiornamento quotidiano dei dati
@@ -145,6 +154,12 @@ Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARI
 - **Coin Metrics (16 serie)**: indirizzi attivi, MVRV, flussi da e verso gli exchange, BTC sugli exchange, emissione, hashrate.
 - **DefiLlama (4 serie)**: capitalizzazione stablecoin (totale, USDT, USDC), TVL della DeFi.
 - **Alternative.me**: Crypto Fear & Greed Index (dal 2018).
+- **Binance (2 file, archivio pubblico `data.binance.vision`)**, perpetuo BTCUSDT (USDⓈ-M):
+  - `funding_btcusdt.csv`: funding rate di ogni periodo di 8 ore, da gennaio 2020 (FUND_N periodi, nessuno mancante). `date` = inizio del periodo, `available_at` = istante del regolamento.
+  - `metrics_btcusdt_4h.csv`: open interest (in BTC e USD), rapporti long/short (conti e posizioni dei top trader, tutti i conti) e rapporto acquisti/vendite dei taker, in barre di 4 ore da settembre 2020 (MET_N barre).
+    - Binance pubblica una fotografia ogni 5 minuti; ognuna è considerata nota 5 minuti dopo, e la barra usa l'ultima nota alla chiusura. `n_obs` conta le fotografie (48 se la barra è completa).
+    - Scartate le fotografie con valori a zero (errori dell'archivio, per esempio il 07/03/2022). Mancano 2 barre (16/02/2024); i rapporti dei top trader mancano in circa 1.900 barre.
+  - Ogni file scaricato è verificato con il suo checksum sha256. Script: `scripts/download_binance.py` (incrementale, con cache locale).
 - **CFTC (24 serie)**: report COT settimanali con **open interest** e posizioni per categoria di operatore.
   - Finanziari (asset manager, hedge fund, dealer): BTC, Micro BTC, Ether, S&P 500, Nasdaq 100, VIX, Treasury 2/5/10/30 anni, Dollar Index, euro, yen, sterlina, franco svizzero.
   - Materie prime (produttori, swap dealer, managed money): oro, argento, rame, platino, WTI, gas naturale, mais, grano, soia.
@@ -157,7 +172,13 @@ Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARI
 
 ## Limiti e buchi noti
 
-- **Open interest giornaliero e volumi totali dei futures**: non gratuiti. L'open interest è settimanale (COT); il volume Yahoo dei futures è quello del solo contratto continuo (front month), non del totale delle scadenze.
+- **Open interest e funding**: gratuiti solo per Binance (sopra). Per il CME l'open interest è settimanale (COT); il volume Yahoo dei futures è quello del solo contratto continuo (front month), non del totale delle scadenze.
+- **Limiti dell'archivio Binance**:
+  - il funding è in file mensili: il mese in corso manca finché non si chiude, e va raccolto dal vivo;
+  - l'API diretta (`fapi.binance.com`) dà solo gli ultimi 30 giorni di open interest e dal server usato qui risponde 451 (paese non ammesso): la raccolta dal vivo va fatta da un luogo ammesso;
+  - le **liquidazioni** nell'archivio esistono solo per i contratti coin-margined (BTCUSD_PERP, dal 25/06/2023 al 14/10/2024): troppo poco, non scaricate;
+  - il perpetuo coin-margined ha il funding solo da luglio 2022 a giugno 2026 nell'archivio: non scaricato;
+  - è un solo exchange: altri (Bybit, OKX, Deribit) andrebbero aggiunti per un open interest complessivo.
 - **Capitalizzazioni mancanti**: Alphabet, Meta, Coinbase e Strategy hanno più classi di azioni e la SEC non fornisce il totale in forma semplice. L'oro è una **stima** (stock WGC interpolato, `rivista_senza_vintage`).
 - **Rendimenti esteri**: BTP e altri titoli dell'area euro solo mensili (FRED, OCSE); gilt della BoE bloccati (403); nessuna fonte gratuita trovata per il decennale cinese.
 - **PIL**: trimestrale, quindi ~60 osservazioni dal 2010: poca potenza statistica. Il PIL cinese su FRED si ferma al 2023. Tutti rivisti: `serve_vintage`.
@@ -176,7 +197,7 @@ Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARI
 
 ## Da raccogliere in una prossima tornata (fonti gratuite individuate o da verificare)
 
-- **Derivati crypto**: funding rate, open interest e long/short ratio di Binance (archivio pubblico, dal 2020); DVOL di Deribit (dal 2021).
+- **Derivati crypto**: DVOL di Deribit (dal 2021); funding e open interest di altri exchange (Bybit, OKX); volumi del perpetuo Binance (klines nello stesso archivio). Binance funding e open interest: fatto.
 - **Grayscale GBTC**: premio/sconto sul NAV (2015–2024). Si calcola dal prezzo di GBTC e dai BTC per quota.
 - **Flussi giornalieri degli ETF spot BTC.**
 - **M2 globale** dalle banche centrali.
@@ -184,7 +205,8 @@ Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARI
 - **Attenzione**: Google Trends, volume di notizie GDELT.
 - **Polymarket**: storico delle probabilità dei mercati su BTC e sugli eventi macro.
 - **Archivio datato di eventi**: regolamentazione, hack, fallimenti, vendite governative, ecc. (sezioni 8.2–8.5 del README principale). Va costruito a mano.
-- **Versioni e date di pubblicazione delle altre serie macro** (ALFRED): PCE, PIL, jobless claims, produzione industriale, vendite al dettaglio. Fatto per CPI, CPI core, M2 e payrolls; disoccupazione e salari orari usano già la data dei payrolls.
+- **Versioni ALFRED di altre serie** riviste: salari orari, PPI, NFCI, vendite di case, ecc. Fatto per 11 serie.
+- **Orari di uscita verificati** uscita per uscita (calendari storici di BLS, BEA, Fed), per i test intraday.
 - **Aspettative sui tassi USA**: Atlanta Fed e SF Fed, vedi la sezione seguente.
 - **M2 delle altre banche centrali** (BCE, BoJ, PBoC) per l'M2 globale; capitalizzazione azionaria mondiale (World Bank, annuale).
 

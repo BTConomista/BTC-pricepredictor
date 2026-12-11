@@ -206,9 +206,13 @@ def monthly_macro(btc: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     yoy = {name: (np.log(x).diff(12) if kind == "log" else x.diff(12)) for name, (x, kind) in lv.items()}
     # stesse serie con i valori NOTI ALL'EPOCA (vintage ALFRED): variazione annua calcolata
     # con il dato più recente pubblicato e quello di 12 mesi prima, nella versione di allora
-    for sid, name in [("M2SL", "M2 USA"), ("CPIAUCSL", "CPI"), ("CPILFESL", "CPI core"), ("PAYEMS", "Payrolls")]:
+    for sid, name, kind in [("M2SL", "M2 USA", "log"), ("CPIAUCSL", "CPI", "log"), ("CPILFESL", "CPI core", "log"),
+                            ("PAYEMS", "Payrolls", "log"), ("UNRATE", "Disoccupazione (punti)", "diff"),
+                            ("PCEPI", "PCE", "log"), ("PCEPILFE", "PCE core", "log"),
+                            ("INDPRO", "Produzione industriale", "log"), ("RSAFS", "Vendite al dettaglio", "log")]:
         k = as_known_at(f"alfred/{sid}_vintages.csv", times)
-        yoy[f"{name} - versioni dell'epoca (ALFRED)"] = np.log(k["value_lag0"] / k["value_lag12"]).astype(float)
+        x0, x12 = k["value_lag0"].astype(float), k["value_lag12"].astype(float)
+        yoy[f"{name} - versioni dell'epoca (ALFRED)"] = np.log(x0 / x12) if kind == "log" else x0 - x12
     rows, ann = [], []
     for name, xy in yoy.items():
         r = {"serie": name, "n_mesi": int((xy.notna() & by.notna()).sum())}

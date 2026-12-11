@@ -226,12 +226,32 @@ HINDSIGHT = {"coinmetrics/FlowInExNtv", "coinmetrics/FlowOutExNtv", "coinmetrics
 # Agenzie federali soggette alle chiusure del governo
 GOV_RELEASES = {"monthly", "weekly", "h10", "eia"}
 
+# Versioni ALFRED: la DATA di ogni versione viene da ALFRED (giorno in cui FRED l'ha registrata,
+# di norma il giorno del comunicato); l'ORA è assegnata per serie, dall'orario abituale del
+# comunicato (ET), scelta prudente dove l'orario è cambiato nel tempo. NON è un orario verificato
+# uscita per uscita: i file lo segnano con release_time_verified = False.
+ALFRED_RELEASE_TIME = {
+    "CPIAUCSL": "08:30", "CPILFESL": "08:30",     # BLS, CPI
+    "PAYEMS": "08:30", "UNRATE": "08:30",         # BLS, rapporto sul lavoro
+    "M2SL": "16:30",       # Fed H.6: giovedì 16:30 fino al 2021, poi 13:00 -> 16:30 prudente
+    "PCEPI": "10:00", "PCEPILFE": "10:00",       # BEA: di norma 08:30; 10:00 prudente
+    "GDPC1": "10:00",                             # BEA: di norma 08:30; 10:00 prudente
+    "ICSA": "08:30",                              # Dipartimento del Lavoro, giovedì
+    "INDPRO": "09:15",                            # Fed G.17
+    "RSAFS": "08:30",                             # Census
+}
+
 # Serie FRED con data di prima uscita nota da ALFRED: si usa quella al posto della regola.
 # Le serie dello stesso comunicato (stesso giorno e ora) prendono la data della serie madre.
+# ATTENZIONE: cambia solo QUANDO il dato era noto, non il VALORE: il CSV FRED contiene i valori
+# rivisti di oggi e resta "serve_vintage". Per i backtest si usano i file alfred/.
 SAME_RELEASE = {
     "CPIAUCSL": "CPIAUCSL", "CPILFESL": "CPILFESL", "CUSR0000SAH1": "CPIAUCSL", "APU000072610": "CPIAUCSL",
-    "PAYEMS": "PAYEMS", "UNRATE": "PAYEMS", "CES0500000003": "PAYEMS",
+    "PAYEMS": "PAYEMS", "UNRATE": "UNRATE", "CES0500000003": "PAYEMS",
     "M2SL": "M2SL",
+    "PCEPI": "PCEPI", "PCEPILFE": "PCEPILFE", "PSAVERT": "PCEPI",
+    "GDPC1": "GDPC1", "GDP": "GDPC1",
+    "ICSA": "ICSA", "INDPRO": "INDPRO", "RSAFS": "RSAFS",
 }
 _RELEASE_CACHE: dict[str, pd.Series] = {}
 
@@ -256,7 +276,7 @@ def rule_for(file: str):
     if src == "fred":
         rule, revised = FRED_RULES.get(name.removesuffix(".csv"), (("monthly", 3, 0, "17:00"), True))
         return rule, revised, False
-    if src in ("yahoo", "cftc"):
+    if src in ("yahoo", "cftc", "binance"):
         return (("file",), False, False)
     if src == "alfred":  # versioni storiche: available_at = data di pubblicazione di ogni versione
         return (("file",), False, False)
@@ -304,6 +324,7 @@ def available_at(file: str, dates: pd.Series, releases: bool = True) -> tuple[pd
             actual = pd.to_datetime(d.map(rel), utc=True)
             out = pd.to_datetime(actual.where(actual.notna(), out), utc=True)
             uncertain = uncertain & actual.isna()
+            out.attrs["alfred_date"] = actual.notna()   # data ALFRED, ora assegnata
     return out, uncertain
 
 
@@ -328,8 +349,15 @@ def _status_of(file: str) -> str:
     return _CATALOG_CACHE[file]
 
 
+def _end_of_et_day(avail: pd.Series, mask: pd.Series) -> pd.Series:
+    """Sposta a mezzanotte di New York (fine del giorno di uscita) le righe con ora non verificata."""
+    et = avail.dt.tz_convert(ET)
+    eod = (et.dt.normalize() + pd.Timedelta(days=1)).dt.tz_convert("UTC")
+    return pd.to_datetime(avail.where(~mask.values, eod), utc=True)
+
+
 def load_pit(file: str, allow: frozenset[str] | set[str] = BACKTEST_STATUSES,
-             keep_adjusted: bool = False) -> pd.DataFrame:
+             keep_adjusted: bool = False, unverified_time: str = "assigned") -> pd.DataFrame:
     """Carica una serie con available_at (UTC), ordinata per disponibilità.
 
     RESTRITTIVO PER DEFAULT: accetta solo serie con pit_status "ok". Le serie riviste
@@ -341,6 +369,12 @@ def load_pit(file: str, allow: frozenset[str] | set[str] = BACKTEST_STATUSES,
     caso asof() li rifiuta, a meno che non gli si passi lo stesso permesso.
     `adj_close` (Yahoo) viene scartato: è ricalcolato all'indietro a ogni dividendo,
     quindi i suoi LIVELLI passati cambiano nel tempo.
+
+    `unverified_time`: per le righe con `release_time_verified = False` (data di uscita da
+    ALFRED, ora assegnata per serie) "assigned" usa l'ora assegnata; "end_of_day" sposta la
+    disponibilità alla mezzanotte ET del giorno di uscita. Da usare nei test intraday finché
+    gli orari non sono verificati uscita per uscita. Per decisioni giornaliere alle 00:00 UTC
+    le due scelte coincidono per tutte le serie ALFRED, che escono entro le 16:30 ET.
     """
     status = _status_of(file)
     if status not in allow:
@@ -352,8 +386,15 @@ def load_pit(file: str, allow: frozenset[str] | set[str] = BACKTEST_STATUSES,
     if "available_at" in df:
         df["available_at"] = pd.to_datetime(df["available_at"], utc=True)
     else:
-        df["available_at"], unc = available_at(file, df["date"])
+        out, unc = available_at(file, df["date"])
+        df["available_at"] = out
         df["release_uncertain"] = unc.values
+        if "alfred_date" in out.attrs:
+            df["release_time_verified"] = False   # data da ALFRED o regola: ora mai verificata
+    if unverified_time not in ("assigned", "end_of_day"):
+        raise ValueError("unverified_time: 'assigned' oppure 'end_of_day'")
+    if unverified_time == "end_of_day" and "release_time_verified" in df:
+        df["available_at"] = _end_of_et_day(df["available_at"], ~df["release_time_verified"].astype(bool))
     if "adj_close" in df and not keep_adjusted:
         df = df.drop(columns="adj_close")
     df = df.sort_values("available_at").reset_index(drop=True)
@@ -382,19 +423,28 @@ def asof(df: pd.DataFrame, decision_times, cols: list[str],
     return out.set_index("decision_time")
 
 
-def as_known_at(file: str, decision_times, lags: tuple[int, ...] = (0, 12)) -> pd.DataFrame:
+def as_known_at(file: str, decision_times, lags: tuple[int, ...] = (0, 12),
+                unverified_time: str = "assigned") -> pd.DataFrame:
     """Per ogni istante t, la serie COME ERA NOTA a t (tabella delle versioni ALFRED).
 
     Restituisce, per ogni t: il periodo più recente già pubblicato (`ref_date`) e il suo
     valore (`value_lag0`), più il valore di k periodi prima come noto ALLO STESSO istante
     (`value_lag12`, ...): così una variazione annua usa solo numeri visibili a t, compreso
     il valore di un anno prima nella versione rivista fino a quel momento.
+    I ritardi sono in periodi della serie: per una variazione annua 12 (mensile), 4
+    (trimestrale), 52 (settimanale). `unverified_time` come in load_pit().
     """
     if _status_of(file) != "vintage":
         raise PointInTimeError(f"{file}: non è una tabella di versioni (stato 'vintage')")
     v = pd.read_csv(ROOT / file, parse_dates=["date", "available_at"])
     v["date"] = pd.to_datetime(v["date"], utc=True)
     v["available_at"] = pd.to_datetime(v["available_at"], utc=True)
+    if unverified_time not in ("assigned", "end_of_day"):
+        raise ValueError("unverified_time: 'assigned' oppure 'end_of_day'")
+    if unverified_time == "end_of_day" and "release_time_verified" in v:
+        v["available_at"] = _end_of_et_day(v["available_at"], ~v["release_time_verified"].astype(bool))
+    gap = pd.Series(v["date"].unique()).sort_values().diff().dt.days.median()
+    step = pd.DateOffset(weeks=1) if gap <= 8 else pd.DateOffset(months=3 if gap > 45 else 1)
     v = v.sort_values("available_at")
     times = pd.to_datetime(decision_times, utc=True)
     rows = []
@@ -407,7 +457,7 @@ def as_known_at(file: str, decision_times, lags: tuple[int, ...] = (0, 12)) -> p
         ref = cur.index[-1]
         r = {"decision_time": t, "ref_date": ref}
         for k in lags:
-            d = ref - pd.DateOffset(months=k)
+            d = ref - step * k
             r[f"value_lag{k}"] = cur.get(d)
         rows.append(r)
     return pd.DataFrame(rows).set_index("decision_time")
@@ -424,14 +474,20 @@ def annotate_catalog() -> pd.DataFrame:
         elif f.startswith("yahoo/"):
             rule_txt = "chiusura della borsa locale (+15 min), calcolata al download"
         elif f.startswith("alfred/"):
-            rule_txt = "data di pubblicazione di ogni versione (ALFRED), ora del comunicato ET"
+            sid = f.removeprefix("alfred/").split("_")[0]
+            rule_txt = (f"data della versione (ALFRED); ora assegnata {ALFRED_RELEASE_TIME.get(sid, '?')} ET, "
+                        "non verificata uscita per uscita")
+        elif f.startswith("binance/"):
+            rule_txt = ("funding: istante del regolamento; open interest: chiusura della barra, "
+                        "fotografie a 5 minuti considerate note 5 minuti dopo")
         elif f.startswith("mcap/"):
             rule_txt = "prezzo alla chiusura; azioni dal giorno dopo il deposito SEC"
         else:
             rule_txt = "/".join(str(x) for x in rule)
             sid = f.removeprefix("fred/").removesuffix(".csv")
             if f.startswith("fred/") and sid in SAME_RELEASE:
-                rule_txt = f"uscita reale ALFRED ({SAME_RELEASE[sid]}); riserva {rule_txt}"
+                rule_txt = (f"data di uscita ALFRED ({SAME_RELEASE[sid]}), ora assegnata "
+                            f"{ALFRED_RELEASE_TIME[SAME_RELEASE[sid]]} ET; riserva {rule_txt}")
         if f.startswith("alfred/") and f.endswith("_vintages.csv"):
             status = "vintage"                # tabella di tutte le versioni: usare as_known_at()
         elif hindsight:

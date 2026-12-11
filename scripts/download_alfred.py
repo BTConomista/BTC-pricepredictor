@@ -1,8 +1,14 @@
-"""Scarica da ALFRED le versioni storiche (vintage) di CPI, CPI core, M2 e payrolls.
+"""Scarica da ALFRED le versioni storiche (vintage) delle serie macro USA principali:
+CPI, CPI core, payrolls, disoccupazione, M2, PCE, PCE core, PIL reale, jobless claims,
+produzione industriale, vendite al dettaglio.
 
 Per ogni osservazione si salvano tre informazioni:
-- `date`: il periodo di riferimento (inizio del mese);
-- `available_at`: l'istante (UTC) in cui quella versione del valore è stata pubblicata;
+- `date`: il periodo di riferimento (inizio del mese o del trimestre; per i claims, la
+  settimana che termina il sabato indicato);
+- `available_at`: data della versione (da ALFRED) + ora del comunicato ASSEGNATA per serie
+  (ALFRED_RELEASE_TIME in point_in_time.py), convertita in UTC;
+- `release_time_verified`: sempre False. La data viene da ALFRED, l'ora no: è l'orario
+  abituale del comunicato, non verificato uscita per uscita (conta nei test intraday);
 - `value`: il valore come pubblicato in quel momento.
 
 Si salva una riga solo quando il valore cambia (prima pubblicazione o revisione), come
@@ -15,7 +21,7 @@ Output:
   (stato pit: "ok", utilizzabile con load_pit() e asof()).
 
 Nessuna chiave API: si usa l'export CSV pubblico di ALFRED.
-Uso:  python scripts/download_alfred.py
+Uso:  python scripts/download_alfred.py [CPIAUCSL,PAYEMS,...]
 """
 
 from __future__ import annotations
@@ -28,18 +34,23 @@ import pandas as pd
 import requests
 
 from download_external import ROOT, store, CATALOG
-from point_in_time import annotate_catalog
+from point_in_time import ALFRED_RELEASE_TIME, annotate_catalog
 
 UA = {"User-Agent": requests.utils.default_user_agent()}
 FROM_VINTAGE = "2004-01-01"   # versioni pubblicate da qui in poi (bastano per decisioni dal 2010)
 FROM_OBS = "1995-01-01"       # periodi di riferimento: servono anni prima per le variazioni annue
-# (descrizione, ora di pubblicazione ET)
-SERIES = {
-    "CPIAUCSL": ("CPI, indice dei prezzi al consumo (destagionalizzato)", "08:30"),
-    "CPILFESL": ("CPI core, esclusi alimentari ed energia (destagionalizzato)", "08:30"),
-    "PAYEMS": ("Occupati non agricoli (payrolls, migliaia)", "08:30"),
-    # H.6: settimanale (giovedì 16:30 ET) fino al 2021, poi mensile alle 13:00 ET -> prudente 16:30
-    "M2SL": ("M2 USA (miliardi di USD, destagionalizzato)", "16:30"),
+SERIES = {  # ora del comunicato: ALFRED_RELEASE_TIME (assegnata, non verificata)
+    "CPIAUCSL": "CPI, indice dei prezzi al consumo (destagionalizzato)",
+    "CPILFESL": "CPI core, esclusi alimentari ed energia (destagionalizzato)",
+    "PAYEMS": "Occupati non agricoli (payrolls, migliaia)",
+    "UNRATE": "Tasso di disoccupazione USA (%)",
+    "M2SL": "M2 USA (miliardi di USD, destagionalizzato)",
+    "PCEPI": "Deflatore dei consumi PCE (indice)",
+    "PCEPILFE": "Deflatore PCE core, esclusi alimentari ed energia (indice)",
+    "GDPC1": "PIL reale USA (miliardi di USD 2017, trimestrale, tasso annualizzato)",
+    "ICSA": "Richieste iniziali di sussidi di disoccupazione (settimanali, destagionalizzate)",
+    "INDPRO": "Produzione industriale USA (indice)",
+    "RSAFS": "Vendite al dettaglio e ristorazione USA (milioni di USD)",
 }
 
 
@@ -95,11 +106,15 @@ def to_long(wide: pd.DataFrame, sid: str, hhmm: str) -> pd.DataFrame:
                             .dt.tz_localize("America/New_York").dt.tz_convert("UTC"))
     long["date"] = long["date"].dt.tz_localize("UTC")
     long["first_release"] = ~long.duplicated("date")
-    return long[["date", "value", "available_at", "first_release", "vintage"]]
+    long["release_time_verified"] = False   # data da ALFRED, ora assegnata per serie
+    return long[["date", "value", "available_at", "release_time_verified", "first_release", "vintage"]]
 
 
-def main() -> None:
-    for sid, (desc, hhmm) in SERIES.items():
+def main(only: list[str] | None = None) -> None:
+    for sid, desc in SERIES.items():
+        if only and sid not in only:
+            continue
+        hhmm = ALFRED_RELEASE_TIME[sid]
         vs = vintage_dates(sid)
         print(f"{sid}: {len(vs)} versioni dal {vs[0]} al {vs[-1]}")
         long = to_long(fetch(sid, vs), sid, hhmm)
@@ -109,7 +124,7 @@ def main() -> None:
               f"{desc}: tutte le versioni pubblicate (ALFRED)")
         first = long[long["first_release"]].drop(columns="first_release")
         store("alfred", f"{sid}_first_release", first, "vintage",
-              f"{desc}: prima pubblicazione di ogni mese (ALFRED)")
+              f"{desc}: prima pubblicazione di ogni periodo (ALFRED)")
     cat_file = ROOT / "catalog.csv"
     new = pd.DataFrame(CATALOG)
     old = pd.read_csv(cat_file)
@@ -119,4 +134,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(sys.argv[1].split(",") if len(sys.argv) > 1 else None)

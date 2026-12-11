@@ -85,7 +85,23 @@ def main() -> None:
         early = int((rule.values < rel.values).sum())
         check(early == 0, f"{sid}: regola mai in anticipo sull'uscita reale ALFRED ({early} mesi su {len(rel)})")
 
-    # 7. esempio leggibile: CPI di ottobre 2026 (caricato solo in modalità esplorativa)
+    # 7. versioni ALFRED: ora segnata come assegnata (non verificata), in tutti i file
+    alf = [f for f in cat["file"] if f.startswith("alfred/")]
+    unmarked = [f for f in alf if pd.read_csv(ROOT / f, usecols=lambda c: c == "release_time_verified")
+                .get("release_time_verified", pd.Series([True])).astype(bool).any()]
+    check(not unmarked, f"versioni ALFRED: ora marcata come non verificata in tutti i {len(alf)} file"
+          + ("" if not unmarked else f": {unmarked}"))
+
+    # 8. Binance: periodi di funding contigui, barre di 4 ore chiuse e senza fotografie a zero
+    fr = load_pit("binance/funding_btcusdt.csv")
+    gaps = int((fr["available_at"].diff().dt.total_seconds().div(3600) > fr["interval_hours"] + 0.1).sum())
+    check(gaps == 0, f"funding Binance: nessun periodo mancante ({len(fr)} periodi)")
+    mt = load_pit("binance/metrics_btcusdt_4h.csv")
+    check((mt["available_at"] - mt["date"] == pd.Timedelta(hours=4)).all() and (mt["available_at"] <= now).all()
+          and not (mt["open_interest_btc"] <= 0).any(),
+          "open interest Binance: barre di 4 ore chiuse, nessun valore a zero")
+
+    # 9. esempio leggibile: CPI di ottobre 2026 (caricato solo in modalità esplorativa)
     cpi = load_pit("fred/CPIAUCSL.csv", allow=ALL_STATUSES).set_index("date")
     oct26 = pd.Timestamp("2026-10-01", tz="UTC")
     if oct26 in cpi.index:

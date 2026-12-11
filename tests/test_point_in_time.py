@@ -114,3 +114,30 @@ def test_regola_riserva_cpi_mai_in_anticipo():
     rel = first_release_times("CPIAUCSL")
     rule = available_at("fred/CPIAUCSL.csv", pd.Series(rel.index), releases=False)[0]
     assert (rule.values >= rel.values).all()
+
+
+def test_ora_non_verificata_fine_giornata():
+    """Con unverified_time='end_of_day' il CPI di gennaio 2015 è noto solo a fine giornata ET."""
+    cpi = load_pit("fred/CPIAUCSL.csv", allow={"serve_vintage"}, unverified_time="end_of_day").set_index("date")
+    assert cpi.loc[pd.Timestamp("2015-01-01", tz="UTC"), "available_at"] == pd.Timestamp("2015-02-27 05:00", tz="UTC")
+    fr = load_pit("alfred/CPIAUCSL_first_release.csv", unverified_time="end_of_day")
+    assert not fr["release_time_verified"].any()
+    with pytest.raises(ValueError):
+        load_pit("fred/DGS10.csv", unverified_time="sbagliato")
+
+
+def test_as_known_at_trimestrale_e_settimanale():
+    t = [pd.Timestamp("2020-09-01", tz="UTC")]
+    g = as_known_at("alfred/GDPC1_vintages.csv", t, lags=(0, 4)).iloc[0]
+    assert g["ref_date"] == pd.Timestamp("2020-04-01", tz="UTC")        # Q2 2020, uscito a fine luglio
+    assert g["value_lag0"] < g["value_lag4"]                            # PIL reale sotto l'anno prima
+    c = as_known_at("alfred/ICSA_vintages.csv", t, lags=(0, 52)).iloc[0]
+    assert c["value_lag0"] > 5 * c["value_lag52"]                       # claims del 2020 contro il 2019
+
+
+def test_binance_funding_e_open_interest():
+    fr = load_pit("binance/funding_btcusdt.csv")
+    assert (fr["available_at"] - fr["date"] == pd.to_timedelta(fr["interval_hours"], unit="h")
+            + (fr["available_at"] - fr["available_at"].dt.floor("h"))).all()
+    oi = load_pit("binance/metrics_btcusdt_4h.csv")
+    assert oi["n_obs"].max() == 48 and (oi["open_interest_btc"].dropna() > 0).all()

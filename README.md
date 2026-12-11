@@ -648,9 +648,11 @@ Nessun backtest finché non c'è un'ipotesi concreta da provare. Quando ci sarà
    - la versione del valore nota in quel momento.
 
    Spostare il CPI alla data di uscita risolve il primo problema; usare il valore rivisto mesi dopo reintroduce il senno di poi. Per le serie coperte si usa ALFRED: le versioni storiche sono scaricabili gratis, anche senza chiave API. Poi si costruisce il backtest di base, prima di raccogliere altro.
-   - **Fatto per CPI, CPI core, M2 e payrolls** (`data/external/alfred/`, vedi `data/external/README.md`).
+   - **Fatto per 11 serie**: CPI, CPI core, payrolls, disoccupazione, M2, PCE, PCE core, PIL reale, jobless claims, produzione industriale, vendite al dettaglio (`data/external/alfred/`, vedi `data/external/README.md`).
    - Le date reali di uscita ora sostituiscono le regole stimate per queste serie e per quelle dello stesso comunicato. La vecchia regola del CPI (entro il 20 del mese dopo) era in anticipo in 10 mesi su 261, fino a 6 giorni.
-2. **Primo gruppo da aggiungere: funding rate e open interest**, testati insieme su una finestra comune e confrontati con lo stesso modello senza derivati. Subito dopo i **flussi degli ETF spot**, solo sul periodo in cui esistono e dal momento in cui sono effettivamente noti.
+   - **Data verificata, ora assegnata**: la data viene da ALFRED, l'ora è quella abituale del comunicato, non verificata uscita per uscita. Per i test intraday si usa l'opzione prudente (`unverified_time="end_of_day"`).
+   - Il backtest usa le **versioni storiche dei valori** (`alfred/`), non il CSV FRED di oggi con le sole date corrette.
+2. **Primo gruppo da aggiungere: funding rate e open interest**, testati insieme su una finestra comune e confrontati con lo stesso modello senza derivati. **Storico raccolto** per il perpetuo BTCUSDT di Binance: funding dal 2020, open interest e rapporti long/short in barre di 4 ore da settembre 2020 (`data/external/binance/`). Subito dopo i **flussi degli ETF spot**, solo sul periodo in cui esistono e dal momento in cui sono effettivamente noti.
 3. **Il resto in coda.**
    - L'M2 globale va in un modello a settimane o mesi, non nel giornaliero.
    - Il premio di GBTC e l'archivio degli eventi meritano un'analisi dedicata.
