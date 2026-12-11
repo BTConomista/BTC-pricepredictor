@@ -110,6 +110,23 @@ A ogni esecuzione, quattro passi.
    - Rilanciare [i controlli point-in-time](../../scripts/check_point_in_time.py).
    - Non sovrascrivere una versione storica con l'ultima revisione, né colmare una pubblicazione mancata con dati inventati.
 
+### Archivio giornaliero: derivati, ETF e versioni crypto
+
+Dal **11 dicembre 2026** il controllo quotidiano comprende anche un archivio separato per le fonti che hanno finestre corte o riscrivono lo storico. [Lo script](../../scripts/collect_btc_priority.py) salva le risposte originali: non sostituisce i downloader esistenti, non modifica il catalogo e non carica dati su GitHub.
+
+- **Funding e open interest BTC perpetui.** [Binance](https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-History): `BTCUSDT`, funding pubblicato e open interest a 5 minuti (ultime 500 osservazioni, finestre sovrapposte). [OKX](https://www.okx.com/docs-v5/en/): `BTC-USDT-SWAP`, storico recente del funding e un'istantanea dell'open interest. Conservare le unità originali e non sommare BTC, contratti e controvalori; distinguere USD da USDT. Le metriche recenti e l'[archivio Binance](https://github.com/binance/binance-public-data) sono fonti distinte.
+- **Liquidazioni.** [Kraken Pro](https://support.kraken.com/articles/analytics-widgets-on-kraken-pro), perpetual `PF_XBTUSD`: rileggere tre giorni UTC chiusi di barre orarie `liquidation-volume`. È il volume del solo strumento su Kraken, non il totale di mercato né un feed di singoli eventi. Non assumere l'unità di misura o la composizione long/short dalla risposta numerica. Uno zero esplicito del fornitore è diverso da un'ora mancante. Altri exchange richiedono una fonte storica verificata o un processo continuo (per esempio [il WebSocket di Bybit](https://bybit-exchange.github.io/docs/v5/websocket/public/all-liquidation)); un prelievo al giorno non ricostruisce un flusso live.
+- **ETF spot BTC USA.** [The Commoner Bitcoin ETF Tracker by TFTC](https://www.tftc.io/bitcoin-etf-flows/methodology), via [JSON CC BY 4.0](https://www.tftc.io/bitcoin-etf-flows/data.json): totale e dettaglio per fondo quando disponibili. La data è quella della seduta USA, non l'ora di pubblicazione. Conservare separatamente annuncio e versione vista, accettare revisioni solo in un nuovo snapshot, non trasformare i fondi non riportati o le sedute non ancora pubblicate in zeri.
+- **Copie delle serie revisionabili.** CoinMarketCap: storico globale da cui deriva la dominance, a blocchi annuali. Coin Metrics Community: le metriche BTC già previste dal catalogo e `CapMrktCurUSD` di ETH. DefiLlama: stablecoin totali, USDT, USDC e TVL globale. Conservare i valori mancanti e non trattare ETH o stablecoin assenti come quota zero nel calcolo della dominance delle altcoin.
+
+Per ripetere la raccolta (Python 3.10+ e `curl`, nessuna chiave):
+
+```sh
+python3 scripts/collect_btc_priority.py --out /percorso/privato/btc-priority
+```
+
+Ogni esecuzione produce un ZIP distinto con risposte, `manifest.json`, timestamp UTC per risposta e hash SHA-256. Conservare il primo file valido e aggiungere copie successive senza sovrascrivere. `captured` indica che la risposta è stata archiviata, non che siano usciti dati nuovi o che tutta la storia sia completa. Confrontare per fonte, strumento e data dell'osservazione; registrare a parte revisioni, paginazione incompleta e buchi. Per un backtest non rendere disponibile una revisione prima dell'ora in cui è stata acquisita, salvo una prova indipendente della sua disponibilità. Le copie private non entrano ancora nel caricatore point-in-time. Prima di pubblicare dati grezzi o derivati, verificare i diritti di riuso delle singole fonti.
+
 ## Contenuto (376 serie)
 
 Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARIO.md) (generato da `scripts/make_inventory.py`).
