@@ -1,6 +1,7 @@
 """Archive public research feeds as seen at collection time. No credentials or trading."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import io
 from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256
 import json
@@ -37,6 +38,16 @@ def payload(url):
             time.sleep(2)
     raise ValueError('download/JSON validation failed: ' + result.stderr.decode(errors='replace')[:250])
 
+def raw_payload(url):
+    """Bytes as served (zip archives), with the same curl options as payload()."""
+    result = subprocess.run(
+        ['curl', '--silent', '--show-error', '--fail', '--max-time', '60',
+         '--max-filesize', '16000000', url],
+        capture_output=True, check=False)
+    if result.returncode != 0:
+        raise ValueError('download failed: ' + result.stderr.decode(errors='replace')[:250])
+    return result.stdout, now()
+
 def inspect(rows, key, required=(), allow_empty=False):
     if not isinstance(rows, list) or (not rows and not allow_empty):
         raise ValueError('empty or invalid list')
@@ -52,13 +63,55 @@ METRICS=tuple('AdrActCnt AdrBalCnt BlkCnt CapMVRVCur CapMrktCurUSD FeeTotNtv Flo
 CMC='https://api.coinmarketcap.com/data-api/v3/global-metrics/quotes/historical'
 LLAMA='https://stablecoins.llama.fi/stablecoincharts/all'
 B='https://fapi.binance.com'
+# Binance answers HTTP 451 to its REST API from restricted countries (US cloud servers included).
+# The public archive is not restricted: closed UTC days, sha256 CHECKSUM per file, published the
+# day after. Default source for Binance; the REST API only with --binance-api.
+BV='https://data.binance.vision/'
 O='https://www.okx.com'
 ETF='https://www.tftc.io/bitcoin-etf-flows/data.json'
 KRAKEN='https://futures.kraken.com/api/charts/v1/analytics/PF_XBTUSD/liquidation-volume'
 
-def tasks(d):
-    yield 'binance_btcusdt_funding',source(B+'/fapi/v1/fundingRate',symbol='BTCUSDT',limit=24),lambda j:inspect(j,'fundingTime',('fundingRate',))
-    yield 'binance_btcusdt_oi_5m',source(B+'/futures/data/openInterestHist',symbol='BTCUSDT',period='5m',limit=500),lambda j:inspect(j,'timestamp',('sumOpenInterest','sumOpenInterestValue'))
+def binance_archive_tasks(d):
+    """Last three closed UTC days (overlap recovers a missed run) and the last closed month of funding.
+    metrics = open interest and long/short ratios every 5 minutes; premium index 1m = input of the
+    funding formula (official funding is only published in monthly files)."""
+    for k in range(1, 4):
+        day=(d-timedelta(days=k)).isoformat()
+        yield 'binance_btcusdt_metrics_'+day,'data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-'+day+'.zip'
+        yield 'binance_btcusdt_premium_1m_'+day,'data/futures/um/daily/premiumIndexKlines/BTCUSDT/1m/BTCUSDT-1m-'+day+'.zip'
+    month=(d.replace(day=1)-timedelta(days=1)).strftime('%Y-%m')
+    yield 'binance_btcusdt_funding_'+month,'data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-'+month+'.zip'
+
+def collect_archive(out, job):
+    label,key=job
+    url=BV+key
+    try:
+        raw,seen=raw_payload(url)
+        expected=raw_payload(url+'.CHECKSUM')[0].decode().split()[0]
+        if sha256(raw).hexdigest()!=expected:
+            raise ValueError('sha256 does not match the published CHECKSUM')
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            lines=z.read(z.namelist()[0]).decode().splitlines()
+        rows=len(lines)-(1 if lines and lines[0][:1].isalpha() else 0)
+        if rows<=0:
+            raise ValueError('empty file')
+        name=label+'.zip'
+        (out/name).write_bytes(raw)
+        return dict(source=label,url=url,captured_at_utc=seen.isoformat(),file=name,
+                    sha256=expected,checksum_verified=True,status='captured',rows=rows)
+    except Exception as exc:
+        # yesterday's daily file, or last month's funding in the first days of a month, can appear
+        # late: a 404 then means "not published yet", not a failing source
+        today=now().date()
+        late='404' in str(exc) and (label.endswith((today-timedelta(days=1)).isoformat())
+                                    or ('_funding_' in label and today.day<=5))
+        return dict(source=label,url=url,captured_at_utc=now().isoformat(),
+                    status='not_published_yet' if late else 'unverified',reason=str(exc))
+
+def tasks(d, binance_api=False):
+    if binance_api:
+        yield 'binance_btcusdt_funding',source(B+'/fapi/v1/fundingRate',symbol='BTCUSDT',limit=24),lambda j:inspect(j,'fundingTime',('fundingRate',))
+        yield 'binance_btcusdt_oi_5m',source(B+'/futures/data/openInterestHist',symbol='BTCUSDT',period='5m',limit=500),lambda j:inspect(j,'timestamp',('sumOpenInterest','sumOpenInterestValue'))
     yield 'okx_btcusdt_funding',source(O+'/api/v5/public/funding-rate-history',instId='BTC-USDT-SWAP',limit=30),lambda j:inspect(j['data'],'fundingTime',('realizedRate',))
     yield 'okx_btcusdt_oi_snapshot',source(O+'/api/v5/public/open-interest',instType='SWAP',instId='BTC-USDT-SWAP'),lambda j:inspect(j['data'],'ts',('oi','oiCcy','oiUsd'))
     for asset,metrics,start in [('btc',METRICS,'2009-01-03'),('eth',('CapMrktCurUSD',),'2015-07-30')]:
@@ -119,6 +172,8 @@ def collect(out, run, job):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--binance-api',action='store_true',
+                   help='also call the Binance REST API (HTTP 451 from restricted countries, US cloud included)')
     args=p.parse_args()
     started=now()
     run=started.strftime('%Y%m%dT%H%M%SZ')
@@ -127,12 +182,13 @@ def main():
     out=base/run
     out.mkdir(mode=0o700)
     with ThreadPoolExecutor(max_workers=6) as pool:
-        future=pool.submit(lambda:list(map(lambda job:collect(out,run,job),tasks(started.date()))))
+        future=pool.submit(lambda:list(map(lambda job:collect(out,run,job),tasks(started.date(),args.binance_api))))
+        archive=pool.submit(lambda:[collect_archive(out,job) for job in binance_archive_tasks(started.date())])
         cmc=[]
         for job in cmc_tasks():
             cmc.append(collect(out,run,job))
             time.sleep(1.2)
-        summary=future.result()+cmc
+        summary=future.result()+archive.result()+cmc
     coverage=dict(run=run,started_at_utc=started.isoformat(),completed_at_utc=now().isoformat(),
                   warning='These are snapshots of what each source returned. Do not backdate availability to observation timestamps.',
                   results=summary)

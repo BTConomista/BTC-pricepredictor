@@ -141,3 +141,15 @@ def test_binance_funding_e_open_interest():
             + (fr["available_at"] - fr["available_at"].dt.floor("h"))).all()
     oi = load_pit("binance/metrics_btcusdt_4h.csv")
     assert oi["n_obs"].max() == 48 and (oi["open_interest_btc"].dropna() > 0).all()
+
+
+def test_stima_funding_formula_binance():
+    """Premium costante: 0 -> tasso d'interesse 0,01%; +0,2% -> premium + clamp(-0,19%) = 0,15%."""
+    from download_binance import estimate_funding
+    t0 = pd.Timestamp("2026-01-01", tz="UTC")
+    times = pd.date_range(t0, periods=480, freq="1min")
+    starts = pd.Series([t0])
+    for p, expected in [(0.0, 0.0001), (0.002, 0.0015), (-0.01, -0.003)]:
+        prem = pd.DataFrame({"open_time": times.as_unit("ms").asi8, "open": p, "high": p, "low": p, "close": p})
+        assert abs(estimate_funding(prem, starts).iloc[0] - expected) < 1e-12
+    assert estimate_funding(prem.iloc[:400], starts).isna().all()   # periodo incompleto: nessuna stima

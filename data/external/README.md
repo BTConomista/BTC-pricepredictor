@@ -135,7 +135,13 @@ A ogni esecuzione, quattro passi.
 
 Dal **11 dicembre 2026** il controllo quotidiano comprende anche un archivio separato per le fonti che hanno finestre corte o riscrivono lo storico. [Lo script](../../scripts/collect_btc_priority.py) salva le risposte originali: non sostituisce i downloader esistenti, non modifica il catalogo e non carica dati su GitHub.
 
-- **Funding e open interest BTC perpetui.** [Binance](https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-History): `BTCUSDT`, funding pubblicato e open interest a 5 minuti (ultime 500 osservazioni, finestre sovrapposte). [OKX](https://www.okx.com/docs-v5/en/): `BTC-USDT-SWAP`, storico recente del funding e un'istantanea dell'open interest. Conservare le unità originali e non sommare BTC, contratti e controvalori; distinguere USD da USDT. Le metriche recenti e l'[archivio Binance](https://github.com/binance/binance-public-data) sono fonti distinte.
+- **Funding e open interest BTC perpetui.** [Binance](https://github.com/binance/binance-public-data), `BTCUSDT`, dall'**archivio pubblico** `data.binance.vision`, non dall'API:
+  - l'API di Binance risponde **451** (paese non ammesso) da alcuni paesi, compresi i server cloud negli USA; l'archivio no. Provato dal server cloud l'11/12/2026: API 451, archivio regolare;
+  - ogni giorno si salvano gli ultimi tre giorni UTC chiusi (open interest e rapporti long/short a 5 minuti, premium index a 1 minuto) e il funding ufficiale dell'ultimo mese chiuso, ciascuno verificato con il suo `CHECKSUM` sha256;
+  - il file di ieri può uscire con qualche ora di ritardo: in quel caso l'esito è `not_published_yet`, non un errore. Lo stesso vale per il funding mensile nei primi 5 giorni del mese;
+  - l'API resta disponibile con `--binance-api`, solo da un paese in cui Binance la consente.
+
+  [OKX](https://www.okx.com/docs-v5/en/): `BTC-USDT-SWAP`, storico recente del funding e un'istantanea dell'open interest (raggiungibile anche dal server cloud). [OKX](https://www.okx.com/docs-v5/en/): `BTC-USDT-SWAP`, storico recente del funding e un'istantanea dell'open interest. Conservare le unità originali e non sommare BTC, contratti e controvalori; distinguere USD da USDT. Le metriche recenti e l'[archivio Binance](https://github.com/binance/binance-public-data) sono fonti distinte.
 - **Liquidazioni.** [Kraken Pro](https://support.kraken.com/articles/analytics-widgets-on-kraken-pro), perpetual `PF_XBTUSD`: rileggere tre giorni UTC chiusi di barre orarie `liquidation-volume`. È il volume del solo strumento su Kraken, non il totale di mercato né un feed di singoli eventi. Non assumere l'unità di misura o la composizione long/short dalla risposta numerica. Uno zero esplicito del fornitore è diverso da un'ora mancante. Altri exchange richiedono una fonte storica verificata o un processo continuo (per esempio [il WebSocket di Bybit](https://bybit-exchange.github.io/docs/v5/websocket/public/all-liquidation)); un prelievo al giorno non ricostruisce un flusso live.
 - **ETF spot BTC USA.** [The Commoner Bitcoin ETF Tracker by TFTC](https://www.tftc.io/bitcoin-etf-flows/methodology), via [JSON CC BY 4.0](https://www.tftc.io/bitcoin-etf-flows/data.json): totale e dettaglio per fondo quando disponibili. La data è quella della seduta USA, non l'ora di pubblicazione. Conservare separatamente annuncio e versione vista, accettare revisioni solo in un nuovo snapshot, non trasformare i fondi non riportati o le sedute non ancora pubblicate in zeri.
 - **Copie delle serie revisionabili.** CoinMarketCap: storico globale da cui deriva la dominance, a blocchi annuali. Coin Metrics Community: le metriche BTC già previste dal catalogo e `CapMrktCurUSD` di ETH. DefiLlama: stablecoin totali, USDT, USDC e TVL globale. Conservare i valori mancanti e non trattare ETH o stablecoin assenti come quota zero nel calcolo della dominance delle altcoin.
@@ -184,12 +190,16 @@ Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARI
 - **DefiLlama (4 serie)**: capitalizzazione stablecoin (totale, USDT, USDC), TVL della DeFi.
 - **Alternative.me**: Crypto Fear & Greed Index (dal 2018).
 - **Binance (2 file, archivio pubblico `data.binance.vision`)**, perpetuo BTCUSDT (USDⓈ-M):
-  - `funding_btcusdt.csv`: funding rate di ogni periodo di 8 ore, da gennaio 2020 (7.578 periodi, nessuno mancante). `date` = inizio del periodo, `available_at` = istante del regolamento.
+  - `funding_btcusdt.csv`: funding rate di ogni periodo di 8 ore, da gennaio 2020 fino a ieri, nessun periodo mancante. `date` = inizio del periodo, `available_at` = istante del regolamento.
+    - Fino all'ultimo mese chiuso (7.578 periodi) è il **dato ufficiale**, dai file mensili.
+    - Dopo, è **stimato** (`is_estimate = True`) dal premium index a 1 minuto dei file giornalieri, con la formula di Binance: media pesata del premium index nel periodo (pesi 1, 2, …, n), più la differenza dal tasso d'interesse dello 0,01% limitata a ±0,05%, il tutto entro ±0,3%.
+    - Errore della stima sull'ultimo mese ufficiale: in mediana **0,015 punti base**, al massimo 0,15 (il funding tipico è 1 punto base). Lo script lo rimisura a ogni esecuzione e non stima se l'errore mediano supera 0,1 punti base.
+    - Quando esce il file mensile, il valore ufficiale sostituisce la stima.
   - `metrics_btcusdt_4h.csv`: open interest (in BTC e USD), rapporti long/short (conti e posizioni dei top trader, tutti i conti) e rapporto acquisti/vendite dei taker, in barre di 4 ore da settembre 2020 (13.744 barre).
     - Binance pubblica una fotografia ogni 5 minuti; ognuna è considerata nota 5 minuti dopo, e la barra usa l'ultima nota alla chiusura. `n_obs` conta le fotografie (48 se la barra è completa).
     - Scartate le fotografie con valori a zero (errori dell'archivio, per esempio il 07/03/2022). Mancano 2 barre (16/02/2024); i rapporti dei top trader mancano in circa 1.900 barre.
   - Ogni file scaricato è verificato con il suo checksum sha256. Script: `scripts/download_binance.py` (incrementale, con cache locale).
-  - È lo **storico** (archivio statico). Gli ultimi giorni e il mese in corso del funding arrivano dalla raccolta giornaliera dal vivo, che resta una fonte distinta: le due non vanno incollate senza un controllo sui giorni in comune.
+  - Archivio e raccolta giornaliera usano gli stessi file: il raccoglitore conserva le copie giornaliere, questo script ricostruisce le serie.
 - **CFTC (24 serie)**: report COT settimanali con **open interest** e posizioni per categoria di operatore.
   - Finanziari (asset manager, hedge fund, dealer): BTC, Micro BTC, Ether, S&P 500, Nasdaq 100, VIX, Treasury 2/5/10/30 anni, Dollar Index, euro, yen, sterlina, franco svizzero.
   - Materie prime (produttori, swap dealer, managed money): oro, argento, rame, platino, WTI, gas naturale, mais, grano, soia.
@@ -204,8 +214,9 @@ Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARI
 
 - **Open interest e funding**: gratuiti solo per Binance (sopra). Per il CME l'open interest è settimanale (COT); il volume Yahoo dei futures è quello del solo contratto continuo (front month), non del totale delle scadenze.
 - **Limiti dell'archivio Binance**:
-  - il funding è in file mensili: il mese in corso manca finché non si chiude, e va raccolto dal vivo;
-  - l'API diretta (`fapi.binance.com`) dà solo gli ultimi 30 giorni di open interest. La raccolta dal vivo è nell'[archivio giornaliero](#archivio-giornaliero-derivati-etf-e-versioni-crypto) (`collect_btc_priority.py`), ma dal server cloud usato qui l'API risponde **451** (paese non ammesso): lo script va eseguito da un luogo ammesso, altrimenti le due voci Binance risultano `unverified` ogni giorno;
+  - il funding ufficiale è in file mensili: per il mese in corso c'è solo la stima (sopra);
+  - i file giornalieri escono il giorno dopo: niente dati della giornata in corso. Basta per studi e backtest; per un uso in tempo reale serve l'API, da un paese in cui Binance la consente;
+  - l'API diretta (`fapi.binance.com`) dà solo gli ultimi 30 giorni di open interest e dai server cloud USA risponde 451: per questo l'[archivio giornaliero](#archivio-giornaliero-derivati-etf-e-versioni-crypto) usa l'archivio pubblico;
   - le **liquidazioni** nell'archivio esistono solo per i contratti coin-margined (BTCUSD_PERP, dal 25/06/2023 al 14/10/2024): troppo poco, non scaricate;
   - il perpetuo coin-margined ha il funding solo da luglio 2022 a giugno 2026 nell'archivio: non scaricato;
   - è un solo exchange: altri (Bybit, OKX, Deribit) andrebbero aggiunti per un open interest complessivo.

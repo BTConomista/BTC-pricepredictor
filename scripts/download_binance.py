@@ -8,7 +8,8 @@ dà solo gli ultimi 30 giorni di open interest e da alcuni paesi risponde 451.
 Output in data/external/binance/:
 - funding_btcusdt.csv: un tasso per ogni periodo di funding (di norma 8 ore, dal 2020).
   `date` = inizio del periodo, `available_at` = momento del regolamento (calc_time),
-  `funding_rate` = tasso del periodo (0.0001 = 0,01%), `interval_hours`.
+  `funding_rate` = tasso del periodo (0.0001 = 0,01%), `interval_hours`, `is_estimate`
+  (True = stimato dal premium index, in attesa del file mensile ufficiale).
 - metrics_btcusdt_4h.csv: open interest e rapporti long/short (dal 09/2020), in barre di 4 ore.
   Binance pubblica una fotografia ogni 5 minuti; per prudenza ognuna si considera nota
   5 minuti dopo il suo `create_time`. Per ogni barra: l'ultima fotografia nota alla chiusura
@@ -17,8 +18,16 @@ Output in data/external/binance/:
   (errori dell'archivio) sono scartate.
   `date` = inizio barra, `available_at` = chiusura barra (UTC).
 
-I file mensili del funding escono dopo la fine del mese: il mese in corso manca e va raccolto
-dal vivo. Uso:  python scripts/download_binance.py
+Il funding ufficiale esce in file MENSILI: per i giorni dopo l'ultimo file mensile il tasso è
+STIMATO (`is_estimate = True`) dai file giornalieri del premium index a 1 minuto, con la formula
+di Binance: P = media pesata (pesi 1, 2, ..., n) del premium index nel periodo; funding =
+P + clamp(0,01% - P, -0,05%, +0,05%), limitato a +-0,3%. Sui mesi con il dato ufficiale l'errore
+è in mediana 0,013 punti base (0,0000013), al massimo 0,15: lo script lo rimisura a ogni
+esecuzione. Quando esce il file mensile, il valore ufficiale sostituisce la stima.
+
+Perché l'archivio e non l'API: l'API (fapi.binance.com) risponde 451 da alcuni paesi, compresi
+i server cloud negli USA; l'archivio pubblico no. I file giornalieri arrivano il giorno dopo.
+Uso:  python scripts/download_binance.py
 """
 
 from __future__ import annotations
@@ -77,6 +86,11 @@ METRICS_COLS = ["create_time", "symbol", "sum_open_interest", "sum_open_interest
                 "count_long_short_ratio", "sum_taker_long_short_vol_ratio"]
 
 
+PREMIUM_COLS = ["open_time", "open", "high", "low", "close", "volume", "close_time", "quote_volume",
+                "count", "taker_buy_volume", "taker_buy_quote_volume", "ignore"]
+INTEREST, CLAMP, CAP = 0.0001, 0.0005, 0.003   # parametri del funding di BTCUSDT (per 8 ore)
+
+
 def fetch_zip(key: str, names: list[str]) -> pd.DataFrame:
     """Scarica (o legge dalla cache) un file e ne verifica lo sha256 col CHECKSUM ufficiale."""
     path = CACHE / key
@@ -112,6 +126,64 @@ def funding() -> pd.DataFrame:
         "interval_hours": df["funding_interval_hours"].astype(int),
     })
     return out.drop_duplicates("available_at").sort_values("date").reset_index(drop=True)
+
+
+def estimate_funding(premium: pd.DataFrame, starts: pd.Series, hours: int = 8) -> pd.Series:
+    """Funding di ogni periodo dal premium index a 1 minuto (media pesata 1..n, poi clamp e limite).
+    Ogni minuto è riassunto dalla media di apertura, massimo, minimo e chiusura (12 campioni da 5 s).
+    NaN se mancano più di 10 minuti nel periodo."""
+    x = premium[["open", "high", "low", "close"]].astype(float).mean(axis=1)
+    x.index = pd.to_datetime(premium["open_time"], unit="ms", utc=True)
+    x = x.sort_index()
+    out = []
+    for t in starts:
+        w = x[(x.index >= t) & (x.index < t + pd.Timedelta(hours=hours))]
+        if len(w) < hours * 60 - 10:
+            out.append(float("nan"))
+            continue
+        n = pd.Series(range(1, len(w) + 1), index=w.index, dtype=float)
+        p = (w * n).sum() / n.sum()
+        out.append(min(max(p + min(max(INTEREST - p, -CLAMP), CLAMP), -CAP), CAP))
+    return pd.Series(out, index=starts.index)
+
+
+def premium_days(days: list[pd.Timestamp]) -> pd.DataFrame:
+    keys = [f"data/futures/um/daily/premiumIndexKlines/{SYMBOL}/1m/{SYMBOL}-1m-{d:%Y-%m-%d}.zip" for d in days]
+    have = set(list_keys(f"data/futures/um/daily/premiumIndexKlines/{SYMBOL}/1m/{SYMBOL}-1m-{days[0]:%Y-%m}"))
+    if len(days) > 1 and f"{days[-1]:%Y-%m}" != f"{days[0]:%Y-%m}":
+        have |= set(list_keys(f"data/futures/um/daily/premiumIndexKlines/{SYMBOL}/1m/{SYMBOL}-1m-{days[-1]:%Y-%m}"))
+    keys = [k for k in keys if k in have]
+    return pd.concat(fetch_all(keys, PREMIUM_COLS), ignore_index=True) if keys else pd.DataFrame(columns=PREMIUM_COLS)
+
+
+def funding_with_estimates(official: pd.DataFrame) -> pd.DataFrame:
+    """Aggiunge le stime per i periodi dopo l'ultimo file mensile e misura l'errore sull'ultimo
+    mese ufficiale (stessa formula, dati dello stesso archivio)."""
+    official = official.assign(is_estimate=False)
+    if (official["interval_hours"].tail(30) != 8).any():
+        print("  ! intervallo di funding diverso da 8 ore: nessuna stima")
+        return official
+    # 1) controllo: ultimi 30 giorni ufficiali
+    last = official["available_at"].max()
+    check = official[official["available_at"] > last - pd.Timedelta(days=30)]
+    days = list(pd.date_range(check["date"].min().normalize(), last.normalize(), freq="D"))
+    est = estimate_funding(premium_days(days), check["date"])
+    err_bp = (est - check["funding_rate"]).abs() * 1e4
+    print(f"  stima del funding sugli ultimi {err_bp.notna().sum()} periodi ufficiali: errore mediano "
+          f"{err_bp.median():.3f} pb, massimo {err_bp.max():.3f} pb")
+    if not err_bp.median() < 0.1:
+        print("  ! stima troppo lontana dal dato ufficiale: nessuna stima")
+        return official
+    # 2) stime per i periodi successivi, fino all'ultimo giorno chiuso presente nell'archivio
+    today = pd.Timestamp.now(tz="UTC").normalize()
+    starts = pd.Series(pd.date_range(last.floor("h"), today - pd.Timedelta(hours=8), freq="8h"))
+    if starts.empty:
+        return official
+    prem = premium_days(list(pd.date_range(starts.min().normalize(), today - pd.Timedelta(days=1), freq="D")))
+    rates = estimate_funding(prem, starts) if len(prem) else pd.Series(dtype=float)
+    new = pd.DataFrame({"date": starts, "available_at": starts + pd.Timedelta(hours=8),
+                        "funding_rate": rates.reindex(starts.index), "interval_hours": 8, "is_estimate": True}).dropna()
+    return pd.concat([official, new], ignore_index=True).sort_values("date").reset_index(drop=True)
 
 
 def metrics() -> pd.DataFrame:
@@ -159,7 +231,7 @@ def write(name: str, df: pd.DataFrame, desc: str, freq: str) -> dict:
 def main() -> None:
     from point_in_time import annotate_catalog
     rows = [
-        write("funding_btcusdt", funding(),
+        write("funding_btcusdt", funding_with_estimates(funding()),
               "Funding rate del perpetuo BTCUSDT di Binance (USDⓈ-M), per periodo di regolamento", "8 ore"),
         write("metrics_btcusdt_4h", metrics(),
               "Open interest e rapporti long/short del perpetuo BTCUSDT di Binance, barre di 4 ore", "4 ore"),
