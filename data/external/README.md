@@ -118,13 +118,14 @@ Il controllo quotidiano è pianificato **fuori da GitHub**: niente GitHub Action
 - `timeframes`: tutti gli altri timeframe;
 - `indicators`, `inventory`, `checks`: indicatori BTC, catalogo e inventario, controlli point-in-time e test.
 
-Ogni passo gira da solo: se uno fallisce gli altri proseguono e resta l'ultimo file valido. Il riepilogo finale dà l'esito di ogni passo, quante serie hanno dati nuovi e l'elenco delle serie giornaliere ferme da più di 7 giorni, con l'ultima data utile.
+Ogni passo gira da solo: se uno fallisce, gli altri proseguono. Il download orario conserva il file precedente se il ticker fallisce. Il riepilogo separa gli orari Yahoo verificati senza dati nuovi da quelli non verificati; per le altre serie indica se il file è cambiato, perché un file invariato non dimostra che la fonte sia stata interrogata. Elenca anche le serie giornaliere ferme da più di 7 giorni.
 
 A ogni esecuzione, quattro passi.
 
 1. **Rileggere il perimetro.**
    - Partire dal ramo di default del repository (oggi `claude/market-data-brainstorm-aui21l`: non esiste un ramo `main`) e registrare il commit usato.
    - Confrontare [l'inventario](../INVENTARIO.md), [il catalogo](catalog.csv) e i file presenti in `data/`, compresi [i dati BTC](../btc/).
+   - Includere il [catalogo dei timeframe](timeframes/catalog.csv): le candele Yahoo 1h sono fonti, gli aggregati 4h/1d/1w/1M si ricalcolano. Contarli separatamente.
    - Non usare una lista fissa presa il giorno prima: una serie nuova (per esempio la dominance) si controlla dal primo giro utile, senza modificare la pianificazione.
 2. **Controllare tutte le serie già raccolte.**
    - Perimetro: M2 e liquidità, CPI, immobiliare, oro, prezzi e altre serie di mercato, on-chain, calendari, versioni storiche.
@@ -181,7 +182,7 @@ Come si aggrega (`scripts/build_timeframes.py`):
 - candele: apertura del primo periodo, massimo, minimo, chiusura dell'ultimo, volume sommato;
 - serie a valore singolo (es. tassi FRED): apertura, massimo, minimo e chiusura del valore nel periodo;
 - altre colonne: ultimo valore; il funding è sommato (costo del periodo) e mediato;
-- `n` = periodi inclusi; `available_at` = il più tardo dei periodi inclusi. Una settimana di borsa è quindi nota il venerdì sera, non il lunedì dopo;
+- `n` = periodi inclusi; `available_at` = il più tardo fra la fine del periodo UTC e la disponibilità dei dati inclusi. Una barra 20–00 UTC non è utilizzabile alle 22:20. I CSV preesistenti vanno rigenerati con `build_timeframes.py`; il caricatore applica la stessa barriera anche ai file vecchi;
 - stato point-in-time: quello della serie di partenza (una serie rivista resta rivista). `load_pit()` legge questi file come gli altri.
 
 Cosa non si può fare con dati gratuiti:
@@ -228,7 +229,7 @@ Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARI
     - Fino all'ultimo mese chiuso (7.578 periodi) è il **dato ufficiale**, dai file mensili.
     - Dopo, è **stimato** (`is_estimate = True`) dal premium index a 1 minuto dei file giornalieri, con la formula di Binance: media pesata del premium index nel periodo (pesi 1, 2, …, n), più la differenza dal tasso d'interesse dello 0,01% limitata a ±0,05%, il tutto entro ±0,3%.
     - Errore della stima sull'ultimo mese ufficiale: in mediana **0,015 punti base**, al massimo 0,15 (il funding tipico è 1 punto base). Lo script lo rimisura a ogni esecuzione e non stima se l'errore mediano supera 0,1 punti base.
-    - Quando esce il file mensile, il valore ufficiale sostituisce la stima.
+    - Quando esce il file mensile, il valore ufficiale sostituisce la stima. Il caricatore point-in-time esclude per default sia le stime sia le barre aggregate che ne contengono almeno una.
   - `metrics_btcusdt_4h.csv`: open interest (in BTC e USD), rapporti long/short (conti e posizioni dei top trader, tutti i conti) e rapporto acquisti/vendite dei taker, in barre di 4 ore da settembre 2020 (13.744 barre).
     - Binance pubblica una fotografia ogni 5 minuti; ognuna è considerata nota 5 minuti dopo, e la barra usa l'ultima nota alla chiusura. `n_obs` conta le fotografie (48 se la barra è completa).
     - Scartate le fotografie con valori a zero (errori dell'archivio, per esempio il 07/03/2022). Mancano 2 barre (16/02/2024); i rapporti dei top trader mancano in circa 1.900 barre.

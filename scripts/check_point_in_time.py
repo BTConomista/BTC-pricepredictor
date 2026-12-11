@@ -107,19 +107,16 @@ def main() -> None:
 
     # 9. altri timeframe: candele chiuse, note dopo l'inizio del periodo, coerenti con la serie giornaliera
     tfc = pd.read_csv(ROOT / "timeframes" / "catalog.csv")
-    span = {"1h": pd.Timedelta(hours=1), "4h": pd.Timedelta(hours=4), "1d": pd.Timedelta(days=1),
-            "1w": pd.Timedelta(days=7), "1M": pd.Timedelta(days=28)}
+    from point_in_time import timeframe_end
     bad = []
     for f, tf in zip(tfc["file"], tfc["timeframe"]):
         df = load_pit(f, allow=ALL_STATUSES)
         if df.empty:
             continue
-        # una candela può essere nota prima della fine del periodo se il mercato ha già chiuso
-        # (settimana di borsa: venerdì sera); mai prima del suo inizio. Le candele intraday raccolte
-        # non possono essere note dopo oggi; le derivate seguono la regola della serie di partenza
-        closed = df["date"] + span[tf] <= now
-        if (df["available_at"] <= df["date"]).any() or not closed.all() \
-                or df["date"].duplicated().any() or (tf in ("1h", "4h") and (df["available_at"] > now).any()):
+        end = timeframe_end(df["date"], tf)
+        if (df["available_at"] < end).any() or not (end <= now).all() \
+                or df["available_at"].isna().any() or df["date"].duplicated().any() \
+                or (tf in ("1h", "4h") and (df["available_at"] > now).any()):
             bad.append(f)
     check(not bad, f"altri timeframe: {len(tfc)} file con candele chiuse e disponibilità coerente"
           + ("" if not bad else f": {bad[:5]}"))

@@ -365,12 +365,25 @@ def _status_of(file: str) -> str:
 def _end_of_et_day(avail: pd.Series, mask: pd.Series) -> pd.Series:
     """Sposta a mezzanotte di New York (fine del giorno di uscita) le righe con ora non verificata."""
     et = avail.dt.tz_convert(ET)
-    eod = (et.dt.normalize() + pd.Timedelta(days=1)).dt.tz_convert("UTC")
+    # Move to the following calendar midnight, not 24 elapsed hours across DST.
+    midnight = et.dt.tz_localize(None).dt.normalize() + pd.Timedelta(days=1)
+    eod = midnight.dt.tz_localize(ET).dt.tz_convert("UTC")
     return pd.to_datetime(avail.where(~mask.values, eod), utc=True)
 
 
+BAR_SPANS = {"1h": pd.Timedelta(hours=1), "4h": pd.Timedelta(hours=4),
+             "1d": pd.Timedelta(days=1), "1w": pd.Timedelta(days=7)}
+
+
+def timeframe_end(start: pd.Series, timeframe: str) -> pd.Series:
+    if timeframe == "1M":
+        return start + pd.DateOffset(months=1)
+    return start + BAR_SPANS[timeframe]
+
+
 def load_pit(file: str, allow: frozenset[str] | set[str] = BACKTEST_STATUSES,
-             keep_adjusted: bool = False, unverified_time: str = "assigned") -> pd.DataFrame:
+             keep_adjusted: bool = False, unverified_time: str = "assigned",
+             include_estimates: bool = False) -> pd.DataFrame:
     """Carica una serie con available_at (UTC), ordinata per disponibilità.
 
     RESTRITTIVO PER DEFAULT: accetta solo serie con pit_status "ok". Le serie riviste
@@ -386,8 +399,10 @@ def load_pit(file: str, allow: frozenset[str] | set[str] = BACKTEST_STATUSES,
     `unverified_time`: per le righe con `release_time_verified = False` (data di uscita da
     ALFRED, ora assegnata per serie) "assigned" usa l'ora assegnata; "end_of_day" sposta la
     disponibilità alla mezzanotte ET del giorno di uscita. Da usare nei test intraday finché
-    gli orari non sono verificati uscita per uscita. Per decisioni giornaliere alle 00:00 UTC
-    le due scelte coincidono per tutte le serie ALFRED, che escono entro le 16:30 ET.
+    gli orari non sono verificati uscita per uscita. Le due scelte possono differire
+    anche alle 00:00 UTC, prima della mezzanotte di New York.
+    Le stime di funding sono escluse, anche dagli aggregati che le contengono.
+    include_estimates=True le espone soltanto per esplorazione, con stato non ammesso da asof() di default.
     """
     status = _status_of(file)
     if status not in allow:
@@ -404,6 +419,19 @@ def load_pit(file: str, allow: frozenset[str] | set[str] = BACKTEST_STATUSES,
         df["release_uncertain"] = unc.values
         if "alfred_date" in out.attrs:
             df["release_time_verified"] = False   # data da ALFRED o regola: ora mai verificata
+    if file.startswith("timeframes/"):
+        tf = file.rsplit("_", 1)[-1].removesuffix(".csv")
+        if tf in BAR_SPANS or tf == "1M":
+            end = timeframe_end(df["date"], tf)
+            df["available_at"] = df["available_at"].mask(df["available_at"] < end, end)
+    if "is_estimate" in df:
+        # Never mistake an unknown flag for a verified official value.
+        estimated = df["is_estimate"].astype(str).str.strip().str.lower().ne("false")
+        if include_estimates:
+            if estimated.any():
+                status = "rischio_hindsight"
+        else:
+            df = df.loc[~estimated].copy()
     if unverified_time not in ("assigned", "end_of_day"):
         raise ValueError("unverified_time: 'assigned' oppure 'end_of_day'")
     if unverified_time == "end_of_day" and "release_time_verified" in df:

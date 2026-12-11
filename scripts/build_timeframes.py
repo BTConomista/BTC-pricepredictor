@@ -18,8 +18,8 @@ Come si aggrega:
 - serie a valore singolo (`value`): open, high, low, close del valore nel periodo;
 - altre colonne numeriche: ultimo valore; `*_mean` media; `n_obs` somma; `funding_rate`
   somma (costo totale del periodo) e media;
-- `available_at` = il più tardo dei periodi inclusi (la candela è nota quando è noto
-  l'ultimo dato che contiene); `n` = numero di periodi inclusi;
+- `available_at` = massimo fra chiusura del periodo e disponibilità di tutti i dati inclusi;
+  `n` = numero di periodi inclusi;
 - stato point-in-time: lo stesso della serie di partenza (una serie rivista resta rivista).
 
 Output: data/external/timeframes/<fonte>/<nome>_<tf>.csv e il catalogo
@@ -32,14 +32,13 @@ from __future__ import annotations
 
 import pandas as pd
 
-from point_in_time import ROOT, load_pit
+from point_in_time import BAR_SPANS, ROOT, load_pit, timeframe_end
 
 OUT = ROOT / "timeframes"
 ALL = {"ok", "serve_vintage", "rivista_senza_vintage", "rischio_hindsight"}
 SKIP_SOURCES = {"alfred", "placebo"}            # tabelle di versioni; placebo
 SKIP_FILES = {"altri/fdic_bank_failures.csv"}   # elenco di eventi, non una serie numerica
 HELPERS = {"release_uncertain", "release_time_verified", "vintage", "interval_hours", "split_after"}
-PERIOD = {"4h": pd.Timedelta(hours=4), "1d": pd.Timedelta(days=1)}
 
 
 def period_start(dates: pd.Series, tf: str) -> pd.Series:
@@ -49,15 +48,7 @@ def period_start(dates: pd.Series, tf: str) -> pd.Series:
     if tf == "1w":
         day = d.dt.floor("D")
         return day - pd.to_timedelta(day.dt.weekday, unit="D")
-    return d.dt.floor(PERIOD[tf])
-
-
-def period_end(start: pd.Series, tf: str) -> pd.Series:
-    if tf == "1M":
-        return start + pd.DateOffset(months=1)
-    if tf == "1w":
-        return start + pd.Timedelta(days=7)
-    return start + PERIOD[tf]
+    return d.dt.floor(BAR_SPANS[tf])
 
 
 def aggregate(df: pd.DataFrame, tf: str, by_end: pd.Timedelta | None = None) -> pd.DataFrame:
@@ -95,8 +86,9 @@ def aggregate(df: pd.DataFrame, tf: str, by_end: pd.Timedelta | None = None) -> 
     res["available_at"] = g["available_at"].max()
     res.index.name = "date"
     res = res.reset_index()
-    closed = period_end(res["date"], tf) <= pd.Timestamp.now(tz="UTC")
-    return res[closed & res["available_at"].notna()]
+    end = timeframe_end(res["date"], tf)
+    res["available_at"] = res["available_at"].mask(res["available_at"] < end, end)
+    return res[(end <= pd.Timestamp.now(tz="UTC")) & res["available_at"].notna()]
 
 
 def write(src: str, name: str, tf: str, df: pd.DataFrame) -> dict:
@@ -124,7 +116,10 @@ def main() -> None:
                "8 ore": ["1d", "1w", "1M"], "4 ore": ["1d", "1w", "1M"]}.get(r["frequency"], [])
         if not tfs:
             continue
-        base = load_pit(f, allow=ALL)
+        # Propagate is_estimate with any() for the whole bar: dropping input rows
+        # first would present a partial funding sum as a complete official one.
+        base = load_pit(f, allow=ALL, include_estimates=True,
+                        unverified_time="end_of_day")
         name = f.split("/", 1)[1].removesuffix(".csv")
         for tf in tfs:
             rows.append({**write(src, name, tf, aggregate(base, tf)), "base_file": f,
@@ -137,7 +132,7 @@ def main() -> None:
         name = p.name.removesuffix("_1h.csv")
         base = f"yahoo/{name}.csv"
         status = cat.loc[cat["file"] == base, "pit_status"]
-        status = status.iloc[0] if len(status) else "ok"
+        status = status.iloc[0] if len(status) else "rischio_hindsight"
         rows.append({"file": f"timeframes/yahoo/{p.name}", "timeframe": "1h", "rows": len(h),
                      "first": h["date"].min().date(), "last": h["date"].max().date(), "base_file": base,
                      "base_frequency": "oraria", "pit_status": status, "kind": "raccolto (Yahoo, ultimi 730 giorni + archivio)"})

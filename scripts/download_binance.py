@@ -138,10 +138,13 @@ def estimate_funding(premium: pd.DataFrame, starts: pd.Series, hours: int = 8) -
     out = []
     for t in starts:
         w = x[(x.index >= t) & (x.index < t + pd.Timedelta(hours=hours))]
-        if len(w) < hours * 60 - 10:
+        w = w.dropna()
+        # Duplicated or off-grid samples are not independent observations.
+        minutes = (w.index - t) / pd.Timedelta(minutes=1)
+        if w.index.has_duplicates or (minutes % 1 != 0).any() or len(w) < hours * 60 - 10:
             out.append(float("nan"))
             continue
-        n = pd.Series(range(1, len(w) + 1), index=w.index, dtype=float)
+        n = pd.Series(minutes + 1, index=w.index, dtype=float)
         p = (w * n).sum() / n.sum()
         out.append(min(max(p + min(max(INTEREST - p, -CLAMP), CLAMP), -CAP), CAP))
     return pd.Series(out, index=starts.index)
@@ -171,8 +174,8 @@ def funding_with_estimates(official: pd.DataFrame) -> pd.DataFrame:
     err_bp = (est - check["funding_rate"]).abs() * 1e4
     print(f"  stima del funding sugli ultimi {err_bp.notna().sum()} periodi ufficiali: errore mediano "
           f"{err_bp.median():.3f} pb, massimo {err_bp.max():.3f} pb")
-    if not err_bp.median() < 0.1:
-        print("  ! stima troppo lontana dal dato ufficiale: nessuna stima")
+    if err_bp.notna().mean() < 0.9 or not err_bp.median() < 0.1:
+        print("  ! copertura inferiore al 90% o errore mediano troppo alto: nessuna stima")
         return official
     # 2) stime per i periodi successivi, fino all'ultimo giorno chiuso presente nell'archivio
     today = pd.Timestamp.now(tz="UTC").normalize()

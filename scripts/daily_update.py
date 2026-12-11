@@ -26,7 +26,10 @@ Uso:  python scripts/daily_update.py [--only intraday,timeframes,...] [--skip bt
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import subprocess
+import tempfile
 import sys
 import time
 from pathlib import Path
@@ -68,7 +71,15 @@ def snapshot() -> pd.DataFrame:
     if tf.exists():
         t = pd.read_csv(tf, usecols=["file", "timeframe", "last", "rows"])
         parts.append(t.assign(frequency="timeframe " + t.pop("timeframe")))
-    return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=["file", "frequency", "last", "rows"])
+    data = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=["file", "frequency", "last", "rows"])
+    def digest(file: str) -> str | None:
+        path = CATALOG.parent / file
+        if not path.is_file():
+            return None
+        with path.open("rb") as stream:
+            return hashlib.file_digest(stream, "sha256").hexdigest()
+    data["checksum"] = data["file"].map(digest)
+    return data
 
 
 def main() -> None:
@@ -83,13 +94,19 @@ def main() -> None:
         sys.exit(f"passi sconosciuti: {sorted(unknown)}")
     before = snapshot()
     results = []
-    for s in steps:
-        for args in STEPS[s]:
-            ok, sec, tail = run(args)
-            results.append((s, " ".join(args), ok, sec, tail))
-            print(f"[{'OK' if ok else 'ERRORE'}] {s:11s} {' '.join(args):40s} {sec:6.0f} s")
-            if not ok:
-                print("    " + tail.replace("\n", "\n    "))
+    hourly = []
+    with tempfile.TemporaryDirectory() as scratch:
+        report = Path(scratch) / "intraday.json"
+        for s in steps:
+            for args in STEPS[s]:
+                call = [*args, "--report", str(report)] if s == "intraday" else args
+                ok, sec, tail = run(call)
+                if s == "intraday" and report.exists():
+                    hourly = json.loads(report.read_text(encoding="utf-8"))
+                results.append((s, " ".join(args), ok, sec, tail))
+                print(f"[{'OK' if ok else 'ERRORE'}] {s:11s} {' '.join(args):40s} {sec:6.0f} s")
+                if not ok:
+                    print("    " + tail.replace("\n", "\n    "))
     if a.archive_out:
         ok, sec, tail = run(["collect_btc_priority.py", "--out", str(a.archive_out)])
         results.append(("archivio", "collect_btc_priority.py", ok, sec, tail))
@@ -102,8 +119,20 @@ def main() -> None:
     is_tf = m["frequency"].str.startswith("timeframe")
     print(f"- {int((~is_tf).sum())} serie inventariate e {int(is_tf.sum())} file di altri timeframe "
           f"({len(after) - len(before):+d} file rispetto a prima)")
-    print(f"- serie: {int((new_rows[~is_tf] > 0).sum())} con dati nuovi, {int((new_rows[~is_tf] == 0).sum())} senza nuove pubblicazioni")
-    print(f"- altri timeframe: {int((new_rows[is_tf] > 0).sum())} file con candele nuove")
+    changed = m["checksum"].notna() & m["checksum"].ne(m["checksum_prima"])
+    print(f"- serie base: {int((~is_tf & (new_rows > 0)).sum())} con più righe, "
+          f"{int((~is_tf & changed & (new_rows == 0)).sum())} con file cambiato senza crescita, "
+          f"{int((~is_tf & ~changed & m['checksum'].notna()).sum())} con file invariato (pubblicazione non verificata dal confronto), "
+          f"{int((~is_tf & m['checksum'].isna()).sum())} senza file")
+    print(f"- altri timeframe: {int((is_tf & changed).sum())} file cambiati (inclusi i ricalcoli)")
+    if hourly:
+        counts = {status: sum(row["status"] == status for row in hourly)
+                  for status in ("updated", "verified_no_new", "unverified")}
+        print(f"- Yahoo 1h: {counts['updated']} aggiornati, {counts['verified_no_new']} verificati senza novità, "
+              f"{counts['unverified']} non verificati")
+        for row in hourly:
+            if row["status"] == "unverified":
+                print(f"    {row['ticker']}: {row['reason']}")
     daily = m[m["frequency"] == "giornaliera"].copy()
     daily["last"] = pd.to_datetime(daily["last"])
     stale = daily[daily["last"] < pd.Timestamp.now().normalize() - pd.Timedelta(days=7)]

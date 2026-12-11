@@ -153,6 +153,14 @@ def test_stima_funding_formula_binance():
         prem = pd.DataFrame({"open_time": times.as_unit("ms").asi8, "open": p, "high": p, "low": p, "close": p})
         assert abs(estimate_funding(prem, starts).iloc[0] - expected) < 1e-12
     assert estimate_funding(prem.iloc[:400], starts).isna().all()   # periodo incompleto: nessuna stima
+    skewed = prem.copy()
+    skewed[["open", "high", "low", "close"]] = 0.002
+    skewed.loc[479, ["open", "high", "low", "close"]] = 0.012
+    missing_first = skewed.iloc[1:]
+    expected = 0.002 + 0.01 * 480 / sum(range(2, 481)) - 0.0005
+    assert abs(estimate_funding(missing_first, starts).iloc[0] - expected) < 1e-12
+    dup = pd.concat([missing_first, missing_first.iloc[:1]], ignore_index=True)
+    assert estimate_funding(dup, starts).isna().all()
 
 
 def test_aggregazione_timeframe():
@@ -176,3 +184,62 @@ def test_aggregazione_timeframe():
     now = pd.Timestamp.now(tz="UTC").floor("D")
     cur = pd.DataFrame({"date": [now], "value": [1.0], "available_at": [now + pd.Timedelta(hours=1)]})
     assert aggregate(cur, "1M").empty
+
+
+def test_timeframe_never_available_before_period_end():
+    from build_timeframes import aggregate
+    d = pd.DataFrame({
+        "date": pd.to_datetime(["2024-12-13T21:00:00Z"], utc=True),
+        "value": [7.0],
+        "available_at": pd.to_datetime(["2024-12-13T22:20:00Z"], utc=True),
+    })
+    for scope, expected in (("4h", "2024-12-14"), ("1w", "2024-12-16"), ("1M", "2025-01-01")):
+        row = aggregate(d, scope).iloc[0]
+        assert row.available_at == pd.Timestamp(expected, tz="UTC")
+    d["available_at"] = pd.to_datetime(["2024-12-14T01:00:00Z"], utc=True)
+    assert aggregate(d, "4h").iloc[0].available_at == pd.Timestamp("2024-12-14 01:00", tz="UTC")
+
+
+def test_legacy_timeframe_and_funding_are_safe_by_default(tmp_path, monkeypatch):
+    import point_in_time as pit
+    path = "timeframes/binance/funding_btcusdt_1d.csv"
+    (tmp_path / path).parent.mkdir(parents=True)
+    (tmp_path / path).write_text(
+        "date,available_at,funding_rate_sum,is_estimate\n"
+        "2026-12-09,2026-12-09T16:00:00Z,0.001,False\n"
+        "2026-12-10,2026-12-11T00:00:00Z,0.002,True\n"
+    )
+    monkeypatch.setattr(pit, "ROOT", tmp_path)
+    monkeypatch.setattr(pit, "_CATALOG_CACHE", {path: "ok"})
+    clean = pit.load_pit(path)
+    assert len(clean) == 1
+    assert clean.iloc[0].available_at == pd.Timestamp("2026-12-10", tz="UTC")
+    risky = pit.load_pit(path, include_estimates=True)
+    assert len(risky) == 2 and risky.attrs["pit_status"] == "rischio_hindsight"
+
+
+def test_alfred_end_of_day_respects_dst():
+    from point_in_time import _end_of_et_day
+    avail = pd.Series(pd.to_datetime(["2025-03-09T16:00:00Z", "2025-11-02T16:00:00Z"], utc=True))
+    result = _end_of_et_day(avail, pd.Series([True, True]))
+    assert list(result.dt.hour) == [4, 5]
+
+
+def test_yahoo_hourly_reports_failed_ticker_without_hiding_success(tmp_path, monkeypatch):
+    import json
+    import download_intraday as intraday
+    (tmp_path / "catalog.csv").write_text("source,series\nyahoo,GOOD\nyahoo,BAD\n")
+    monkeypatch.setattr(intraday, "ROOT", tmp_path)
+    monkeypatch.setattr(intraday.time, "sleep", lambda _: None)
+
+    def update(ticker):
+        if ticker == "BAD":
+            raise ValueError("provider unavailable")
+        return 12, 0, 0
+
+    monkeypatch.setattr(intraday, "update", update)
+    report = tmp_path / "coverage.json"
+    assert intraday.main(report=report) == 1
+    assert {row["ticker"]: row["status"] for row in json.loads(report.read_text())} == {
+        "GOOD": "verified_no_new", "BAD": "unverified",
+    }
