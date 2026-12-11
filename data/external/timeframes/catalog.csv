@@ -1,0 +1,811 @@
+file,timeframe,rows,first,last,base_file,base_frequency,pit_status,kind
+timeframes/alternative_me/fear_greed_1M.csv,1M,106,2018-02-01,2026-11-01,alternative_me/fear_greed.csv,giornaliera,ok,derivato
+timeframes/alternative_me/fear_greed_1w.csv,1w,462,2018-01-29,2026-11-30,alternative_me/fear_greed.csv,giornaliera,ok,derivato
+timeframes/altri/geopolitical_risk_daily_1M.csv,1M,263,2005-01-01,2026-11-01,altri/geopolitical_risk_daily.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/altri/geopolitical_risk_daily_1w.csv,1w,1145,2004-12-27,2026-11-30,altri/geopolitical_risk_daily.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/altri/lightning_network_1M.csv,1M,79,2018-03-01,2026-10-01,altri/lightning_network.csv,giornaliera,ok,derivato
+timeframes/altri/lightning_network_1w.csv,1w,308,2018-03-19,2026-10-19,altri/lightning_network.csv,giornaliera,ok,derivato
+timeframes/altri/wikipedia_en_Bitcoin_1M.csv,1M,137,2015-07-01,2026-11-01,altri/wikipedia_en_Bitcoin.csv,giornaliera,ok,derivato
+timeframes/altri/wikipedia_en_Bitcoin_1w.csv,1w,597,2015-06-29,2026-11-30,altri/wikipedia_en_Bitcoin.csv,giornaliera,ok,derivato
+timeframes/altri/wikipedia_en_Cryptocurrency_1M.csv,1M,137,2015-07-01,2026-11-01,altri/wikipedia_en_Cryptocurrency.csv,giornaliera,ok,derivato
+timeframes/altri/wikipedia_en_Cryptocurrency_1w.csv,1w,597,2015-06-29,2026-11-30,altri/wikipedia_en_Cryptocurrency.csv,giornaliera,ok,derivato
+timeframes/altri/wikipedia_it_Bitcoin_1M.csv,1M,137,2015-07-01,2026-11-01,altri/wikipedia_it_Bitcoin.csv,giornaliera,ok,derivato
+timeframes/altri/wikipedia_it_Bitcoin_1w.csv,1w,597,2015-06-29,2026-11-30,altri/wikipedia_it_Bitcoin.csv,giornaliera,ok,derivato
+timeframes/binance/funding_btcusdt_1M.csv,1M,84,2019-12-01,2026-11-01,binance/funding_btcusdt.csv,8 ore,ok,derivato
+timeframes/binance/funding_btcusdt_1d.csv,1d,2537,2019-12-31,2026-12-10,binance/funding_btcusdt.csv,8 ore,ok,derivato
+timeframes/binance/funding_btcusdt_1w.csv,1w,362,2019-12-30,2026-11-30,binance/funding_btcusdt.csv,8 ore,ok,derivato
+timeframes/binance/metrics_btcusdt_4h_1M.csv,1M,75,2020-09-01,2026-11-01,binance/metrics_btcusdt_4h.csv,4 ore,ok,derivato
+timeframes/binance/metrics_btcusdt_4h_1d.csv,1d,2292,2020-09-01,2026-12-10,binance/metrics_btcusdt_4h.csv,4 ore,ok,derivato
+timeframes/binance/metrics_btcusdt_4h_1w.csv,1w,327,2020-08-31,2026-11-30,binance/metrics_btcusdt_4h.csv,4 ore,ok,derivato
+timeframes/blockchain_com/avg-block-size_1M.csv,1M,215,2009-01-01,2026-11-01,blockchain_com/avg-block-size.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/avg-block-size_1w.csv,1w,934,2009-01-12,2026-11-30,blockchain_com/avg-block-size.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/cost-per-transaction_1M.csv,1M,215,2009-01-01,2026-11-01,blockchain_com/cost-per-transaction.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/cost-per-transaction_1w.csv,1w,934,2009-01-12,2026-11-30,blockchain_com/cost-per-transaction.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/difficulty_1M.csv,1M,215,2009-01-01,2026-11-01,blockchain_com/difficulty.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/difficulty_1w.csv,1w,936,2008-12-29,2026-11-30,blockchain_com/difficulty.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/estimated-transaction-volume-usd_1M.csv,1M,196,2010-08-01,2026-11-01,blockchain_com/estimated-transaction-volume-usd.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/estimated-transaction-volume-usd_1w.csv,1w,849,2010-08-23,2026-11-30,blockchain_com/estimated-transaction-volume-usd.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/hash-rate_1M.csv,1M,215,2009-01-01,2026-11-01,blockchain_com/hash-rate.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/hash-rate_1w.csv,1w,936,2008-12-29,2026-11-30,blockchain_com/hash-rate.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/market-cap_1M.csv,1M,215,2009-01-01,2026-11-01,blockchain_com/market-cap.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/market-cap_1w.csv,1w,936,2008-12-29,2026-11-30,blockchain_com/market-cap.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/mempool-size_1M.csv,1M,126,2016-06-01,2026-11-01,blockchain_com/mempool-size.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/mempool-size_1w.csv,1w,547,2016-06-13,2026-11-30,blockchain_com/mempool-size.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/miners-revenue_1M.csv,1M,215,2009-01-01,2026-11-01,blockchain_com/miners-revenue.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/miners-revenue_1w.csv,1w,934,2009-01-12,2026-11-30,blockchain_com/miners-revenue.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/n-transactions_1M.csv,1M,215,2009-01-01,2026-11-01,blockchain_com/n-transactions.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/n-transactions_1w.csv,1w,934,2009-01-12,2026-11-30,blockchain_com/n-transactions.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/n-unique-addresses_1M.csv,1M,215,2009-01-01,2026-11-01,blockchain_com/n-unique-addresses.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/n-unique-addresses_1w.csv,1w,936,2008-12-29,2026-11-30,blockchain_com/n-unique-addresses.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/output-volume_1M.csv,1M,215,2009-01-01,2026-11-01,blockchain_com/output-volume.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/output-volume_1w.csv,1w,936,2008-12-29,2026-11-30,blockchain_com/output-volume.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/total-bitcoins_1M.csv,1M,215,2009-01-01,2026-11-01,blockchain_com/total-bitcoins.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/total-bitcoins_1w.csv,1w,936,2008-12-29,2026-11-30,blockchain_com/total-bitcoins.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/trade-volume_1M.csv,1M,215,2009-01-01,2026-11-01,blockchain_com/trade-volume.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/trade-volume_1w.csv,1w,936,2008-12-29,2026-11-30,blockchain_com/trade-volume.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/transaction-fees-usd_1M.csv,1M,215,2009-01-01,2026-11-01,blockchain_com/transaction-fees-usd.csv,giornaliera,ok,derivato
+timeframes/blockchain_com/transaction-fees-usd_1w.csv,1w,934,2009-01-12,2026-11-30,blockchain_com/transaction-fees-usd.csv,giornaliera,ok,derivato
+timeframes/bundesbank/bund_10y_1M.csv,1M,263,2005-01-01,2026-11-01,bundesbank/bund_10y.csv,giornaliera,ok,derivato
+timeframes/bundesbank/bund_10y_1w.csv,1w,1144,2005-01-03,2026-11-30,bundesbank/bund_10y.csv,giornaliera,ok,derivato
+timeframes/cftc/cot_chf_1M.csv,1M,246,2006-06-01,2026-11-01,cftc/cot_chf.csv,settimanale,ok,derivato
+timeframes/cftc/cot_cme_bitcoin_1M.csv,1M,104,2018-04-01,2026-11-01,cftc/cot_cme_bitcoin.csv,settimanale,ok,derivato
+timeframes/cftc/cot_cme_ether_1M.csv,1M,68,2021-04-01,2026-11-01,cftc/cot_cme_ether.csv,settimanale,ok,derivato
+timeframes/cftc/cot_cme_jpy_1M.csv,1M,246,2006-06-01,2026-11-01,cftc/cot_cme_jpy.csv,settimanale,ok,derivato
+timeframes/cftc/cot_cme_micro_bitcoin_1M.csv,1M,67,2021-05-01,2026-11-01,cftc/cot_cme_micro_bitcoin.csv,settimanale,ok,derivato
+timeframes/cftc/cot_copper_1M.csv,1M,246,2006-06-01,2026-11-01,cftc/cot_copper.csv,settimanale,ok,derivato
+timeframes/cftc/cot_corn_1M.csv,1M,246,2006-06-01,2026-11-01,cftc/cot_corn.csv,settimanale,ok,derivato
+timeframes/cftc/cot_dxy_1M.csv,1M,246,2006-06-01,2026-11-01,cftc/cot_dxy.csv,settimanale,ok,derivato
+timeframes/cftc/cot_eur_1M.csv,1M,246,2006-06-01,2026-11-01,cftc/cot_eur.csv,settimanale,ok,derivato
+timeframes/cftc/cot_gbp_1M.csv,1M,246,2006-06-01,2026-11-01,cftc/cot_gbp.csv,settimanale,ok,derivato
+timeframes/cftc/cot_gold_1M.csv,1M,246,2006-06-01,2026-11-01,cftc/cot_gold.csv,settimanale,ok,derivato
+timeframes/cftc/cot_nasdaq_mini_1M.csv,1M,246,2006-06-01,2026-11-01,cftc/cot_nasdaq_mini.csv,settimanale,ok,derivato
+timeframes/cftc/cot_natgas_1M.csv,1M,246,2006-06-01,2026-11-01,cftc/cot_natgas.csv,settimanale,ok,derivato
+timeframes/cftc/cot_platinum_1M.csv,1M,246,2006-06-01,2026-11-01,cftc/cot_platinum.csv,settimanale,ok,derivato
+timeframes/cftc/cot_silver_1M.csv,1M,246,2006-06-01,2026-11-01,cftc/cot_silver.csv,settimanale,ok,derivato
+timeframes/cftc/cot_soybeans_1M.csv,1M,246,2006-06-01,2026-11-01,cftc/cot_soybeans.csv,settimanale,ok,derivato
+timeframes/cftc/cot_sp500_emini_1M.csv,1M,246,2006-06-01,2026-11-01,cftc/cot_sp500_emini.csv,settimanale,ok,derivato
+timeframes/cftc/cot_ust_10y_1M.csv,1M,246,2006-06-01,2026-11-01,cftc/cot_ust_10y.csv,settimanale,ok,derivato
+timeframes/cftc/cot_ust_2y_1M.csv,1M,246,2006-06-01,2026-11-01,cftc/cot_ust_2y.csv,settimanale,ok,derivato
+timeframes/cftc/cot_ust_5y_1M.csv,1M,246,2006-06-01,2026-11-01,cftc/cot_ust_5y.csv,settimanale,ok,derivato
+timeframes/cftc/cot_ust_bond_1M.csv,1M,246,2006-06-01,2026-11-01,cftc/cot_ust_bond.csv,settimanale,ok,derivato
+timeframes/cftc/cot_vix_1M.csv,1M,239,2006-08-01,2026-11-01,cftc/cot_vix.csv,settimanale,ok,derivato
+timeframes/cftc/cot_wheat_1M.csv,1M,246,2006-06-01,2026-11-01,cftc/cot_wheat.csv,settimanale,ok,derivato
+timeframes/cftc/cot_wti_1M.csv,1M,246,2006-06-01,2026-11-01,cftc/cot_wti.csv,settimanale,ok,derivato
+timeframes/cmc_global/dominance_1M.csv,1M,164,2013-04-01,2026-11-01,cmc_global/dominance.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/cmc_global/dominance_1w.csv,1w,710,2013-04-29,2026-11-30,cmc_global/dominance.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/AdrActCnt_1M.csv,1M,215,2009-01-01,2026-11-01,coinmetrics/AdrActCnt.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/AdrActCnt_1w.csv,1w,936,2008-12-29,2026-11-30,coinmetrics/AdrActCnt.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/AdrBalCnt_1M.csv,1M,215,2009-01-01,2026-11-01,coinmetrics/AdrBalCnt.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/AdrBalCnt_1w.csv,1w,936,2008-12-29,2026-11-30,coinmetrics/AdrBalCnt.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/BlkCnt_1M.csv,1M,215,2009-01-01,2026-11-01,coinmetrics/BlkCnt.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/BlkCnt_1w.csv,1w,936,2008-12-29,2026-11-30,coinmetrics/BlkCnt.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/CapMVRVCur_1M.csv,1M,197,2010-07-01,2026-11-01,coinmetrics/CapMVRVCur.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/CapMVRVCur_1w.csv,1w,856,2010-07-12,2026-11-30,coinmetrics/CapMVRVCur.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/CapMrktCurUSD_1M.csv,1M,197,2010-07-01,2026-11-01,coinmetrics/CapMrktCurUSD.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/CapMrktCurUSD_1w.csv,1w,856,2010-07-12,2026-11-30,coinmetrics/CapMrktCurUSD.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/FeeTotNtv_1M.csv,1M,215,2009-01-01,2026-11-01,coinmetrics/FeeTotNtv.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/FeeTotNtv_1w.csv,1w,936,2008-12-29,2026-11-30,coinmetrics/FeeTotNtv.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/FlowInExNtv_1M.csv,1M,188,2011-04-01,2026-11-01,coinmetrics/FlowInExNtv.csv,giornaliera,rischio_hindsight,derivato
+timeframes/coinmetrics/FlowInExNtv_1w.csv,1w,816,2011-04-18,2026-11-30,coinmetrics/FlowInExNtv.csv,giornaliera,rischio_hindsight,derivato
+timeframes/coinmetrics/FlowOutExNtv_1M.csv,1M,188,2011-04-01,2026-11-01,coinmetrics/FlowOutExNtv.csv,giornaliera,rischio_hindsight,derivato
+timeframes/coinmetrics/FlowOutExNtv_1w.csv,1w,816,2011-04-18,2026-11-30,coinmetrics/FlowOutExNtv.csv,giornaliera,rischio_hindsight,derivato
+timeframes/coinmetrics/HashRate_1M.csv,1M,215,2009-01-01,2026-11-01,coinmetrics/HashRate.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/HashRate_1w.csv,1w,935,2009-01-05,2026-11-30,coinmetrics/HashRate.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/IssTotNtv_1M.csv,1M,215,2009-01-01,2026-11-01,coinmetrics/IssTotNtv.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/IssTotNtv_1w.csv,1w,935,2009-01-05,2026-11-30,coinmetrics/IssTotNtv.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/ROI30d_1M.csv,1M,196,2010-08-01,2026-11-01,coinmetrics/ROI30d.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/ROI30d_1w.csv,1w,851,2010-08-16,2026-11-30,coinmetrics/ROI30d.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/SplyCur_1M.csv,1M,215,2009-01-01,2026-11-01,coinmetrics/SplyCur.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/SplyCur_1w.csv,1w,936,2008-12-29,2026-11-30,coinmetrics/SplyCur.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/SplyExNtv_1M.csv,1M,188,2011-04-01,2026-11-01,coinmetrics/SplyExNtv.csv,giornaliera,rischio_hindsight,derivato
+timeframes/coinmetrics/SplyExNtv_1w.csv,1w,816,2011-04-18,2026-11-30,coinmetrics/SplyExNtv.csv,giornaliera,rischio_hindsight,derivato
+timeframes/coinmetrics/TxCnt_1M.csv,1M,215,2009-01-01,2026-11-01,coinmetrics/TxCnt.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/TxCnt_1w.csv,1w,936,2008-12-29,2026-11-30,coinmetrics/TxCnt.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/TxTfrCnt_1M.csv,1M,215,2009-01-01,2026-11-01,coinmetrics/TxTfrCnt.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/TxTfrCnt_1w.csv,1w,936,2008-12-29,2026-11-30,coinmetrics/TxTfrCnt.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/eth_CapMrktCurUSD_1M.csv,1M,136,2015-08-01,2026-11-01,coinmetrics/eth_CapMrktCurUSD.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/eth_CapMrktCurUSD_1w.csv,1w,592,2015-08-03,2026-11-30,coinmetrics/eth_CapMrktCurUSD.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/volume_reported_spot_usd_1d_1M.csv,1M,197,2010-07-01,2026-11-01,coinmetrics/volume_reported_spot_usd_1d.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/coinmetrics/volume_reported_spot_usd_1d_1w.csv,1w,856,2010-07-12,2026-11-30,coinmetrics/volume_reported_spot_usd_1d.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/defillama/defi_tvl_total_1M.csv,1M,111,2017-09-01,2026-11-01,defillama/defi_tvl_total.csv,giornaliera,rischio_hindsight,derivato
+timeframes/defillama/defi_tvl_total_1w.csv,1w,480,2017-09-25,2026-11-30,defillama/defi_tvl_total.csv,giornaliera,rischio_hindsight,derivato
+timeframes/defillama/stablecoin_USDC_1M.csv,1M,99,2018-09-01,2026-11-01,defillama/stablecoin_USDC.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/defillama/stablecoin_USDC_1w.csv,1w,430,2018-09-10,2026-11-30,defillama/stablecoin_USDC.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/defillama/stablecoin_USDT_1M.csv,1M,109,2017-11-01,2026-11-01,defillama/stablecoin_USDT.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/defillama/stablecoin_USDT_1w.csv,1w,471,2017-11-27,2026-11-30,defillama/stablecoin_USDT.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/defillama/stablecoins_total_1M.csv,1M,109,2017-11-01,2026-11-01,defillama/stablecoins_total.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/defillama/stablecoins_total_1w.csv,1w,471,2017-11-27,2026-11-30,defillama/stablecoins_total.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/ecb/yc_aaa_10Y_1M.csv,1M,263,2005-01-01,2026-11-01,ecb/yc_aaa_10Y.csv,giornaliera,ok,derivato
+timeframes/ecb/yc_aaa_10Y_1w.csv,1w,1144,2005-01-03,2026-11-30,ecb/yc_aaa_10Y.csv,giornaliera,ok,derivato
+timeframes/ecb/yc_aaa_2Y_1M.csv,1M,263,2005-01-01,2026-11-01,ecb/yc_aaa_2Y.csv,giornaliera,ok,derivato
+timeframes/ecb/yc_aaa_2Y_1w.csv,1w,1144,2005-01-03,2026-11-30,ecb/yc_aaa_2Y.csv,giornaliera,ok,derivato
+timeframes/ecb/yc_aaa_30Y_1M.csv,1M,263,2005-01-01,2026-11-01,ecb/yc_aaa_30Y.csv,giornaliera,ok,derivato
+timeframes/ecb/yc_aaa_30Y_1w.csv,1w,1144,2005-01-03,2026-11-30,ecb/yc_aaa_30Y.csv,giornaliera,ok,derivato
+timeframes/ecb/yc_aaa_5Y_1M.csv,1M,263,2005-01-01,2026-11-01,ecb/yc_aaa_5Y.csv,giornaliera,ok,derivato
+timeframes/ecb/yc_aaa_5Y_1w.csv,1w,1144,2005-01-03,2026-11-30,ecb/yc_aaa_5Y.csv,giornaliera,ok,derivato
+timeframes/fred/BAMLC0A0CM_1M.csv,1M,36,2023-12-01,2026-11-01,fred/BAMLC0A0CM.csv,giornaliera,ok,derivato
+timeframes/fred/BAMLC0A0CM_1w.csv,1w,157,2023-12-04,2026-11-30,fred/BAMLC0A0CM.csv,giornaliera,ok,derivato
+timeframes/fred/BAMLEMCBPIOAS_1M.csv,1M,36,2023-12-01,2026-11-01,fred/BAMLEMCBPIOAS.csv,giornaliera,ok,derivato
+timeframes/fred/BAMLEMCBPIOAS_1w.csv,1w,157,2023-12-04,2026-11-30,fred/BAMLEMCBPIOAS.csv,giornaliera,ok,derivato
+timeframes/fred/BAMLH0A0HYM2_1M.csv,1M,36,2023-12-01,2026-11-01,fred/BAMLH0A0HYM2.csv,giornaliera,ok,derivato
+timeframes/fred/BAMLH0A0HYM2_1w.csv,1w,157,2023-12-04,2026-11-30,fred/BAMLH0A0HYM2.csv,giornaliera,ok,derivato
+timeframes/fred/CCSA_1M.csv,1M,263,2005-01-01,2026-11-01,fred/CCSA.csv,settimanale,serve_vintage,derivato
+timeframes/fred/DCOILBRENTEU_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DCOILBRENTEU.csv,giornaliera,ok,derivato
+timeframes/fred/DCOILBRENTEU_1w.csv,1w,1144,2005-01-03,2026-11-30,fred/DCOILBRENTEU.csv,giornaliera,ok,derivato
+timeframes/fred/DCOILWTICO_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DCOILWTICO.csv,giornaliera,ok,derivato
+timeframes/fred/DCOILWTICO_1w.csv,1w,1144,2005-01-03,2026-11-30,fred/DCOILWTICO.csv,giornaliera,ok,derivato
+timeframes/fred/DEXBZUS_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DEXBZUS.csv,giornaliera,ok,derivato
+timeframes/fred/DEXBZUS_1w.csv,1w,1143,2005-01-03,2026-11-23,fred/DEXBZUS.csv,giornaliera,ok,derivato
+timeframes/fred/DEXCHUS_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DEXCHUS.csv,giornaliera,ok,derivato
+timeframes/fred/DEXCHUS_1w.csv,1w,1143,2005-01-03,2026-11-23,fred/DEXCHUS.csv,giornaliera,ok,derivato
+timeframes/fred/DEXINUS_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DEXINUS.csv,giornaliera,ok,derivato
+timeframes/fred/DEXINUS_1w.csv,1w,1143,2005-01-03,2026-11-23,fred/DEXINUS.csv,giornaliera,ok,derivato
+timeframes/fred/DEXJPUS_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DEXJPUS.csv,giornaliera,ok,derivato
+timeframes/fred/DEXJPUS_1w.csv,1w,1143,2005-01-03,2026-11-23,fred/DEXJPUS.csv,giornaliera,ok,derivato
+timeframes/fred/DEXKOUS_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DEXKOUS.csv,giornaliera,ok,derivato
+timeframes/fred/DEXKOUS_1w.csv,1w,1143,2005-01-03,2026-11-23,fred/DEXKOUS.csv,giornaliera,ok,derivato
+timeframes/fred/DEXMXUS_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DEXMXUS.csv,giornaliera,ok,derivato
+timeframes/fred/DEXMXUS_1w.csv,1w,1143,2005-01-03,2026-11-23,fred/DEXMXUS.csv,giornaliera,ok,derivato
+timeframes/fred/DEXSZUS_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DEXSZUS.csv,giornaliera,ok,derivato
+timeframes/fred/DEXSZUS_1w.csv,1w,1143,2005-01-03,2026-11-23,fred/DEXSZUS.csv,giornaliera,ok,derivato
+timeframes/fred/DEXUSEU_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DEXUSEU.csv,giornaliera,ok,derivato
+timeframes/fred/DEXUSEU_1w.csv,1w,1143,2005-01-03,2026-11-23,fred/DEXUSEU.csv,giornaliera,ok,derivato
+timeframes/fred/DEXUSUK_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DEXUSUK.csv,giornaliera,ok,derivato
+timeframes/fred/DEXUSUK_1w.csv,1w,1143,2005-01-03,2026-11-23,fred/DEXUSUK.csv,giornaliera,ok,derivato
+timeframes/fred/DFEDTARU_1M.csv,1M,216,2008-12-01,2026-11-01,fred/DFEDTARU.csv,giornaliera,ok,derivato
+timeframes/fred/DFEDTARU_1w.csv,1w,938,2008-12-15,2026-11-30,fred/DFEDTARU.csv,giornaliera,ok,derivato
+timeframes/fred/DFF_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DFF.csv,giornaliera,ok,derivato
+timeframes/fred/DFF_1w.csv,1w,1145,2004-12-27,2026-11-30,fred/DFF.csv,giornaliera,ok,derivato
+timeframes/fred/DFII10_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DFII10.csv,giornaliera,ok,derivato
+timeframes/fred/DFII10_1w.csv,1w,1144,2005-01-03,2026-11-30,fred/DFII10.csv,giornaliera,ok,derivato
+timeframes/fred/DFII5_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DFII5.csv,giornaliera,ok,derivato
+timeframes/fred/DFII5_1w.csv,1w,1144,2005-01-03,2026-11-30,fred/DFII5.csv,giornaliera,ok,derivato
+timeframes/fred/DGS1_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DGS1.csv,giornaliera,ok,derivato
+timeframes/fred/DGS1_1w.csv,1w,1144,2005-01-03,2026-11-30,fred/DGS1.csv,giornaliera,ok,derivato
+timeframes/fred/DGS10_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DGS10.csv,giornaliera,ok,derivato
+timeframes/fred/DGS10_1w.csv,1w,1144,2005-01-03,2026-11-30,fred/DGS10.csv,giornaliera,ok,derivato
+timeframes/fred/DGS1MO_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DGS1MO.csv,giornaliera,ok,derivato
+timeframes/fred/DGS1MO_1w.csv,1w,1144,2005-01-03,2026-11-30,fred/DGS1MO.csv,giornaliera,ok,derivato
+timeframes/fred/DGS2_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DGS2.csv,giornaliera,ok,derivato
+timeframes/fred/DGS2_1w.csv,1w,1144,2005-01-03,2026-11-30,fred/DGS2.csv,giornaliera,ok,derivato
+timeframes/fred/DGS20_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DGS20.csv,giornaliera,ok,derivato
+timeframes/fred/DGS20_1w.csv,1w,1144,2005-01-03,2026-11-30,fred/DGS20.csv,giornaliera,ok,derivato
+timeframes/fred/DGS3_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DGS3.csv,giornaliera,ok,derivato
+timeframes/fred/DGS3_1w.csv,1w,1144,2005-01-03,2026-11-30,fred/DGS3.csv,giornaliera,ok,derivato
+timeframes/fred/DGS30_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DGS30.csv,giornaliera,ok,derivato
+timeframes/fred/DGS30_1w.csv,1w,1144,2005-01-03,2026-11-30,fred/DGS30.csv,giornaliera,ok,derivato
+timeframes/fred/DGS3MO_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DGS3MO.csv,giornaliera,ok,derivato
+timeframes/fred/DGS3MO_1w.csv,1w,1144,2005-01-03,2026-11-30,fred/DGS3MO.csv,giornaliera,ok,derivato
+timeframes/fred/DGS5_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DGS5.csv,giornaliera,ok,derivato
+timeframes/fred/DGS5_1w.csv,1w,1144,2005-01-03,2026-11-30,fred/DGS5.csv,giornaliera,ok,derivato
+timeframes/fred/DGS6MO_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DGS6MO.csv,giornaliera,ok,derivato
+timeframes/fred/DGS6MO_1w.csv,1w,1144,2005-01-03,2026-11-30,fred/DGS6MO.csv,giornaliera,ok,derivato
+timeframes/fred/DGS7_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DGS7.csv,giornaliera,ok,derivato
+timeframes/fred/DGS7_1w.csv,1w,1144,2005-01-03,2026-11-30,fred/DGS7.csv,giornaliera,ok,derivato
+timeframes/fred/DHHNGSP_1M.csv,1M,263,2005-01-01,2026-11-01,fred/DHHNGSP.csv,giornaliera,ok,derivato
+timeframes/fred/DHHNGSP_1w.csv,1w,1110,2005-01-03,2026-11-30,fred/DHHNGSP.csv,giornaliera,ok,derivato
+timeframes/fred/DTWEXBGS_1M.csv,1M,251,2006-01-01,2026-11-01,fred/DTWEXBGS.csv,giornaliera,ok,derivato
+timeframes/fred/DTWEXBGS_1w.csv,1w,1092,2006-01-02,2026-11-30,fred/DTWEXBGS.csv,giornaliera,ok,derivato
+timeframes/fred/ECBASSETSW_1M.csv,1M,263,2005-01-01,2026-11-01,fred/ECBASSETSW.csv,settimanale,ok,derivato
+timeframes/fred/ECBDFR_1M.csv,1M,263,2005-01-01,2026-11-01,fred/ECBDFR.csv,giornaliera,ok,derivato
+timeframes/fred/ECBDFR_1w.csv,1w,1145,2004-12-27,2026-11-30,fred/ECBDFR.csv,giornaliera,ok,derivato
+timeframes/fred/GASREGW_1M.csv,1M,263,2005-01-01,2026-11-01,fred/GASREGW.csv,settimanale,ok,derivato
+timeframes/fred/GVZCLS_1M.csv,1M,222,2008-06-01,2026-11-01,fred/GVZCLS.csv,giornaliera,ok,derivato
+timeframes/fred/GVZCLS_1w.csv,1w,966,2008-06-02,2026-11-30,fred/GVZCLS.csv,giornaliera,ok,derivato
+timeframes/fred/ICSA_1M.csv,1M,263,2005-01-01,2026-11-01,fred/ICSA.csv,settimanale,serve_vintage,derivato
+timeframes/fred/MORTGAGE30US_1M.csv,1M,263,2005-01-01,2026-11-01,fred/MORTGAGE30US.csv,settimanale,ok,derivato
+timeframes/fred/NASDAQCOM_1M.csv,1M,263,2005-01-01,2026-11-01,fred/NASDAQCOM.csv,giornaliera,ok,derivato
+timeframes/fred/NASDAQCOM_1w.csv,1w,1144,2005-01-03,2026-11-30,fred/NASDAQCOM.csv,giornaliera,ok,derivato
+timeframes/fred/NFCI_1M.csv,1M,263,2005-01-01,2026-11-01,fred/NFCI.csv,settimanale,serve_vintage,derivato
+timeframes/fred/OVXCLS_1M.csv,1M,235,2007-05-01,2026-11-01,fred/OVXCLS.csv,giornaliera,ok,derivato
+timeframes/fred/OVXCLS_1w.csv,1w,1022,2007-05-07,2026-11-30,fred/OVXCLS.csv,giornaliera,ok,derivato
+timeframes/fred/RRPONTSYD_1M.csv,1M,177,2007-04-01,2026-11-01,fred/RRPONTSYD.csv,giornaliera,ok,derivato
+timeframes/fred/RRPONTSYD_1w.csv,1w,724,2007-04-23,2026-11-30,fred/RRPONTSYD.csv,giornaliera,ok,derivato
+timeframes/fred/SOFR_1M.csv,1M,104,2018-04-01,2026-11-01,fred/SOFR.csv,giornaliera,ok,derivato
+timeframes/fred/SOFR_1w.csv,1w,453,2018-04-02,2026-11-30,fred/SOFR.csv,giornaliera,ok,derivato
+timeframes/fred/STLFSI4_1M.csv,1M,263,2005-01-01,2026-11-01,fred/STLFSI4.csv,settimanale,serve_vintage,derivato
+timeframes/fred/T10Y2Y_1M.csv,1M,263,2005-01-01,2026-11-01,fred/T10Y2Y.csv,giornaliera,ok,derivato
+timeframes/fred/T10Y2Y_1w.csv,1w,1144,2005-01-03,2026-11-30,fred/T10Y2Y.csv,giornaliera,ok,derivato
+timeframes/fred/T10Y3M_1M.csv,1M,263,2005-01-01,2026-11-01,fred/T10Y3M.csv,giornaliera,ok,derivato
+timeframes/fred/T10Y3M_1w.csv,1w,1144,2005-01-03,2026-11-30,fred/T10Y3M.csv,giornaliera,ok,derivato
+timeframes/fred/T10YIE_1M.csv,1M,263,2005-01-01,2026-11-01,fred/T10YIE.csv,giornaliera,ok,derivato
+timeframes/fred/T10YIE_1w.csv,1w,1144,2005-01-03,2026-11-30,fred/T10YIE.csv,giornaliera,ok,derivato
+timeframes/fred/T5YIE_1M.csv,1M,263,2005-01-01,2026-11-01,fred/T5YIE.csv,giornaliera,ok,derivato
+timeframes/fred/T5YIE_1w.csv,1w,1144,2005-01-03,2026-11-30,fred/T5YIE.csv,giornaliera,ok,derivato
+timeframes/fred/T5YIFR_1M.csv,1M,263,2005-01-01,2026-11-01,fred/T5YIFR.csv,giornaliera,ok,derivato
+timeframes/fred/T5YIFR_1w.csv,1w,1144,2005-01-03,2026-11-30,fred/T5YIFR.csv,giornaliera,ok,derivato
+timeframes/fred/THREEFYTP10_1M.csv,1M,263,2005-01-01,2026-11-01,fred/THREEFYTP10.csv,giornaliera,serve_vintage,derivato
+timeframes/fred/THREEFYTP10_1w.csv,1w,1143,2005-01-03,2026-11-23,fred/THREEFYTP10.csv,giornaliera,serve_vintage,derivato
+timeframes/fred/TOTLL_1M.csv,1M,263,2005-01-01,2026-11-01,fred/TOTLL.csv,settimanale,serve_vintage,derivato
+timeframes/fred/USEPUINDXD_1M.csv,1M,263,2005-01-01,2026-11-01,fred/USEPUINDXD.csv,giornaliera,serve_vintage,derivato
+timeframes/fred/USEPUINDXD_1w.csv,1w,1145,2004-12-27,2026-11-30,fred/USEPUINDXD.csv,giornaliera,serve_vintage,derivato
+timeframes/fred/VIXCLS_1M.csv,1M,263,2005-01-01,2026-11-01,fred/VIXCLS.csv,giornaliera,ok,derivato
+timeframes/fred/VIXCLS_1w.csv,1w,1144,2005-01-03,2026-11-30,fred/VIXCLS.csv,giornaliera,ok,derivato
+timeframes/fred/WALCL_1M.csv,1M,263,2005-01-01,2026-11-01,fred/WALCL.csv,settimanale,ok,derivato
+timeframes/fred/WLEMUINDXD_1M.csv,1M,263,2005-01-01,2026-11-01,fred/WLEMUINDXD.csv,giornaliera,serve_vintage,derivato
+timeframes/fred/WLEMUINDXD_1w.csv,1w,1145,2004-12-27,2026-11-30,fred/WLEMUINDXD.csv,giornaliera,serve_vintage,derivato
+timeframes/fred/WRESBAL_1M.csv,1M,263,2005-01-01,2026-11-01,fred/WRESBAL.csv,settimanale,ok,derivato
+timeframes/fred/WRMFNS_1M.csv,1M,263,2005-01-01,2026-11-01,fred/WRMFNS.csv,settimanale,ok,derivato
+timeframes/fred/WTREGEN_1M.csv,1M,263,2005-01-01,2026-11-01,fred/WTREGEN.csv,settimanale,ok,derivato
+timeframes/mcap/AAPL_1M.csv,1M,209,2009-07-01,2026-11-01,mcap/AAPL.csv,giornaliera,ok,derivato
+timeframes/mcap/AAPL_1w.csv,1w,907,2009-07-20,2026-11-30,mcap/AAPL.csv,giornaliera,ok,derivato
+timeframes/mcap/AMD_1M.csv,1M,196,2010-08-01,2026-11-01,mcap/AMD.csv,giornaliera,ok,derivato
+timeframes/mcap/AMD_1w.csv,1w,853,2010-08-02,2026-11-30,mcap/AMD.csv,giornaliera,ok,derivato
+timeframes/mcap/AMZN_1M.csv,1M,209,2009-07-01,2026-11-01,mcap/AMZN.csv,giornaliera,ok,derivato
+timeframes/mcap/AMZN_1w.csv,1w,906,2009-07-27,2026-11-30,mcap/AMZN.csv,giornaliera,ok,derivato
+timeframes/mcap/AVGO_1M.csv,1M,102,2018-06-01,2026-11-01,mcap/AVGO.csv,giornaliera,ok,derivato
+timeframes/mcap/AVGO_1w.csv,1w,443,2018-06-11,2026-11-30,mcap/AVGO.csv,giornaliera,ok,derivato
+timeframes/mcap/MSFT_1M.csv,1M,206,2009-10-01,2026-11-01,mcap/MSFT.csv,giornaliera,ok,derivato
+timeframes/mcap/MSFT_1w.csv,1w,893,2009-10-26,2026-11-30,mcap/MSFT.csv,giornaliera,ok,derivato
+timeframes/mcap/NFLX_1M.csv,1M,208,2009-08-01,2026-11-01,mcap/NFLX.csv,giornaliera,ok,derivato
+timeframes/mcap/NFLX_1w.csv,1w,905,2009-08-03,2026-11-30,mcap/NFLX.csv,giornaliera,ok,derivato
+timeframes/mcap/NVDA_1M.csv,1M,208,2009-08-01,2026-11-01,mcap/NVDA.csv,giornaliera,ok,derivato
+timeframes/mcap/NVDA_1w.csv,1w,903,2009-08-17,2026-11-30,mcap/NVDA.csv,giornaliera,ok,derivato
+timeframes/mcap/ORCL_1M.csv,1M,207,2009-09-01,2026-11-01,mcap/ORCL.csv,giornaliera,ok,derivato
+timeframes/mcap/ORCL_1w.csv,1w,898,2009-09-21,2026-11-30,mcap/ORCL.csv,giornaliera,ok,derivato
+timeframes/mcap/TSLA_1M.csv,1M,184,2011-08-01,2026-11-01,mcap/TSLA.csv,giornaliera,ok,derivato
+timeframes/mcap/TSLA_1w.csv,1w,799,2011-08-15,2026-11-30,mcap/TSLA.csv,giornaliera,ok,derivato
+timeframes/mcap/gold_estimate_1M.csv,1M,263,2005-01-01,2026-11-01,mcap/gold_estimate.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/mcap/gold_estimate_1w.csv,1w,1144,2005-01-03,2026-11-30,mcap/gold_estimate.csv,giornaliera,rivista_senza_vintage,derivato
+timeframes/mof_japan/jgb_10Y_1M.csv,1M,263,2005-01-01,2026-11-01,mof_japan/jgb_10Y.csv,giornaliera,ok,derivato
+timeframes/mof_japan/jgb_10Y_1w.csv,1w,1143,2005-01-03,2026-11-30,mof_japan/jgb_10Y.csv,giornaliera,ok,derivato
+timeframes/mof_japan/jgb_2Y_1M.csv,1M,263,2005-01-01,2026-11-01,mof_japan/jgb_2Y.csv,giornaliera,ok,derivato
+timeframes/mof_japan/jgb_2Y_1w.csv,1w,1143,2005-01-03,2026-11-30,mof_japan/jgb_2Y.csv,giornaliera,ok,derivato
+timeframes/mof_japan/jgb_30Y_1M.csv,1M,263,2005-01-01,2026-11-01,mof_japan/jgb_30Y.csv,giornaliera,ok,derivato
+timeframes/mof_japan/jgb_30Y_1w.csv,1w,1143,2005-01-03,2026-11-30,mof_japan/jgb_30Y.csv,giornaliera,ok,derivato
+timeframes/mof_japan/jgb_5Y_1M.csv,1M,263,2005-01-01,2026-11-01,mof_japan/jgb_5Y.csv,giornaliera,ok,derivato
+timeframes/mof_japan/jgb_5Y_1w.csv,1w,1143,2005-01-03,2026-11-30,mof_japan/jgb_5Y.csv,giornaliera,ok,derivato
+timeframes/yahoo/000001.SS_4h.csv,4h,964,2024-12-13,2026-12-11,timeframes/yahoo/000001.SS_1h.csv,oraria,ok,derivato
+timeframes/yahoo/005930.KS_4h.csv,4h,966,2024-12-13,2026-12-11,timeframes/yahoo/005930.KS_1h.csv,oraria,ok,derivato
+timeframes/yahoo/0700.HK_4h.csv,4h,1459,2024-12-13,2026-12-11,timeframes/yahoo/0700.HK_1h.csv,oraria,ok,derivato
+timeframes/yahoo/6B_F_4h.csv,4h,3090,2024-12-12,2026-12-11,timeframes/yahoo/6B_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/6E_F_4h.csv,4h,3090,2024-12-12,2026-12-11,timeframes/yahoo/6E_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/6J_F_4h.csv,4h,3090,2024-12-12,2026-12-11,timeframes/yahoo/6J_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/9984.T_4h.csv,4h,963,2024-12-13,2026-12-11,timeframes/yahoo/9984.T_1h.csv,oraria,ok,derivato
+timeframes/yahoo/AAPL_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/AAPL_1h.csv,oraria,ok,derivato
+timeframes/yahoo/ACWI_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/ACWI_1h.csv,oraria,ok,derivato
+timeframes/yahoo/AMD_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/AMD_1h.csv,oraria,ok,derivato
+timeframes/yahoo/AMZN_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/AMZN_1h.csv,oraria,ok,derivato
+timeframes/yahoo/ARKK_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/ARKK_1h.csv,oraria,ok,derivato
+timeframes/yahoo/ARS_X_4h.csv,4h,2152,2024-12-12,2026-12-11,timeframes/yahoo/ARS_X_1h.csv,oraria,ok,derivato
+timeframes/yahoo/ASHR_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/ASHR_1h.csv,oraria,ok,derivato
+timeframes/yahoo/ASML_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/ASML_1h.csv,oraria,ok,derivato
+timeframes/yahoo/AUDUSD_X_4h.csv,4h,3178,2024-12-12,2026-12-11,timeframes/yahoo/AUDUSD_X_1h.csv,oraria,ok,derivato
+timeframes/yahoo/AVGO_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/AVGO_1h.csv,oraria,ok,derivato
+timeframes/yahoo/BABA_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/BABA_1h.csv,oraria,ok,derivato
+timeframes/yahoo/BIL_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/BIL_1h.csv,oraria,ok,derivato
+timeframes/yahoo/BITO_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/BITO_1h.csv,oraria,ok,derivato
+timeframes/yahoo/BRL_X_4h.csv,4h,3044,2024-12-12,2026-12-11,timeframes/yahoo/BRL_X_1h.csv,oraria,ok,derivato
+timeframes/yahoo/BTC_F_4h.csv,4h,3212,2024-12-12,2026-12-11,timeframes/yahoo/BTC_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/BTDR_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/BTDR_1h.csv,oraria,ok,derivato
+timeframes/yahoo/BZ_F_4h.csv,4h,3085,2024-12-12,2026-12-11,timeframes/yahoo/BZ_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/CAN_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/CAN_1h.csv,oraria,ok,derivato
+timeframes/yahoo/CEG_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/CEG_1h.csv,oraria,ok,derivato
+timeframes/yahoo/CHF_X_4h.csv,4h,3170,2024-12-12,2026-12-11,timeframes/yahoo/CHF_X_1h.csv,oraria,ok,derivato
+timeframes/yahoo/CIFR_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/CIFR_1h.csv,oraria,ok,derivato
+timeframes/yahoo/CLSK_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/CLSK_1h.csv,oraria,ok,derivato
+timeframes/yahoo/CL_F_4h.csv,4h,3072,2024-12-12,2026-12-11,timeframes/yahoo/CL_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/CNY_X_4h.csv,4h,3042,2024-12-12,2026-12-11,timeframes/yahoo/CNY_X_1h.csv,oraria,ok,derivato
+timeframes/yahoo/COIN_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/COIN_1h.csv,oraria,ok,derivato
+timeframes/yahoo/CORZ_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/CORZ_1h.csv,oraria,ok,derivato
+timeframes/yahoo/DBC_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/DBC_1h.csv,oraria,ok,derivato
+timeframes/yahoo/DOGE-USD_4h.csv,4h,4368,2024-12-12,2026-12-11,timeframes/yahoo/DOGE-USD_1h.csv,oraria,ok,derivato
+timeframes/yahoo/DX-Y.NYB_4h.csv,4h,3106,2024-12-12,2026-12-11,timeframes/yahoo/DX-Y.NYB_1h.csv,oraria,ok,derivato
+timeframes/yahoo/EBON_4h.csv,4h,1157,2024-12-12,2026-12-11,timeframes/yahoo/EBON_1h.csv,oraria,ok,derivato
+timeframes/yahoo/EEM_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/EEM_1h.csv,oraria,ok,derivato
+timeframes/yahoo/EMB_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/EMB_1h.csv,oraria,ok,derivato
+timeframes/yahoo/ES_F_4h.csv,4h,3087,2024-12-12,2026-12-11,timeframes/yahoo/ES_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/ETH-USD_4h.csv,4h,4368,2024-12-12,2026-12-11,timeframes/yahoo/ETH-USD_1h.csv,oraria,ok,derivato
+timeframes/yahoo/ETH_F_4h.csv,4h,3205,2024-12-12,2026-12-11,timeframes/yahoo/ETH_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/EURUSD_X_4h.csv,4h,3169,2024-12-12,2026-12-11,timeframes/yahoo/EURUSD_X_1h.csv,oraria,ok,derivato
+timeframes/yahoo/FBTC_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/FBTC_1h.csv,oraria,ok,derivato
+timeframes/yahoo/FTSEMIB.MI_4h.csv,4h,1505,2024-12-13,2026-12-11,timeframes/yahoo/FTSEMIB.MI_1h.csv,oraria,ok,derivato
+timeframes/yahoo/GBPUSD_X_4h.csv,4h,3169,2024-12-12,2026-12-11,timeframes/yahoo/GBPUSD_X_1h.csv,oraria,ok,derivato
+timeframes/yahoo/GBTC_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/GBTC_1h.csv,oraria,ok,derivato
+timeframes/yahoo/GC_F_4h.csv,4h,3092,2024-12-12,2026-12-11,timeframes/yahoo/GC_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/GDX_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/GDX_1h.csv,oraria,ok,derivato
+timeframes/yahoo/GLD_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/GLD_1h.csv,oraria,ok,derivato
+timeframes/yahoo/GOOGL_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/GOOGL_1h.csv,oraria,ok,derivato
+timeframes/yahoo/HG_F_4h.csv,4h,3092,2024-12-12,2026-12-11,timeframes/yahoo/HG_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/HOOD_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/HOOD_1h.csv,oraria,ok,derivato
+timeframes/yahoo/HO_F_4h.csv,4h,3068,2024-12-12,2026-12-11,timeframes/yahoo/HO_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/HUT_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/HUT_1h.csv,oraria,ok,derivato
+timeframes/yahoo/HYG_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/HYG_1h.csv,oraria,ok,derivato
+timeframes/yahoo/IBIT_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/IBIT_1h.csv,oraria,ok,derivato
+timeframes/yahoo/IEF_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/IEF_1h.csv,oraria,ok,derivato
+timeframes/yahoo/INR_X_4h.csv,4h,3026,2024-12-12,2026-12-11,timeframes/yahoo/INR_X_1h.csv,oraria,ok,derivato
+timeframes/yahoo/INTC_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/INTC_1h.csv,oraria,ok,derivato
+timeframes/yahoo/IREN_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/IREN_1h.csv,oraria,ok,derivato
+timeframes/yahoo/JPY_X_4h.csv,4h,3166,2024-12-12,2026-12-11,timeframes/yahoo/JPY_X_1h.csv,oraria,ok,derivato
+timeframes/yahoo/KRE_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/KRE_1h.csv,oraria,ok,derivato
+timeframes/yahoo/KRW_X_4h.csv,4h,3129,2024-12-12,2026-12-11,timeframes/yahoo/KRW_X_1h.csv,oraria,ok,derivato
+timeframes/yahoo/LQD_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/LQD_1h.csv,oraria,ok,derivato
+timeframes/yahoo/LTC-USD_4h.csv,4h,4368,2024-12-12,2026-12-11,timeframes/yahoo/LTC-USD_1h.csv,oraria,ok,derivato
+timeframes/yahoo/MARA_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/MARA_1h.csv,oraria,ok,derivato
+timeframes/yahoo/META_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/META_1h.csv,oraria,ok,derivato
+timeframes/yahoo/MSFT_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/MSFT_1h.csv,oraria,ok,derivato
+timeframes/yahoo/MSTR_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/MSTR_1h.csv,oraria,ok,derivato
+timeframes/yahoo/NFLX_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/NFLX_1h.csv,oraria,ok,derivato
+timeframes/yahoo/NGN_X_4h.csv,4h,2096,2024-12-12,2026-12-11,timeframes/yahoo/NGN_X_1h.csv,oraria,ok,derivato
+timeframes/yahoo/NG_F_4h.csv,4h,3068,2024-12-12,2026-12-11,timeframes/yahoo/NG_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/NQ_F_4h.csv,4h,3085,2024-12-12,2026-12-11,timeframes/yahoo/NQ_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/NVDA_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/NVDA_1h.csv,oraria,ok,derivato
+timeframes/yahoo/ORCL_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/ORCL_1h.csv,oraria,ok,derivato
+timeframes/yahoo/PA_F_4h.csv,4h,3090,2024-12-12,2026-12-11,timeframes/yahoo/PA_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/PL_F_4h.csv,4h,3090,2024-12-12,2026-12-11,timeframes/yahoo/PL_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/PYPL_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/PYPL_1h.csv,oraria,ok,derivato
+timeframes/yahoo/RB_F_4h.csv,4h,3066,2024-12-12,2026-12-11,timeframes/yahoo/RB_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/RIOT_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/RIOT_1h.csv,oraria,ok,derivato
+timeframes/yahoo/RTY_F_4h.csv,4h,3090,2024-12-12,2026-12-11,timeframes/yahoo/RTY_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/RUB_X_4h.csv,4h,3073,2024-12-12,2026-12-11,timeframes/yahoo/RUB_X_1h.csv,oraria,ok,derivato
+timeframes/yahoo/SHY_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/SHY_1h.csv,oraria,ok,derivato
+timeframes/yahoo/SI_F_4h.csv,4h,3092,2024-12-12,2026-12-11,timeframes/yahoo/SI_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/SLV_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/SLV_1h.csv,oraria,ok,derivato
+timeframes/yahoo/SMH_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/SMH_1h.csv,oraria,ok,derivato
+timeframes/yahoo/SOL-USD_4h.csv,4h,4368,2024-12-12,2026-12-11,timeframes/yahoo/SOL-USD_1h.csv,oraria,ok,derivato
+timeframes/yahoo/TIP_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/TIP_1h.csv,oraria,ok,derivato
+timeframes/yahoo/TLT_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/TLT_1h.csv,oraria,ok,derivato
+timeframes/yahoo/TRY_X_4h.csv,4h,3174,2024-12-12,2026-12-11,timeframes/yahoo/TRY_X_1h.csv,oraria,ok,derivato
+timeframes/yahoo/TSLA_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/TSLA_1h.csv,oraria,ok,derivato
+timeframes/yahoo/TSM_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/TSM_1h.csv,oraria,ok,derivato
+timeframes/yahoo/URA_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/URA_1h.csv,oraria,ok,derivato
+timeframes/yahoo/USDT-USD_4h.csv,4h,4368,2024-12-12,2026-12-11,timeframes/yahoo/USDT-USD_1h.csv,oraria,ok,derivato
+timeframes/yahoo/VST_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/VST_1h.csv,oraria,ok,derivato
+timeframes/yahoo/WGMI_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/WGMI_1h.csv,oraria,ok,derivato
+timeframes/yahoo/WULF_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/WULF_1h.csv,oraria,ok,derivato
+timeframes/yahoo/XLE_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/XLE_1h.csv,oraria,ok,derivato
+timeframes/yahoo/XLF_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/XLF_1h.csv,oraria,ok,derivato
+timeframes/yahoo/XLK_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/XLK_1h.csv,oraria,ok,derivato
+timeframes/yahoo/XLU_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/XLU_1h.csv,oraria,ok,derivato
+timeframes/yahoo/XRP-USD_4h.csv,4h,4368,2024-12-12,2026-12-11,timeframes/yahoo/XRP-USD_1h.csv,oraria,ok,derivato
+timeframes/yahoo/XYZ_4h.csv,4h,1422,2025-01-21,2026-12-11,timeframes/yahoo/XYZ_1h.csv,oraria,ok,derivato
+timeframes/yahoo/YM_F_4h.csv,4h,3086,2024-12-12,2026-12-11,timeframes/yahoo/YM_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/ZAR_X_4h.csv,4h,3176,2024-12-12,2026-12-11,timeframes/yahoo/ZAR_X_1h.csv,oraria,ok,derivato
+timeframes/yahoo/ZB_F_4h.csv,4h,3069,2024-12-12,2026-12-11,timeframes/yahoo/ZB_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/ZC_F_4h.csv,4h,2450,2024-12-12,2026-12-11,timeframes/yahoo/ZC_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/ZF_F_4h.csv,4h,3067,2024-12-12,2026-12-11,timeframes/yahoo/ZF_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/ZN_F_4h.csv,4h,3067,2024-12-12,2026-12-11,timeframes/yahoo/ZN_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/ZS_F_4h.csv,4h,2451,2024-12-12,2026-12-11,timeframes/yahoo/ZS_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/ZT_F_4h.csv,4h,3067,2024-12-12,2026-12-11,timeframes/yahoo/ZT_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/ZW_F_4h.csv,4h,2450,2024-12-12,2026-12-11,timeframes/yahoo/ZW_F_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_AXJO_4h.csv,4h,1257,2024-12-12,2026-12-11,timeframes/yahoo/_AXJO_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_BVSP_4h.csv,4h,989,2024-12-12,2026-12-11,timeframes/yahoo/_BVSP_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_DJI_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/_DJI_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_FCHI_4h.csv,4h,1515,2024-12-13,2026-12-11,timeframes/yahoo/_FCHI_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_FTSE_4h.csv,4h,1500,2024-12-13,2026-12-11,timeframes/yahoo/_FTSE_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_GDAXI_4h.csv,4h,1509,2024-12-13,2026-12-11,timeframes/yahoo/_GDAXI_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_GSPC_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/_GSPC_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_GSPTSE_4h.csv,4h,1498,2024-12-12,2026-12-11,timeframes/yahoo/_GSPTSE_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_HSI_4h.csv,4h,1459,2024-12-13,2026-12-11,timeframes/yahoo/_HSI_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_IBEX_4h.csv,4h,1498,2024-12-13,2026-12-11,timeframes/yahoo/_IBEX_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_KS11_4h.csv,4h,968,2024-12-13,2026-12-11,timeframes/yahoo/_KS11_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_MOVE_4h.csv,4h,591,2024-12-12,2026-12-11,timeframes/yahoo/_MOVE_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_MXX_4h.csv,4h,1439,2024-12-13,2026-12-11,timeframes/yahoo/_MXX_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_N225_4h.csv,4h,966,2024-12-13,2026-12-11,timeframes/yahoo/_N225_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_NDX_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/_NDX_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_NSEI_4h.csv,4h,982,2024-12-13,2026-12-11,timeframes/yahoo/_NSEI_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_RUT_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/_RUT_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_SKEW_4h.csv,4h,1,2026-12-10,2026-12-10,timeframes/yahoo/_SKEW_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_SOX_4h.csv,4h,1493,2024-12-12,2026-12-11,timeframes/yahoo/_SOX_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_SSMI_4h.csv,4h,1487,2024-12-13,2026-12-11,timeframes/yahoo/_SSMI_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_STOXX50E_4h.csv,4h,1487,2024-12-13,2026-12-11,timeframes/yahoo/_STOXX50E_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_TWII_4h.csv,4h,966,2024-12-13,2026-12-11,timeframes/yahoo/_TWII_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_VIX3M_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/_VIX3M_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_VIX_4h.csv,4h,2361,2024-12-12,2026-12-11,timeframes/yahoo/_VIX_1h.csv,oraria,ok,derivato
+timeframes/yahoo/_VVIX_4h.csv,4h,1492,2024-12-12,2026-12-11,timeframes/yahoo/_VVIX_1h.csv,oraria,ok,derivato
+timeframes/treasury/debt_to_penny_1M.csv,1M,263,2005-01-01,2026-11-01,treasury/debt_to_penny.csv,giornaliera,ok,derivato
+timeframes/treasury/debt_to_penny_1w.csv,1w,1144,2005-01-03,2026-11-30,treasury/debt_to_penny.csv,giornaliera,ok,derivato
+timeframes/yahoo/000001.SS_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/000001.SS.csv,giornaliera,ok,derivato
+timeframes/yahoo/000001.SS_1h.csv,1h,2888,2024-12-13,2026-12-11,yahoo/000001.SS.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/000001.SS_1w.csv,1w,1116,2005-01-03,2026-11-30,yahoo/000001.SS.csv,giornaliera,ok,derivato
+timeframes/yahoo/005930.KS_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/005930.KS.csv,giornaliera,ok,derivato
+timeframes/yahoo/005930.KS_1h.csv,1h,2895,2024-12-13,2026-12-11,yahoo/005930.KS.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/005930.KS_1w.csv,1w,1143,2005-01-03,2026-11-30,yahoo/005930.KS.csv,giornaliera,ok,derivato
+timeframes/yahoo/0700.HK_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/0700.HK.csv,giornaliera,ok,derivato
+timeframes/yahoo/0700.HK_1h.csv,1h,3396,2024-12-13,2026-12-11,yahoo/0700.HK.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/0700.HK_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/0700.HK.csv,giornaliera,ok,derivato
+timeframes/yahoo/6B_F_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/6B_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/6B_F_1h.csv,1h,11420,2024-12-12,2026-12-11,yahoo/6B_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/6B_F_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/6B_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/6E_F_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/6E_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/6E_F_1h.csv,1h,11416,2024-12-12,2026-12-11,yahoo/6E_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/6E_F_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/6E_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/6J_F_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/6J_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/6J_F_1h.csv,1h,11413,2024-12-12,2026-12-11,yahoo/6J_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/6J_F_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/6J_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/9984.T_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/9984.T.csv,giornaliera,ok,derivato
+timeframes/yahoo/9984.T_1h.csv,1h,3368,2024-12-13,2026-12-11,yahoo/9984.T.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/9984.T_1w.csv,1w,1143,2005-01-03,2026-11-30,yahoo/9984.T.csv,giornaliera,ok,derivato
+timeframes/yahoo/AAPL_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/AAPL.csv,giornaliera,ok,derivato
+timeframes/yahoo/AAPL_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/AAPL.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/AAPL_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/AAPL.csv,giornaliera,ok,derivato
+timeframes/yahoo/ACWI_1M.csv,1M,225,2008-03-01,2026-11-01,yahoo/ACWI.csv,giornaliera,ok,derivato
+timeframes/yahoo/ACWI_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/ACWI.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/ACWI_1w.csv,1w,976,2008-03-24,2026-11-30,yahoo/ACWI.csv,giornaliera,ok,derivato
+timeframes/yahoo/AMD_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/AMD.csv,giornaliera,ok,derivato
+timeframes/yahoo/AMD_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/AMD.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/AMD_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/AMD.csv,giornaliera,ok,derivato
+timeframes/yahoo/AMZN_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/AMZN.csv,giornaliera,ok,derivato
+timeframes/yahoo/AMZN_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/AMZN.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/AMZN_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/AMZN.csv,giornaliera,ok,derivato
+timeframes/yahoo/ARKK_1M.csv,1M,146,2014-10-01,2026-11-01,yahoo/ARKK.csv,giornaliera,ok,derivato
+timeframes/yahoo/ARKK_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/ARKK.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/ARKK_1w.csv,1w,632,2014-10-27,2026-11-30,yahoo/ARKK.csv,giornaliera,ok,derivato
+timeframes/yahoo/ARS_X_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/ARS_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/ARS_X_1h.csv,1h,5317,2024-12-12,2026-12-11,yahoo/ARS_X.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/ARS_X_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/ARS_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/ASHR_1M.csv,1M,157,2013-11-01,2026-11-01,yahoo/ASHR.csv,giornaliera,ok,derivato
+timeframes/yahoo/ASHR_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/ASHR.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/ASHR_1w.csv,1w,683,2013-11-04,2026-11-30,yahoo/ASHR.csv,giornaliera,ok,derivato
+timeframes/yahoo/ASML_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/ASML.csv,giornaliera,ok,derivato
+timeframes/yahoo/ASML_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/ASML.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/ASML_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/ASML.csv,giornaliera,ok,derivato
+timeframes/yahoo/AUDUSD_X_1M.csv,1M,247,2006-05-01,2026-11-01,yahoo/AUDUSD_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/AUDUSD_X_1h.csv,1h,12359,2024-12-12,2026-12-11,yahoo/AUDUSD_X.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/AUDUSD_X_1w.csv,1w,1073,2006-05-15,2026-11-30,yahoo/AUDUSD_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/AVGO_1M.csv,1M,208,2009-08-01,2026-11-01,yahoo/AVGO.csv,giornaliera,ok,derivato
+timeframes/yahoo/AVGO_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/AVGO.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/AVGO_1w.csv,1w,905,2009-08-03,2026-11-30,yahoo/AVGO.csv,giornaliera,ok,derivato
+timeframes/yahoo/BABA_1M.csv,1M,147,2014-09-01,2026-11-01,yahoo/BABA.csv,giornaliera,ok,derivato
+timeframes/yahoo/BABA_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/BABA.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/BABA_1w.csv,1w,638,2014-09-15,2026-11-30,yahoo/BABA.csv,giornaliera,ok,derivato
+timeframes/yahoo/BIL_1M.csv,1M,235,2007-05-01,2026-11-01,yahoo/BIL.csv,giornaliera,ok,derivato
+timeframes/yahoo/BIL_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/BIL.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/BIL_1w.csv,1w,1019,2007-05-28,2026-11-30,yahoo/BIL.csv,giornaliera,ok,derivato
+timeframes/yahoo/BITO_1M.csv,1M,62,2021-10-01,2026-11-01,yahoo/BITO.csv,giornaliera,ok,derivato
+timeframes/yahoo/BITO_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/BITO.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/BITO_1w.csv,1w,268,2021-10-18,2026-11-30,yahoo/BITO.csv,giornaliera,ok,derivato
+timeframes/yahoo/BRL_X_1M.csv,1M,249,2006-03-01,2026-11-01,yahoo/BRL_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/BRL_X_1h.csv,1h,8681,2024-12-12,2026-12-11,yahoo/BRL_X.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/BRL_X_1w.csv,1w,1078,2006-03-20,2026-11-30,yahoo/BRL_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/BTC_F_1M.csv,1M,108,2017-12-01,2026-11-01,yahoo/BTC_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/BTC_F_1h.csv,1h,11979,2024-12-12,2026-12-11,yahoo/BTC_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/BTC_F_1w.csv,1w,468,2017-12-18,2026-11-30,yahoo/BTC_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/BTDR_1M.csv,1M,65,2021-07-01,2026-11-01,yahoo/BTDR.csv,giornaliera,ok,derivato
+timeframes/yahoo/BTDR_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/BTDR.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/BTDR_1w.csv,1w,280,2021-07-26,2026-11-30,yahoo/BTDR.csv,giornaliera,ok,derivato
+timeframes/yahoo/BZ_F_1M.csv,1M,233,2007-07-01,2026-11-01,yahoo/BZ_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/BZ_F_1h.csv,1h,11378,2024-12-12,2026-12-11,yahoo/BZ_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/BZ_F_1w.csv,1w,1009,2007-07-30,2026-11-30,yahoo/BZ_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/CAN_1M.csv,1M,85,2019-11-01,2026-11-01,yahoo/CAN.csv,giornaliera,ok,derivato
+timeframes/yahoo/CAN_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/CAN.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/CAN_1w.csv,1w,368,2019-11-18,2026-11-30,yahoo/CAN.csv,giornaliera,ok,derivato
+timeframes/yahoo/CEG_1M.csv,1M,59,2022-01-01,2026-11-01,yahoo/CEG.csv,giornaliera,ok,derivato
+timeframes/yahoo/CEG_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/CEG.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/CEG_1w.csv,1w,255,2022-01-17,2026-11-30,yahoo/CEG.csv,giornaliera,ok,derivato
+timeframes/yahoo/CHF_X_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/CHF_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/CHF_X_1h.csv,1h,12238,2024-12-12,2026-12-11,yahoo/CHF_X.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/CHF_X_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/CHF_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/CIFR_1M.csv,1M,74,2020-10-01,2026-11-01,yahoo/CIFR.csv,giornaliera,ok,derivato
+timeframes/yahoo/CIFR_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/CIFR.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/CIFR_1w.csv,1w,320,2020-10-19,2026-11-30,yahoo/CIFR.csv,giornaliera,ok,derivato
+timeframes/yahoo/CLSK_1M.csv,1M,121,2016-11-01,2026-11-01,yahoo/CLSK.csv,giornaliera,ok,derivato
+timeframes/yahoo/CLSK_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/CLSK.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/CLSK_1w.csv,1w,525,2016-11-14,2026-11-30,yahoo/CLSK.csv,giornaliera,ok,derivato
+timeframes/yahoo/CL_F_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/CL_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/CL_F_1h.csv,1h,11308,2024-12-12,2026-12-11,yahoo/CL_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/CL_F_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/CL_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/CNY_X_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/CNY_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/CNY_X_1h.csv,1h,9940,2024-12-12,2026-12-11,yahoo/CNY_X.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/CNY_X_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/CNY_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/COIN_1M.csv,1M,68,2021-04-01,2026-11-01,yahoo/COIN.csv,giornaliera,ok,derivato
+timeframes/yahoo/COIN_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/COIN.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/COIN_1w.csv,1w,295,2021-04-12,2026-11-30,yahoo/COIN.csv,giornaliera,ok,derivato
+timeframes/yahoo/CORZ_1M.csv,1M,35,2024-01-01,2026-11-01,yahoo/CORZ.csv,giornaliera,ok,derivato
+timeframes/yahoo/CORZ_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/CORZ.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/CORZ_1w.csv,1w,150,2024-01-22,2026-11-30,yahoo/CORZ.csv,giornaliera,ok,derivato
+timeframes/yahoo/DBC_1M.csv,1M,250,2006-02-01,2026-11-01,yahoo/DBC.csv,giornaliera,ok,derivato
+timeframes/yahoo/DBC_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/DBC.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/DBC_1w.csv,1w,1087,2006-02-06,2026-11-30,yahoo/DBC.csv,giornaliera,ok,derivato
+timeframes/yahoo/DOGE-USD_1M.csv,1M,109,2017-11-01,2026-11-01,yahoo/DOGE-USD.csv,giornaliera,ok,derivato
+timeframes/yahoo/DOGE-USD_1h.csv,1h,17461,2024-12-12,2026-12-11,yahoo/DOGE-USD.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/DOGE-USD_1w.csv,1w,474,2017-11-06,2026-11-30,yahoo/DOGE-USD.csv,giornaliera,ok,derivato
+timeframes/yahoo/DX-Y.NYB_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/DX-Y.NYB.csv,giornaliera,ok,derivato
+timeframes/yahoo/DX-Y.NYB_1h.csv,1h,11877,2024-12-12,2026-12-11,yahoo/DX-Y.NYB.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/DX-Y.NYB_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/DX-Y.NYB.csv,giornaliera,ok,derivato
+timeframes/yahoo/EBON_1M.csv,1M,78,2020-06-01,2026-11-01,yahoo/EBON.csv,giornaliera,ok,derivato
+timeframes/yahoo/EBON_1h.csv,1h,2027,2024-12-12,2026-12-11,yahoo/EBON.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/EBON_1w.csv,1w,337,2020-06-22,2026-11-30,yahoo/EBON.csv,giornaliera,ok,derivato
+timeframes/yahoo/EEM_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/EEM.csv,giornaliera,ok,derivato
+timeframes/yahoo/EEM_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/EEM.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/EEM_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/EEM.csv,giornaliera,ok,derivato
+timeframes/yahoo/EMB_1M.csv,1M,228,2007-12-01,2026-11-01,yahoo/EMB.csv,giornaliera,ok,derivato
+timeframes/yahoo/EMB_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/EMB.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/EMB_1w.csv,1w,990,2007-12-17,2026-11-30,yahoo/EMB.csv,giornaliera,ok,derivato
+timeframes/yahoo/ES_F_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/ES_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/ES_F_1h.csv,1h,11393,2024-12-12,2026-12-11,yahoo/ES_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/ES_F_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/ES_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/ETH-USD_1M.csv,1M,109,2017-11-01,2026-11-01,yahoo/ETH-USD.csv,giornaliera,ok,derivato
+timeframes/yahoo/ETH-USD_1h.csv,1h,17460,2024-12-12,2026-12-11,yahoo/ETH-USD.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/ETH-USD_1w.csv,1w,474,2017-11-06,2026-11-30,yahoo/ETH-USD.csv,giornaliera,ok,derivato
+timeframes/yahoo/ETH_F_1M.csv,1M,70,2021-02-01,2026-11-01,yahoo/ETH_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/ETH_F_1h.csv,1h,11885,2024-12-12,2026-12-11,yahoo/ETH_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/ETH_F_1w.csv,1w,305,2021-02-01,2026-11-30,yahoo/ETH_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/EURUSD_X_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/EURUSD_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/EURUSD_X_1h.csv,1h,12292,2024-12-12,2026-12-11,yahoo/EURUSD_X.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/EURUSD_X_1w.csv,1w,1142,2005-01-03,2026-11-30,yahoo/EURUSD_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/FBTC_1M.csv,1M,35,2024-01-01,2026-11-01,yahoo/FBTC.csv,giornaliera,ok,derivato
+timeframes/yahoo/FBTC_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/FBTC.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/FBTC_1w.csv,1w,152,2024-01-08,2026-11-30,yahoo/FBTC.csv,giornaliera,ok,derivato
+timeframes/yahoo/FTSEMIB.MI_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/FTSEMIB.MI.csv,giornaliera,ok,derivato
+timeframes/yahoo/FTSEMIB.MI_1h.csv,1h,4521,2024-12-13,2026-12-11,yahoo/FTSEMIB.MI.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/FTSEMIB.MI_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/FTSEMIB.MI.csv,giornaliera,ok,derivato
+timeframes/yahoo/GBPUSD_X_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/GBPUSD_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/GBPUSD_X_1h.csv,1h,12295,2024-12-12,2026-12-11,yahoo/GBPUSD_X.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/GBPUSD_X_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/GBPUSD_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/GBTC_1M.csv,1M,139,2015-05-01,2026-11-01,yahoo/GBTC.csv,giornaliera,ok,derivato
+timeframes/yahoo/GBTC_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/GBTC.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/GBTC_1w.csv,1w,604,2015-05-11,2026-11-30,yahoo/GBTC.csv,giornaliera,ok,derivato
+timeframes/yahoo/GC_F_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/GC_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/GC_F_1h.csv,1h,11420,2024-12-12,2026-12-11,yahoo/GC_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/GC_F_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/GC_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/GDX_1M.csv,1M,247,2006-05-01,2026-11-01,yahoo/GDX.csv,giornaliera,ok,derivato
+timeframes/yahoo/GDX_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/GDX.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/GDX_1w.csv,1w,1072,2006-05-22,2026-11-30,yahoo/GDX.csv,giornaliera,ok,derivato
+timeframes/yahoo/GLD_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/GLD.csv,giornaliera,ok,derivato
+timeframes/yahoo/GLD_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/GLD.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/GLD_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/GLD.csv,giornaliera,ok,derivato
+timeframes/yahoo/GOOGL_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/GOOGL.csv,giornaliera,ok,derivato
+timeframes/yahoo/GOOGL_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/GOOGL.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/GOOGL_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/GOOGL.csv,giornaliera,ok,derivato
+timeframes/yahoo/HG_F_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/HG_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/HG_F_1h.csv,1h,11409,2024-12-12,2026-12-11,yahoo/HG_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/HG_F_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/HG_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/HOOD_1M.csv,1M,65,2021-07-01,2026-11-01,yahoo/HOOD.csv,giornaliera,ok,derivato
+timeframes/yahoo/HOOD_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/HOOD.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/HOOD_1w.csv,1w,280,2021-07-26,2026-11-30,yahoo/HOOD.csv,giornaliera,ok,derivato
+timeframes/yahoo/HO_F_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/HO_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/HO_F_1h.csv,1h,11222,2024-12-12,2026-12-11,yahoo/HO_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/HO_F_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/HO_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/HUT_1M.csv,1M,105,2018-03-01,2026-11-01,yahoo/HUT.csv,giornaliera,ok,derivato
+timeframes/yahoo/HUT_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/HUT.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/HUT_1w.csv,1w,457,2018-03-05,2026-11-30,yahoo/HUT.csv,giornaliera,ok,derivato
+timeframes/yahoo/HYG_1M.csv,1M,236,2007-04-01,2026-11-01,yahoo/HYG.csv,giornaliera,ok,derivato
+timeframes/yahoo/HYG_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/HYG.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/HYG_1w.csv,1w,1026,2007-04-09,2026-11-30,yahoo/HYG.csv,giornaliera,ok,derivato
+timeframes/yahoo/IBIT_1M.csv,1M,35,2024-01-01,2026-11-01,yahoo/IBIT.csv,giornaliera,ok,derivato
+timeframes/yahoo/IBIT_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/IBIT.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/IBIT_1w.csv,1w,152,2024-01-08,2026-11-30,yahoo/IBIT.csv,giornaliera,ok,derivato
+timeframes/yahoo/IEF_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/IEF.csv,giornaliera,ok,derivato
+timeframes/yahoo/IEF_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/IEF.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/IEF_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/IEF.csv,giornaliera,ok,derivato
+timeframes/yahoo/INR_X_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/INR_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/INR_X_1h.csv,1h,9767,2024-12-12,2026-12-11,yahoo/INR_X.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/INR_X_1w.csv,1w,1141,2005-01-03,2026-11-30,yahoo/INR_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/INTC_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/INTC.csv,giornaliera,ok,derivato
+timeframes/yahoo/INTC_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/INTC.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/INTC_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/INTC.csv,giornaliera,ok,derivato
+timeframes/yahoo/IREN_1M.csv,1M,61,2021-11-01,2026-11-01,yahoo/IREN.csv,giornaliera,ok,derivato
+timeframes/yahoo/IREN_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/IREN.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/IREN_1w.csv,1w,264,2021-11-15,2026-11-30,yahoo/IREN.csv,giornaliera,ok,derivato
+timeframes/yahoo/JPY_X_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/JPY_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/JPY_X_1h.csv,1h,12225,2024-12-12,2026-12-11,yahoo/JPY_X.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/JPY_X_1w.csv,1w,1142,2005-01-03,2026-11-30,yahoo/JPY_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/KRE_1M.csv,1M,246,2006-06-01,2026-11-01,yahoo/KRE.csv,giornaliera,ok,derivato
+timeframes/yahoo/KRE_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/KRE.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/KRE_1w.csv,1w,1068,2006-06-19,2026-11-30,yahoo/KRE.csv,giornaliera,ok,derivato
+timeframes/yahoo/KRW_X_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/KRW_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/KRW_X_1h.csv,1h,11861,2024-12-12,2026-12-11,yahoo/KRW_X.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/KRW_X_1w.csv,1w,1141,2005-01-03,2026-11-30,yahoo/KRW_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/LQD_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/LQD.csv,giornaliera,ok,derivato
+timeframes/yahoo/LQD_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/LQD.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/LQD_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/LQD.csv,giornaliera,ok,derivato
+timeframes/yahoo/LTC-USD_1M.csv,1M,147,2014-09-01,2026-11-01,yahoo/LTC-USD.csv,giornaliera,ok,derivato
+timeframes/yahoo/LTC-USD_1h.csv,1h,17462,2024-12-12,2026-12-11,yahoo/LTC-USD.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/LTC-USD_1w.csv,1w,638,2014-09-15,2026-11-30,yahoo/LTC-USD.csv,giornaliera,ok,derivato
+timeframes/yahoo/MARA_1M.csv,1M,175,2012-05-01,2026-11-01,yahoo/MARA.csv,giornaliera,ok,derivato
+timeframes/yahoo/MARA_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/MARA.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/MARA_1w.csv,1w,762,2012-04-30,2026-11-30,yahoo/MARA.csv,giornaliera,ok,derivato
+timeframes/yahoo/META_1M.csv,1M,175,2012-05-01,2026-11-01,yahoo/META.csv,giornaliera,ok,derivato
+timeframes/yahoo/META_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/META.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/META_1w.csv,1w,760,2012-05-14,2026-11-30,yahoo/META.csv,giornaliera,ok,derivato
+timeframes/yahoo/MSFT_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/MSFT.csv,giornaliera,ok,derivato
+timeframes/yahoo/MSFT_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/MSFT.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/MSFT_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/MSFT.csv,giornaliera,ok,derivato
+timeframes/yahoo/MSTR_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/MSTR.csv,giornaliera,ok,derivato
+timeframes/yahoo/MSTR_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/MSTR.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/MSTR_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/MSTR.csv,giornaliera,ok,derivato
+timeframes/yahoo/NFLX_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/NFLX.csv,giornaliera,ok,derivato
+timeframes/yahoo/NFLX_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/NFLX.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/NFLX_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/NFLX.csv,giornaliera,ok,derivato
+timeframes/yahoo/NGN_X_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/NGN_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/NGN_X_1h.csv,1h,4397,2024-12-12,2026-12-11,yahoo/NGN_X.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/NGN_X_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/NGN_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/NG_F_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/NG_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/NG_F_1h.csv,1h,11301,2024-12-12,2026-12-11,yahoo/NG_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/NG_F_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/NG_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/NQ_F_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/NQ_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/NQ_F_1h.csv,1h,11391,2024-12-12,2026-12-11,yahoo/NQ_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/NQ_F_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/NQ_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/NVDA_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/NVDA.csv,giornaliera,ok,derivato
+timeframes/yahoo/NVDA_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/NVDA.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/NVDA_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/NVDA.csv,giornaliera,ok,derivato
+timeframes/yahoo/ORCL_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/ORCL.csv,giornaliera,ok,derivato
+timeframes/yahoo/ORCL_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/ORCL.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/ORCL_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/ORCL.csv,giornaliera,ok,derivato
+timeframes/yahoo/PA_F_1M.csv,1M,257,2005-01-01,2026-11-01,yahoo/PA_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/PA_F_1h.csv,1h,11391,2024-12-12,2026-12-11,yahoo/PA_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/PA_F_1w.csv,1w,1071,2005-01-03,2026-11-30,yahoo/PA_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/PL_F_1M.csv,1M,253,2005-01-01,2026-11-01,yahoo/PL_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/PL_F_1h.csv,1h,11407,2024-12-12,2026-12-11,yahoo/PL_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/PL_F_1w.csv,1w,1045,2005-01-03,2026-11-30,yahoo/PL_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/PYPL_1M.csv,1M,137,2015-07-01,2026-11-01,yahoo/PYPL.csv,giornaliera,ok,derivato
+timeframes/yahoo/PYPL_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/PYPL.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/PYPL_1w.csv,1w,596,2015-07-06,2026-11-30,yahoo/PYPL.csv,giornaliera,ok,derivato
+timeframes/yahoo/RB_F_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/RB_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/RB_F_1h.csv,1h,11205,2024-12-12,2026-12-11,yahoo/RB_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/RB_F_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/RB_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/RIOT_1M.csv,1M,129,2016-03-01,2026-11-01,yahoo/RIOT.csv,giornaliera,ok,derivato
+timeframes/yahoo/RIOT_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/RIOT.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/RIOT_1w.csv,1w,558,2016-03-28,2026-11-30,yahoo/RIOT.csv,giornaliera,ok,derivato
+timeframes/yahoo/RTY_F_1M.csv,1M,113,2017-07-01,2026-11-01,yahoo/RTY_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/RTY_F_1h.csv,1h,11403,2024-12-12,2026-12-11,yahoo/RTY_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/RTY_F_1w.csv,1w,491,2017-07-10,2026-11-30,yahoo/RTY_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/RUB_X_1M.csv,1M,260,2005-01-01,2026-11-01,yahoo/RUB_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/RUB_X_1h.csv,1h,9512,2024-12-12,2026-12-11,yahoo/RUB_X.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/RUB_X_1w.csv,1w,1123,2005-01-03,2026-11-30,yahoo/RUB_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/SHY_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/SHY.csv,giornaliera,ok,derivato
+timeframes/yahoo/SHY_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/SHY.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/SHY_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/SHY.csv,giornaliera,ok,derivato
+timeframes/yahoo/SI_F_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/SI_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/SI_F_1h.csv,1h,11415,2024-12-12,2026-12-11,yahoo/SI_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/SI_F_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/SI_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/SLV_1M.csv,1M,248,2006-04-01,2026-11-01,yahoo/SLV.csv,giornaliera,ok,derivato
+timeframes/yahoo/SLV_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/SLV.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/SLV_1w.csv,1w,1076,2006-04-24,2026-11-30,yahoo/SLV.csv,giornaliera,ok,derivato
+timeframes/yahoo/SMH_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/SMH.csv,giornaliera,ok,derivato
+timeframes/yahoo/SMH_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/SMH.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/SMH_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/SMH.csv,giornaliera,ok,derivato
+timeframes/yahoo/SOL-USD_1M.csv,1M,80,2020-04-01,2026-11-01,yahoo/SOL-USD.csv,giornaliera,ok,derivato
+timeframes/yahoo/SOL-USD_1h.csv,1h,17462,2024-12-12,2026-12-11,yahoo/SOL-USD.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/SOL-USD_1w.csv,1w,348,2020-04-06,2026-11-30,yahoo/SOL-USD.csv,giornaliera,ok,derivato
+timeframes/yahoo/TIP_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/TIP.csv,giornaliera,ok,derivato
+timeframes/yahoo/TIP_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/TIP.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/TIP_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/TIP.csv,giornaliera,ok,derivato
+timeframes/yahoo/TLT_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/TLT.csv,giornaliera,ok,derivato
+timeframes/yahoo/TLT_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/TLT.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/TLT_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/TLT.csv,giornaliera,ok,derivato
+timeframes/yahoo/TRY_X_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/TRY_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/TRY_X_1h.csv,1h,12308,2024-12-12,2026-12-11,yahoo/TRY_X.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/TRY_X_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/TRY_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/TSLA_1M.csv,1M,198,2010-06-01,2026-11-01,yahoo/TSLA.csv,giornaliera,ok,derivato
+timeframes/yahoo/TSLA_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/TSLA.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/TSLA_1w.csv,1w,858,2010-06-28,2026-11-30,yahoo/TSLA.csv,giornaliera,ok,derivato
+timeframes/yahoo/TSM_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/TSM.csv,giornaliera,ok,derivato
+timeframes/yahoo/TSM_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/TSM.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/TSM_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/TSM.csv,giornaliera,ok,derivato
+timeframes/yahoo/URA_1M.csv,1M,193,2010-11-01,2026-11-01,yahoo/URA.csv,giornaliera,ok,derivato
+timeframes/yahoo/URA_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/URA.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/URA_1w.csv,1w,840,2010-11-01,2026-11-30,yahoo/URA.csv,giornaliera,ok,derivato
+timeframes/yahoo/USDT-USD_1M.csv,1M,109,2017-11-01,2026-11-01,yahoo/USDT-USD.csv,giornaliera,ok,derivato
+timeframes/yahoo/USDT-USD_1h.csv,1h,17463,2024-12-12,2026-12-11,yahoo/USDT-USD.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/USDT-USD_1w.csv,1w,474,2017-11-06,2026-11-30,yahoo/USDT-USD.csv,giornaliera,ok,derivato
+timeframes/yahoo/VST_1M.csv,1M,122,2016-10-01,2026-11-01,yahoo/VST.csv,giornaliera,ok,derivato
+timeframes/yahoo/VST_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/VST.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/VST_1w.csv,1w,531,2016-10-03,2026-11-30,yahoo/VST.csv,giornaliera,ok,derivato
+timeframes/yahoo/WGMI_1M.csv,1M,58,2022-02-01,2026-11-01,yahoo/WGMI.csv,giornaliera,ok,derivato
+timeframes/yahoo/WGMI_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/WGMI.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/WGMI_1w.csv,1w,252,2022-02-07,2026-11-30,yahoo/WGMI.csv,giornaliera,ok,derivato
+timeframes/yahoo/WULF_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/WULF.csv,giornaliera,ok,derivato
+timeframes/yahoo/WULF_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/WULF.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/WULF_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/WULF.csv,giornaliera,ok,derivato
+timeframes/yahoo/XLE_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/XLE.csv,giornaliera,ok,derivato
+timeframes/yahoo/XLE_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/XLE.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/XLE_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/XLE.csv,giornaliera,ok,derivato
+timeframes/yahoo/XLF_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/XLF.csv,giornaliera,ok,derivato
+timeframes/yahoo/XLF_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/XLF.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/XLF_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/XLF.csv,giornaliera,ok,derivato
+timeframes/yahoo/XLK_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/XLK.csv,giornaliera,ok,derivato
+timeframes/yahoo/XLK_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/XLK.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/XLK_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/XLK.csv,giornaliera,ok,derivato
+timeframes/yahoo/XLU_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/XLU.csv,giornaliera,ok,derivato
+timeframes/yahoo/XLU_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/XLU.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/XLU_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/XLU.csv,giornaliera,ok,derivato
+timeframes/yahoo/XRP-USD_1M.csv,1M,109,2017-11-01,2026-11-01,yahoo/XRP-USD.csv,giornaliera,ok,derivato
+timeframes/yahoo/XRP-USD_1h.csv,1h,17463,2024-12-12,2026-12-11,yahoo/XRP-USD.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/XRP-USD_1w.csv,1w,474,2017-11-06,2026-11-30,yahoo/XRP-USD.csv,giornaliera,ok,derivato
+timeframes/yahoo/XYZ_1M.csv,1M,133,2015-11-01,2026-11-01,yahoo/XYZ.csv,giornaliera,ok,derivato
+timeframes/yahoo/XYZ_1h.csv,1h,3307,2025-01-21,2026-12-11,yahoo/XYZ.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/XYZ_1w.csv,1w,577,2015-11-16,2026-11-30,yahoo/XYZ.csv,giornaliera,ok,derivato
+timeframes/yahoo/YM_F_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/YM_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/YM_F_1h.csv,1h,11386,2024-12-12,2026-12-11,yahoo/YM_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/YM_F_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/YM_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/ZAR_X_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/ZAR_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/ZAR_X_1h.csv,1h,12349,2024-12-12,2026-12-11,yahoo/ZAR_X.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/ZAR_X_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/ZAR_X.csv,giornaliera,ok,derivato
+timeframes/yahoo/ZB_F_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/ZB_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/ZB_F_1h.csv,1h,11340,2024-12-12,2026-12-11,yahoo/ZB_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/ZB_F_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/ZB_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/ZC_F_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/ZC_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/ZC_F_1h.csv,1h,9267,2024-12-12,2026-12-11,yahoo/ZC_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/ZC_F_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/ZC_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/ZF_F_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/ZF_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/ZF_F_1h.csv,1h,11339,2024-12-12,2026-12-11,yahoo/ZF_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/ZF_F_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/ZF_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/ZN_F_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/ZN_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/ZN_F_1h.csv,1h,11338,2024-12-12,2026-12-11,yahoo/ZN_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/ZN_F_1w.csv,1w,1143,2005-01-03,2026-11-30,yahoo/ZN_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/ZS_F_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/ZS_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/ZS_F_1h.csv,1h,9269,2024-12-12,2026-12-11,yahoo/ZS_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/ZS_F_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/ZS_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/ZT_F_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/ZT_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/ZT_F_1h.csv,1h,11342,2024-12-12,2026-12-11,yahoo/ZT_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/ZT_F_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/ZT_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/ZW_F_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/ZW_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/ZW_F_1h.csv,1h,9264,2024-12-12,2026-12-11,yahoo/ZW_F.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/ZW_F_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/ZW_F.csv,giornaliera,ok,derivato
+timeframes/yahoo/_AXJO_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/_AXJO.csv,giornaliera,ok,derivato
+timeframes/yahoo/_AXJO_1h.csv,1h,3520,2024-12-12,2026-12-11,yahoo/_AXJO.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_AXJO_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/_AXJO.csv,giornaliera,ok,derivato
+timeframes/yahoo/_BVSP_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/_BVSP.csv,giornaliera,ok,derivato
+timeframes/yahoo/_BVSP_1h.csv,1h,3453,2024-12-12,2026-12-11,yahoo/_BVSP.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_BVSP_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/_BVSP.csv,giornaliera,ok,derivato
+timeframes/yahoo/_DJI_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/_DJI.csv,giornaliera,ok,derivato
+timeframes/yahoo/_DJI_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/_DJI.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_DJI_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/_DJI.csv,giornaliera,ok,derivato
+timeframes/yahoo/_FCHI_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/_FCHI.csv,giornaliera,ok,derivato
+timeframes/yahoo/_FCHI_1h.csv,1h,4549,2024-12-13,2026-12-11,yahoo/_FCHI.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_FCHI_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/_FCHI.csv,giornaliera,ok,derivato
+timeframes/yahoo/_FTSE_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/_FTSE.csv,giornaliera,ok,derivato
+timeframes/yahoo/_FTSE_1h.csv,1h,4510,2024-12-13,2026-12-11,yahoo/_FTSE.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_FTSE_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/_FTSE.csv,giornaliera,ok,derivato
+timeframes/yahoo/_GDAXI_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/_GDAXI.csv,giornaliera,ok,derivato
+timeframes/yahoo/_GDAXI_1h.csv,1h,4527,2024-12-13,2026-12-11,yahoo/_GDAXI.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_GDAXI_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/_GDAXI.csv,giornaliera,ok,derivato
+timeframes/yahoo/_GSPC_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/_GSPC.csv,giornaliera,ok,derivato
+timeframes/yahoo/_GSPC_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/_GSPC.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_GSPC_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/_GSPC.csv,giornaliera,ok,derivato
+timeframes/yahoo/_GSPTSE_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/_GSPTSE.csv,giornaliera,ok,derivato
+timeframes/yahoo/_GSPTSE_1h.csv,1h,3484,2024-12-12,2026-12-11,yahoo/_GSPTSE.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_GSPTSE_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/_GSPTSE.csv,giornaliera,ok,derivato
+timeframes/yahoo/_HSI_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/_HSI.csv,giornaliera,ok,derivato
+timeframes/yahoo/_HSI_1h.csv,1h,3395,2024-12-13,2026-12-11,yahoo/_HSI.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_HSI_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/_HSI.csv,giornaliera,ok,derivato
+timeframes/yahoo/_IBEX_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/_IBEX.csv,giornaliera,ok,derivato
+timeframes/yahoo/_IBEX_1h.csv,1h,4500,2024-12-13,2026-12-11,yahoo/_IBEX.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_IBEX_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/_IBEX.csv,giornaliera,ok,derivato
+timeframes/yahoo/_KS11_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/_KS11.csv,giornaliera,ok,derivato
+timeframes/yahoo/_KS11_1h.csv,1h,2898,2024-12-13,2026-12-11,yahoo/_KS11.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_KS11_1w.csv,1w,1143,2005-01-03,2026-11-30,yahoo/_KS11.csv,giornaliera,ok,derivato
+timeframes/yahoo/_MOVE_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/_MOVE.csv,giornaliera,ok,derivato
+timeframes/yahoo/_MOVE_1h.csv,1h,788,2024-12-12,2026-12-11,yahoo/_MOVE.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_MOVE_1w.csv,1w,1143,2005-01-03,2026-11-30,yahoo/_MOVE.csv,giornaliera,ok,derivato
+timeframes/yahoo/_MXX_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/_MXX.csv,giornaliera,ok,derivato
+timeframes/yahoo/_MXX_1h.csv,1h,3264,2024-12-13,2026-12-11,yahoo/_MXX.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_MXX_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/_MXX.csv,giornaliera,ok,derivato
+timeframes/yahoo/_N225_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/_N225.csv,giornaliera,ok,derivato
+timeframes/yahoo/_N225_1h.csv,1h,3378,2024-12-13,2026-12-11,yahoo/_N225.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_N225_1w.csv,1w,1143,2005-01-03,2026-11-30,yahoo/_N225.csv,giornaliera,ok,derivato
+timeframes/yahoo/_NDX_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/_NDX.csv,giornaliera,ok,derivato
+timeframes/yahoo/_NDX_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/_NDX.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_NDX_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/_NDX.csv,giornaliera,ok,derivato
+timeframes/yahoo/_NSEI_1M.csv,1M,231,2007-09-01,2026-11-01,yahoo/_NSEI.csv,giornaliera,ok,derivato
+timeframes/yahoo/_NSEI_1h.csv,1h,3430,2024-12-13,2026-12-11,yahoo/_NSEI.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_NSEI_1w.csv,1w,1003,2007-09-17,2026-11-30,yahoo/_NSEI.csv,giornaliera,ok,derivato
+timeframes/yahoo/_RUT_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/_RUT.csv,giornaliera,ok,derivato
+timeframes/yahoo/_RUT_1h.csv,1h,3469,2024-12-12,2026-12-11,yahoo/_RUT.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_RUT_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/_RUT.csv,giornaliera,ok,derivato
+timeframes/yahoo/_SKEW_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/_SKEW.csv,giornaliera,ok,derivato
+timeframes/yahoo/_SKEW_1h.csv,1h,1,2026-12-10,2026-12-10,yahoo/_SKEW.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_SKEW_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/_SKEW.csv,giornaliera,ok,derivato
+timeframes/yahoo/_SOX_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/_SOX.csv,giornaliera,ok,derivato
+timeframes/yahoo/_SOX_1h.csv,1h,3470,2024-12-12,2026-12-11,yahoo/_SOX.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_SOX_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/_SOX.csv,giornaliera,ok,derivato
+timeframes/yahoo/_SSMI_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/_SSMI.csv,giornaliera,ok,derivato
+timeframes/yahoo/_SSMI_1h.csv,1h,4466,2024-12-13,2026-12-11,yahoo/_SSMI.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_SSMI_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/_SSMI.csv,giornaliera,ok,derivato
+timeframes/yahoo/_STOXX50E_1M.csv,1M,237,2007-03-01,2026-11-01,yahoo/_STOXX50E.csv,giornaliera,ok,derivato
+timeframes/yahoo/_STOXX50E_1h.csv,1h,4467,2024-12-13,2026-12-11,yahoo/_STOXX50E.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_STOXX50E_1w.csv,1w,1028,2007-03-26,2026-11-30,yahoo/_STOXX50E.csv,giornaliera,ok,derivato
+timeframes/yahoo/_TWII_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/_TWII.csv,giornaliera,ok,derivato
+timeframes/yahoo/_TWII_1h.csv,1h,2414,2024-12-13,2026-12-11,yahoo/_TWII.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_TWII_1w.csv,1w,1128,2005-01-03,2026-11-30,yahoo/_TWII.csv,giornaliera,ok,derivato
+timeframes/yahoo/_VIX_1M.csv,1M,263,2005-01-01,2026-11-01,yahoo/_VIX.csv,giornaliera,ok,derivato
+timeframes/yahoo/_VIX_1h.csv,1h,7091,2024-12-12,2026-12-11,yahoo/_VIX.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_VIX_1w.csv,1w,1144,2005-01-03,2026-11-30,yahoo/_VIX.csv,giornaliera,ok,derivato
+timeframes/yahoo/_VIX3M_1M.csv,1M,245,2006-07-01,2026-11-01,yahoo/_VIX3M.csv,giornaliera,ok,derivato
+timeframes/yahoo/_VIX3M_1h.csv,1h,3474,2024-12-12,2026-12-11,yahoo/_VIX3M.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_VIX3M_1w.csv,1w,1064,2006-07-17,2026-11-30,yahoo/_VIX3M.csv,giornaliera,ok,derivato
+timeframes/yahoo/_VVIX_1M.csv,1M,239,2007-01-01,2026-11-01,yahoo/_VVIX.csv,giornaliera,ok,derivato
+timeframes/yahoo/_VVIX_1h.csv,1h,3474,2024-12-12,2026-12-11,yahoo/_VVIX.csv,oraria,ok,"raccolto (Yahoo, ultimi 730 giorni + archivio)"
+timeframes/yahoo/_VVIX_1w.csv,1w,1040,2007-01-01,2026-11-30,yahoo/_VVIX.csv,giornaliera,ok,derivato

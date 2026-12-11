@@ -556,3 +556,13 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 
 - `placebo/moon_phase.csv`: Fase lunare 0-1 (0 = luna nuova, 0.5 = luna piena; variabile placebo) (giornaliera, 2005-01-01 → 2026-12-08; ok)
 - `placebo/sunspots_daily.csv`: Numero giornaliero di macchie solari (variabile placebo) (giornaliera, 2005-01-01 → 2026-11-30; rivista)
+
+## Altri timeframe (1h, 4h, 1d, 1w, 1M)
+
+Generati da `scripts/download_intraday.py` e `scripts/build_timeframes.py`: **810 file**, elencati uno per uno in [`external/timeframes/catalog.csv`](external/timeframes/catalog.csv). Stesse convenzioni delle candele BTC; stesso stato point-in-time della serie di partenza.
+
+- **1h**: 138 file (yahoo 138), dal 12/12/2024
+- **4h**: 138 file (yahoo 138), dal 12/12/2024
+- **1d**: 2 file (binance 2), dal 31/12/2019
+- **1w**: 248 file (yahoo 138, fred 46, coinmetrics 17, blockchain_com 14, mcap 10, altri 5, defillama 4, ecb 4, mof_japan 4, binance 2, alternative_me 1, bundesbank 1, cmc_global 1, treasury 1), dal 27/12/2004
+- **1M**: 284 file (yahoo 138, fred 58, cftc 24, coinmetrics 17, blockchain_com 14, mcap 10, altri 5, defillama 4, ecb 4, mof_japan 4, binance 2, alternative_me 1, bundesbank 1, cmc_global 1, treasury 1), dal 01/01/2005

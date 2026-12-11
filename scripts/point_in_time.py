@@ -285,7 +285,7 @@ def rule_for(file: str):
     if src == "fred":
         rule, revised = FRED_RULES.get(name.removesuffix(".csv"), (("monthly", 3, 0, "17:00"), True))
         return rule, revised, False
-    if src in ("yahoo", "cftc", "binance"):
+    if src in ("yahoo", "cftc", "binance", "timeframes"):
         return (("file",), False, False)
     if src == "alfred":  # versioni storiche: available_at = data di pubblicazione di ogni versione
         return (("file",), False, False)
@@ -352,6 +352,10 @@ def _status_of(file: str) -> str:
     if _CATALOG_CACHE is None:
         cat = pd.read_csv(ROOT / "catalog.csv")
         _CATALOG_CACHE = dict(zip(cat["file"], cat["pit_status"]))
+        tf = ROOT / "timeframes" / "catalog.csv"   # altri timeframe: stesso stato della serie di partenza
+        if tf.exists():
+            t = pd.read_csv(tf)
+            _CATALOG_CACHE.update(zip(t["file"], t["pit_status"]))
     if file not in _CATALOG_CACHE:
         # fail-closed: una serie senza stato nel catalogo non è ammessa
         raise PointInTimeError(f"{file}: assente dal catalogo, stato point-in-time sconosciuto")

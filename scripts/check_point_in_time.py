@@ -105,7 +105,32 @@ def main() -> None:
           and not (mt["open_interest_btc"] <= 0).any(),
           "open interest Binance: barre di 4 ore chiuse, nessun valore a zero")
 
-    # 9. esempio leggibile: CPI di ottobre 2026 (caricato solo in modalità esplorativa)
+    # 9. altri timeframe: candele chiuse, note dopo l'inizio del periodo, coerenti con la serie giornaliera
+    tfc = pd.read_csv(ROOT / "timeframes" / "catalog.csv")
+    span = {"1h": pd.Timedelta(hours=1), "4h": pd.Timedelta(hours=4), "1d": pd.Timedelta(days=1),
+            "1w": pd.Timedelta(days=7), "1M": pd.Timedelta(days=28)}
+    bad = []
+    for f, tf in zip(tfc["file"], tfc["timeframe"]):
+        df = load_pit(f, allow=ALL_STATUSES)
+        if df.empty:
+            continue
+        # una candela può essere nota prima della fine del periodo se il mercato ha già chiuso
+        # (settimana di borsa: venerdì sera); mai prima del suo inizio. Le candele intraday raccolte
+        # non possono essere note dopo oggi; le derivate seguono la regola della serie di partenza
+        closed = df["date"] + span[tf] <= now
+        if (df["available_at"] <= df["date"]).any() or not closed.all() \
+                or df["date"].duplicated().any() or (tf in ("1h", "4h") and (df["available_at"] > now).any()):
+            bad.append(f)
+    check(not bad, f"altri timeframe: {len(tfc)} file con candele chiuse e disponibilità coerente"
+          + ("" if not bad else f": {bad[:5]}"))
+    d = load_pit("yahoo/_GSPC.csv").set_index("date")
+    w = load_pit("timeframes/yahoo/_GSPC_1w.csv").set_index("date")
+    wk = d.loc["2024-01-08":"2024-01-12"]
+    row = w.loc[pd.Timestamp("2024-01-08", tz="UTC")]
+    check(row["close"] == wk["close"].iloc[-1] and row["high"] == wk["high"].max() and row["n"] == 5,
+          "S&P 500 settimana dell'08/01/2024: chiusura, massimo e sedute uguali al giornaliero")
+
+    # 10. esempio leggibile: CPI di ottobre 2026 (caricato solo in modalità esplorativa)
     cpi = load_pit("fred/CPIAUCSL.csv", allow=ALL_STATUSES).set_index("date")
     oct26 = pd.Timestamp("2026-10-01", tz="UTC")
     if oct26 in cpi.index:

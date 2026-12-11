@@ -96,6 +96,19 @@ def main() -> None:
             proxy = f" — *proxy di {r['proxy_of']}, non un sostituto*" if isinstance(r.get("proxy_of"), str) and r["proxy_of"] else ""
             lines.append(f"- `{r['file']}`: {r['description']} ({r['frequency']}, {r['first']} → {r['last']}; "
                          f"{STATUS[r['pit_status']]}){proxy}")
+    tfp = ROOT / "data" / "external" / "timeframes" / "catalog.csv"
+    if tfp.exists():
+        tf = pd.read_csv(tfp)
+        tf["fonte"] = tf["base_file"].str.split("/").str[0].replace({"timeframes": "yahoo"})
+        lines += ["", "## Altri timeframe (1h, 4h, 1d, 1w, 1M)", "",
+                  f"Generati da `scripts/download_intraday.py` e `scripts/build_timeframes.py`: **{len(tf)} file**, "
+                  "elencati uno per uno in [`external/timeframes/catalog.csv`](external/timeframes/catalog.csv). "
+                  "Stesse convenzioni delle candele BTC; stesso stato point-in-time della serie di partenza.", ""]
+        for t in ["1h", "4h", "1d", "1w", "1M"]:
+            sub = tf[tf["timeframe"] == t]
+            if len(sub):
+                by = ", ".join(f"{k} {v}" for k, v in sub["fonte"].value_counts().items())
+                lines.append(f"- **{t}**: {len(sub)} file ({by}), dal {pd.to_datetime(sub['first']).min():%d/%m/%Y}")
     out = ROOT / "data" / "INVENTARIO.md"
     out.write_text("\n".join(lines) + "\n")
     print(f"{out}: {len(cat)} serie in {len(areas)} aree")

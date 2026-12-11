@@ -109,6 +109,17 @@ Il controllo quotidiano è pianificato **fuori da GitHub**: niente GitHub Action
 - Riusa gli script di download del repository dove possibile.
 - I download verificati restano in una copia di lavoro separata: la pianificazione **non fa commit né push dei CSV**.
 
+**Un solo comando per tutti gli script**: `python scripts/daily_update.py` (opzioni `--only`, `--skip`, `--archive-out <cartella privata>` per l'archivio grezzo). Esegue in ordine:
+- `btc`: candele BTC da tutte le piattaforme;
+- `external`: serie esterne (FRED, Yahoo giornaliero, on-chain, COT, tassi, dominance, …). Riscarica tutto dal 2005: è il passo più lento;
+- `alfred`: versioni storiche ALFRED;
+- `binance`: funding e open interest dall'archivio pubblico (incrementale);
+- `intraday`: candele orarie Yahoo (**incrementale**, vedi sotto);
+- `timeframes`: tutti gli altri timeframe;
+- `indicators`, `inventory`, `checks`: indicatori BTC, catalogo e inventario, controlli point-in-time e test.
+
+Ogni passo gira da solo: se uno fallisce gli altri proseguono e resta l'ultimo file valido. Il riepilogo finale dà l'esito di ogni passo, quante serie hanno dati nuovi e l'elenco delle serie giornaliere ferme da più di 7 giorni, con l'ultima data utile.
+
 A ogni esecuzione, quattro passi.
 
 1. **Rileggere il perimetro.**
@@ -153,6 +164,29 @@ python3 scripts/collect_btc_priority.py --out /percorso/privato/btc-priority
 ```
 
 Ogni esecuzione produce un ZIP distinto con risposte, `manifest.json`, timestamp UTC per risposta e hash SHA-256. Conservare il primo file valido e aggiungere copie successive senza sovrascrivere. `captured` indica che la risposta è stata archiviata, non che siano usciti dati nuovi o che tutta la storia sia completa. Confrontare per fonte, strumento e data dell'osservazione; registrare a parte revisioni, paginazione incompleta e buchi. Per un backtest non rendere disponibile una revisione prima dell'ora in cui è stata acquisita, salvo una prova indipendente della sua disponibilità. Le copie private non entrano ancora nel caricatore point-in-time. Prima di pubblicare dati grezzi o derivati, verificare i diritti di riuso delle singole fonti.
+
+## Altri timeframe (1h, 4h, 1d, 1w, 1M)
+
+Ogni serie ha, dove i dati lo permettono, gli stessi timeframe dei prezzi BTC, con le stesse convenzioni: settimana dal lunedì 00:00 UTC, mese dal giorno 1, candele 4h allineate a 00, 04, 08, 12, 16, 20 UTC, solo periodi chiusi. File in `timeframes/<fonte>/<nome>_<tf>.csv`, elenco completo in [`timeframes/catalog.csv`](timeframes/catalog.csv) (810 file).
+
+- **1h (138 file, raccolti)**: candele orarie Yahoo di tutti i ticker Yahoo (indici, futures, valute, ETF, azioni, crypto). `scripts/download_intraday.py`.
+  - Yahoo dà le candele orarie solo per gli **ultimi 730 giorni**: oggi dal 12/12/2024. Lo script è incrementale e non riscrive mai le candele già salvate: **raccogliendo ogni giorno, lo storico cresce oltre i 730 giorni**. Un giorno saltato si recupera finché resta nella finestra di Yahoo.
+  - Se Yahoo cambia una candela già salvata, si conserva quella vista per prima e la differenza viene contata.
+  - `available_at` = fine della candela + 20 minuti (i prezzi gratuiti possono essere ritardati).
+- **4h (138 file)**: dalle candele orarie. Ogni candela oraria va nella barra di 4 ore che contiene la sua **fine**: per esempio a New York la candela 15:30–16:30 UTC finisce nella barra 16–20, non in quella 12–16.
+- **1w e 1M**: da ogni serie giornaliera (Yahoo, FRED, on-chain, stablecoin, tassi esteri, dominance, capitalizzazioni, …); 1M anche dalle settimanali (FRED, COT).
+- **1d, 1w, 1M di Binance**: dal funding (8 ore) e dall'open interest (4 ore).
+
+Come si aggrega (`scripts/build_timeframes.py`):
+- candele: apertura del primo periodo, massimo, minimo, chiusura dell'ultimo, volume sommato;
+- serie a valore singolo (es. tassi FRED): apertura, massimo, minimo e chiusura del valore nel periodo;
+- altre colonne: ultimo valore; il funding è sommato (costo del periodo) e mediato;
+- `n` = periodi inclusi; `available_at` = il più tardo dei periodi inclusi. Una settimana di borsa è quindi nota il venerdì sera, non il lunedì dopo;
+- stato point-in-time: quello della serie di partenza (una serie rivista resta rivista). `load_pit()` legge questi file come gli altri.
+
+Cosa non si può fare con dati gratuiti:
+- **4h e 1h prima del 12/12/2024** per i mercati tradizionali: Yahoo non li dà. Esistono fonti con storico orario lungo (per esempio i prezzi CFD di un broker), ma sono quotazioni proprie del broker, non i prezzi di borsa, e hanno condizioni d'uso da verificare: non usate.
+- **Timeframe intraday per serie giornaliere o più lente** (tassi FRED, on-chain, macro): il dato non esiste. Per una decisione a 4h si usa l'ultimo valore giornaliero già pubblicato (`asof()`).
 
 ## Contenuto (392 serie)
 
