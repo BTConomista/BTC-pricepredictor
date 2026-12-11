@@ -177,6 +177,7 @@ Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARI
     - Binance pubblica una fotografia ogni 5 minuti; ognuna è considerata nota 5 minuti dopo, e la barra usa l'ultima nota alla chiusura. `n_obs` conta le fotografie (48 se la barra è completa).
     - Scartate le fotografie con valori a zero (errori dell'archivio, per esempio il 07/03/2022). Mancano 2 barre (16/02/2024); i rapporti dei top trader mancano in circa 1.900 barre.
   - Ogni file scaricato è verificato con il suo checksum sha256. Script: `scripts/download_binance.py` (incrementale, con cache locale).
+  - È lo **storico** (archivio statico). Gli ultimi giorni e il mese in corso del funding arrivano dalla raccolta giornaliera dal vivo, che resta una fonte distinta: le due non vanno incollate senza un controllo sui giorni in comune.
 - **CFTC (24 serie)**: report COT settimanali con **open interest** e posizioni per categoria di operatore.
   - Finanziari (asset manager, hedge fund, dealer): BTC, Micro BTC, Ether, S&P 500, Nasdaq 100, VIX, Treasury 2/5/10/30 anni, Dollar Index, euro, yen, sterlina, franco svizzero.
   - Materie prime (produttori, swap dealer, managed money): oro, argento, rame, platino, WTI, gas naturale, mais, grano, soia.
@@ -192,7 +193,7 @@ Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARI
 - **Open interest e funding**: gratuiti solo per Binance (sopra). Per il CME l'open interest è settimanale (COT); il volume Yahoo dei futures è quello del solo contratto continuo (front month), non del totale delle scadenze.
 - **Limiti dell'archivio Binance**:
   - il funding è in file mensili: il mese in corso manca finché non si chiude, e va raccolto dal vivo;
-  - l'API diretta (`fapi.binance.com`) dà solo gli ultimi 30 giorni di open interest e dal server usato qui risponde 451 (paese non ammesso): la raccolta dal vivo va fatta da un luogo ammesso;
+  - l'API diretta (`fapi.binance.com`) dà solo gli ultimi 30 giorni di open interest. La raccolta dal vivo è nell'[archivio giornaliero](#archivio-giornaliero-derivati-etf-e-versioni-crypto) (`collect_btc_priority.py`), ma dal server cloud usato qui l'API risponde **451** (paese non ammesso): lo script va eseguito da un luogo ammesso, altrimenti le due voci Binance risultano `unverified` ogni giorno;
   - le **liquidazioni** nell'archivio esistono solo per i contratti coin-margined (BTCUSD_PERP, dal 25/06/2023 al 14/10/2024): troppo poco, non scaricate;
   - il perpetuo coin-margined ha il funding solo da luglio 2022 a giugno 2026 nell'archivio: non scaricato;
   - è un solo exchange: altri (Bybit, OKX, Deribit) andrebbero aggiunti per un open interest complessivo.

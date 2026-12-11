@@ -105,7 +105,10 @@ def to_long(wide: pd.DataFrame, sid: str, hhmm: str) -> pd.DataFrame:
     long["available_at"] = ((long["vintage"] + pd.Timedelta(hours=h, minutes=m))
                             .dt.tz_localize("America/New_York").dt.tz_convert("UTC"))
     long["date"] = long["date"].dt.tz_localize("UTC")
-    long["first_release"] = ~long.duplicated("date")
+    # un periodo già presente nella prima versione disponibile su ALFRED era uscito prima, in un
+    # momento ignoto (es. jobless claims: versioni solo dal 28/05/2009): nessuna "prima uscita"
+    first_vintage = long["vintage"].min()
+    long["first_release"] = ~long.duplicated("date") & (long["vintage"] > first_vintage)
     long["release_time_verified"] = False   # data da ALFRED, ora assegnata per serie
     return long[["date", "value", "available_at", "release_time_verified", "first_release", "vintage"]]
 
@@ -118,8 +121,8 @@ def main(only: list[str] | None = None) -> None:
         vs = vintage_dates(sid)
         print(f"{sid}: {len(vs)} versioni dal {vs[0]} al {vs[-1]}")
         long = to_long(fetch(sid, vs), sid, hhmm)
-        # le osservazioni già presenti nella prima versione scaricata non hanno la vera data di
-        # prima pubblicazione: quella del 2004 è solo la prima che conosciamo (prudente)
+        # le osservazioni già presenti nella prima versione scaricata restano nella tabella delle
+        # versioni (note almeno da quella data, prudente) ma non hanno una "prima uscita"
         store("alfred", f"{sid}_vintages", long.drop(columns="first_release"), "vintage",
               f"{desc}: tutte le versioni pubblicate (ALFRED)")
         first = long[long["first_release"]].drop(columns="first_release")
