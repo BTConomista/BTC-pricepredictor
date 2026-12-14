@@ -1,0 +1,21 @@
+{
+  "source": "U.S. Treasury Fiscal Data — Debt to the Penny",
+  "source_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?filter=record_date:eq:2025-08-04",
+  "license": "https://fiscaldata.treasury.gov/api-documentation/#license-and-authorization",
+  "capture_timestamp_utc": "2026-12-14T16:29:06.172052+00:00",
+  "record_date": "2025-08-04",
+  "first_difference_seen_in_local_archive_utc": "2026-12-11T07:46:41.165512+00:00",
+  "official_revision_release_time": null,
+  "previous_repo_representation": {
+    "date": "2025-08-04",
+    "total": "3.68281648e+13",
+    "held_by_public": "2.952330015e+13",
+    "intragovernmental": "7.314864649e+12"
+  },
+  "rechecked": {
+    "total": "36838164797914.31",
+    "held_by_public": "29523300148538.85",
+    "intragovernmental": "7314864649375.46"
+  },
+  "note": "Possibile correzione in fonte o anomalia del vecchio file; non inferire orario di rilascio, non sovrascrivere il valore precedente."
+}

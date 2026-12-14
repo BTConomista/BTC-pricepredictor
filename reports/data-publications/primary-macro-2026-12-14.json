@@ -1,0 +1,36 @@
+[
+  {
+    "source": "U.S. Bureau of Labor Statistics",
+    "series": "CUSR0000SA0",
+    "observation_period": "2026-11",
+    "value": "337.196",
+    "unit": "index 1982–84=100, seasonally adjusted",
+    "released_at_utc": "2026-12-10T13:30:00Z",
+    "captured_at_utc": "2026-12-14T16:25:53.880515+00:00",
+    "source_url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUSR0000SA0",
+    "release_url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm"
+  },
+  {
+    "source": "Federal Reserve Board",
+    "series": "H.6 M2 seasonally adjusted",
+    "observation_period": "2026-10",
+    "value": "23532.8",
+    "unit": "billions of USD",
+    "release_date": "2026-11-24",
+    "released_at_utc": null,
+    "availability_conservative_utc": "2026-11-25T00:00:00-05:00",
+    "captured_at_utc": "2026-12-14T16:25:53.880515+00:00",
+    "source_url": "https://www.federalreserve.gov/releases/h6/"
+  },
+  {
+    "source": "Federal Reserve Board",
+    "series": "FOMC federal funds target range",
+    "effective_date": "2026-12-10",
+    "low_pct": "4.00",
+    "high_pct": "4.25",
+    "release_date": "2026-12-09",
+    "released_at_utc": null,
+    "captured_at_utc": "2026-12-14T16:25:53.880515+00:00",
+    "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+  }
+]

@@ -1,0 +1,378 @@
+{
+  "base_commit": "3eee1fe130eb5825bb4960e4e91726f8aa71b5ec",
+  "date_utc": "2026-12-14",
+  "assembled_at_utc": "2026-12-14T16:25:53.880515+00:00",
+  "source_captures": [
+    {
+      "date": "2026-12-11",
+      "base_file_count": 431,
+      "counts": {
+        "nessuna_novita_verificata": 139,
+        "aggiornata": 281,
+        "non_verificata": 11
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "base_file_count": 431,
+      "counts": {
+        "nessuna_novita_verificata": 153,
+        "aggiornata": 265,
+        "non_verificata": 13
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "base_file_count": 431,
+      "counts": {
+        "nessuna_novita_verificata": 214,
+        "aggiornata": 53,
+        "non_verificata": 164
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "base_file_count": 431,
+      "counts": {
+        "nessuna_novita_verificata": 205,
+        "aggiornata": 62,
+        "non_verificata": 164
+      }
+    }
+  ],
+  "appended_rows": 69,
+  "appended_files": 33,
+  "entries": [
+    {
+      "path": "data/external/cftc/cot_chf.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "a7fadf0a3f83303f3e24c8de4635e65ed9b1807733fded33a69a6e0e7b83fac9",
+      "git_blob": "16d5be157c164920640289ff82faf8b4815d8e85"
+    },
+    {
+      "path": "data/external/cftc/cot_cme_bitcoin.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "8750f8cef5f1ead77d9db3341fa82df155fc6aa30ba092cc604acb45991b762c",
+      "git_blob": "9965ae5d070812a4581f6e6a8d5cb7d876e6aae8"
+    },
+    {
+      "path": "data/external/cftc/cot_cme_ether.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "c9fda2ebc4dad42472fb647971dc4367cd1788a73a55451c56d9b7f035cec182",
+      "git_blob": "bbdc8fb987d175d605db5269fb2d8124b8439e5e"
+    },
+    {
+      "path": "data/external/cftc/cot_cme_jpy.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "8a2dcc066b996dea7937ce76a12d414c9c226c6eeaafe5e908db95f53a6267e7",
+      "git_blob": "d265ee288448c56cfa5fd7ac48ec51c0eb31c8f9"
+    },
+    {
+      "path": "data/external/cftc/cot_cme_micro_bitcoin.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "8afe3df6d3e78a5a45297068d61038100e6dee2f026d307c8c115dc7a6784bb9",
+      "git_blob": "e6f35c8d95022dffd004b11a7a57a8a056247730"
+    },
+    {
+      "path": "data/external/cftc/cot_copper.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "8b3d8e7f30dec09a50885cbcc2d7fc81584e80aa9cc5fc8654192291e3513513",
+      "git_blob": "9ac3402bb94dd482b59d8a0defa49fa7907ac011"
+    },
+    {
+      "path": "data/external/cftc/cot_corn.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "a660ef16b2ac517b31cda90c1f557841a091cb8bd3c7e6578ba572800105d2ca",
+      "git_blob": "e8afb9e011eb3809b59c4bb63271c90468c2f34d"
+    },
+    {
+      "path": "data/external/cftc/cot_dxy.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "f71784205559cda24cd094d5cde49b62d5e45682c3c180dffbccc322cece546f",
+      "git_blob": "3a7ebc31ba05ee9b8dd50b55b30be2fafa905fc8"
+    },
+    {
+      "path": "data/external/cftc/cot_eur.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "1097bbb9a83da9e2fcc637ba5913d6f040269df921242e48635fcc581a837214",
+      "git_blob": "5298ea6d4542189e932519c038f9341bccb00039"
+    },
+    {
+      "path": "data/external/cftc/cot_gbp.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "95f4fa737f0c82077beef0c6da4ada830b1585d0bb373deb7e08118084a9932f",
+      "git_blob": "8a3689ea51b81afaadc1e910a686d4d355746386"
+    },
+    {
+      "path": "data/external/cftc/cot_gold.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "a5bf89cd4eb2b60f627ac501e157a3976285d3e53d63e3bd03917229b4dc3426",
+      "git_blob": "97fd362ff62c5773f2abea41d5e501559a592df6"
+    },
+    {
+      "path": "data/external/cftc/cot_nasdaq_mini.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "3192339bf911bef9ade2539e5a916001a91f3fb25c886a9f53a0b5e69c5370f7",
+      "git_blob": "3b3d88bcac25a4bba69c4f57502c913b27e27edd"
+    },
+    {
+      "path": "data/external/cftc/cot_natgas.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "0f9da4208585bd030d5b6b87a688d039ac1c5c51ab9da5843914cbd2112120ad",
+      "git_blob": "5c43ac104f4635b2ab001c601ebe7b14f5a424ea"
+    },
+    {
+      "path": "data/external/cftc/cot_platinum.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "74b323513d08d98feead17bd79882c59e8b59459962089a5581fcb1dece1814e",
+      "git_blob": "9cd4c3eeb064c8fc30477ec5af18392135d24154"
+    },
+    {
+      "path": "data/external/cftc/cot_silver.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "08f6a519f7dbbca46adfcdd9ee72710f1bb1051bb8e81e9ccebc837d9019ad55",
+      "git_blob": "b14008cf381aea4c352b0a41541a391a4201a94b"
+    },
+    {
+      "path": "data/external/cftc/cot_soybeans.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "c1cf755df4167abe4a5fba1216ad40c270c650a621c3ebb628d0a4e8f183620e",
+      "git_blob": "e109437e147d45ff2984534f46ec09b9282e21dc"
+    },
+    {
+      "path": "data/external/cftc/cot_sp500_emini.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "512425f86eaef538109ed20f16c52a3c70902020b93c4de2b9b5380dadf94187",
+      "git_blob": "afe0c3503b0b7a24bccc63f7eb2914581fe38c45"
+    },
+    {
+      "path": "data/external/cftc/cot_ust_10y.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "b53fe9ddf11d2198b953403dfd3c35dad2722b0c5854ceae75ccb37a02a65f61",
+      "git_blob": "30e2bbfb97b5076e712fc6fcdfffc4d7e9e71787"
+    },
+    {
+      "path": "data/external/cftc/cot_ust_2y.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "f7359233d8178934f48d563dbcb97e9213a36e28365e9ec373400cee6c35f726",
+      "git_blob": "d78dfa2a514f8b608c30a50f88530db0160a113d"
+    },
+    {
+      "path": "data/external/cftc/cot_ust_5y.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "f10100e06119676889e2717b3f14f0eaf352c19a17d87a19fc7309145bb4929d",
+      "git_blob": "fbf5e27c0ffff045de57acd777cb88e54742e6ac"
+    },
+    {
+      "path": "data/external/cftc/cot_ust_bond.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "9f1e9a1cb725aac8c13857193335fe1d5b4f9b4ca70064d174cd3c85c3497497",
+      "git_blob": "e5f79f8598090c2616ca8dbb3dd3063ed260c9ec"
+    },
+    {
+      "path": "data/external/cftc/cot_vix.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "ecf5f1d3bf5f1c626326a8ddf15e71a5440f535522ed04c21d6c4a1268cc3fcf",
+      "git_blob": "33cf79384baf74af630cb8ca173f36086c8b3592"
+    },
+    {
+      "path": "data/external/cftc/cot_wheat.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "35f1e947858300894dbbb7b5146a85f1949703c68a3c94253f157155ad7a96f0",
+      "git_blob": "aaccc1d9dfe5bdc913dbb48b29d230f1723a1765"
+    },
+    {
+      "path": "data/external/cftc/cot_wti.csv",
+      "last_previous": "2026-12-01",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-08",
+      "appended_rows": 1,
+      "source": "CFTC public aggregate Commitments of Traders",
+      "sha256": "dcf4a393149343d247befd97bcef1cc2c96739e62e8d3a12c80e129c2030a06d",
+      "git_blob": "03ede115b02eb84c869adf9ff2c7a2572e2954fc"
+    },
+    {
+      "path": "data/external/altri/wikipedia_en_Bitcoin.csv",
+      "last_previous": "2026-12-06",
+      "first_appended": "2026-12-07",
+      "last_appended": "2026-12-13",
+      "appended_rows": 7,
+      "source": "Wikimedia Analytics API / CC0 1.0",
+      "sha256": "0735be49a67d6a502115c5944b290a50aa07165dd7a7c84e42aa2c7e3dfb2c13",
+      "git_blob": "82b6983e051da5babb72cb637a651f407f0b0f1d"
+    },
+    {
+      "path": "data/external/altri/wikipedia_it_Bitcoin.csv",
+      "last_previous": "2026-12-07",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-13",
+      "appended_rows": 6,
+      "source": "Wikimedia Analytics API / CC0 1.0",
+      "sha256": "67f98fa4a775e26a389a11ff2c78ca2ba70d70560c102398eaf8d80eb4b418ba",
+      "git_blob": "7ff00bdb10829bfe25ecabe66db5b0006558dc77"
+    },
+    {
+      "path": "data/external/altri/wikipedia_en_Cryptocurrency.csv",
+      "last_previous": "2026-12-07",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-13",
+      "appended_rows": 6,
+      "source": "Wikimedia Analytics API / CC0 1.0",
+      "sha256": "fe4f6ed4541d93b6e8abe971189ba0bccf1b2355d8b684ef7497538b788ebec9",
+      "git_blob": "ad43a2761770782398759fbfb34dc129c0edf887"
+    },
+    {
+      "path": "data/external/alternative_me/fear_greed.csv",
+      "last_previous": "2026-12-08",
+      "first_appended": "2026-12-09",
+      "last_appended": "2026-12-14",
+      "appended_rows": 6,
+      "source": "Alternative.me — Crypto Fear & Greed Index (BTC)",
+      "sha256": "601584e025fc21dc14e67681a71b7a306e8d4eefa7e51604a03633ac89fe0b4f",
+      "git_blob": "d607142bea940cfae8a97f48356635165e783326"
+    },
+    {
+      "path": "data/external/treasury/debt_to_penny.csv",
+      "last_previous": "2026-12-04",
+      "first_appended": "2026-12-07",
+      "last_appended": "2026-12-10",
+      "appended_rows": 4,
+      "source": "U.S. Treasury Fiscal Data — Debt to the Penny; original decimal precision",
+      "sha256": "9405fd231e8dfe90bd0288efd04a2a929ceb90edf0ba34560b373b93e973aa18",
+      "git_blob": "75c96d3f053dccd2cf8d7d2e09502a11d31b1448"
+    },
+    {
+      "path": "data/external/mof_japan/jgb_2Y.csv",
+      "last_previous": "2026-12-07",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-11",
+      "appended_rows": 4,
+      "source": "Ministry of Finance Japan — official constant-maturity JGB yields; date and columns normalized (PDL 1.0)",
+      "sha256": "8eea2bfba2f2696f0a2c5bff550e11201e8fd34b3475e6d9c527c8c977980b96",
+      "git_blob": "3928ee056b01948dbaa4a1593c491c7a1be4b7c8"
+    },
+    {
+      "path": "data/external/mof_japan/jgb_5Y.csv",
+      "last_previous": "2026-12-07",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-11",
+      "appended_rows": 4,
+      "source": "Ministry of Finance Japan — official constant-maturity JGB yields; date and columns normalized (PDL 1.0)",
+      "sha256": "72f15800467f7a866f1eab63dfec969ae8a99fc6f9c6d0b20bc9bfca72a89fd5",
+      "git_blob": "b8c43f23121ddb7a8c5b2ab8abf970b7a6547790"
+    },
+    {
+      "path": "data/external/mof_japan/jgb_10Y.csv",
+      "last_previous": "2026-12-07",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-11",
+      "appended_rows": 4,
+      "source": "Ministry of Finance Japan — official constant-maturity JGB yields; date and columns normalized (PDL 1.0)",
+      "sha256": "d758d94a79851efeb3b124a3d970b658a5fe321f3a6537c12eebdee5f74fe0f9",
+      "git_blob": "44dda85a10588ddffd2564dbd67f1764d16b5040"
+    },
+    {
+      "path": "data/external/mof_japan/jgb_30Y.csv",
+      "last_previous": "2026-12-07",
+      "first_appended": "2026-12-08",
+      "last_appended": "2026-12-11",
+      "appended_rows": 4,
+      "source": "Ministry of Finance Japan — official constant-maturity JGB yields; date and columns normalized (PDL 1.0)",
+      "sha256": "a60cebc426977ec2f385a931a823b17faef38a5116c1df33ae39580cba9df8df",
+      "git_blob": "b56311cc54557dcd765e29746a801f7a8e49e489"
+    }
+  ],
+  "record_note": "Dates are observation dates unless an explicit released_at exists. Batch first-capture dates remain distinct from true publication. Old canonical rows unchanged; same-date revisions and older backfill not promoted automatically."
+}
