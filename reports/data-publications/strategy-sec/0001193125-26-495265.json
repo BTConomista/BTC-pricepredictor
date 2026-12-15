@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "source": "SEC EDGAR public filings",
+  "issuer": "Strategy Inc",
+  "cik": "0001050446",
+  "accession": "0001193125-26-495265",
+  "form": "8-K",
+  "filing_url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526495265/mstr-20261214.htm",
+  "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526495265/0001193125-26-495265-index.htm",
+  "metadata_url": "https://data.sec.gov/submissions/CIK0001050446.json",
+  "filing_date": "2026-12-14",
+  "period_start": "2026-12-07",
+  "period_end": "2026-12-13",
+  "holdings_as_of": "2026-12-13",
+  "accepted_at_utc": "2026-12-14T13:00:18Z",
+  "captured_at_utc": "2026-12-15T16:41:49.981Z",
+  "availability_note": "EDGAR acceptance is recorded separately from capture. Use captured_at_utc as conservative availability unless independent evidence establishes earlier public dissemination. Do not assign period totals to individual days or use them at period end before they were known.",
+  "unit_notes": "Amounts reported in USD millions unless explicitly denoted USD or shares. Aggregate BTC purchase cost includes fees and expenses.",
+  "metrics": {
+    "btc_purchased": 500,
+    "btc_holdings": 853500,
+    "btc_purchase_cost_usd_millions": 23.8,
+    "btc_purchase_avg_usd": 47590,
+    "mstr_shares_sold": 5548373,
+    "mstr_net_proceeds_usd_millions": 364.9,
+    "strc_shares_repurchased": 3341810,
+    "strc_repurchases_usd_millions": 307.2,
+    "mstr_proceeds_to_usd_cash_usd_millions": 33.9
+  }
+}

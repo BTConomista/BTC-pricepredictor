@@ -1,0 +1,16 @@
+# Fonti del video Bailout: modelli di prezzo e segnali BTC
+
+Video: [BITCOIN ha rotto TUTTI i modelli di prezzo](https://www.youtube.com/watch?v=0ZiabQA8HAU), 15 dicembre 2026. La descrizione del video rimanda alle fonti sotto. Modelli di prezzo, indicatori di attenzione/sentiment e dati societari sono tre categorie diverse.
+
+| Fonte nel video | Dato | Stato per il repo pubblico |
+| --- | --- | --- |
+| [Bitbo, Long-Term Power Law](https://charts.bitbo.io/it/long-term-power-law/) e [confronto modelli](https://charts.bitbo.io/it/price-prediction/) (0:00–2:03) | Power Law, Stock-to-Flow, Rainbow HPR (non Rainbow originale) | Non importato. I [termini Bitbo](https://charts.bitbo.io/terms/) limitano estrazione e ripubblicazione; l’[API ufficiale](https://bitbo.io/api/docs/) richiede Pro++ e non costituisce da sola autorizzazione alla redistribuzione. |
+| [Bitbo, Cycle Repeat](https://charts.bitbo.io/it/cycle-repeat/) (2:03–6:57) | Scenario che ripete un ciclo passato, non previsione probabilistica | Stesso blocco. Non archiviare lo scenario dei 30.000 USD come target del modello. |
+| [CoinMarketCap, Crypto Fear & Greed](https://coinmarketcap.com/charts/fear-and-greed-index/) (6:57) | Indicatore di sentiment dell’intero mercato crypto | Non importato: [termini](https://coinmarketcap.com/legal/terms/) e [licenza API personale](https://coinmarketcap.com/legal/pro-api-terms-personal/). Il [Fear & Greed di Alternative.me](https://alternative.me/crypto/fear-and-greed-index/) è già in `data/external/alternative_me/`, con attribuzione e nome separato; non è lo stesso indice. |
+| [Google Trends](https://trends.google.it/trends/) (8:48) | Interesse per le ricerche su Bitcoin, non volume assoluto né sentiment direzionale | Non attivo in automatico. L’[API ufficiale](https://developers.google.com/search/apis/trends) richiede accesso alpha; [l’export manuale](https://support.google.com/trends/answer/4365538?hl=en-GB) è riutilizzabile secondo le condizioni indicate, con attribuzione. Non concatenare export 0–100 da finestre mobili diverse; registrare query/tema, area, tipo di ricerca, finestra, granularità e data di cattura. |
+| [Strategy, SEC Form 8-K](https://www.sec.gov/Archives/edgar/data/1050446/000119312526495265/mstr-20261214.htm) (10:38) | Acquisti e detenzioni BTC, emissioni MSTR, riacquisti STRC | Importato come evento societario, non come quotazione dei titoli né come previsione. [Regole di accesso EDGAR](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data) e [riuso](https://www.sec.gov/about/webmaster-frequently-asked-questions). |
+
+## Aggiornamento
+
+- Strategy: controllare ogni giorno il [feed SEC EDGAR](https://data.sec.gov/submissions/CIK0001050446.json); leggere i nuovi 8-K/8-K/A pertinenti e aggiungere un JSON per accession number in [`data-publications/strategy-sec/`](data-publications/strategy-sec/). Gli 8-K non escono ogni giorno. Conservare date di riferimento, accettazione EDGAR e cattura distinte; le rettifiche sono eventi separati, non sovrascritture.
+- Per eventuali curve calcolate in casa, usare input con riuso verificato e denominazioni proprie. Salvare versione, dati disponibili alla data della stima, data di emissione e data/orizzonte previsto. Non usare nei backtest curve ricalibrate oggi come se fossero previsioni emesse nel passato.
