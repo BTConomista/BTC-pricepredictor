@@ -1,0 +1,122 @@
+{
+  "base_commit": "7146da1ce62710ac2631837cf7e58a1517f683ed",
+  "base_tree": "524fc6471f1d61a6bb9aea947b42c30d4fe727de",
+  "date_utc": "2026-12-15",
+  "capture_batch_at_utc": "2026-12-15T07:53:48.846191+00:00",
+  "entries": [
+    {
+      "path": "data/external/altri/wikipedia_en_Bitcoin.csv",
+      "added_rows": 1,
+      "prior": "2026-12-13",
+      "new_last": "2026-12-14",
+      "source_url": "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html",
+      "credit": "Wikimedia Analytics (CC0)",
+      "captured_at_utc": "2026-12-15T07:53:48.846191+00:00",
+      "sha256": "8b81f44005a733678749e9c880e7f7f9d2626116a662974b8941a23a2f3f7dce",
+      "git_blob": "9fd1316beca98174b60b679bc39bd475ac2cdb96"
+    },
+    {
+      "path": "data/external/altri/wikipedia_it_Bitcoin.csv",
+      "added_rows": 1,
+      "prior": "2026-12-13",
+      "new_last": "2026-12-14",
+      "source_url": "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html",
+      "credit": "Wikimedia Analytics (CC0)",
+      "captured_at_utc": "2026-12-15T07:53:48.846191+00:00",
+      "sha256": "824bb78e625e87ee8a068013a452e8f6a1bb6c361496ae5785ab9f9a740d3e14",
+      "git_blob": "200808ec1c34af32c4fdccd5bb62900f5434ce91"
+    },
+    {
+      "path": "data/external/altri/wikipedia_en_Cryptocurrency.csv",
+      "added_rows": 1,
+      "prior": "2026-12-13",
+      "new_last": "2026-12-14",
+      "source_url": "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html",
+      "credit": "Wikimedia Analytics (CC0)",
+      "captured_at_utc": "2026-12-15T07:53:48.846191+00:00",
+      "sha256": "4731dd214a764754202d86c8731ff6789df88d15ce5115fc7572cf7f53a067ac",
+      "git_blob": "42b2e68c913291a3083904b75d83f0dc161ba57f"
+    },
+    {
+      "path": "data/external/alternative_me/fear_greed.csv",
+      "added_rows": 1,
+      "prior": "2026-12-14",
+      "new_last": "2026-12-15",
+      "source_url": "https://alternative.me/crypto/fear-and-greed-index/",
+      "credit": "Alternative.me Crypto Fear & Greed Index (BTC); date label is not publication time.",
+      "captured_at_utc": "2026-12-15T07:53:48.846191+00:00",
+      "sha256": "7bd3e5ea71c75605d78dfedfb2eceec5373dcf82983b36bfbfb1407b6934404d",
+      "git_blob": "6d9ea865cfc6c43c133f013e82063abcb84c18c7"
+    },
+    {
+      "path": "data/external/treasury/debt_to_penny.csv",
+      "added_rows": 1,
+      "prior": "2026-12-10",
+      "new_last": "2026-12-11",
+      "source_url": "https://fiscaldata.treasury.gov/api-documentation/#license-and-authorization",
+      "credit": "U.S. Treasury Fiscal Data — Debt to the Penny",
+      "captured_at_utc": "2026-12-15T07:53:48.846191+00:00",
+      "sha256": "cc0184c57d1073031e5f06501ee8bf4e971e3c7728f6b42e4227b7086b25bfcb",
+      "git_blob": "5cfea05b3e610d89073dc226795ef694a8459991"
+    },
+    {
+      "path": "data/external/mof_japan/jgb_2Y.csv",
+      "added_rows": 1,
+      "prior": "2026-12-11",
+      "new_last": "2026-12-14",
+      "source_url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/",
+      "credit": "Japan MOF official JGB yields (PDL 1.0); values unchanged, date/columns normalized; not underlying JSDA prices.",
+      "captured_at_utc": "2026-12-15T07:53:48.846191+00:00",
+      "sha256": "79712694504eec0883dc9537ddb6c3154d5b59bcdb8f6c033ba5b47f83ce0663",
+      "git_blob": "2b034de65563df91b2929428a14c64461c1d55ea"
+    },
+    {
+      "path": "data/external/mof_japan/jgb_5Y.csv",
+      "added_rows": 1,
+      "prior": "2026-12-11",
+      "new_last": "2026-12-14",
+      "source_url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/",
+      "credit": "Japan MOF official JGB yields (PDL 1.0); values unchanged, date/columns normalized; not underlying JSDA prices.",
+      "captured_at_utc": "2026-12-15T07:53:48.846191+00:00",
+      "sha256": "0ffc882405dd434ffcf3f77d266aa118ee7841ff03e9d2e556089ea1cd1d17de",
+      "git_blob": "27f8dcefc211ebe411017787b68e81392ae3383b"
+    },
+    {
+      "path": "data/external/mof_japan/jgb_10Y.csv",
+      "added_rows": 1,
+      "prior": "2026-12-11",
+      "new_last": "2026-12-14",
+      "source_url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/",
+      "credit": "Japan MOF official JGB yields (PDL 1.0); values unchanged, date/columns normalized; not underlying JSDA prices.",
+      "captured_at_utc": "2026-12-15T07:53:48.846191+00:00",
+      "sha256": "40e441839f05889d115480978e55a7133f7bac5bb0a01f471afca933939407cb",
+      "git_blob": "25eee882d0b9ab3574b6970919b8939092c808f8"
+    },
+    {
+      "path": "data/external/mof_japan/jgb_30Y.csv",
+      "added_rows": 1,
+      "prior": "2026-12-11",
+      "new_last": "2026-12-14",
+      "source_url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/",
+      "credit": "Japan MOF official JGB yields (PDL 1.0); values unchanged, date/columns normalized; not underlying JSDA prices.",
+      "captured_at_utc": "2026-12-15T07:53:48.846191+00:00",
+      "sha256": "58792b975a68ce9789e9c4b9db0cf8a535a95cd5f214eb46caa26c88f987ce5f",
+      "git_blob": "b1bc79d3f0a75e8825779b2d219ac6924b0a9790"
+    }
+  ],
+  "appended_rows": 9,
+  "separate_macro_records": 18,
+  "revisions_separate": 0,
+  "coverage": {
+    "not_acquired_or_published_rights": 55,
+    "not_verified_this_run": 45,
+    "derived_not_regenerated": 262,
+    "paused_collection_yahoo": 279,
+    "paused_fred_alfred": 147,
+    "published_append": 9,
+    "not_rechecked_same_series": 24,
+    "legacy_not_updated_primary_available_separately": 8,
+    "derived_blocked_input": 414
+  },
+  "notes": "Paths include raw series, derived products, diagnostics and data outside catalogues. Counts are not homogeneous series counts. Full coverage lists every data CSV, not an assertion of verification. Capture timestamp is not first release timestamp."
+}
