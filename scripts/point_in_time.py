@@ -228,6 +228,14 @@ OTHER_RULES = {
     "nyfed_sce": (("monthly", 1, 14, "11:00"), False, False),
     "eventi/fomc": (("file",), False, False),
 }
+# Fonti pubbliche con available_at nel file (download_public_macro.py): fonte -> rivista?
+FILE_SOURCES = {
+    "treasurydirect": False,                         # esiti d'asta: definitivi
+    "tic": True,                                     # TIC: revisioni annuali
+    "fed_board": lambda name: name.startswith("h6_"),  # H.10 definitivo, H.6 rivisto
+    "ecb_bsi": True, "noaa": True, "eia_861m": True,
+    "eventi": False,                                 # calendari e orari ufficiali
+}
 # Serie ricostruite "col senno di poi": indirizzi degli exchange etichettati in
 # seguito e applicati all'indietro, protocolli DeFi aggiunti e riempiti a ritroso.
 HINDSIGHT = {"coinmetrics/FlowInExNtv", "coinmetrics/FlowOutExNtv", "coinmetrics/SplyExNtv",
@@ -287,6 +295,9 @@ def rule_for(file: str):
         return rule, revised, False
     if src in ("yahoo", "cftc", "binance", "timeframes"):
         return (("file",), False, False)
+    if src in FILE_SOURCES:   # fonti pubbliche aggiunte a dic 2026: available_at calcolato al download
+        revised = FILE_SOURCES[src](name) if callable(FILE_SOURCES[src]) else FILE_SOURCES[src]
+        return (("file",), revised, False)
     if src == "alfred":  # versioni storiche: available_at = data di pubblicazione di ogni versione
         return (("file",), False, False)
     if src == "mcap":  # available_at nel file; l'oro usa uno stock stimato col senno di poi
@@ -356,6 +367,10 @@ def _status_of(file: str) -> str:
         if tf.exists():
             t = pd.read_csv(tf)
             _CATALOG_CACHE.update(zip(t["file"], t["pit_status"]))
+        from data_store import PRIVATE_CATALOG     # dati privati (mai nel repository): "private/..."
+        if PRIVATE_CATALOG.exists():
+            p = pd.read_csv(PRIVATE_CATALOG)
+            _CATALOG_CACHE.update(zip(p["file"], p["pit_status"]))
     if file not in _CATALOG_CACHE:
         # fail-closed: una serie senza stato nel catalogo non è ammessa
         raise PointInTimeError(f"{file}: assente dal catalogo, stato point-in-time sconosciuto")
@@ -409,7 +424,9 @@ def load_pit(file: str, allow: frozenset[str] | set[str] = BACKTEST_STATUSES,
         raise PointInTimeError(
             f"{file}: pit_status='{status}' non ammesso (ammessi: {sorted(allow)}). "
             "Serve la versione storica (vintage) del dato, non quella rivista di oggi.")
-    df = pd.read_csv(ROOT / file)
+    from data_store import PRIVATE, PRIVATE_PREFIX
+    path = PRIVATE / file.removeprefix(PRIVATE_PREFIX) if file.startswith(PRIVATE_PREFIX) else ROOT / file
+    df = pd.read_csv(path)
     df["date"] = pd.to_datetime(df["date"], utc=True)
     if "available_at" in df:
         df["available_at"] = pd.to_datetime(df["available_at"], utc=True)
@@ -523,6 +540,8 @@ def annotate_catalog() -> pd.DataFrame:
                         "fotografie a 5 minuti considerate note 5 minuti dopo")
         elif f.startswith("mcap/"):
             rule_txt = "prezzo alla chiusura; azioni dal giorno dopo il deposito SEC"
+        elif f.split("/")[0] in FILE_SOURCES and not f.startswith("eventi/fomc"):
+            rule_txt = "available_at nel file, calcolato al download (download_public_macro.py); prudente dove l'ora non è verificata"
         else:
             rule_txt = "/".join(str(x) for x in rule)
             sid = f.removeprefix("fred/").removesuffix(".csv")

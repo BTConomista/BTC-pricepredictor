@@ -1,0 +1,168 @@
+"""Salvataggio delle nuove serie: pubbliche (repository) o private (mai nel repository).
+
+Regola del progetto (reports/data-publications): nel repository pubblico vanno solo dati con
+diritti di riuso verificati (enti pubblici USA, BCE con attribuzione, calcoli nostri). I dati
+di exchange, derivati, vendor e quelli con licenza "solo uso personale" si salvano in
+`data/private/` (esclusa da git) o nella cartella indicata da BTC_PRIVATE_DIR.
+
+Formato comune: `date` (inizio del periodo, UTC) e `available_at` (UTC, quando il valore
+era noto). Le righe già salvate non vengono riscritte: si aggiungono solo i periodi nuovi.
+"""
+
+from __future__ import annotations
+
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+
+import pandas as pd
+
+REPO = Path(__file__).resolve().parent.parent
+PUBLIC = REPO / "data" / "external"
+PRIVATE = Path(os.environ.get("BTC_PRIVATE_DIR", REPO / "data" / "private"))
+PRIVATE_CATALOG = PRIVATE / "catalog.csv"
+PRIVATE_PREFIX = "private/"
+
+ISO = "%Y-%m-%dT%H:%M:%SZ"
+
+
+def now_utc() -> pd.Timestamp:
+    return pd.Timestamp(datetime.now(timezone.utc))
+
+
+def freq_label(dates: pd.Series) -> str:
+    """Frequenza dalla distanza mediana tra date uniche (ore per i dati intraday)."""
+    d = pd.Series(pd.to_datetime(dates, utc=True).unique()).sort_values()
+    if len(d) < 2:
+        return "evento"
+    gap = d.diff().median()
+    hours = gap / pd.Timedelta(hours=1)
+    for label, limit in (("1h", 1.5), ("4h", 6), ("8h", 12), ("giornaliera", 36), ("settimanale", 24 * 8),
+                         ("mensile", 24 * 32), ("trimestrale", 24 * 95)):
+        if hours <= limit:
+            return label
+    return "annuale"
+
+
+def _fmt(df: pd.DataFrame) -> pd.DataFrame:
+    """date/available_at in UTC: data semplice se tutte le date sono a mezzanotte."""
+    out = df.copy()
+    for col in ("date", "available_at"):
+        if col not in out:
+            continue
+        ts = pd.to_datetime(out[col], utc=True)
+        if col == "date" and (ts == ts.dt.normalize()).all():
+            out[col] = ts.dt.strftime("%Y-%m-%d")
+        else:
+            out[col] = ts.dt.strftime(ISO)
+    return out
+
+
+def append_new(old: pd.DataFrame | None, new: pd.DataFrame, keys: list[str] | None = None) -> tuple[pd.DataFrame, int]:
+    """Unisce senza riscrivere: le righe già salvate restano, si aggiungono solo chiavi nuove."""
+    keys = keys or ["date"]
+    new = new.copy()
+    for k in keys:
+        if k in ("date", "available_at"):
+            new[k] = pd.to_datetime(new[k], utc=True)
+    if old is None or old.empty:
+        out = new.drop_duplicates(keys, keep="last")
+        return out.sort_values(keys).reset_index(drop=True), len(out)
+    old = old.copy()
+    for k in keys:
+        if k in ("date", "available_at"):
+            old[k] = pd.to_datetime(old[k], utc=True)
+    seen = pd.MultiIndex.from_frame(old[keys].astype(str))
+    fresh = new[~pd.MultiIndex.from_frame(new[keys].astype(str)).isin(seen)].drop_duplicates(keys, keep="last")
+    out = pd.concat([old, fresh], ignore_index=True)
+    return out.sort_values(keys).reset_index(drop=True), len(fresh)
+
+
+def read(path: Path) -> pd.DataFrame | None:
+    if not path.exists():
+        return None
+    df = pd.read_csv(path)
+    for col in ("date", "available_at"):
+        if col in df:
+            df[col] = pd.to_datetime(df[col], utc=True)
+    return df
+
+
+def _check(df: pd.DataFrame, name: str, known_in_advance: bool = False) -> None:
+    """available_at >= date, salvo i calendari di eventi fissati da regole note in anticipo."""
+    if not {"date", "available_at"} <= set(df.columns):
+        raise ValueError(f"{name}: servono le colonne date e available_at")
+    if df["available_at"].isna().any():
+        raise ValueError(f"{name}: available_at mancante")
+    if known_in_advance:
+        return
+    d = pd.to_datetime(df["date"], utc=True)
+    a = pd.to_datetime(df["available_at"], utc=True)
+    if (a < d).any():
+        raise ValueError(f"{name}: available_at precede la data di riferimento")
+
+
+# ------------------------------------------------------------------ privato
+def private_path(rel: str) -> Path:
+    return PRIVATE / rel
+
+
+def write_private(rel: str, df: pd.DataFrame, *, source: str, category: str, description: str,
+                  rights: str, availability_rule: str, revised: bool = False,
+                  pit_status: str | None = None, compress: bool = False, known_in_advance: bool = False) -> dict:
+    """Scrive un file privato e aggiorna data/private/catalog.csv."""
+    _check(df, rel, known_in_advance)
+    path = PRIVATE / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    df = df.sort_values([c for c in ("date", "available_at") if c in df]).reset_index(drop=True)
+    _fmt(df).to_csv(path, index=False, float_format="%.10g", compression="gzip" if compress else None)
+    if (PRIVATE / ".gitignore").exists() is False:
+        (PRIVATE / ".gitignore").write_text("*\n")   # protezione anche se BTC_PRIVATE_DIR è nel repo
+    status = pit_status or ("rivista_senza_vintage" if revised else "ok")
+    row = {"file": PRIVATE_PREFIX + rel, "source": source, "category": category, "description": description,
+           "frequency": freq_label(df["date"]),
+           "first": pd.to_datetime(df["date"], utc=True).min().strftime("%Y-%m-%d"),
+           "last": pd.to_datetime(df["date"], utc=True).max().strftime("%Y-%m-%d %H:%M"),
+           "rows": len(df), "availability_rule": availability_rule, "revised": revised,
+           "pit_status": status, "rights": rights, "updated_at_utc": now_utc().strftime(ISO)}
+    cat = pd.read_csv(PRIVATE_CATALOG) if PRIVATE_CATALOG.exists() else pd.DataFrame()
+    if not cat.empty:
+        cat = cat[cat["file"] != row["file"]]
+    cat = pd.concat([cat, pd.DataFrame([row])], ignore_index=True).sort_values("file")
+    cat.to_csv(PRIVATE_CATALOG, index=False)
+    print(f"  privato  {rel:48s} {len(df):>8,d} righe  {row['first']} -> {row['last']}")
+    return row
+
+
+# ------------------------------------------------------------------ pubblico
+def write_public(source: str, key: str, df: pd.DataFrame, *, category: str, description: str,
+                 known_in_advance: bool = False) -> dict:
+    """Scrive data/external/<source>/<key>.csv e aggiorna il catalogo principale (con stato PIT)."""
+    _check(df, f"{source}/{key}", known_in_advance)
+    d = PUBLIC / source
+    d.mkdir(parents=True, exist_ok=True)
+    df = df.sort_values("date").reset_index(drop=True)
+    _fmt(df).to_csv(d / f"{key}.csv", index=False, float_format="%.10g")
+    dates = pd.to_datetime(df["date"], utc=True)
+    freq = freq_label(dates)
+    freq = {"1h": "oraria", "4h": "4 ore", "8h": "8 ore"}.get(freq, freq)
+    row = {"source": source, "series": key, "file": f"{source}/{key}.csv", "category": category,
+           "description": description, "frequency": freq,
+           "first": dates.min().strftime("%Y-%m-%d"), "last": dates.max().strftime("%Y-%m-%d"), "rows": len(df)}
+    print(f"  pubblico {source}/{key:40s} {len(df):>8,d} righe  {row['first']} -> {row['last']}")
+    return row
+
+
+def update_public_catalog(rows: list[dict]) -> None:
+    """Aggiunge o sostituisce righe del catalogo principale, poi ricalcola regole e stati PIT."""
+    if not rows:
+        return
+    from point_in_time import annotate_catalog
+    cat_file = PUBLIC / "catalog.csv"
+    new = pd.DataFrame(rows)
+    if cat_file.exists():
+        old = pd.read_csv(cat_file)
+        old = old[~old["file"].isin(new["file"])]
+        new = pd.concat([old, new], ignore_index=True)
+    new.sort_values(["source", "category", "series"]).to_csv(cat_file, index=False)
+    annotate_catalog()

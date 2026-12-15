@@ -2,8 +2,8 @@
 
 Generato da `scripts/make_inventory.py` a partire da `data/external/catalog.csv`. Non modificarlo a mano.
 
-- **392 serie esterne** più i prezzi BTC da 9 fonti.
-- Stato point-in-time: ok 286, serve vintage 70, rivista 21, tutte le versioni 11, **hindsight** 4.
+- **434 serie esterne** più i prezzi BTC da 9 fonti.
+- Stato point-in-time: ok 319, serve vintage 70, rivista 30, tutte le versioni 11, **hindsight** 4.
   - *ok*: utilizzabile per addestrare.
   - *serve vintage*: rivista dopo l'uscita; prima di usarla servono le versioni storiche ALFRED.
   - *rivista*: rivista da una fonte che non conserva le versioni passate.
@@ -190,6 +190,10 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 
 ## Politica monetaria e liquidità
 
+- `ecb_bsi/m2_area_euro.csv`: M2 area euro, consistenze destagionalizzate, milioni EUR. Source: ECB statistics (mensile, 2005-01-01 → 2026-10-01; rivista)
+- `fed_board/h6_M1_M.csv`: H.6 Fed: M1 USA, destagionalizzato, miliardi USD (fonte primaria di FRED M2SL) (mensile, 2005-01-01 → 2026-10-01; rivista)
+- `fed_board/h6_M2_M.csv`: H.6 Fed: M2 USA, destagionalizzato, miliardi USD (fonte primaria di FRED M2SL) (mensile, 2005-01-01 → 2026-10-01; rivista)
+- `fed_board/h6_M2_N_M.csv`: H.6 Fed: M2 USA, grezzo, miliardi USD (fonte primaria di FRED M2SL) (mensile, 2005-01-01 → 2026-10-01; rivista)
 - `fred/BOGMBASE.csv`: Base monetaria USA (mensile, 2005-01-01 → 2026-10-01; serve vintage)
 - `fred/ECBASSETSW.csv`: Bilancio BCE (settimanale, 2005-01-07 → 2026-11-27; ok)
 - `fred/JPNASSETS.csv`: Bilancio BoJ (mensile, 2005-01-01 → 2026-11-01; ok)
@@ -211,6 +215,9 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 
 ## Tassi e obbligazioni USA
 
+- `tic/slt_cina.csv`: TIC: titoli USA a lungo termine detenuti da non residenti (cina), milioni USD; consistenze e acquisti netti (Treasury, azioni, corporate, agenzie) (mensile, 2020-01-01 → 2026-09-01; rivista)
+- `tic/slt_giappone.csv`: TIC: titoli USA a lungo termine detenuti da non residenti (giappone), milioni USD; consistenze e acquisti netti (Treasury, azioni, corporate, agenzie) (mensile, 2020-01-01 → 2026-09-01; rivista)
+- `tic/slt_totale.csv`: TIC: titoli USA a lungo termine detenuti da non residenti (totale), milioni USD; consistenze e acquisti netti (Treasury, azioni, corporate, agenzie) (mensile, 2020-01-01 → 2026-09-01; rivista)
 - `yahoo/BIL.csv`: T-bill (giornaliera, 2007-05-30 → 2026-12-07; ok)
 - `yahoo/EMB.csv`: Debito emergente (giornaliera, 2007-12-19 → 2026-12-07; ok) — *proxy di Spread emergenti ICE BofA (BAMLEMCBPIOAS), non un sostituto*
 - `yahoo/HYG.csv`: High yield (giornaliera, 2007-04-11 → 2026-12-07; ok) — *proxy di Spread high yield ICE BofA (BAMLH0A0HYM2), non un sostituto*
@@ -239,6 +246,7 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 - `fred/T10Y2Y.csv`: Spread 10y-2y (giornaliera, 2005-01-03 → 2026-12-07; ok)
 - `fred/T10Y3M.csv`: Spread 10y-3m (giornaliera, 2005-01-03 → 2026-12-07; ok)
 - `fred/THREEFYTP10.csv`: Term premium 10 anni (Kim-Wright) (giornaliera, 2005-01-03 → 2026-11-27; serve vintage)
+- `treasurydirect/auctions.csv`: Aste del Tesoro USA (TreasuryDirect): bid-to-cover, rendimento, quote primary dealer/diretti/indiretti; un'asta per riga, esito 15 min dopo la chiusura (giornaliera, 2005-01-03 → 2026-12-15; ok)
 
 ## Tassi esteri (Europa, Giappone)
 
@@ -282,7 +290,10 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 
 ## Calendario eventi macro (FOMC)
 
+- `eventi/bea_release_times.csv`: Orari ufficiali dei comunicati BEA (PIL, redditi e spese/PCE, commercio estero), dal calendario ICS della BEA: ora verificata; available_at = ora del comunicato, noto_dal = annuncio prudente 28 giorni prima (settimanale, 2025-01-07 → 2027-12-22; ok)
+- `eventi/calendario_btc.csv`: Calendario BTC calcolato: scadenze opzioni Deribit e futures CME, fine mese/trimestre, chiusure della borsa USA, halving; available_at = istante dell'evento, noto_dal = da quando è noto (regole fisse: 28 giorni prima; halving all'istante) (mensile, 2005-01-17 → 2027-12-31; ok)
 - `eventi/fomc_meetings.csv`: Riunioni programmate del FOMC: giorno e ora del comunicato (le date future sono note in anticipo) (trimestrale, 2005-02-02 → 2027-11-17; ok)
+- `eventi/giorni_dal_halving.csv`: Giorni dall'ultimo halving (o dal blocco genesi) a fine giornata, ed epoca (0 = prima del 2012) (giornaliera, 2009-01-03 → 2026-12-15; ok)
 
 ## Azionario USA
 
@@ -409,6 +420,35 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 
 ## Valute
 
+- `fed_board/h10_JRXWTFB_N_B.csv`: H.10 Fed, cambio a mezzogiorno di New York: Indice del dollaro BRD (Fed, nominale) [JRXWTFB_N.B] (giornaliera, 2006-01-02 → 2026-12-11; ok)
+- `fed_board/h10_JRXWTFB_N_M.csv`: H.10 Fed, cambio a mezzogiorno di New York: Indice del dollaro BRD (Fed, nominale) [JRXWTFB_N.M] (mensile, 2006-01-01 → 2026-11-01; ok)
+- `fed_board/h10_JRXWTFN_N_B.csv`: H.10 Fed, cambio a mezzogiorno di New York: Indice del dollaro AFE (Fed, nominale) [JRXWTFN_N.B] (giornaliera, 2006-01-02 → 2026-12-11; ok)
+- `fed_board/h10_JRXWTFN_N_M.csv`: H.10 Fed, cambio a mezzogiorno di New York: Indice del dollaro AFE (Fed, nominale) [JRXWTFN_N.M] (mensile, 2006-01-01 → 2026-11-01; ok)
+- `fed_board/h10_JRXWTFO_N_B.csv`: H.10 Fed, cambio a mezzogiorno di New York: Indice del dollaro EME (Fed, nominale) [JRXWTFO_N.B] (giornaliera, 2006-01-02 → 2026-12-11; ok)
+- `fed_board/h10_JRXWTFO_N_M.csv`: H.10 Fed, cambio a mezzogiorno di New York: Indice del dollaro EME (Fed, nominale) [JRXWTFO_N.M] (mensile, 2006-01-01 → 2026-11-01; ok)
+- `fed_board/h10_RXI_N_B_BZ.csv`: H.10 Fed, cambio a mezzogiorno di New York: BRL per USD [RXI_N.B.BZ] (giornaliera, 2005-01-03 → 2026-12-11; ok)
+- `fed_board/h10_RXI_N_B_CA.csv`: H.10 Fed, cambio a mezzogiorno di New York: CAD per USD [RXI_N.B.CA] (giornaliera, 2005-01-03 → 2026-12-11; ok)
+- `fed_board/h10_RXI_N_B_CH.csv`: H.10 Fed, cambio a mezzogiorno di New York: CNY per USD [RXI_N.B.CH] (giornaliera, 2005-01-03 → 2026-12-11; ok)
+- `fed_board/h10_RXI_N_B_DN.csv`: H.10 Fed, cambio a mezzogiorno di New York: DKK per USD [RXI_N.B.DN] (giornaliera, 2005-01-03 → 2026-12-11; ok)
+- `fed_board/h10_RXI_N_B_HK.csv`: H.10 Fed, cambio a mezzogiorno di New York: HKD per USD [RXI_N.B.HK] (giornaliera, 2005-01-03 → 2026-12-11; ok)
+- `fed_board/h10_RXI_N_B_IN.csv`: H.10 Fed, cambio a mezzogiorno di New York: INR per USD [RXI_N.B.IN] (giornaliera, 2005-01-03 → 2026-12-11; ok)
+- `fed_board/h10_RXI_N_B_JA.csv`: H.10 Fed, cambio a mezzogiorno di New York: JPY per USD [RXI_N.B.JA] (giornaliera, 2005-01-03 → 2026-12-11; ok)
+- `fed_board/h10_RXI_N_B_KO.csv`: H.10 Fed, cambio a mezzogiorno di New York: KRW per USD [RXI_N.B.KO] (giornaliera, 2005-01-03 → 2026-12-11; ok)
+- `fed_board/h10_RXI_N_B_MA.csv`: H.10 Fed, cambio a mezzogiorno di New York: MYR per USD [RXI_N.B.MA] (giornaliera, 2005-01-03 → 2026-12-11; ok)
+- `fed_board/h10_RXI_N_B_MX.csv`: H.10 Fed, cambio a mezzogiorno di New York: MXN per USD [RXI_N.B.MX] (giornaliera, 2005-01-03 → 2026-12-11; ok)
+- `fed_board/h10_RXI_N_B_NO.csv`: H.10 Fed, cambio a mezzogiorno di New York: NOK per USD [RXI_N.B.NO] (giornaliera, 2005-01-03 → 2026-12-11; ok)
+- `fed_board/h10_RXI_N_B_SD.csv`: H.10 Fed, cambio a mezzogiorno di New York: SEK per USD [RXI_N.B.SD] (giornaliera, 2005-01-03 → 2026-12-11; ok)
+- `fed_board/h10_RXI_N_B_SF.csv`: H.10 Fed, cambio a mezzogiorno di New York: ZAR per USD [RXI_N.B.SF] (giornaliera, 2005-01-03 → 2026-12-11; ok)
+- `fed_board/h10_RXI_N_B_SI.csv`: H.10 Fed, cambio a mezzogiorno di New York: SGD per USD [RXI_N.B.SI] (giornaliera, 2005-01-03 → 2026-12-11; ok)
+- `fed_board/h10_RXI_N_B_SL.csv`: H.10 Fed, cambio a mezzogiorno di New York: LKR per USD [RXI_N.B.SL] (giornaliera, 2005-01-03 → 2026-12-11; ok)
+- `fed_board/h10_RXI_N_B_SZ.csv`: H.10 Fed, cambio a mezzogiorno di New York: CHF per USD [RXI_N.B.SZ] (giornaliera, 2005-01-03 → 2026-12-11; ok)
+- `fed_board/h10_RXI_N_B_TA.csv`: H.10 Fed, cambio a mezzogiorno di New York: TWD per USD [RXI_N.B.TA] (giornaliera, 2005-01-03 → 2026-12-11; ok)
+- `fed_board/h10_RXI_N_B_TH.csv`: H.10 Fed, cambio a mezzogiorno di New York: THB per USD [RXI_N.B.TH] (giornaliera, 2005-01-03 → 2026-12-11; ok)
+- `fed_board/h10_RXI_N_B_VES.csv`: H.10 Fed, cambio a mezzogiorno di New York: VEB [RXI_N.B.VES] (giornaliera, 2005-01-03 → 2026-12-11; ok)
+- `fed_board/h10_RXI_US_N_B_AL.csv`: H.10 Fed, cambio a mezzogiorno di New York: AUD (USD per AUD) [RXI$US_N.B.AL] (giornaliera, 2005-01-03 → 2026-12-11; ok)
+- `fed_board/h10_RXI_US_N_B_EU.csv`: H.10 Fed, cambio a mezzogiorno di New York: EUR (USD per euro) [RXI$US_N.B.EU] (giornaliera, 2005-01-03 → 2026-12-11; ok)
+- `fed_board/h10_RXI_US_N_B_NZ.csv`: H.10 Fed, cambio a mezzogiorno di New York: NZD (USD per NZD) [RXI$US_N.B.NZ] (giornaliera, 2005-01-03 → 2026-12-11; ok)
+- `fed_board/h10_RXI_US_N_B_UK.csv`: H.10 Fed, cambio a mezzogiorno di New York: GBP (USD per sterlina) [RXI$US_N.B.UK] (giornaliera, 2005-01-03 → 2026-12-11; ok)
 - `fred/DEXBZUS.csv`: USD/BRL (giornaliera, 2005-01-03 → 2026-11-23; ok)
 - `fred/DEXCHUS.csv`: USD/CNY (giornaliera, 2005-01-03 → 2026-11-23; ok)
 - `fred/DEXINUS.csv`: USD/INR (giornaliera, 2005-01-03 → 2026-11-23; ok)
@@ -454,6 +494,7 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 - `yahoo/ZC_F.csv`: Mais (giornaliera, 2005-01-03 → 2026-12-07; ok)
 - `yahoo/ZS_F.csv`: Soia (giornaliera, 2005-01-03 → 2026-12-07; ok)
 - `yahoo/ZW_F.csv`: Grano (giornaliera, 2005-01-03 → 2026-12-07; ok)
+- `eia_861m/texas_electricity_price.csv`: Texas: prezzo medio dell'elettricità per settore (cent/kWh) e vendite (EIA-861M); gli ultimi mesi sono preliminari (mensile, 2010-01-01 → 2026-09-01; rivista)
 - `fred/APU000072610.csv`: Prezzo medio elettricità retail USA (kWh) (mensile, 2005-01-01 → 2026-10-01; ok)
 - `fred/DCOILBRENTEU.csv`: Petrolio Brent (giornaliera, 2005-01-04 → 2026-12-01; ok)
 - `fred/DCOILWTICO.csv`: Petrolio WTI (giornaliera, 2005-01-03 → 2026-12-01; ok)
@@ -462,6 +503,7 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 - `fred/PCOALAUUSDM.csv`: Carbone Australia (mensile) (mensile, 2005-01-01 → 2026-10-01; ok)
 - `fred/PNGASEUUSDM.csv`: Gas naturale Europa (mensile) (mensile, 2005-01-01 → 2026-10-01; ok)
 - `fred/PURANUSDM.csv`: Uranio (mensile) (mensile, 2005-01-01 → 2026-10-01; ok)
+- `noaa/texas_temperature.csv`: Temperature massime/minime giornaliere (°C) di 5 stazioni in Texas (NOAA GHCN-Daily: Dallas-Fort Worth, Houston, Austin, San Antonio, Midland), media e gradi-giorno di raffrescamento (giornaliera, 2005-01-01 → 2026-12-06; rivista)
 - `yahoo/BZ_F.csv`: Petrolio Brent (giornaliera, 2007-07-30 → 2026-12-07; ok)
 - `yahoo/CEG.csv`: Constellation Energy (giornaliera, 2022-01-19 → 2026-12-07; ok)
 - `yahoo/CL_F.csv`: Petrolio WTI (giornaliera, 2005-01-03 → 2026-12-07; ok)

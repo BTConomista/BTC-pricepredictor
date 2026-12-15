@@ -109,14 +109,18 @@ Il controllo quotidiano è pianificato **fuori da GitHub**: niente GitHub Action
 - Riusa gli script di download del repository dove possibile.
 - I download verificati restano in una copia di lavoro separata: la pianificazione **non fa commit né push dei CSV**.
 
-**Un solo comando per tutti gli script**: `python scripts/daily_update.py` (opzioni `--only`, `--skip`, `--archive-out <cartella privata>` per l'archivio grezzo). Esegue in ordine:
-- `btc`: candele BTC da tutte le piattaforme;
-- `external`: serie esterne (FRED, Yahoo giornaliero, on-chain, COT, tassi, dominance, …). Riscarica tutto dal 2005: è il passo più lento;
-- `alfred`: versioni storiche ALFRED;
-- `binance`: funding e open interest dall'archivio pubblico (incrementale);
-- `intraday`: candele orarie Yahoo (**incrementale**, vedi sotto);
-- `timeframes`: tutti gli altri timeframe;
-- `indicators`, `inventory`, `checks`: indicatori BTC, catalogo e inventario, controlli point-in-time e test.
+**Un solo comando per tutti gli script**: `python scripts/daily_update.py` (opzioni `--only`, `--skip`, `--include-paused`, `--archive-out <cartella privata>` per l'archivio grezzo).
+
+**Da eseguire OGNI GIORNO** (dal 15/12/2026). Diverse fonti nuove non conservano lo storico: catena opzioni e futures Deribit, finestre di 1-6 mesi di OKX, dettaglio orario di Polymarket (circa un mese). Un giorno saltato è perso. Passi predefiniti, in ordine:
+- `public_macro`: aste del Tesoro, TIC, Fed H.10/H.6, M2 BCE, NOAA, EIA-861M, orari BEA, calendario BTC (pubblici, in questo repository);
+- `external`: solo i gruppi da enti pubblici USA di `download_external.py` (CFTC, NY Fed SCE, calendario FOMC);
+- `binance_extra`, `deribit`, `crypto_markets`, `polymarket`, `private_macro`: dati **privati** (vedi [l'elenco](../PRIVATE_DATASETS.md));
+- `features`: variabili derivate dai dati privati (premi Coinbase e kimchi, basis, IV-RV, volatilità e ATR, Puell, hashprice, drawdown);
+- `timeframes`, `indicators`, `inventory`: altri timeframe, indicatori BTC, catalogo e inventario;
+- `freshness`: [controllo di aggiornamento](../../reports/data-freshness/) di tutti i file, pubblici e privati;
+- `checks`: controlli point-in-time e test.
+
+**Passi sospesi dalla policy del repository** (registro `reports/data-publications/*-coverage.csv`, `sentiment/README.md`): `btc` (candele delle piattaforme), `external_all` (FRED, Yahoo, Coin Metrics, DefiLlama, CoinMarketCap e i file aggiornati dal processo di pubblicazione: Fear & Greed, Wikipedia, MoF, debito USA), `alfred`, `binance` (copia pubblica), `intraday` (Yahoo orario). Girano solo con `--include-paused`, scelta esplicita; senza, il runner li salta e lo dice.
 
 Ogni passo gira da solo: se uno fallisce, gli altri proseguono. Il download orario conserva il file precedente se il ticker fallisce. Il riepilogo separa gli orari Yahoo verificati senza dati nuovi da quelli non verificati; per le altre serie indica se il file è cambiato, perché un file invariato non dimostra che la fonte sia stata interrogata. Elenca anche le serie giornaliere ferme da più di 7 giorni.
 
@@ -164,7 +168,24 @@ Per ripetere la raccolta (Python 3.10+ e `curl`, nessuna chiave):
 python3 scripts/collect_btc_priority.py --out /percorso/privato/btc-priority
 ```
 
-Ogni esecuzione produce un ZIP distinto con risposte, `manifest.json`, timestamp UTC per risposta e hash SHA-256. Conservare il primo file valido e aggiungere copie successive senza sovrascrivere. `captured` indica che la risposta è stata archiviata, non che siano usciti dati nuovi o che tutta la storia sia completa. Confrontare per fonte, strumento e data dell'osservazione; registrare a parte revisioni, paginazione incompleta e buchi. Per un backtest non rendere disponibile una revisione prima dell'ora in cui è stata acquisita, salvo una prova indipendente della sua disponibilità. Le copie private non entrano ancora nel caricatore point-in-time. Prima di pubblicare dati grezzi o derivati, verificare i diritti di riuso delle singole fonti.
+Ogni esecuzione produce un ZIP distinto con risposte, `manifest.json`, timestamp UTC per risposta e hash SHA-256. Conservare il primo file valido e aggiungere copie successive senza sovrascrivere. `captured` indica che la risposta è stata archiviata, non che siano usciti dati nuovi o che tutta la storia sia completa. Confrontare per fonte, strumento e data dell'osservazione; registrare a parte revisioni, paginazione incompleta e buchi. Per un backtest non rendere disponibile una revisione prima dell'ora in cui è stata acquisita, salvo una prova indipendente della sua disponibilità. Le copie dell'archivio ZIP non entrano nel caricatore point-in-time; i dati privati con catalogo (`data/private/catalog.csv`) sì, con il prefisso `private/` e lo stesso controllo fail-closed. Prima di pubblicare dati grezzi o derivati, verificare i diritti di riuso delle singole fonti.
+
+## Fonti aggiunte il 15/12/2026
+
+Script `scripts/download_public_macro.py`: solo enti pubblici con riuso verificato (governo federale USA, pubblico dominio; BCE con attribuzione "Source: ECB statistics"). `available_at` è calcolato al download e scritto nel file; dove l'ora di uscita non è verificata c'è `release_time_verified = False` e la regola è prudente.
+
+- `treasurydirect/auctions.csv`: aste del Tesoro USA dal 2005, un'asta per riga: bid-to-cover, rendimenti, quote di primary dealer, diretti e indiretti. Esito disponibile 15 minuti dopo la chiusura delle offerte competitive (11:30 o 13:00 ET).
+- `tic/slt_{totale,giappone,cina}.csv`: titoli USA a lungo termine detenuti da non residenti, consistenze e acquisti netti, dal 2020-01 (file corrente del TIC). Disponibili il 25 del secondo mese dopo, ora non verificata.
+- `fed_board/h10_*.csv`: cambi H.10 (fonte primaria dei DEX* di FRED) e indici del dollaro; stessa regola di FRED (lunedì dopo la settimana, 16:15 ET). Le medie mensili hanno `date` = inizio mese e disponibilità calcolata dalla fine del mese.
+- `fed_board/h6_*.csv`: M1 e M2 USA (H.6), destagionalizzati e grezzi; disponibili l'ultimo giorno del mese dopo, prudente. Valori rivisti senza vintage: `rivista_senza_vintage`.
+- `ecb_bsi/m2_area_euro.csv`: M2 dell'area euro (BCE), milioni di euro; disponibile il 7 del secondo mese dopo, prudente.
+- `noaa/texas_temperature.csv`: temperature di 5 stazioni in Texas e gradi-giorno di raffrescamento; disponibili 10 giorni dopo (ritardo osservato di GHCN-Daily: 9 giorni).
+- `eia_861m/texas_electricity_price.csv`: prezzo medio dell'elettricità in Texas per settore; ultimi mesi preliminari.
+- `eventi/bea_release_times.csv`: orari ufficiali dei comunicati BEA dal calendario ICS (08:30 ET verificato; `ALFRED_RELEASE_TIME` assegna 10:00 a PCE e PIL, più prudente: resta così).
+- `eventi/calendario_btc.csv`: scadenze opzioni Deribit (ultimo venerdì, 08:00 UTC) e futures CME (ultimo venerdì lavorativo a Londra e negli USA, 16:00 di Londra: Venerdì Santo e Natale anticipano), fine mese e trimestre, chiusure della borsa USA, halving. Stessa convenzione di `fomc_meetings.csv`: `available_at` = istante dell'evento; la colonna `noto_dal` dice da quando è noto (28 giorni prima, prudente; halving all'istante).
+- `eventi/giorni_dal_halving.csv`: giorni dall'ultimo halving a fine giornata ed epoca.
+
+Non aggiunti al repository e perché: Atlanta Fed MPT (licenza solo personale), SF Fed USMPD (dati di mercato di terzi), M2 della Banca del Giappone (riuso commerciale con permesso), prezzi ERCOT (condizioni non verificate), dati di exchange e derivati, Polymarket: tutti in [dati privati](../PRIVATE_DATASETS.md). Non raccolti: flussi ETF dagli emittenti, premio GBTC e basis CME (servono Yahoo o dati con diritti di terzi), serie ALFRED aggiuntive e M2 globale da FRED (policy FRED), Google Trends (solo export manuale), BLS (403 dal server cloud), BitMEX e Farside (403).
 
 ## Altri timeframe (1h, 4h, 1d, 1w, 1M)
 
