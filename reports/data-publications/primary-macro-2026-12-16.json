@@ -1,0 +1,26 @@
+[
+  {
+    "series": "Census/HUD housing starts (total)",
+    "observation_period": "2026-10",
+    "value": 1309000,
+    "unit": "privately owned housing units, annualized, seasonally adjusted (SAAR)",
+    "release_at": "2026-11-18T08:30:00-05:00",
+    "captured_by_utc": "2026-12-16T07:21:29.831221+00:00",
+    "source_url": "https://www.census.gov/construction/nrc/pdf/newresconst_202610.pdf",
+    "release_number": "CB26-187",
+    "credit": "U.S. Census Bureau and U.S. Department of Housing and Urban Development",
+    "note": "Original October release vintage, verified now. Retained separately from legacy FRED series; not an observation for December."
+  },
+  {
+    "series": "Census/HUD housing units authorized by building permits (total)",
+    "observation_period": "2026-10",
+    "value": 1295000,
+    "unit": "privately owned housing units, annualized, seasonally adjusted (SAAR)",
+    "release_at": "2026-11-18T08:30:00-05:00",
+    "captured_by_utc": "2026-12-16T07:21:29.831221+00:00",
+    "source_url": "https://www.census.gov/construction/nrc/pdf/newresconst_202610.pdf",
+    "release_number": "CB26-187",
+    "credit": "U.S. Census Bureau and U.S. Department of Housing and Urban Development",
+    "note": "Original October release vintage, verified now. Retained separately from legacy FRED series; not an observation for December."
+  }
+]

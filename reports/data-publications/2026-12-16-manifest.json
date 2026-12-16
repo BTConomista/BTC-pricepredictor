@@ -1,0 +1,136 @@
+{
+  "base_commit": "56aa3ee158348fb70f2fbbdeddb63dac7cca037d",
+  "base_tree": "022062c7d658174a6f2e55eb349220c7815987c1",
+  "captured_by_utc": "2026-12-16T07:21:29.831221+00:00",
+  "date_utc": "2026-12-16",
+  "inventory_paths": 1285,
+  "coverage": {
+    "rights_not_verified": 55,
+    "not_verified_this_run": 79,
+    "derived_not_regenerated": 262,
+    "paused_collection_yahoo": 279,
+    "paused_fred_alfred": 155,
+    "published_append": 9,
+    "verified_no_new_release": 32,
+    "derived_blocked_input": 414
+  },
+  "appended_rows": 9,
+  "updates": [
+    {
+      "path": "data/external/altri/wikipedia_en_Bitcoin.csv",
+      "count": 1,
+      "last_before": "2026-12-14",
+      "last_after": "2026-12-15",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Bitcoin/daily/20261214/20261215",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-16T07:21:29.831221+00:00",
+      "git_blob": "54e7c1dd3d1949a9ffba2e3f36838f8d3fce1aa5"
+    },
+    {
+      "path": "data/external/altri/wikipedia_it_Bitcoin.csv",
+      "count": 1,
+      "last_before": "2026-12-14",
+      "last_after": "2026-12-15",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/it.wikipedia/all-access/user/Bitcoin/daily/20261214/20261215",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-16T07:21:29.831221+00:00",
+      "git_blob": "88aa6da3af1962c0a16bde0a2b8a79853bd77cbb"
+    },
+    {
+      "path": "data/external/altri/wikipedia_en_Cryptocurrency.csv",
+      "count": 1,
+      "last_before": "2026-12-14",
+      "last_after": "2026-12-15",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Cryptocurrency/daily/20261214/20261215",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-16T07:21:29.831221+00:00",
+      "git_blob": "4501f91fe8e5fdb23aedf155a1be2874c5e66ce6"
+    },
+    {
+      "path": "data/external/alternative_me/fear_greed.csv",
+      "count": 1,
+      "last_before": "2026-12-15",
+      "last_after": "2026-12-16",
+      "url": "https://api.alternative.me/fng/?limit=3",
+      "credit": "Alternative.me Crypto Fear & Greed Index (BTC), https://alternative.me/crypto/fear-and-greed-index/",
+      "capture_upper_bound_utc": "2026-12-16T07:21:29.831221+00:00",
+      "git_blob": "f45661c1656fa1152489a56bff54e92dbb447a5d"
+    },
+    {
+      "path": "data/external/treasury/debt_to_penny.csv",
+      "count": 1,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-14",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny",
+      "credit": "U.S. Treasury Fiscal Data \u2014 Debt to the Penny; USD, original precision",
+      "capture_upper_bound_utc": "2026-12-16T07:21:29.831221+00:00",
+      "git_blob": "c473649e718d5fcc1ba3740f29be78e97251469a"
+    },
+    {
+      "path": "data/external/mof_japan/jgb_2Y.csv",
+      "count": 1,
+      "last_before": "2026-12-14",
+      "last_after": "2026-12-15",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+      "credit": "Japan MOF official JGB yields, PDL 1.0; values unchanged; date and columns normalized. Release date of Dec 15 observations: Dec 16 JST; exact time not asserted.",
+      "capture_upper_bound_utc": "2026-12-16T07:21:29.831221+00:00",
+      "git_blob": "973862c8c81da2289ab0870641309981fbf526b3"
+    },
+    {
+      "path": "data/external/mof_japan/jgb_5Y.csv",
+      "count": 1,
+      "last_before": "2026-12-14",
+      "last_after": "2026-12-15",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+      "credit": "Japan MOF official JGB yields, PDL 1.0; values unchanged; date and columns normalized. Release date of Dec 15 observations: Dec 16 JST; exact time not asserted.",
+      "capture_upper_bound_utc": "2026-12-16T07:21:29.831221+00:00",
+      "git_blob": "ac6a6d270a8969fad55288c3c975e08d5ef36b22"
+    },
+    {
+      "path": "data/external/mof_japan/jgb_10Y.csv",
+      "count": 1,
+      "last_before": "2026-12-14",
+      "last_after": "2026-12-15",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+      "credit": "Japan MOF official JGB yields, PDL 1.0; values unchanged; date and columns normalized. Release date of Dec 15 observations: Dec 16 JST; exact time not asserted.",
+      "capture_upper_bound_utc": "2026-12-16T07:21:29.831221+00:00",
+      "git_blob": "5631cd0e58ba7a6cddee38840d6098ab658ba25a"
+    },
+    {
+      "path": "data/external/mof_japan/jgb_30Y.csv",
+      "count": 1,
+      "last_before": "2026-12-14",
+      "last_after": "2026-12-15",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+      "credit": "Japan MOF official JGB yields, PDL 1.0; values unchanged; date and columns normalized. Release date of Dec 15 observations: Dec 16 JST; exact time not asserted.",
+      "capture_upper_bound_utc": "2026-12-16T07:21:29.831221+00:00",
+      "git_blob": "7d86a83a0ce97cc31935dfc46135195af6873aec"
+    }
+  ],
+  "revisions_observed_separately": 0,
+  "separate_macro_added": 2,
+  "fed": {
+    "state": "same_official_releases_as_prior_audit",
+    "release_dates": {
+      "h6": "2026-11-24",
+      "h10": "2026-12-14",
+      "g5": "2026-12-08"
+    },
+    "note": "No new release at current endpoints. This does not certify no revision elsewhere."
+  },
+  "strategy": {
+    "status": "no_new_qualifying_8k_or_8ka",
+    "last_qualifying_accession": "0001193125-26-495265",
+    "url": "https://data.sec.gov/submissions/CIK0001050446.json"
+  },
+  "models": {
+    "snapshot": "models/snapshots/2026-12-15.json",
+    "git_blob": "a9b24ba32f9ed70e0484dd18e0d5a81aa4cdb98d",
+    "test_count": 5
+  },
+  "limitations": [
+    "Collection and publication approval tracked separately; no new priority raw archive was created.",
+    "No change to out-of-scope vendor data or stale derivatives.",
+    "Capture upper bound is not exact first availability."
+  ]
+}
