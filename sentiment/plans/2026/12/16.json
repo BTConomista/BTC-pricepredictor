@@ -1,0 +1,405 @@
+{
+  "target_utc": "2026-12-16",
+  "entity_count": 424,
+  "path_count": 1285,
+  "evidence_lookback_utc": [
+    "2026-12-14",
+    "2026-12-15"
+  ],
+  "directly_checked_in_lookback": 38,
+  "never_directly_checked_in_lookback": 386,
+  "families": {
+    "alternative_me": 1,
+    "altri": 6,
+    "binance": 2,
+    "blockchain_com": 14,
+    "btc": 10,
+    "bundesbank": 1,
+    "cftc": 24,
+    "cmc_global": 1,
+    "coinmetrics": 17,
+    "defillama": 4,
+    "diagnostic": 2,
+    "ecb": 4,
+    "ecb_bsi": 1,
+    "eia_861m": 1,
+    "eventi": 4,
+    "fed_board": 32,
+    "macro": 133,
+    "market": 138,
+    "mcap": 10,
+    "mof_japan": 4,
+    "noaa": 1,
+    "nyfed_sce": 7,
+    "placebo": 2,
+    "tic": 3,
+    "treasury": 1,
+    "treasurydirect": 1
+  },
+  "core_targets": [
+    {
+      "entity": "data/external/alternative_me/fear_greed.csv",
+      "label": "fear_greed",
+      "paths": 3,
+      "family": "alternative_me",
+      "last_successful_direct_check": "2026-12-15",
+      "last_attempt_day": "2026-12-15",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "btc:bitstamp_btcusd",
+      "label": "bitstamp_btcusd_1M",
+      "paths": 5,
+      "family": "btc",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "ticker_file:_NDX",
+      "label": "^NDX",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-15",
+      "last_attempt_day": "2026-12-15",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "macro:NASDAQCOM",
+      "label": "NASDAQCOM",
+      "paths": 3,
+      "family": "macro",
+      "last_successful_direct_check": "2026-12-15",
+      "last_attempt_day": "2026-12-15",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:_GSPC",
+      "label": "^GSPC",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-15",
+      "last_attempt_day": "2026-12-15",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:NQ_F",
+      "label": "NQ=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-15",
+      "last_attempt_day": "2026-12-15",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:GC_F",
+      "label": "GC=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-15",
+      "last_attempt_day": "2026-12-15",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:SI_F",
+      "label": "SI=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-15",
+      "last_attempt_day": "2026-12-15",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:EURUSD_X",
+      "label": "EURUSD=X",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-15",
+      "last_attempt_day": "2026-12-15",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:JPY_X",
+      "label": "JPY=X",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-15",
+      "last_attempt_day": "2026-12-15",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:BZ_F",
+      "label": "BZ=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-15",
+      "last_attempt_day": "2026-12-15",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:CL_F",
+      "label": "CL=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-15",
+      "last_attempt_day": "2026-12-15",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:NG_F",
+      "label": "NG=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "macro:CPIAUCSL",
+      "label": "CPIAUCSL_first_release",
+      "paths": 3,
+      "family": "macro",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "macro:PAYEMS",
+      "label": "PAYEMS_first_release",
+      "paths": 3,
+      "family": "macro",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "macro:M2SL",
+      "label": "M2SL_first_release",
+      "paths": 3,
+      "family": "macro",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    }
+  ],
+  "rotation_research_targets": [
+    {
+      "entity": "data/external/altri/fdic_bank_failures.csv",
+      "label": "fdic_bank_failures",
+      "paths": 1,
+      "family": "altri",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/binance/funding_btcusdt.csv",
+      "label": "funding_btcusdt",
+      "paths": 4,
+      "family": "binance",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/blockchain_com/avg-block-size.csv",
+      "label": "avg-block-size",
+      "paths": 3,
+      "family": "blockchain_com",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "btc:binance_btcusdt",
+      "label": "binance_btcusdt_1M",
+      "paths": 5,
+      "family": "btc",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/bundesbank/bund_10y.csv",
+      "label": "bund_10y",
+      "paths": 3,
+      "family": "bundesbank",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/cftc/cot_chf.csv",
+      "label": "cot_chf",
+      "paths": 2,
+      "family": "cftc",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/cmc_global/dominance.csv",
+      "label": "dominance",
+      "paths": 3,
+      "family": "cmc_global",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/coinmetrics/AdrActCnt.csv",
+      "label": "AdrActCnt",
+      "paths": 3,
+      "family": "coinmetrics",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/defillama/defi_tvl_total.csv",
+      "label": "defi_tvl_total",
+      "paths": 3,
+      "family": "defillama",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/ecb/yc_aaa_10Y.csv",
+      "label": "yc_aaa_10Y",
+      "paths": 3,
+      "family": "ecb",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/ecb_bsi/m2_area_euro.csv",
+      "label": "m2_area_euro",
+      "paths": 1,
+      "family": "ecb_bsi",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/eia_861m/texas_electricity_price.csv",
+      "label": "texas_electricity_price",
+      "paths": 1,
+      "family": "eia_861m",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/eventi/bea_release_times.csv",
+      "label": "bea_release_times",
+      "paths": 1,
+      "family": "eventi",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/fed_board/h10_JRXWTFB_N_B.csv",
+      "label": "h10_JRXWTFB_N_B",
+      "paths": 1,
+      "family": "fed_board",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "macro:A091RC1Q027SBEA",
+      "label": "A091RC1Q027SBEA",
+      "paths": 1,
+      "family": "macro",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "ticker_file:005930.KS",
+      "label": "005930.KS",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/mcap/AAPL.csv",
+      "label": "AAPL",
+      "paths": 3,
+      "family": "mcap",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/mof_japan/jgb_10Y.csv",
+      "label": "jgb_10Y",
+      "paths": 3,
+      "family": "mof_japan",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/noaa/texas_temperature.csv",
+      "label": "texas_temperature",
+      "paths": 1,
+      "family": "noaa",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/nyfed_sce/gov_debt_growth.csv",
+      "label": "gov_debt_growth",
+      "paths": 1,
+      "family": "nyfed_sce",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/placebo/moon_phase.csv",
+      "label": "moon_phase",
+      "paths": 1,
+      "family": "placebo",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/tic/slt_cina.csv",
+      "label": "slt_cina",
+      "paths": 1,
+      "family": "tic",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/treasury/debt_to_penny.csv",
+      "label": "debt_to_penny",
+      "paths": 3,
+      "family": "treasury",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/treasurydirect/auctions.csv",
+      "label": "auctions",
+      "paths": 1,
+      "family": "treasurydirect",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    }
+  ],
+  "omitted_diagnostic_targets": 2,
+  "notice": "Research targets only. Selection does not constitute a source check; a shared theme does not count as direct evidence."
+}

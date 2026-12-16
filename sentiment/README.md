@@ -23,3 +23,18 @@ python3 sentiment/build_ledger.py --tree tree.json \
 ```
 
 Per ricostruzioni, usare `--mode backfill`, output separato e compilare `vintage_evidence`. Se la fonte non fornisce un orario di pubblicazione affidabile, segnalarne la precisione e usare un limite conservativo; non inventare mezzanotte come ora di pubblicazione. Conservare il cutoff della cattura e la data della fonte come campi distinti. Il [pilota](pilot/2026-12-14.md) copre solo i canali dichiarati.
+
+## Copertura diretta, aspettative e rotazione
+
+La [prima coda di controlli](plans/2026/12/16.json) si basa su due giornalieri pubblicati e sull'inventario attuale, con 38 entità distinte controllate direttamente almeno una volta e 386 non controllate. Conserva fino a 16 mercati/serie chiave e propone fino a 24 entità aggiuntive, prima quelle mai controllate, poi le meno recenti, alternando le famiglie. Alias e timeframe dello stesso strumento contano una volta sola. Una proposta **non è una verifica**. Un gruppo geografico o settoriale non vale come evidenza specifica per ogni ticker. Il diagnostico resta nell'inventario ma non è candidato a un controllo di notizie.
+
+- Rifai l'inventario al commit attivo. Priorità ai mercati principali, alle uscite in agenda e al contesto USA/UE/Giappone. Poi segui la coda, disambiguando emittente, borsa e paese. Indica cosa hai verificato davvero, cosa hai controllato senza riscontro e cosa non hai potuto controllare.
+- Tieni distinti **fatto, commento, sondaggio, proiezione ufficiale e misura implicita**. Per un'aspettativa annota fonte, orizzonte, unità, data dell'osservazione, pubblicazione e cattura. Non qualificare COT, una curva osservata o un'agenzia che ripete un'opinione come previsione diretta per chi legge.
+- Raggruppa le copie sindacate della stessa notizia. Non aggiornare retroattivamente un giornaliero con cose note dopo il cutoff. Le misure numeriche dei mercati restano in [market-scenarios](../market-scenarios/README.md).
+
+```sh
+(cd sentiment && python -m unittest -v test_rotation)
+python sentiment/rotation.py --target YYYY-MM-DD --inventory-ledger current-inventory.json \
+  --lookback previous-live-ledgers/*.json --output working-plan.json
+```
+Genera l'inventario con build_ledger.py sul tree e sui due cataloghi al commit corrente. Usa solo giornalieri live antecedenti, non il backfill. Non sovrascrivere i giornalieri e non usare la coda per dichiarare copertura.

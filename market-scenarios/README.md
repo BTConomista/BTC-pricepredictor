@@ -43,3 +43,7 @@ python market-scenarios/build.py --inputs /tmp/scenario-inputs --out /tmp/market
 ```
 
 Gli output JSON contengono provenienza, orizzonte osservato e risultati mancanti. Una fonte bloccata non blocca le altre; se non c'è alcun dato verificato, nessun file viene scritto. Pubblicare solo nuovi snapshot già controllati, con aggiornamento non forzato sul branch attivo. I dataset grezzi non fanno parte del commit. Niente correlazioni o regressioni con Bitcoin in questa fase.
+
+## Estensioni
+
+Vedi [futures, aspettative e nuove schede Treasury/FX/energia](futures-and-expectations.md).
