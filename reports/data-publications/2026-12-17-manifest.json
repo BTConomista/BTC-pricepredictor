@@ -1,0 +1,397 @@
+{
+  "base_commit": "f33f7a09f7022212defc0c79255c81e088dd3d1b",
+  "base_tree": "0d857a52af3a98c39030eb40989b9aab2f13136b",
+  "captured_by_utc": "2026-12-17T07:57:16.091102+00:00",
+  "date_utc": "2026-12-17",
+  "inventory_paths": 1285,
+  "coverage": {
+    "rights_not_verified": 55,
+    "not_verified_this_run": 55,
+    "derived_not_regenerated": 262,
+    "paused_collection_yahoo": 279,
+    "paused_fred_alfred": 155,
+    "published_append": 33,
+    "verified_no_new_release": 32,
+    "derived_blocked_input": 414
+  },
+  "appended_rows": 33,
+  "updates": [
+    {
+      "path": "data/external/altri/wikipedia_en_Bitcoin.csv",
+      "count": 1,
+      "last_before": "2026-12-15",
+      "last_after": "2026-12-16",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Bitcoin/daily/20261215/20261216",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "a1a7d894ae2abf27c4c4f3a40bf2ba9aa0b4fbea"
+    },
+    {
+      "path": "data/external/altri/wikipedia_it_Bitcoin.csv",
+      "count": 1,
+      "last_before": "2026-12-15",
+      "last_after": "2026-12-16",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/it.wikipedia/all-access/user/Bitcoin/daily/20261215/20261216",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "646c26f93562991e6e9f7d0f92df9c5c2323d59e"
+    },
+    {
+      "path": "data/external/altri/wikipedia_en_Cryptocurrency.csv",
+      "count": 1,
+      "last_before": "2026-12-15",
+      "last_after": "2026-12-16",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Cryptocurrency/daily/20261215/20261216",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "35f88d6f12bbab3ddfef7a646004e7d0f60447b8"
+    },
+    {
+      "path": "data/external/alternative_me/fear_greed.csv",
+      "count": 1,
+      "last_before": "2026-12-16",
+      "last_after": "2026-12-17",
+      "url": "https://api.alternative.me/fng/?limit=3",
+      "credit": "Alternative.me Crypto Fear & Greed Index (BTC), https://alternative.me/crypto/fear-and-greed-index/",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "b1e21f841f7aadfc01f08ebb3a5ac5ed431952b5"
+    },
+    {
+      "path": "data/external/treasury/debt_to_penny.csv",
+      "count": 1,
+      "last_before": "2026-12-14",
+      "last_after": "2026-12-15",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny",
+      "credit": "U.S. Treasury Fiscal Data — Debt to the Penny; USD, original precision",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "bb4a2f18400a1ada780edd57aa089db99404f5c2"
+    },
+    {
+      "path": "data/external/mof_japan/jgb_2Y.csv",
+      "count": 1,
+      "last_before": "2026-12-15",
+      "last_after": "2026-12-16",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+      "credit": "Japan MOF official JGB yields, PDL 1.0; values unchanged; date and columns normalized. Latest observation date comes from the source; exact first availability is not asserted.",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "9be426e290e5e9d391ba3a86301789b4d51650d7"
+    },
+    {
+      "path": "data/external/mof_japan/jgb_5Y.csv",
+      "count": 1,
+      "last_before": "2026-12-15",
+      "last_after": "2026-12-16",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+      "credit": "Japan MOF official JGB yields, PDL 1.0; values unchanged; date and columns normalized. Latest observation date comes from the source; exact first availability is not asserted.",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "da7a64cbd2e96539e8f633469a316b455f82cf71"
+    },
+    {
+      "path": "data/external/mof_japan/jgb_10Y.csv",
+      "count": 1,
+      "last_before": "2026-12-15",
+      "last_after": "2026-12-16",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+      "credit": "Japan MOF official JGB yields, PDL 1.0; values unchanged; date and columns normalized. Latest observation date comes from the source; exact first availability is not asserted.",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "de830dab65490d865b859928801cdf589fac145e"
+    },
+    {
+      "path": "data/external/mof_japan/jgb_30Y.csv",
+      "count": 1,
+      "last_before": "2026-12-15",
+      "last_after": "2026-12-16",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+      "credit": "Japan MOF official JGB yields, PDL 1.0; values unchanged; date and columns normalized. Latest observation date comes from the source; exact first availability is not asserted.",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "f45ad519fbf6e3fa3adf386d58c7750a6a850e46"
+    },
+    {
+      "path": "data/external/cftc/cot_cme_bitcoin.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/gpe5-46if.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "4ba91f8e41402b57e8eef4e7a7d9f896ef0dbb9b"
+    },
+    {
+      "path": "data/external/cftc/cot_cme_micro_bitcoin.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/gpe5-46if.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "37813380521d1bf774c2e46f27cdda057f3aa40c"
+    },
+    {
+      "path": "data/external/cftc/cot_cme_ether.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/gpe5-46if.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "54a89dbd1de3e577434bd3e50f296b64695b6959"
+    },
+    {
+      "path": "data/external/cftc/cot_sp500_emini.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/gpe5-46if.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "73cd6941f15d0296eb16c9baa1513ee912766125"
+    },
+    {
+      "path": "data/external/cftc/cot_nasdaq_mini.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/gpe5-46if.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "1be232ddfc695348d9741ab671a3a49218580cac"
+    },
+    {
+      "path": "data/external/cftc/cot_vix.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/gpe5-46if.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "7a9253ae62f1598f34ab8d49acb64fa6a18e866c"
+    },
+    {
+      "path": "data/external/cftc/cot_ust_2y.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/gpe5-46if.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "4132efc87d05459ff8de1baf08119810a4dbde41"
+    },
+    {
+      "path": "data/external/cftc/cot_ust_5y.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/gpe5-46if.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "c5cd6c7be1dd57c48190cb2d173905010f63394a"
+    },
+    {
+      "path": "data/external/cftc/cot_ust_10y.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/gpe5-46if.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "2e0efaf4a5fafd46b83c37eba708409cca62328b"
+    },
+    {
+      "path": "data/external/cftc/cot_ust_bond.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/gpe5-46if.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "df4233d767bf57b93d3d99a420c5bc1e90604040"
+    },
+    {
+      "path": "data/external/cftc/cot_dxy.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/gpe5-46if.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "abb5d65d9de303689fce1d89447a4e2fd7c4a549"
+    },
+    {
+      "path": "data/external/cftc/cot_eur.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/gpe5-46if.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "d2964d297b17245729af2451ec8009d072dc20bc"
+    },
+    {
+      "path": "data/external/cftc/cot_cme_jpy.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/gpe5-46if.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "b01663ce166b28004476143ec696d1c48dc32f86"
+    },
+    {
+      "path": "data/external/cftc/cot_gbp.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/gpe5-46if.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "6b033b691a118990015146fd10a0aa51f2e4504d"
+    },
+    {
+      "path": "data/external/cftc/cot_chf.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/gpe5-46if.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "a6f9e65a9330a31dcd34b4d85cb11abf428c5d58"
+    },
+    {
+      "path": "data/external/cftc/cot_gold.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/72hh-3qpy.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "b5f10f6a14d58e876d5969e23bdf4e572a05d552"
+    },
+    {
+      "path": "data/external/cftc/cot_silver.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/72hh-3qpy.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "9d66c14bbce570f9cde4a6687263fc868131b0e7"
+    },
+    {
+      "path": "data/external/cftc/cot_copper.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/72hh-3qpy.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "6da78e18393ada51285bacebb2e23d7f9d52ba0b"
+    },
+    {
+      "path": "data/external/cftc/cot_platinum.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/72hh-3qpy.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "67340945ab88f9735dc30103c7de7a1c230be0a5"
+    },
+    {
+      "path": "data/external/cftc/cot_wti.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/72hh-3qpy.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "09edd4cfc57e568fb887f738afc86245adaef30b"
+    },
+    {
+      "path": "data/external/cftc/cot_natgas.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/72hh-3qpy.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "9f1844b379fc8dd49a2017111b08da8d964c6b14"
+    },
+    {
+      "path": "data/external/cftc/cot_corn.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/72hh-3qpy.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "e883985817fe0b28204905bf5c633723d0811987"
+    },
+    {
+      "path": "data/external/cftc/cot_wheat.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/72hh-3qpy.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "1f14b324d64e448bafd2beb58f582466cda140dd"
+    },
+    {
+      "path": "data/external/cftc/cot_soybeans.csv",
+      "count": 1,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-14",
+      "url": "https://publicreporting.cftc.gov/resource/72hh-3qpy.json",
+      "credit": "CFTC futures-only COT; release confirmed in dated report and official schedule, which specifies 15:30 ET",
+      "capture_upper_bound_utc": "2026-12-17T07:57:16.091102+00:00",
+      "git_blob": "6b51f69771629c261450c875ed658bfb9ab7774f"
+    }
+  ],
+  "revisions_observed_separately": 0,
+  "separate_macro_added": 0,
+  "fed": {
+    "state": "same_official_releases_as_prior_audit",
+    "release_dates": {
+      "h6": "2026-11-24",
+      "h10": "2026-12-14",
+      "g5": "2026-12-08"
+    },
+    "note": "No new release at current endpoints. This does not certify no revision elsewhere."
+  },
+  "strategy": {
+    "status": "no_new_qualifying_8k_or_8ka",
+    "last_qualifying_accession": "0001193125-26-495265",
+    "reviewed_dividends_only_accession": "0001193125-26-498519",
+    "reviewed_document": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526498519/mstr-20261215.htm",
+    "url": "https://data.sec.gov/submissions/CIK0001050446.json"
+  },
+  "models": {
+    "snapshot": "models/snapshots/2026-12-16.json",
+    "git_blob": "f082c6b862b277a8ced47d37741de19a259a0f64",
+    "test_count": 5
+  },
+  "limitations": [
+    "Collection and publication approval tracked separately; no new priority raw archive was created.",
+    "No change to out-of-scope vendor data or stale derivatives.",
+    "Capture upper bound is not exact first availability."
+  ],
+  "valuation": {
+    "snapshot": "models/valuation_snapshots/2026-12-16.json",
+    "git_blob": "c18f9c2475cb569784306b2423ace347a25dd2dc",
+    "test_count": 6
+  },
+  "scenario_test_count": 7,
+  "scenario_archive": [
+    "market-scenarios/rates-fx-energy/2026-12-17.json",
+    "market-scenarios/energy-outlook/2026-11-10.json",
+    "market-scenarios/energy-outlook/2026-12-08.json",
+    "market-scenarios/snapshots/2026-12-17.json",
+    "market-scenarios/energy-outlook/historical/2018-01-09.json"
+  ],
+  "source_checks_beyond_inventory": {
+    "BLS CPI": "November 2026",
+    "Census/HUD construction": "October 2026",
+    "Fed H.4.1": "2026-12-10",
+    "EIA gas working storage last release": "2026-12-10"
+  }
+}

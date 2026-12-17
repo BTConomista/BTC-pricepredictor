@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "forecast_producer": "U.S. Energy Information Administration",
+  "kind": "agency_forecast_of_average_spot_price_not_market_consensus",
+  "release_date": "2018-01-09",
+  "release_precision": "day",
+  "conservative_daily_eligible_from_utc": "2018-01-10T00:00:00Z",
+  "captured_at_utc": "2026-12-17T07:57:45.700010+00:00",
+  "source": "https://www.eia.gov/outlooks/steo/archives/jan18.pdf",
+  "target_period": "2018-12",
+  "period_statistic": "monthly average spot price",
+  "forecasts": [
+    {
+      "series": "WTI",
+      "value": "58",
+      "unit": "USD/barrel"
+    }
+  ]
+}

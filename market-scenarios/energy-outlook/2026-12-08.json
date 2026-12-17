@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "forecast_producer": "U.S. Energy Information Administration",
+  "kind": "agency_forecast_of_average_spot_price_not_market_consensus",
+  "release_date": "2026-12-08",
+  "release_precision": "day",
+  "conservative_daily_eligible_from_utc": "2026-12-09T00:00:00Z",
+  "captured_at_utc": "2026-12-17T07:57:45.700010+00:00",
+  "source": "https://www.eia.gov/outlooks/steo/archives/dec26.pdf",
+  "release_date_source": "https://www.eia.gov/pressroom/releases/press595.php",
+  "target_period": "2027-Q1",
+  "period_statistic": "quarterly average spot price",
+  "forecasts": [
+    {
+      "series": "WTI",
+      "value": "85.32",
+      "unit": "USD/barrel"
+    },
+    {
+      "series": "Brent",
+      "value": "91.95",
+      "unit": "USD/barrel"
+    },
+    {
+      "series": "Henry Hub",
+      "value": "3.00",
+      "unit": "USD/MMBtu"
+    }
+  ]
+}
