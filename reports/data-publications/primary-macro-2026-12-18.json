@@ -1,0 +1,38 @@
+[
+  {
+    "series": "Federal Reserve Board H.4.1 total assets",
+    "observation_period": "2026-12-16",
+    "value": "6749679",
+    "unit": "USD million; Wednesday level, not weekly average",
+    "source_url": "https://www.federalreserve.gov/releases/h41/20261217/",
+    "released_at": null,
+    "captured_at_utc": "2026-12-18T07:23:17.357000+00:00",
+    "release_date": "2026-12-17",
+    "availability_no_earlier_than_utc": "2026-12-18T07:23:17.357000+00:00",
+    "table": "Consolidated Statement of Condition of All Federal Reserve Banks"
+  },
+  {
+    "series": "Census/HUD housing starts (total)",
+    "observation_period": "2026-11",
+    "value": 1191000,
+    "unit": "privately owned housing units, annualized, seasonally adjusted (SAAR)",
+    "release_at": "2026-12-17T08:30:00-05:00",
+    "captured_by_utc": "2026-12-18T07:23:17.357000+00:00",
+    "source_url": "https://www.census.gov/construction/nrc/pdf/newresconst_202611.pdf",
+    "release_number": "CB26-201",
+    "credit": "U.S. Census Bureau and U.S. Department of Housing and Urban Development",
+    "note": "Initial November release vintage; separate from legacy FRED series."
+  },
+  {
+    "series": "Census/HUD housing units authorized by building permits (total)",
+    "observation_period": "2026-11",
+    "value": 1191000,
+    "unit": "privately owned housing units, annualized, seasonally adjusted (SAAR)",
+    "release_at": "2026-12-17T08:30:00-05:00",
+    "captured_by_utc": "2026-12-18T07:23:17.357000+00:00",
+    "source_url": "https://www.census.gov/construction/nrc/pdf/newresconst_202611.pdf",
+    "release_number": "CB26-201",
+    "credit": "U.S. Census Bureau and U.S. Department of Housing and Urban Development",
+    "note": "Initial November release vintage; separate from legacy FRED series."
+  }
+]

@@ -1,0 +1,9 @@
+# Ipotesi di cambio delle imprese giapponesi (Tankan)
+
+Primo campione: quattro valori ufficiali della Bank of Japan, due cambi e due edizioni, per lo stesso periodo **ottobre 2026–marzo 2027 (FY2026 2H)**. Le ipotesi sono medie semplici dei tassi indicati dalle imprese rispondenti per le proprie attività; non sono prezzi spot o futures, previsioni della BoJ o valori puntuali di fine marzo. Non ricavare EUR/USD dal rapporto delle due medie. [Metodologia Tankan, §3-5](https://www.boj.or.jp/en/statistics/outline/exp/tk/faqtk06.htm).
+
+Fonte: **Bank of Japan**, [edizione di settembre](https://www.boj.or.jp/en/statistics/tk/yoshi/tk2609.htm) e [di dicembre](https://www.boj.or.jp/en/statistics/tk/yoshi/tk2612.htm). Valori pubblicati invariati, riportati con attribuzione per ricerca non commerciale; non soggetti a eventuali licenze software del repository. Per riproduzione commerciale serve autorizzazione della fonte: [condizioni della Bank of Japan](https://www.boj.or.jp/en/about/copyright.htm).
+
+Il CSV distingue il periodo cui si riferisce l'ipotesi, la versione dell'indagine, la data locale di pubblicazione, l'orario programmato (08:50 JST nei riepiloghi originali) e la verifica tardiva dell'archivio. L'orario programmato non è un primo istante osservato da questo progetto. Queste righe non costituiscono catture live storiche. Per un replay conservativo, non usarle prima di `archive_verified_at_utc` senza una regola point-in-time separata e documentata.
+
+Non concatenare queste serie con la rilevazione precedente alla riforma 2020: il tasso legacy era USD/JPY per grandi esportatrici manifatturiere, ponderato per esportazioni; dal marzo 2020 il perimetro e la media sono cambiati ed è stato aggiunto EUR/JPY. [Revisione BoJ](https://www.boj.or.jp/en/statistics/outline/notice_2019/data/not191223a1.pdf#page=2).

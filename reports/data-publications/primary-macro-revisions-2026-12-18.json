@@ -1,0 +1,26 @@
+[
+  {
+    "series": "Census/HUD housing starts (total)",
+    "observation_period": "2026-10",
+    "value": 1282000,
+    "unit": "privately owned housing units, annualized, seasonally adjusted (SAAR)",
+    "release_at": "2026-12-17T08:30:00-05:00",
+    "captured_by_utc": "2026-12-18T07:23:17.357000+00:00",
+    "source_url": "https://www.census.gov/construction/nrc/pdf/newresconst_202611.pdf",
+    "release_number": "CB26-201",
+    "credit": "U.S. Census Bureau and U.S. Department of Housing and Urban Development",
+    "previous_value": 1309000
+  },
+  {
+    "series": "Census/HUD housing units authorized by building permits (total)",
+    "observation_period": "2026-10",
+    "value": 1297000,
+    "unit": "privately owned housing units, annualized, seasonally adjusted (SAAR)",
+    "release_at": "2026-12-17T08:30:00-05:00",
+    "captured_by_utc": "2026-12-18T07:23:17.357000+00:00",
+    "source_url": "https://www.census.gov/construction/nrc/pdf/newresconst_202611.pdf",
+    "release_number": "CB26-201",
+    "credit": "U.S. Census Bureau and U.S. Department of Housing and Urban Development",
+    "previous_value": 1295000
+  }
+]

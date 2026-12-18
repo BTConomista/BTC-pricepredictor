@@ -1,0 +1,194 @@
+{
+  "base_commit": "cc8421706677a01c6befa7c46f8108cfdd325281",
+  "base_tree": "ca17e1a0984d0fcd8ae027c1491b80d9d3890aab",
+  "captured_by_utc": "2026-12-18T07:23:32.144219+00:00",
+  "date_utc": "2026-12-18",
+  "inventory_paths": 1285,
+  "coverage": {
+    "rights_not_verified": 55,
+    "not_verified_this_run": 79,
+    "derived_not_regenerated": 262,
+    "paused_collection_yahoo": 279,
+    "paused_fred_alfred": 155,
+    "published_append": 9,
+    "verified_no_new_release": 32,
+    "derived_blocked_input": 414
+  },
+  "appended_rows": 9,
+  "updates": [
+    {
+      "path": "data/external/altri/wikipedia_en_Bitcoin.csv",
+      "count": 1,
+      "last_before": "2026-12-16",
+      "last_after": "2026-12-17",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Bitcoin/daily/20261216/20261217",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-18T07:23:32.144219+00:00",
+      "git_blob": "a761da09ab50fac4b21e0f79517406bc9120ea41"
+    },
+    {
+      "path": "data/external/altri/wikipedia_it_Bitcoin.csv",
+      "count": 1,
+      "last_before": "2026-12-16",
+      "last_after": "2026-12-17",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/it.wikipedia/all-access/user/Bitcoin/daily/20261216/20261217",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-18T07:23:32.144219+00:00",
+      "git_blob": "5088c927ad627acafd36de3c841894f32f109849"
+    },
+    {
+      "path": "data/external/altri/wikipedia_en_Cryptocurrency.csv",
+      "count": 1,
+      "last_before": "2026-12-16",
+      "last_after": "2026-12-17",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Cryptocurrency/daily/20261216/20261217",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-18T07:23:32.144219+00:00",
+      "git_blob": "4dd33d5b50cd4eb9eea825ef34d8f4343fe93b58"
+    },
+    {
+      "path": "data/external/alternative_me/fear_greed.csv",
+      "count": 1,
+      "last_before": "2026-12-17",
+      "last_after": "2026-12-18",
+      "url": "https://api.alternative.me/fng/?limit=3",
+      "credit": "Alternative.me Crypto Fear & Greed Index (BTC), https://alternative.me/crypto/fear-and-greed-index/",
+      "capture_upper_bound_utc": "2026-12-18T07:23:32.144219+00:00",
+      "git_blob": "fa0a3964656a1b71068417638e4fbf3e9968a4ff"
+    },
+    {
+      "path": "data/external/treasury/debt_to_penny.csv",
+      "count": 1,
+      "last_before": "2026-12-15",
+      "last_after": "2026-12-16",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny",
+      "credit": "U.S. Treasury Fiscal Data — Debt to the Penny; USD, original precision",
+      "capture_upper_bound_utc": "2026-12-18T07:23:32.144219+00:00",
+      "git_blob": "c6b62d7e11c73c9498a08b72b15cebcda15e5743"
+    },
+    {
+      "path": "data/external/mof_japan/jgb_2Y.csv",
+      "count": 1,
+      "last_before": "2026-12-16",
+      "last_after": "2026-12-17",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+      "credit": "Japan MOF official JGB yields, PDL 1.0; values unchanged; date and columns normalized. Latest observation date comes from the source; exact first availability is not asserted.",
+      "capture_upper_bound_utc": "2026-12-18T07:23:32.144219+00:00",
+      "git_blob": "98690277ae05cdf5979dbac92f42d72b0e07e032"
+    },
+    {
+      "path": "data/external/mof_japan/jgb_5Y.csv",
+      "count": 1,
+      "last_before": "2026-12-16",
+      "last_after": "2026-12-17",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+      "credit": "Japan MOF official JGB yields, PDL 1.0; values unchanged; date and columns normalized. Latest observation date comes from the source; exact first availability is not asserted.",
+      "capture_upper_bound_utc": "2026-12-18T07:23:32.144219+00:00",
+      "git_blob": "52653fb7532516f0be3f9b6f10470ed1e8f321b3"
+    },
+    {
+      "path": "data/external/mof_japan/jgb_10Y.csv",
+      "count": 1,
+      "last_before": "2026-12-16",
+      "last_after": "2026-12-17",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+      "credit": "Japan MOF official JGB yields, PDL 1.0; values unchanged; date and columns normalized. Latest observation date comes from the source; exact first availability is not asserted.",
+      "capture_upper_bound_utc": "2026-12-18T07:23:32.144219+00:00",
+      "git_blob": "bcbfdf6a2c78c91454909796bf33f85a98fe7b44"
+    },
+    {
+      "path": "data/external/mof_japan/jgb_30Y.csv",
+      "count": 1,
+      "last_before": "2026-12-16",
+      "last_after": "2026-12-17",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+      "credit": "Japan MOF official JGB yields, PDL 1.0; values unchanged; date and columns normalized. Latest observation date comes from the source; exact first availability is not asserted.",
+      "capture_upper_bound_utc": "2026-12-18T07:23:32.144219+00:00",
+      "git_blob": "6c40349f2deede6ec91e943a140395bababf857f"
+    }
+  ],
+  "revisions_observed_separately": 0,
+  "fed": {
+    "state": "same_official_releases_as_prior_audit",
+    "release_dates": {
+      "h6": "2026-11-24",
+      "h10": "2026-12-14",
+      "g5": "2026-12-08"
+    },
+    "note": "No new H.6/H.10/G.5 release at current endpoints. H.4.1 checked separately."
+  },
+  "strategy": {
+    "status": "no_new_qualifying_8k_or_8ka",
+    "last_qualifying_accession": "0001193125-26-495265",
+    "reviewed_dividends_only_accession": "0001193125-26-498519",
+    "url": "https://data.sec.gov/submissions/CIK0001050446.json"
+  },
+  "cftc": {
+    "status": "new_release_not_yet_scheduled_at_capture",
+    "latest_verified_report_position_date": "2026-12-14",
+    "next_scheduled_release_utc": "2026-12-18T20:30:00Z",
+    "note": "Schedule and financial report checked; series not individually re-downloaded."
+  },
+  "limitations": [
+    "Collection and publication approval tracked separately; no new priority raw archive was created.",
+    "No change to out-of-scope vendor data or stale derivatives.",
+    "Capture upper bound is not exact first availability."
+  ],
+  "new_artifacts": [
+    {
+      "path": "market-scenarios/fx-assumptions/README.md",
+      "sha": "66d9da0cfaba3e357af1a2528e0c0282d1f96c27",
+      "size": 1838
+    },
+    {
+      "path": "market-scenarios/fx-assumptions/boj_tankan_fy2026_2h.csv",
+      "sha": "1df7d3b827aef3319ae2a986a7e50db14c0154e3",
+      "size": 1583
+    },
+    {
+      "path": "market-scenarios/rates-fx-energy/2026-12-18.json",
+      "sha": "493977d4d97add0977661cd5a6ea332cd892a01b",
+      "size": 7791
+    },
+    {
+      "path": "market-scenarios/snapshots/2026-12-18.json",
+      "sha": "30b777d02f3b0e891cfa45fa006c79474d1e83a8",
+      "size": 18514
+    },
+    {
+      "path": "models/snapshots/2026-12-17.json",
+      "sha": "b5c95fc22aad09a14acd4627fdd8c2459bd08dfb",
+      "size": 3799
+    },
+    {
+      "path": "models/valuation_snapshots/2026-12-17.json",
+      "sha": "5118639c38244d8b173496ec6a5a4bc307b8852a",
+      "size": 2293
+    },
+    {
+      "path": "reports/data-publications/2026-12-18-coverage.csv",
+      "sha": "f302d068d01aa2efe423a5e23591caae6b33540c",
+      "size": 111276
+    },
+    {
+      "path": "reports/data-publications/2026-12-18.md",
+      "sha": "922b3f85e97cb140792bba4e86918ca26dcd4ef7",
+      "size": 2633
+    },
+    {
+      "path": "reports/data-publications/primary-macro-2026-12-18.json",
+      "sha": "74906fea5526a5e9da6f5b35a76a856e0add46e9",
+      "size": 1783
+    },
+    {
+      "path": "reports/data-publications/primary-macro-revisions-2026-12-18.json",
+      "sha": "dd76c0a62f4892ec1132e4fb123d745153230946",
+      "size": 1135
+    }
+  ],
+  "model_tests_passed": 11,
+  "scenario_tests_passed": 7,
+  "separate_primary_macro_observations": 3,
+  "separate_primary_macro_revisions": 2,
+  "tankan_pilot_rows": 4
+}
