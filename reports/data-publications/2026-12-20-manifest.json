@@ -1,0 +1,121 @@
+{
+  "base_commit": "922ed99c2c951d573264f259843b5e534f5edd0d",
+  "base_tree": "577e3757cd61af15117e98d2da8d0db46ccad1ee",
+  "captured_by_utc": "2026-12-20T07:13:51.117072+00:00",
+  "date_utc": "2026-12-20",
+  "inventory_paths": 1285,
+  "coverage": {
+    "rights_not_verified": 55,
+    "not_verified_this_run": 59,
+    "derived_not_regenerated": 262,
+    "paused_collection_yahoo": 279,
+    "paused_fred_alfred": 155,
+    "published_append": 4,
+    "verified_no_new_release": 57,
+    "derived_blocked_input": 414
+  },
+  "appended_rows": 4,
+  "updates": [
+    {
+      "path": "data/external/altri/wikipedia_en_Bitcoin.csv",
+      "count": 1,
+      "last_before": "2026-12-18",
+      "last_after": "2026-12-19",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Bitcoin/daily/20261219/20261219",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-20T07:13:51.117072+00:00",
+      "git_blob": "8e762fd2c4094c0554d67afabc3685019678d973",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/altri/wikipedia_it_Bitcoin.csv",
+      "count": 1,
+      "last_before": "2026-12-18",
+      "last_after": "2026-12-19",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/it.wikipedia/all-access/user/Bitcoin/daily/20261219/20261219",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-20T07:13:51.117072+00:00",
+      "git_blob": "4ff845b1b9db3c16d67def8f16963af886e97c8c",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/altri/wikipedia_en_Cryptocurrency.csv",
+      "count": 1,
+      "last_before": "2026-12-18",
+      "last_after": "2026-12-19",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Cryptocurrency/daily/20261219/20261219",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-20T07:13:51.117072+00:00",
+      "git_blob": "05732fee7ef266bc0f114e5ff93a15b9f94889d0",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/alternative_me/fear_greed.csv",
+      "count": 1,
+      "last_before": "2026-12-19",
+      "last_after": "2026-12-20",
+      "url": "https://api.alternative.me/fng/",
+      "credit": "Alternative.me Crypto Fear & Greed Index (BTC), https://alternative.me/crypto/fear-and-greed-index/",
+      "capture_upper_bound_utc": "2026-12-20T07:13:51.117072+00:00",
+      "git_blob": "69b2da4d66de1eea821ec2fc1044280e8f2645ba",
+      "release_at_utc": null
+    }
+  ],
+  "revisions_observed_separately": [],
+  "fed": {
+    "state": "same_official_releases_as_prior_audit",
+    "release_dates": {
+      "h6": "2026-11-24",
+      "h10": "2026-12-14",
+      "g5": "2026-12-08"
+    },
+    "note": "No new H.6/H.10/G.5 release at current endpoints. H.4.1 checked separately."
+  },
+  "strategy": {
+    "source": "https://data.sec.gov/submissions/CIK0001050446.json",
+    "status": "no_new_qualifying_filing",
+    "latest_8k": "0001193125-26-498519",
+    "note": "Already reviewed as dividends-only; newer Form 4, not a qualifying 8-K."
+  },
+  "cftc": {
+    "observation_date": "2026-12-16",
+    "public_release_date": "2026-12-18",
+    "scheduled_release_utc": "2026-12-18T20:30:00Z",
+    "note": "Observation date independently verified from both CFTC legacy reports and FutOnly API. Official time slot, not measured first availability.",
+    "schedule": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+    "sources": [
+      "https://www.cftc.gov/dea/futures/financial_lf.htm",
+      "https://www.cftc.gov/dea/futures/other_lf.htm"
+    ],
+    "provenance_sha256": {
+      "schedule.html": "55c47c40e2514e97b7da9aa3d7cfe856ec007bdf55365e54387230245258001d",
+      "cftcfinancial.html": "b25b23049a9edcd9856e202ecc2bdc3ce103f80aba8f8bf76818ddd9174e32a9",
+      "cftcother.html": "dac85edad45f1fbe833d98cbb1e9bfb8371cefa8863f55dcf4638be249fdef58"
+    },
+    "status": "no_new_publication",
+    "next_scheduled_release_date": "2026-12-23",
+    "checked_by_utc": "2026-12-20T07:13:51.117072+00:00"
+  },
+  "model_tests_passed": 11,
+  "scenario_tests_passed": 7,
+  "separate_primary_macro_observations": 0,
+  "separate_primary_macro_revisions": 0,
+  "tankan_pilot_rows": 0,
+  "source_issues": {
+    "data/external/mof_japan/jgb_2Y.csv": "Official December CSV still ends Dec 17; Dec 18 yield not verified",
+    "data/external/mof_japan/jgb_5Y.csv": "Official December CSV still ends Dec 17; Dec 18 yield not verified",
+    "data/external/mof_japan/jgb_10Y.csv": "Official December CSV still ends Dec 17; Dec 18 yield not verified",
+    "data/external/mof_japan/jgb_30Y.csv": "Official December CSV still ends Dec 17; Dec 18 yield not verified"
+  },
+  "new_artifacts": [
+    "models/snapshots/2026-12-19.json",
+    "models/valuation_snapshots/2026-12-19.json",
+    "market-scenarios/snapshots/2026-12-20.json"
+  ],
+  "limitations": [
+    "No new Treasury curve date (latest December 18, also no new CFTC, EIA inventory, or Fed FX releases); no second rates/FX/energy snapshot.",
+    "No point-in-time proof for historical forecasts; current ERCOT EIA load only, not price.",
+    "MOF latest official CSV Dec 17; no Dec 18 yield substituted. Yahoo/FRED and gated vendors remain suspended; derived series have not been regenerated.",
+    "Explore21 historical API access change announced for January 1; provider still describes chart CSVs as keyless, and all four allowed chart CSVs worked in this run. Applicability to these specific routes after Jan 1 is unconfirmed. No change of credentials or data acquisition method."
+  ]
+}
