@@ -1,0 +1,177 @@
+{
+  "base_commit": "c33ed481aa440369dfb77d111c2a33322ba7d6be",
+  "base_tree": "4dfda90400a004e40fbf88609465b8ac29363141",
+  "captured_by_utc": "2026-12-22T07:17:07.135504+00:00",
+  "date_utc": "2026-12-22",
+  "inventory_paths": 1285,
+  "coverage": {
+    "rights_not_verified": 55,
+    "not_verified_this_run": 56,
+    "derived_not_regenerated": 262,
+    "paused_collection_yahoo": 279,
+    "paused_fred_alfred": 155,
+    "published_append": 9,
+    "verified_no_new_release": 30,
+    "published_separate_release_vintage": 25,
+    "derived_blocked_input": 414
+  },
+  "appended_rows": 12,
+  "updates": [
+    {
+      "path": "data/external/altri/wikipedia_en_Bitcoin.csv",
+      "count": 2,
+      "last_before": "2026-12-19",
+      "last_after": "2026-12-21",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Bitcoin/daily/20261220/20261221",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-22T07:17:07.135504+00:00",
+      "git_blob": "0006275a2613462c566a446c12b3a432c107744f",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/altri/wikipedia_it_Bitcoin.csv",
+      "count": 2,
+      "last_before": "2026-12-19",
+      "last_after": "2026-12-21",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/it.wikipedia/all-access/user/Bitcoin/daily/20261220/20261221",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-22T07:17:07.135504+00:00",
+      "git_blob": "0f522fb9dd70fb369da8bddc087a2c33cad44d95",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/altri/wikipedia_en_Cryptocurrency.csv",
+      "count": 2,
+      "last_before": "2026-12-19",
+      "last_after": "2026-12-21",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Cryptocurrency/daily/20261220/20261221",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-22T07:17:07.135504+00:00",
+      "git_blob": "deeea22d65f64eabb425ab6eb0f833fc8f5e3568",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/alternative_me/fear_greed.csv",
+      "count": 1,
+      "last_before": "2026-12-21",
+      "last_after": "2026-12-22",
+      "url": "https://api.alternative.me/fng/",
+      "credit": "Alternative.me Crypto Fear & Greed Index (BTC), https://alternative.me/crypto/fear-and-greed-index/",
+      "capture_upper_bound_utc": "2026-12-22T07:17:07.135504+00:00",
+      "git_blob": "061a9e2d2473860d72041a7a482ff75fd5c29b0a",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/treasury/debt_to_penny.csv",
+      "count": 1,
+      "last_before": "2026-12-17",
+      "last_after": "2026-12-18",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny",
+      "credit": "U.S. Treasury Fiscal Data — Debt to the Penny; USD, original precision",
+      "capture_upper_bound_utc": "2026-12-22T07:17:07.135504+00:00",
+      "git_blob": "efdfb979010fe6292e992bd99da99c5cc537fca2",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/mof_japan/jgb_2Y.csv",
+      "count": 1,
+      "last_before": "2026-12-18",
+      "last_after": "2026-12-21",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+      "credit": "Japan MOF official JGB yields PDL 1.0; original values with date/column normalization",
+      "capture_upper_bound_utc": "2026-12-22T07:17:07.135504+00:00",
+      "git_blob": "4b4965ab32fff40601f6a7d85735f5652bc1cf59",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/mof_japan/jgb_5Y.csv",
+      "count": 1,
+      "last_before": "2026-12-18",
+      "last_after": "2026-12-21",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+      "credit": "Japan MOF official JGB yields PDL 1.0; original values with date/column normalization",
+      "capture_upper_bound_utc": "2026-12-22T07:17:07.135504+00:00",
+      "git_blob": "bcfb9b5e81bc8eba7777f7c46af74b493860f30a",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/mof_japan/jgb_10Y.csv",
+      "count": 1,
+      "last_before": "2026-12-18",
+      "last_after": "2026-12-21",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+      "credit": "Japan MOF official JGB yields PDL 1.0; original values with date/column normalization",
+      "capture_upper_bound_utc": "2026-12-22T07:17:07.135504+00:00",
+      "git_blob": "5647b87c833b164755a9879aa61ec51b191b87ee",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/mof_japan/jgb_30Y.csv",
+      "count": 1,
+      "last_before": "2026-12-18",
+      "last_after": "2026-12-21",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+      "credit": "Japan MOF official JGB yields PDL 1.0; original values with date/column normalization",
+      "capture_upper_bound_utc": "2026-12-22T07:17:07.135504+00:00",
+      "git_blob": "945d4309966e3d651898c0a3167c2a534ac8de30",
+      "release_at_utc": null
+    }
+  ],
+  "revisions_observed_separately": [],
+  "fed": {
+    "state": "same_official_releases_as_prior_audit",
+    "release_dates": {
+      "h6": "2026-11-24",
+      "h10": "2026-12-14",
+      "g5": "2026-12-08"
+    },
+    "note": "No new H.6/H.10/G.5 release at current endpoints. H.4.1 checked separately."
+  },
+  "strategy": {
+    "source": "https://data.sec.gov/submissions/CIK0001050446.json",
+    "status": "new_qualifying_filing",
+    "latest_8k": "0001193125-26-504333",
+    "record": "reports/data-publications/strategy-sec/0001193125-26-504333.json"
+  },
+  "cftc": {
+    "observation_date": "2026-12-16",
+    "public_release_date": "2026-12-18",
+    "scheduled_release_utc": "2026-12-18T20:30:00Z",
+    "note": "Observation date independently verified from both CFTC legacy reports and FutOnly API. Official time slot, not measured first availability.",
+    "schedule": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+    "sources": [
+      "https://www.cftc.gov/dea/futures/financial_lf.htm",
+      "https://www.cftc.gov/dea/futures/other_lf.htm"
+    ],
+    "provenance_sha256": {
+      "schedule.html": "53c4dc85e17ae2b6e88d8bd2489c2f1cc946be7ca4b84f7d6f5656821d8472a0",
+      "cftcfinancial.html": "b25b23049a9edcd9856e202ecc2bdc3ce103f80aba8f8bf76818ddd9174e32a9",
+      "cftcother.html": "dac85edad45f1fbe833d98cbb1e9bfb8371cefa8863f55dcf4638be249fdef58"
+    },
+    "status": "no_new_publication",
+    "next_scheduled_release_date": "2026-12-23",
+    "checked_by_utc": "2026-12-22T07:17:07.135504+00:00"
+  },
+  "model_tests_passed": 11,
+  "scenario_tests_passed": 7,
+  "separate_primary_macro_observations": 130,
+  "separate_primary_macro_revisions": 0,
+  "tankan_pilot_rows": 0,
+  "source_issues": {
+    "data/external/fed_board/h10_RXI_N_B_VES.csv": "Official bolivar table captured separately; catalog VEB label not reconciled to present unit"
+  },
+  "new_artifacts": [
+    "models/snapshots/2026-12-21.json",
+    "models/valuation_snapshots/2026-12-21.json",
+    "market-scenarios/snapshots/2026-12-22.json",
+    "market-scenarios/rates-fx-energy/2026-12-22.json",
+    "reports/data-publications/primary-macro-2026-12-22.json",
+    "reports/data-publications/strategy-sec/0001193125-26-504333.json"
+  ],
+  "limitations": [
+    "H.10 new weekly release archived separately; 25 catalog paths matched, Venezuela unit mapping unverified; 130 official values, no historic CSV rewrite. H.6/G.5 unchanged.",
+    "No point-in-time proof for past forecasts. ERCOT EIA load only, not price.",
+    "Yahoo/FRED and gated vendors remain suspended; derived series have not been regenerated. No priority raw capture.",
+    "Explore21 historical API access change announced for January 1; provider chart CSVs remain keyless today, post-January impact unconfirmed."
+  ]
+}

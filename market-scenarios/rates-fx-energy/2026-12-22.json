@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "captured_by_utc": "2026-12-22T07:16:19.542742+00:00",
+  "repo_input_commit": "c33ed481aa440369dfb77d111c2a33322ba7d6be",
+  "blocks": {
+    "treasury_us": {
+      "observation_date": "2026-12-21",
+      "source": "U.S. Treasury",
+      "units": "percent except 10y–2y basis points",
+      "par_2y_pct": "4.86",
+      "par_10y_pct": "5.02",
+      "par_real_10y_pct": "2.87",
+      "nominal_10y_minus_2y_bp": "16.00",
+      "nominal_10y_minus_real_10y_pp": "2.15",
+      "release_time_verified": false,
+      "kind": "yield_curve_not_policy_expectation",
+      "interpretation": "Nominal minus real is a simple same-maturity inflation compensation proxy, not a pure inflation expectation.",
+      "available_no_later_than_utc": "2026-12-22T07:16:19.542742+00:00",
+      "sources": [
+        {
+          "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612",
+          "sha256": "713e466a24fc7a742a0f1b876a954675ddd7761d03d071ebdd191435ab47748e"
+        },
+        {
+          "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value_month=202612",
+          "sha256": "67678677ea6a998064afe24f65afe67e704984abe0d229efd8bda00df14c523e"
+        }
+      ]
+    },
+    "fx_reference": {
+      "eurusd": {
+        "value": "1.0693",
+        "unit": "USD per EUR",
+        "observation_date": "2026-12-18",
+        "release_date": "2026-12-21",
+        "source": "Federal Reserve Board H.10",
+        "source_url": "https://www.federalreserve.gov/releases/h10/20261221/",
+        "sha256": "73d84075a5ae262ee9fe43af227586787a8a9fe609e4db041ae78cc66a3dfe00",
+        "kind": "weekly_release_of_daily_fx_reference_not_close_or_forecast"
+      },
+      "usdjpy": {
+        "value": "161.6700",
+        "unit": "JPY per USD",
+        "observation_date": "2026-12-18",
+        "release_date": "2026-12-21",
+        "source": "Federal Reserve Board H.10",
+        "source_url": "https://www.federalreserve.gov/releases/h10/20261221/",
+        "sha256": "73d84075a5ae262ee9fe43af227586787a8a9fe609e4db041ae78cc66a3dfe00",
+        "kind": "weekly_release_of_daily_fx_reference_not_close_or_forecast"
+      }
+    },
+    "futures_positioning": {
+      "eurusd": {
+        "observation_date": "2026-12-16",
+        "release_at_utc": "2026-12-18T20:30:00+00:00",
+        "contract_code": "099741",
+        "cohort": "leveraged_funds",
+        "orientation": "long EUR vs USD",
+        "long_contracts": 109554,
+        "short_contracts": 188778,
+        "net_contracts": -79224,
+        "open_interest_contracts": 846693,
+        "net_as_pct_of_open_interest": -9.356874,
+        "kind": "positioning_not_expectation",
+        "source": "CFTC futures-only",
+        "source_url": "https://www.cftc.gov/dea/futures/financial_lf.htm",
+        "sha256": "78decd84e23eeaaf39d45756a69da20bfa428480a27e0e9883f9203ed5960d66"
+      },
+      "usdjpy": {
+        "observation_date": "2026-12-16",
+        "release_at_utc": "2026-12-18T20:30:00+00:00",
+        "contract_code": "097741",
+        "cohort": "leveraged_funds",
+        "orientation": "long JPY vs USD: opposite direction to USD/JPY",
+        "long_contracts": 84988,
+        "short_contracts": 112737,
+        "net_contracts": -27749,
+        "open_interest_contracts": 373225,
+        "net_as_pct_of_open_interest": -7.434925,
+        "kind": "positioning_not_expectation",
+        "source": "CFTC futures-only",
+        "source_url": "https://www.cftc.gov/dea/futures/financial_lf.htm",
+        "sha256": "edcce6873530df9d2195b44d349b252bef03269a4e2fc27d90be631d92e57785"
+      },
+      "wti": {
+        "observation_date": "2026-12-16",
+        "release_at_utc": "2026-12-18T20:30:00+00:00",
+        "contract_code": "067651",
+        "cohort": "managed_money",
+        "orientation": "long WTI physical futures",
+        "long_contracts": 142987,
+        "short_contracts": 143632,
+        "net_contracts": -645,
+        "open_interest_contracts": 1832155,
+        "net_as_pct_of_open_interest": -0.035204,
+        "kind": "positioning_not_expectation",
+        "source": "CFTC futures-only",
+        "source_url": "https://www.cftc.gov/dea/futures/petroleum_lf.htm",
+        "sha256": "4dfa5ab1281d5ad3e60249c5b9f0c51a1a23d44b13e400417275a9215666aeb7"
+      },
+      "us_natural_gas": {
+        "observation_date": "2026-12-16",
+        "release_at_utc": "2026-12-18T20:30:00+00:00",
+        "contract_code": "023651",
+        "cohort": "managed_money",
+        "orientation": "long NYMEX natural gas futures",
+        "long_contracts": 148662,
+        "short_contracts": 387347,
+        "net_contracts": -238685,
+        "open_interest_contracts": 1511518,
+        "net_as_pct_of_open_interest": -15.791079,
+        "kind": "positioning_not_expectation",
+        "source": "CFTC futures-only",
+        "source_url": "https://www.cftc.gov/dea/futures/nat_gas_lf.htm",
+        "sha256": "5156f40095755c27ecb7765d33b6694c6ee99327ce58ccea24e3263826766a8e"
+      }
+    },
+    "energy_inventory": [
+      {
+        "series": "US commercial crude inventories excluding SPR",
+        "observation_date": "2026-12-11",
+        "release_date": "2026-12-16",
+        "released_at_utc": "2026-12-16T15:30:00Z",
+        "release_time_basis": "Published issue metadata gives 10:30 a.m.; official EIA schedule identifies Eastern time. Not an independent observation of first availability.",
+        "unit": "thousand barrels",
+        "value": 422481,
+        "change_vs_prior": -2074,
+        "kind": "official_inventory_not_price_or_expectation",
+        "source": "U.S. Energy Information Administration",
+        "source_url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_12_16/download/psw00.json",
+        "release_pdf": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_12_16/download/overview.pdf",
+        "note": "Cushing is part of the U.S. total, not additive."
+      },
+      {
+        "series": "Cushing commercial crude inventories",
+        "observation_date": "2026-12-11",
+        "release_date": "2026-12-16",
+        "released_at_utc": "2026-12-16T15:30:00Z",
+        "release_time_basis": "Published issue metadata gives 10:30 a.m.; official EIA schedule identifies Eastern time. Not an independent observation of first availability.",
+        "unit": "thousand barrels",
+        "value": 24234,
+        "change_vs_prior": -257,
+        "kind": "official_inventory_not_price_or_expectation",
+        "source": "U.S. Energy Information Administration",
+        "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=W_EPC0_SAX_YCUOK_MBBL",
+        "release_pdf": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_12_16/download/overview.pdf",
+        "note": "Cushing is part of the U.S. total, not additive."
+      },
+      {
+        "series": "Lower 48 working gas in underground storage",
+        "observation_date": "2026-12-11",
+        "released_at_utc": "2026-12-17T15:30:00Z",
+        "value": 3756,
+        "unit": "billion cubic feet",
+        "change_vs_prior": -55,
+        "kind": "official_inventory_not_price_or_expectation",
+        "source": "U.S. Energy Information Administration",
+        "source_url": "https://www.eia.gov/dnav/ng/hist/nw2_epg0_swo_r48_bcfw.htm",
+        "release_url": "https://ir.eia.gov/ngs/ngs.html",
+        "note": "Official weekly report. Not Texas load."
+      }
+    ]
+  },
+  "unverified_blocks": {},
+  "futures_curves_status": "not_published_rights_unverified",
+  "note": "Rates, FX references, trader positioning and inventories are separate from market-implied expectations and all Bitcoin models."
+}
