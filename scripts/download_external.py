@@ -22,6 +22,7 @@ import numpy as np
 import pandas as pd
 import requests
 
+from data_store import keep_history, read
 from external_catalog import (BLOCKCHAIN_COM, CFTC_DISAGG, CFTC_TFF, COINMETRICS, ECB_YC, FRED,
                               GOLD_STOCK_T, MOF_JGB, SEC_CIK, YAHOO)
 from point_in_time import annotate_catalog, cftc_release, yahoo_available_at
@@ -472,7 +473,10 @@ def gpr() -> None:
     g = pd.read_excel(io.BytesIO(r.content))
     g["date"] = pd.to_datetime(g["date"], utc=True)
     cols = [c for c in ["GPRD", "GPRD_ACT", "GPRD_THREAT"] if c in g]
-    store("altri", "geopolitical_risk_daily", g[["date"] + cols], "geopolitica",
+    # l'indice viene rivisto anche a distanza di mesi: il valore precedente va nel registro delle revisioni
+    g = keep_history("altri/geopolitical_risk_daily.csv", read(ROOT / "altri/geopolitical_risk_daily.csv"),
+                     g[["date"] + cols].dropna(how="all", subset=cols), ["date"])
+    store("altri", "geopolitical_risk_daily", g, "geopolitica",
           "Geopolitical Risk Index giornaliero (totale, atti, minacce)")
 
 

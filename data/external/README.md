@@ -229,7 +229,7 @@ Script `scripts/download_official_sources.py`: 25 file da fonti ufficiali con ri
 
 `revisioni.csv`: quando una fonte cambia un valore già salvato, il CSV della serie prende il valore nuovo e qui resta quello vecchio (`file`, `date`, `key`, `column`, `old_value`, `new_value`, `detected_at_utc`). Prima il valore precedente andava perso (restava solo nella storia di git).
 
-- Vale per le fonti scritte da `write_public` (`download_public_macro.py` e `download_official_sources.py`), esclusi i modelli ristimati per intero (term premium ACM, GSCPI).
+- Vale per le fonti scritte da `write_public` (`download_public_macro.py` e `download_official_sources.py`) e per il Geopolitical Risk, esclusi i modelli ristimati per intero (term premium ACM, GSCPI).
 - `detected_at_utc` è quando **noi** abbiamo visto la revisione, non quando è uscita: è un limite superiore prudente.
 - Una riga che la fonte non restituisce più resta nel file: una risposta troncata non cancella lo storico.
 
