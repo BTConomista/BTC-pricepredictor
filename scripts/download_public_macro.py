@@ -46,17 +46,18 @@ S.headers["User-Agent"] = "research-data-client/1.0"
 ROWS: list[dict] = []
 
 
-def get(url: str, params: dict | None = None, timeout: int = 120) -> requests.Response:
-    for attempt in range(5):
+def get(url: str, params: dict | None = None, timeout: int = 120, retries: int = 5) -> requests.Response:
+    for attempt in range(retries):
         try:
             r = S.get(url, params=params, timeout=timeout)
             if r.status_code in (429, 500, 502, 503, 504):
-                time.sleep(3 + 4 * attempt)
+                wait = r.headers.get("Retry-After", "")    # attesa chiesta dalla fonte, se c'è
+                time.sleep(min(int(wait), 120) + 1 if wait.isdigit() else 3 + 4 * attempt)
                 continue
             r.raise_for_status()
             return r
         except requests.RequestException:
-            if attempt == 4:
+            if attempt == retries - 1:
                 raise
             time.sleep(3 + 4 * attempt)
     raise RuntimeError(url)
@@ -128,7 +129,7 @@ def auctions() -> None:
     df.insert(0, "date", df["auction_date"].dt.tz_localize("UTC"))
     df.insert(1, "available_at", pd.to_datetime(avail, utc=True) + pd.Timedelta(minutes=15))
     df = df.drop(columns=["auction_date"]).drop_duplicates(["date", "cusip"]).sort_values(["date", "cusip"])
-    add(write_public("treasurydirect", "auctions", df, category="tassi",
+    add(write_public("treasurydirect", "auctions", df, category="tassi", keys=["date", "cusip"],
                      description="Aste del Tesoro USA (TreasuryDirect): bid-to-cover, rendimento, quote primary dealer/"
                                  "diretti/indiretti; un'asta per riga, esito 15 min dopo la chiusura"))
 
@@ -189,6 +190,11 @@ def fed() -> None:
     import point_in_time as pit
     for attrs, df in _series(_ddp("H10")):
         name = attrs["SERIES_NAME"]
+        # solo i cambi giornalieri e gli indici del dollaro mensili: il pacchetto contiene anche medie
+        # mensili e annuali (ricavabili dal giornaliero) e serie tecniche V0*
+        freq = name.split(".")[1] if "." in name else ""     # RXI_N.B.EU, JRXWTFB_N.M
+        if name.startswith("V0") or not (freq == "B" or (freq == "M" and name.startswith("JRX"))):
+            continue
         df = df[df["date"] >= START]
         if df.empty:
             continue
@@ -228,7 +234,8 @@ def fed() -> None:
 # ------------------------------------------------------------------ BCE
 def ecb() -> None:
     key = "BSI/M.U2.Y.V.M20.X.1.U2.2300.Z01.E"
-    txt = get(f"https://data-api.ecb.europa.eu/service/data/{key}", {"format": "csvdata", "startPeriod": "2005-01"}).text
+    txt = get(f"https://data-api.ecb.europa.eu/service/data/{key}", {"format": "csvdata", "startPeriod": "2005-01"},
+              timeout=60, retries=8).text
     d = pd.read_csv(io.StringIO(txt))
     out = pd.DataFrame({"date": pd.to_datetime(d["TIME_PERIOD"] + "-01", utc=True), "value": d["OBS_VALUE"]})
     # comunicato "Monetary developments" ~4 settimane dopo il mese (a volte i primi giorni del secondo
@@ -246,13 +253,15 @@ STATIONS = {"USW00003927": "Dallas-Fort Worth", "USW00012960": "Houston", "USW00
 
 def noaa() -> None:
     temps = []
-    for sid, name in STATIONS.items():
-        d = pd.read_csv(io.StringIO(get(f"https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/{sid}.csv").text),
-                        usecols=lambda c: c in ("DATE", "TMAX", "TMIN"), low_memory=False)
-        d["date"] = pd.to_datetime(d["DATE"], utc=True)
-        d = d[d["date"] >= START]
-        t = pd.DataFrame({"date": d["date"], f"tmax_{sid}": d["TMAX"] / 10, f"tmin_{sid}": d["TMIN"] / 10})
-        temps.append(t.set_index("date"))
+    for sid in STATIONS:
+        # archivio compresso per stazione (1-2 MB): stesso GHCN-Daily, molto più veloce dei CSV completi
+        raw = get(f"https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_station/{sid}.csv.gz", timeout=15).content   # a volte la connessione si blocca: meglio riprovare presto
+        d = pd.read_csv(io.BytesIO(raw), compression="gzip", header=None, usecols=[1, 2, 3, 5],
+                        names=["id", "date", "element", "value", "mflag", "qflag", "sflag", "time"], dtype={"qflag": str})
+        d = d[d["element"].isin(["TMAX", "TMIN"]) & d["qflag"].isna()]     # qflag: valore scartato dai controlli NOAA
+        d["date"] = pd.to_datetime(d["date"].astype(str), format="%Y%m%d", utc=True)
+        t = d[d["date"] >= START].pivot(index="date", columns="element", values="value") / 10
+        temps.append(t.rename(columns={"TMAX": f"tmax_{sid}", "TMIN": f"tmin_{sid}"}))
     df = pd.concat(temps, axis=1).sort_index()
     tmax = df[[c for c in df if c.startswith("tmax")]]
     tmin = df[[c for c in df if c.startswith("tmin")]]
@@ -303,7 +312,7 @@ def bea() -> None:
     df.insert(1, "available_at", df["date"])
     df["date"] = df["date"].dt.floor("D")
     df["noto_dal"] = (df["date"] - pd.Timedelta(days=28)).dt.strftime("%Y-%m-%dT%H:%M:%SZ")
-    add(write_public("eventi", "bea_release_times", df, category="eventi_macro",
+    add(write_public("eventi", "bea_release_times", df, category="eventi_macro", replace=True,
                      description="Orari ufficiali dei comunicati BEA (PIL, redditi e spese/PCE, commercio estero), "
                                  "dal calendario ICS della BEA: ora verificata; available_at = ora del comunicato, "
                                  "noto_dal = annuncio prudente 28 giorni prima"))
@@ -408,7 +417,7 @@ def calendar() -> None:
     cal = pd.concat([cal, hv]).sort_values(["date", "event"]).drop_duplicates(["date", "event", "detail"])
     cal = cal[cal["date"] >= START]
     cal["noto_dal"] = pd.to_datetime(cal["noto_dal"], utc=True).dt.strftime("%Y-%m-%dT%H:%M:%SZ")
-    add(write_public("eventi", "calendario_btc", cal, category="eventi_macro",
+    add(write_public("eventi", "calendario_btc", cal, category="eventi_macro", replace=True,
                      description="Calendario BTC calcolato: scadenze opzioni Deribit e futures CME, fine mese/trimestre, "
                                  "chiusure della borsa USA, halving; available_at = istante dell'evento, noto_dal = "
                                  "da quando è noto (regole fisse: 28 giorni prima; halving all'istante)"))

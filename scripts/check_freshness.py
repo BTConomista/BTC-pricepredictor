@@ -39,6 +39,7 @@ POLICY = {
     "paused_collection_yahoo": "sospeso dalla policy: download automatico Yahoo non autorizzato",
     "paused_fred_alfred": "sospeso dalla policy: export FRED/ALFRED non usati (condizioni FRED)",
     "not_acquired_or_published_rights": "sospeso dalla policy: diritti di acquisizione/ripubblicazione non verificati",
+    "rights_not_verified": "sospeso dalla policy: diritti di riuso non verificati",
     "legacy_not_updated_primary_available_separately": "legacy FRED non aggiornato: fonte primaria scaricata a parte",
     "derived_blocked_input": "derivato da un ingresso sospeso",
     "derived_not_regenerated": "derivato non rigenerato",
@@ -49,7 +50,15 @@ SOURCE_NOTES = {
     "ecb": "in attesa di verifica di formato e metadati (policy BCE/Bundesbank)",
     "bundesbank": "in attesa di verifica di formato e metadati (policy BCE/Bundesbank)",
     "mcap": "usa prezzi Yahoo, sospesi dalla policy",
+    "blockchain_com": "fonte ferma al 9/12/2026 (verifica 22/12/2026)",
     "ercot": "fonte storica annuale aggiornata a intervalli di alcuni giorni; il report giornaliero ERCOT non è integrato",
+}
+
+FILE_NOTES = {
+    "data/external/altri/lightning_network.csv": "mempool.space non restituisce dati recenti: vuoti gli ultimi 3 mesi (verifica 22/12/2026)",
+    "data/external/placebo/sunspots_daily.csv": "fonte pubblicata una volta al mese: già all'ultimo dato (verifica 22/12/2026)",
+    "data/btc/blockchaincom_btc_priceavg_1d.csv": "fonte ferma al 9/12/2026 (verifica 22/12/2026)",
+    "data/btc/quality/anomalies_1d.csv": "elenco di anomalie delle candele BTC, sospese dalla policy",
 }
 
 
@@ -151,6 +160,8 @@ def reason(r: pd.Series, now: pd.Timestamp) -> str:
         return ""
     if r["policy_status"] in POLICY:
         return POLICY[r["policy_status"]]
+    if r["path"] in FILE_NOTES:
+        return FILE_NOTES[r["path"]]
     src = str(r["path"]).removeprefix(PRIVATE_PREFIX).removeprefix("data/external/").split("/")[0]
     if src in SOURCE_NOTES:
         return SOURCE_NOTES[src]
@@ -170,6 +181,11 @@ def main() -> None:
     res = pd.DataFrame([assess(p, now) for p in u["path"]])
     t = pd.concat([u.reset_index(drop=True), res], axis=1)
     t["motivo"] = t.apply(reason, axis=1, now=now)
+    # i derivati si rigenerano a ogni giro: se sono indietro, la causa è l'ingresso
+    late = set(t.loc[t["stato"] == "in ritardo", "path"])
+    base = t["path"].str.replace("/timeframes/", "/", regex=False).str.replace(r"_(1h|4h|1d|1w|1M)\.csv$", ".csv", regex=True)
+    derived = t["path"].str.contains("/timeframes/") & base.isin(late) & (t["policy_status"] == "derived_not_regenerated")
+    t.loc[derived & (t["stato"] == "in ritardo"), "motivo"] = "derivato da un ingresso fermo"
     OUT.mkdir(parents=True, exist_ok=True)
     day = now.strftime("%Y-%m-%d")
     cols = ["path", "gruppo", "source", "policy_status", "stato", "motivo", "ultima_data", "passo", "ritardo_tipico",

@@ -8,7 +8,8 @@ al modello informazioni dal futuro (look-ahead bias).
 
 Esempi:
 - COT della CFTC: posizioni del martedì, pubblicate il venerdì alle 15:30 ET
-  (o il lunedì dopo, se in settimana c'è una festività federale);
+  (o il lunedì dopo, se in settimana c'è una festività federale); dal 14/12/2026
+  due uscite a settimana, con due giorni di ritardo invece di tre;
 - CPI di ottobre: datato 1° ottobre su FRED, pubblicato a metà novembre;
 - tassi di cambio H.10 della Fed: pubblicati una volta a settimana, il lunedì.
 
@@ -87,13 +88,38 @@ def _shutdown_guard(ref: pd.Series, avail: pd.Series, known_end: dict | None = N
 
 
 # ------------------------------------------------------------------ CFTC
+# Dal 14/12/2026 il COT esce due volte a settimana (CFTC, comunicato 9336-26): posizioni del lunedì
+# il mercoledì, posizioni del mercoledì il venerdì, sempre alle 15:30 ET.
+CFTC_SEMIWEEKLY = pd.Timestamp("2026-12-14")
+# Il calendario ufficiale non ha un'uscita per le posizioni del 23/12/2026 (venerdì di Natale):
+# se la riga comparisse, vale la prima uscita successiva in calendario.
+CFTC_EXCEPTIONS = {pd.Timestamp("2026-12-23"): pd.Timestamp("2026-12-30")}
+
+
+def _cftc_semiweekly(d: pd.Timestamp) -> pd.Timestamp:
+    """Primo mercoledì o venerdì ad almeno due giorni dalle posizioni; se nel mezzo cade una
+    festività federale, il primo giorno lavorativo dopo (es. 30/12/2026 -> lunedì 04/01/2027)."""
+    if d in CFTC_EXCEPTIONS:
+        return CFTC_EXCEPTIONS[d]
+    rel = d + pd.Timedelta(days=2)
+    while rel.weekday() not in (2, 4):
+        rel += pd.Timedelta(days=1)
+    if any(x.date() in HOLIDAYS for x in pd.date_range(d + pd.Timedelta(days=1), rel)):
+        rel = _next_business_day(rel)
+    return rel
+
+
 def cftc_release(report_dates: pd.Series) -> tuple[pd.Series, pd.Series]:
-    """Disponibilità dei report COT: venerdì 15:30 ET della settimana del
-    martedì di riferimento; se tra mercoledì e venerdì cade una festività
-    federale, il lunedì successivo (o il primo giorno lavorativo dopo).
-    Regola verificata sul calendario ufficiale CFTC 2026."""
+    """Disponibilità dei report COT.
+    Fino all'8/12/2026: venerdì 15:30 ET della settimana del martedì di riferimento; se tra
+    mercoledì e venerdì cade una festività federale, il lunedì successivo (o il primo giorno
+    lavorativo dopo). Dal 14/12/2026: due uscite a settimana, vedi _cftc_semiweekly.
+    Regole verificate sul calendario ufficiale CFTC 2026-2027."""
     out = []
     for d in pd.to_datetime(report_dates).dt.tz_localize(None):
+        if d >= CFTC_SEMIWEEKLY:
+            out.append(_cftc_semiweekly(d))
+            continue
         friday = d + pd.Timedelta(days=(4 - d.weekday()) % 7 or 7)
         week = pd.date_range(d + pd.Timedelta(days=1), friday)
         rel = friday if not any(x.date() in HOLIDAYS for x in week) else _next_business_day(friday)
@@ -214,7 +240,9 @@ OTHER_RULES = {
     "placebo/moon_phase": (("deterministic",), False, False),
     "altri/geopolitical_risk_daily": (("daily_end", 7), True, False),
     "altri/fdic_bank_failures": (("daily_end", 1), False, False),
-    "altri/wikipedia": (("daily_end", 1), False, False),
+    # il conteggio di un giorno non è garantito il giorno dopo: il 21/12/2026 la fonte non dava ancora
+    # il 20 (reports/data-publications/2026-12-21.md) -> prudente due giorni
+    "altri/wikipedia": (("daily_end", 2), False, False),
     "altri/lightning_network": (("daily_end", 1), False, False),
     # curve estere e debito USA: pubblicate in giornata o il giorno lavorativo dopo -> prudente
     "ecb": (("next_bd", "17:00"), False, False),
@@ -232,9 +260,16 @@ OTHER_RULES = {
 FILE_SOURCES = {
     "treasurydirect": False,                         # esiti d'asta: definitivi
     "tic": True,                                     # TIC: revisioni annuali
-    "fed_board": lambda name: name.startswith("h6_"),  # H.10 definitivo, H.6 rivisto
+    "fed_board": lambda name: name.startswith(("h6_", "g17_")),  # H.10 e H.4.1 definitivi, H.6 e G.17 rivisti
     "ecb_bsi": True, "noaa": True, "eia_861m": True,
     "eventi": False,                                 # calendari e orari ufficiali
+    # download_official_sources.py
+    "treasury_fiscale": lambda name: name.startswith("deficit"),   # TGA e buyback definitivi
+    "treasury_curve": False, "nyfed_mercati": False,
+    "nyfed_modelli": True,                           # modelli ristimati su tutto lo storico
+    "bea_nipa": True, "census": True, "eia_gas": True,
+    "ecb_politica": lambda name: name.startswith("hicp"),
+    "wikimedia": False,
 }
 # Serie ricostruite "col senno di poi": indirizzi degli exchange etichettati in
 # seguito e applicati all'indietro, protocolli DeFi aggiunti e riempiti a ritroso.
@@ -521,14 +556,28 @@ def as_known_at(file: str, decision_times, lags: tuple[int, ...] = (0, 12),
     return pd.DataFrame(rows).set_index("decision_time")
 
 
+def sync_catalog(cat: pd.DataFrame) -> pd.DataFrame:
+    """Riallinea prima data, ultima data e numero di righe ai file: il processo quotidiano esterno aggiunge
+    righe ai CSV senza passare da qui, e il catalogo restava indietro."""
+    for i, f in cat["file"].items():
+        path = ROOT / f
+        if not path.exists() or "date" not in pd.read_csv(path, nrows=0).columns:
+            continue
+        d = pd.read_csv(path, usecols=["date"])["date"].astype(str).str[:10]   # ISO: l'ordine alfabetico è cronologico
+        if len(d):
+            cat.loc[i, ["first", "last", "rows"]] = [d.min(), d.max(), len(d)]
+    return cat
+
+
 def annotate_catalog() -> pd.DataFrame:
     """Aggiunge al catalogo regola di disponibilità, revisioni e stato point-in-time."""
-    cat = pd.read_csv(ROOT / "catalog.csv")
+    cat = sync_catalog(pd.read_csv(ROOT / "catalog.csv"))
     rows = []
     for f in cat["file"]:
         rule, revised, hindsight = rule_for(f)
         if f.startswith("cftc/"):
-            rule_txt = "venerdì 15:30 ET dopo il martedì di riferimento; lunedì se festività"
+            rule_txt = ("15:30 ET: fino all'8/12/2026 il venerdì dopo il martedì di riferimento (lunedì se festività); "
+                        "dal 14/12/2026 lunedì -> mercoledì e mercoledì -> venerdì")
         elif f.startswith("yahoo/"):
             rule_txt = "chiusura della borsa locale (+15 min), calcolata al download"
         elif f.startswith("alfred/"):
@@ -541,7 +590,7 @@ def annotate_catalog() -> pd.DataFrame:
         elif f.startswith("mcap/"):
             rule_txt = "prezzo alla chiusura; azioni dal giorno dopo il deposito SEC"
         elif f.split("/")[0] in FILE_SOURCES and not f.startswith("eventi/fomc"):
-            rule_txt = "available_at nel file, calcolato al download (download_public_macro.py); prudente dove l'ora non è verificata"
+            rule_txt = "available_at nel file, calcolato al download; prudente dove l'ora non è verificata"
         else:
             rule_txt = "/".join(str(x) for x in rule)
             sid = f.removeprefix("fred/").removesuffix(".csv")

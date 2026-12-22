@@ -9,18 +9,21 @@ Alla fine stampa un riepilogo:
 
 Passi predefiniti (nell'ordine):
   public_macro  aste del Tesoro, TIC, Fed H.10/H.6, M2 BCE, NOAA, EIA-861M, orari BEA, calendario BTC (pubblici)
-  external      solo i gruppi di download_external.py da enti pubblici USA (cftc, sce, fomc); blockchain.com
-                resta fuori finché il registro non ne verifica i diritti (stato not_verified_this_run)
+  official      liquidità Fed (H.4.1), TGA, reverse repo, SOFR/EFFR, curve del Tesoro, PCE e PIL, Census,
+                BCE, gas EIA, Wikimedia (pubblici: download_official_sources.py)
+  external      gruppi di download_external.py con riuso verificato (cftc, sce, fomc, fdic, GPR in CC BY) e la
+                fase lunare calcolata; blockchain.com resta fuori finché il registro non ne verifica i diritti
   binance_extra perpetuo e spot 1h, book depth, BVOL, funding e open interest (archivio Binance, PRIVATO)
   deribit       DVOL, funding, istantanea di opzioni e futures (PRIVATO)
   crypto_markets Bitfinex margin, OKX, Upbit, Coinbase, mempool.space (PRIVATO)
   polymarket    probabilità dei mercati su livelli di prezzo di BTC (PRIVATO)
   private_macro Atlanta Fed MPT, SF Fed USMPD, M2 Giappone, prezzi ERCOT, M2 globale (PRIVATO)
+  private_flows flussi degli ETF spot BTC, liquidazioni e open interest di Kraken Futures (PRIVATO)
   features      variabili derivate dai dati privati: premi, basis, IV-RV, volatilità, Puell, drawdown (PRIVATO)
   timeframes    1w e 1M di ogni serie giornaliera, 4h dalle candele orarie, 1d/1w/1M di Binance
   indicators    medie mobili e indicatori di BTC
   inventory     catalogo point-in-time, data/INVENTARIO.md e data/PRIVATE_DATASETS.md (solo metadati)
-  freshness     controllo di aggiornamento di tutti i file (pubblici e privati)
+  freshness     controllo di aggiornamento di tutti i file (pubblici e privati) e di qualità dei valori
   checks        controlli point-in-time e test
 
 I dati PRIVATI vanno in data/private/ (o in BTC_PRIVATE_DIR): esclusi da git, non si pubblicano.
@@ -63,17 +66,19 @@ PY = sys.executable
 
 STEPS = {
     "public_macro": [["download_public_macro.py"]],
-    "external": [["download_external.py", "--only", "cftc,sce,fomc"]],
+    "official": [["download_official_sources.py"]],
+    "external": [["download_external.py", "--only", "cftc,sce,fomc,gpr,fdic,moon"]],
     "binance_extra": [["download_binance_extra.py"]],
     "deribit": [["download_deribit.py"]],
     "crypto_markets": [["download_crypto_markets.py"]],
     "polymarket": [["download_polymarket.py"]],
     "private_macro": [["download_private_macro.py"]],
+    "private_flows": [["download_private_flows.py"]],
     "features": [["build_private_features.py"]],
     "timeframes": [["build_timeframes.py"]],
     "indicators": [["build_indicators.py"]],
     "inventory": [["point_in_time.py"], ["make_inventory.py"], ["make_private_inventory.py"]],
-    "freshness": [["check_freshness.py"]],
+    "freshness": [["check_freshness.py"], ["check_data_quality.py"]],
     "checks": [["check_point_in_time.py"], ["-m", "pytest", "-q", str(REPO / "tests")]],
 }
 PAUSED = {   # motivo dal registro di copertura; girano solo con --include-paused
@@ -143,7 +148,7 @@ def main() -> None:
                 if s == "intraday" and report.exists():
                     hourly = json.loads(report.read_text(encoding="utf-8"))
                 results.append((s, " ".join(args), ok, sec, tail))
-                print(f"[{'OK' if ok else 'ERRORE'}] {s:11s} {' '.join(args):40s} {sec:6.0f} s")
+                print(f"[{'OK' if ok else 'ERRORE'}] {s:13s} {' '.join(args):55s} {sec:6.0f} s", flush=True)
                 if not ok:
                     print("    " + tail.replace("\n", "\n    "))
     if a.archive_out:

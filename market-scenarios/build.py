@@ -56,7 +56,10 @@ def position(path, market, confirmed_day, cutoff):
     if not checked or checked[-1][0] != confirmed_day:
         raise ValueError(f"{market}: confirmed CFTC position day missing")
     key, released, lo, sh, oi = checked[-1]
-    prev = checked[-2] if len(checked) > 1 and 0 < (key - checked[-2][0]).days <= 8 else None
+    # dal 14/12/2026 la CFTC pubblica due volte a settimana: il confronto resta con la rilevazione
+    # di circa una settimana prima, non con quella di due giorni prima
+    week = [c for c in checked[:-1] if 5 <= (key - c[0]).days <= 9]
+    prev = min(week, key=lambda c: abs((key - c[0]).days - 7)) if week else None
     share = 100*(lo-sh)/oi
     return dict(observation_date=key.isoformat(), source_release_at_utc=released.isoformat(),
                 cftc_contract_code=code, series_type="futures_only_positioning_proxy", cohort=cohort,

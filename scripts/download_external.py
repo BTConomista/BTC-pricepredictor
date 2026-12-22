@@ -133,6 +133,12 @@ def blockchain(chart: str, cat: str, desc: str) -> None:
             {"timespan": "all", "format": "json", "sampled": "false"})
     df = pd.DataFrame(r.json()["values"]).rename(columns={"x": "date", "y": "value"})
     df["date"] = pd.to_datetime(df["date"], unit="s", utc=True)
+    # alcuni grafici (market-cap, total-bitcoins, mempool-size) danno più punti al giorno: si tiene l'ultimo, e si
+    # scarta il giorno finale perché può essere incompleto (la fonte a volte si ferma a metà giornata)
+    day = df["date"].dt.normalize()
+    if day.duplicated().any():
+        df = df[day < day.max()]
+    df = df.sort_values("date").assign(date=lambda d: d["date"].dt.normalize()).drop_duplicates("date", keep="last")
     # su Blockchain.com i dati partono dal 2009: qui teniamo tutto (START è precedente)
     store("blockchain_com", chart, df, cat, desc)
     time.sleep(1)
@@ -445,23 +451,40 @@ def mcap() -> None:
     store("coinmetrics", "eth_CapMrktCurUSD", df, "capitalizzazione", "Capitalizzazione Ether (USD)")
 
 
-def alt_data() -> None:
-    """Seconda tornata: geopolitica, crisi bancarie, attenzione, Lightning, placebo."""
+def gpr() -> None:
+    """Geopolitical Risk Index giornaliero (Caldara e Iacoviello, CC BY; file .xls: serve xlrd)."""
     ua = {"User-Agent": requests.utils.default_user_agent()}
-    # Geopolitical Risk Index giornaliero (Caldara & Iacoviello)
     r = get("https://www.matteoiacoviello.com/gpr_files/data_gpr_daily_recent.xls", headers=ua)
     g = pd.read_excel(io.BytesIO(r.content))
     g["date"] = pd.to_datetime(g["date"], utc=True)
     cols = [c for c in ["GPRD", "GPRD_ACT", "GPRD_THREAT"] if c in g]
     store("altri", "geopolitical_risk_daily", g[["date"] + cols], "geopolitica",
           "Geopolitical Risk Index giornaliero (totale, atti, minacce)")
-    # Fallimenti bancari USA (FDIC)
+
+
+def fdic() -> None:
+    """Fallimenti bancari USA (FDIC, governo federale)."""
+    ua = {"User-Agent": requests.utils.default_user_agent()}
     r = get("https://www.fdic.gov/bank-failures/download-data.csv", headers=ua)
     f = pd.read_csv(io.StringIO(r.content.decode("cp1252")))
     f.columns = [c.strip().replace("\xa0", "") for c in f.columns]
     f["date"] = pd.to_datetime(f["Closing Date"].str.strip(), format="%d-%b-%y", utc=True)
     store("altri", "fdic_bank_failures", f[["date", "Bank Name", "City", "State"]],
           "crisi_bancarie", "Fallimenti bancari USA (FDIC), un evento per riga")
+
+
+def moon() -> None:
+    """Placebo calcolato: fase lunare."""
+    days = pd.date_range(START, pd.Timestamp.now().normalize(), freq="D", tz="UTC")
+    ref = pd.Timestamp("2000-01-06 18:14", tz="UTC")  # luna nuova di riferimento
+    phase = ((days - ref).total_seconds() / 86400 / 29.530588853) % 1
+    store("placebo", "moon_phase", pd.DataFrame({"date": days, "value": phase.round(4)}), "placebo",
+          "Fase lunare 0-1 (0 = luna nuova, 0.5 = luna piena; variabile placebo)")
+
+
+def alt_data() -> None:
+    """Attenzione, Lightning, macchie solari."""
+    ua = {"User-Agent": requests.utils.default_user_agent()}
     # Visualizzazioni Wikipedia
     for lang, art in [("en", "Bitcoin"), ("it", "Bitcoin"), ("en", "Cryptocurrency")]:
         url = (f"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/{lang}.wikipedia/"
@@ -478,24 +501,19 @@ def alt_data() -> None:
     store("altri", "lightning_network", ln[["date", "channel_count", "node_count", "total_capacity"]]
           if "node_count" in ln else ln[["date", "channel_count", "total_capacity"]],
           "onchain_infrastruttura", "Lightning Network: canali, nodi, capacità (sat)")
-    # Placebo: macchie solari (SILSO) e fasi lunari (calcolate)
+    # Placebo: macchie solari (SILSO); le fasi lunari sono in moon()
     r = get("https://www.sidc.be/SILSO/INFO/sndtotcsv.php", headers=ua)
     sn = pd.read_csv(io.StringIO(r.text), sep=";", header=None)
     sn["date"] = pd.to_datetime(dict(year=sn[0], month=sn[1], day=sn[2]), utc=True)
     sn = sn.rename(columns={4: "value"})
     store("placebo", "sunspots_daily", sn[sn["value"] >= 0][["date", "value"]], "placebo",
           "Numero giornaliero di macchie solari (variabile placebo)")
-    days = pd.date_range(START, pd.Timestamp.now().normalize(), freq="D", tz="UTC")
-    ref = pd.Timestamp("2000-01-06 18:14", tz="UTC")  # luna nuova di riferimento
-    phase = ((days - ref).total_seconds() / 86400 / 29.530588853) % 1
-    store("placebo", "moon_phase", pd.DataFrame({"date": days, "value": phase.round(4)}), "placebo",
-          "Fase lunare 0-1 (0 = luna nuova, 0.5 = luna piena; variabile placebo)")
 
 
 # ------------------------------------------------------------------ main
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", default="fred,yahoo,blockchain,coinmetrics,llama,fng,cftc,alt,"
+    ap.add_argument("--only", default="fred,yahoo,blockchain,coinmetrics,llama,fng,cftc,gpr,fdic,moon,alt,"
                                        "rates,treasury,mcap,dominance,sce,fomc")
     only = set(ap.parse_args().only.split(","))
     ROOT.mkdir(parents=True, exist_ok=True)
@@ -513,6 +531,12 @@ def main() -> None:
         print("Fear & Greed"); safe(fng)
     if "cftc" in only:
         print("CFTC"); safe(cftc)
+    if "gpr" in only:
+        print("Geopolitical Risk Index"); safe(gpr)
+    if "fdic" in only:
+        print("FDIC"); safe(fdic)
+    if "moon" in only:
+        print("Fasi lunari"); safe(moon)
     if "alt" in only:
         print("Dati alternativi"); safe(alt_data)
     if "rates" in only:

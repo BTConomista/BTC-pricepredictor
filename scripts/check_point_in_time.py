@@ -49,9 +49,19 @@ def main() -> None:
              5: [1, 8, 15, 22, 29], 6: [5, 12, 22, 26], 7: [6, 10, 17, 24, 31], 8: [7, 14, 21, 28],
              9: [4, 11, 18, 25], 10: [2, 9, 16, 23, 30], 11: [6, 16, 20, 30], 12: [4, 11, 18, 28]}
     official = sorted(pd.Timestamp(2026, m, d) for m, ds in sched.items() for d in ds)
-    tues = pd.Series(pd.date_range("2025-12-30", "2026-12-22", freq="W-TUE"))
+    official = [d for d in official if d <= pd.Timestamp("2026-12-11")]   # poi due uscite a settimana
+    tues = pd.Series(pd.date_range("2025-12-30", "2026-12-08", freq="W-TUE"))
     got = cftc_release(tues)[0].dt.tz_convert("America/New_York").dt.tz_localize(None).dt.normalize()
-    check(list(got) == official, "date di uscita COT = calendario ufficiale CFTC 2026 (52 settimane)")
+    check(list(got) == official, f"date di uscita COT = calendario ufficiale CFTC 2026 ({len(tues)} settimane)")
+    #    dal 14/12/2026 (comunicato CFTC 9336-26): lunedì -> mercoledì e mercoledì -> venerdì, 15:30 ET
+    semi = [pd.Timestamp(d) for d in (
+        "2026-12-16 2026-12-18 2026-12-23 2026-12-30 2027-01-04 2027-01-06 2027-01-08 2027-01-13 2027-01-15 2027-01-20 "
+        "2027-01-22 2027-01-27 2027-01-29 2027-02-03 2027-02-05 2027-02-10 2027-02-12 2027-02-17 2027-02-19 2027-02-24 "
+        "2027-02-26").split()]
+    days = pd.Series([d for d in pd.date_range("2026-12-14", "2027-02-24") if d.weekday() in (0, 2)
+                      and d != pd.Timestamp("2026-12-23")])   # nessuna uscita in calendario per il 23/12
+    got = cftc_release(days)[0].dt.tz_convert("America/New_York").dt.tz_localize(None).dt.normalize()
+    check(list(got) == semi, f"date di uscita COT = calendario ufficiale CFTC a due uscite ({len(semi)} fino a febbraio 2027)")
 
     # 3. Yahoo: data di seduta locale (Sydney, estate australe)
     ax = load_pit("yahoo/_AXJO.csv").set_index("date")
@@ -59,10 +69,11 @@ def main() -> None:
     check(d in ax.index and ax.loc[d, "available_at"] == pd.Timestamp("2025-01-06 05:25", tz="UTC"),
           "ASX 200 del 06/01/2025 datato 06/01 e disponibile alle 05:25 UTC")
 
-    # 4. COT: il dato del martedì non è mai visibile prima del venerdì
+    # 4. COT: il dato del martedì non è mai visibile prima del venerdì; dal 14/12/2026 bastano due giorni
     cot = load_pit("cftc/cot_cme_bitcoin.csv")
-    check((cot["available_at"] - cot["date"] >= pd.Timedelta(days=3)).all(),
-          "COT bitcoin: almeno 3 giorni tra data dei dati e pubblicazione")
+    minimum = np.where(cot["date"] >= pd.Timestamp("2026-12-14", tz="UTC"), 2, 3)
+    check((cot["available_at"] - cot["date"] >= pd.to_timedelta(minimum, unit="D")).all(),
+          "COT bitcoin: almeno 3 giorni tra data dei dati e pubblicazione (2 dal 14/12/2026)")
 
     # 5. as-of join: su istanti casuali, nessun valore usato è disponibile dopo l'istante
     rng = np.random.default_rng(0)

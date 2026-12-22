@@ -164,22 +164,24 @@ def test_stima_funding_formula_binance():
 
 
 def test_aggregazione_timeframe():
-    """Settimana dal lunedì, mensile dal giorno 1, 4h per fine candela, solo periodi chiusi."""
+    """Settimana dal lunedì, mensile dal giorno 1, 4h per fine candela, solo periodi chiusi e coperti dai dati."""
     from build_timeframes import aggregate
     d = pd.DataFrame({"date": pd.date_range("2024-01-05", "2024-01-16", freq="D", tz="UTC")})
     d["value"] = range(len(d))
     d["available_at"] = d["date"] + pd.Timedelta(days=1)
     w = aggregate(d, "1w").set_index("date")
-    assert list(w.index.strftime("%Y-%m-%d")) == ["2024-01-01", "2024-01-08", "2024-01-15"]
+    # la settimana del 15 è finita, ma i dati si fermano a martedì 16: non è una candela completa
+    assert list(w.index.strftime("%Y-%m-%d")) == ["2024-01-01", "2024-01-08"]
     assert w.loc["2024-01-08", "open"] == 3 and w.loc["2024-01-08", "close"] == 9
     assert w.loc["2024-01-08", "n"] == 7
     assert w.loc["2024-01-08", "available_at"] == pd.Timestamp("2024-01-15", tz="UTC")
     # candele orarie di New York (14:30-15:30, 15:30-16:30 UTC): la seconda finisce nella barra 16-20
-    h = pd.DataFrame({"date": pd.to_datetime(["2024-01-08 14:30", "2024-01-08 15:30"], utc=True),
-                      "open": [1.0, 2.0], "high": [1.5, 2.5], "low": [0.5, 1.5], "close": [1.2, 2.2], "volume": [10, 20]})
+    h = pd.DataFrame({"date": pd.to_datetime(["2024-01-08 14:30", "2024-01-08 15:30", "2024-01-09 14:30"], utc=True),
+                      "open": [1.0, 2.0, 3.0], "high": [1.5, 2.5, 3.5], "low": [0.5, 1.5, 2.5], "close": [1.2, 2.2, 3.2],
+                      "volume": [10, 20, 30]})
     h["available_at"] = h["date"] + pd.Timedelta(minutes=80)
     b = aggregate(h, "4h", by_end=pd.Timedelta(hours=1))
-    assert list(b["date"].dt.hour) == [12, 16] and list(b["close"]) == [1.2, 2.2]
+    assert list(b["date"].dt.hour) == [12, 16, 12] and list(b["close"]) == [1.2, 2.2, 3.2]
     # periodo non ancora chiuso: non si salva
     now = pd.Timestamp.now(tz="UTC").floor("D")
     cur = pd.DataFrame({"date": [now], "value": [1.0], "available_at": [now + pd.Timedelta(hours=1)]})

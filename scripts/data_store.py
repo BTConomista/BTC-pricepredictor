@@ -12,13 +12,16 @@ era noto). Le righe già salvate non vengono riscritte: si aggiungono solo i per
 from __future__ import annotations
 
 import os
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 REPO = Path(__file__).resolve().parent.parent
 PUBLIC = REPO / "data" / "external"
+REVISIONS = "revisioni.csv"   # in PUBLIC: valori sostituiti da una revisione, con l'ora in cui l'abbiamo vista
 PRIVATE = Path(os.environ.get("BTC_PRIVATE_DIR", REPO / "data" / "private"))
 PRIVATE_CATALOG = PRIVATE / "catalog.csv"
 PRIVATE_PREFIX = "private/"
@@ -135,13 +138,60 @@ def write_private(rel: str, df: pd.DataFrame, *, source: str, category: str, des
 
 
 # ------------------------------------------------------------------ pubblico
+_LOCK = threading.Lock()
+NOT_VALUES = {"available_at", "release_time_verified", "release_uncertain", "noto_dal"}
+
+
+def keep_history(file: str, old: pd.DataFrame | None, new: pd.DataFrame, keys: list[str],
+                 log_revisions: bool = True) -> pd.DataFrame:
+    """Unisce la nuova versione a quella salvata senza perdere nulla:
+    - le righe che la fonte non restituisce più restano (una risposta troncata non cancella lo storico);
+    - i valori cambiati vengono aggiornati, e quello precedente va in data/external/revisioni.csv."""
+    if old is None or old.empty or not set(keys) <= set(old.columns):
+        return new
+    if old.duplicated(keys).any() or new.duplicated(keys).any():
+        raise ValueError(f"{file}: chiavi {keys} non univoche")
+    norm = lambda x: x.assign(**{k: pd.to_datetime(x[k], utc=True) for k in keys if k == "date"})   # noqa: E731
+    o, n = norm(old).set_index(keys), norm(new).set_index(keys)
+    gone = o.index.difference(n.index)
+    if len(gone):
+        print(f"  ~ {file}: {len(gone)} righe non più restituite dalla fonte, conservate")
+    if log_revisions:
+        both, rows = o.index.intersection(n.index), []
+        for c in [c for c in o.columns if c in n.columns and c not in NOT_VALUES]:
+            a, b = (x.loc[both, c].mask(lambda v: v.astype(str) == "") for x in (o, n))   # "" nel CSV è un vuoto
+            na, nb = pd.to_numeric(a, errors="coerce"), pd.to_numeric(b, errors="coerce")
+            same = (a.isna() & b.isna()).to_numpy() | np.isclose(na.astype(float), nb.astype(float), rtol=1e-9, atol=0)
+            text = na.isna().to_numpy() & a.notna().to_numpy()     # colonne di testo: confronto diretto
+            same = np.where(text, a.astype(str).to_numpy() == b.astype(str).to_numpy(), same)
+            for i in np.flatnonzero(~same):
+                k = both[i] if isinstance(both[i], tuple) else (both[i],)
+                rows.append({"file": file, "date": pd.Timestamp(k[keys.index("date")]).strftime("%Y-%m-%d"),
+                             "key": "|".join(str(x) for x, name in zip(k, keys) if name != "date"), "column": c,
+                             "old_value": a.iloc[i], "new_value": b.iloc[i]})
+        if rows:
+            log = pd.DataFrame(rows).assign(detected_at_utc=now_utc().strftime(ISO))
+            path = PUBLIC / REVISIONS
+            with _LOCK:
+                log.to_csv(path, mode="a", header=not path.exists(), index=False, float_format="%.10g")
+            print(f"  ~ {file}: {len(rows)} valori rivisti, versione precedente in {REVISIONS}")
+    out = pd.concat([n, o.loc[gone]]).reset_index() if len(gone) else n.reset_index()
+    return out[[*new.columns, *[c for c in out.columns if c not in new.columns]]]
+
+
 def write_public(source: str, key: str, df: pd.DataFrame, *, category: str, description: str,
-                 known_in_advance: bool = False) -> dict:
-    """Scrive data/external/<source>/<key>.csv e aggiorna il catalogo principale (con stato PIT)."""
+                 known_in_advance: bool = False, keys: list[str] | None = None, log_revisions: bool = True,
+                 replace: bool = False) -> dict:
+    """Scrive data/external/<source>/<key>.csv e aggiorna il catalogo principale (con stato PIT).
+    keys: colonne che identificano la riga (predefinito: date). replace=True solo per i calendari,
+    dove un evento spostato deve sparire dalla data vecchia."""
     _check(df, f"{source}/{key}", known_in_advance)
     d = PUBLIC / source
     d.mkdir(parents=True, exist_ok=True)
-    df = df.sort_values("date").reset_index(drop=True)
+    if not replace:
+        df = keep_history(f"{source}/{key}.csv", read(d / f"{key}.csv"), df, keys or ["date"], log_revisions)
+        _check(df, f"{source}/{key}", known_in_advance)
+    df = df.sort_values(keys or ["date"]).reset_index(drop=True)
     _fmt(df).to_csv(d / f"{key}.csv", index=False, float_format="%.10g")
     dates = pd.to_datetime(df["date"], utc=True)
     freq = freq_label(dates)

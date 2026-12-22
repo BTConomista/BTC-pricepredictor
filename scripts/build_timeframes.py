@@ -3,7 +3,8 @@
 Stesse convenzioni dei prezzi BTC (data/btc/README.md):
 - candele settimanali dal lunedì 00:00 UTC, mensili dal giorno 1 alle 00:00 UTC;
 - candele 4h allineate a 00, 04, 08, 12, 16, 20 UTC, come quelle di BTC;
-- si salvano solo i periodi CHIUSI.
+- si salvano solo i periodi CHIUSI: finiti E coperti dai dati fino in fondo. Se una fonte si ferma a metà
+  settimana, quella settimana non esce finché non arrivano i giorni mancanti (o un dato successivo).
 
 Cosa si costruisce, a partire da cosa:
 - serie giornaliere (Yahoo, FRED, on-chain, stablecoin, tassi esteri, dominance, ...): 1w e 1M;
@@ -36,8 +37,8 @@ from point_in_time import BAR_SPANS, ROOT, load_pit, timeframe_end
 
 OUT = ROOT / "timeframes"
 ALL = {"ok", "serve_vintage", "rivista_senza_vintage", "rischio_hindsight"}
-SKIP_SOURCES = {"alfred", "placebo"}            # tabelle di versioni; placebo
-SKIP_FILES = {"altri/fdic_bank_failures.csv"}   # elenco di eventi, non una serie numerica
+SKIP_SOURCES = {"alfred", "placebo", "treasurydirect", "eventi"}   # versioni, placebo, aste e calendari (più righe per data)
+SKIP_FILES = {"altri/fdic_bank_failures.csv", "treasury_fiscale/buybacks.csv"}   # elenchi di eventi, non serie numeriche
 HELPERS = {"release_uncertain", "release_time_verified", "vintage", "interval_hours", "split_after"}
 
 
@@ -49,6 +50,19 @@ def period_start(dates: pd.Series, tf: str) -> pd.Series:
         day = d.dt.floor("D")
         return day - pd.to_timedelta(day.dt.weekday, unit="D")
     return d.dt.floor(BAR_SPANS[tf])
+
+
+def covered_until(dates: pd.Series) -> pd.Timestamp:
+    """Istante fino a cui la serie è completa = quando è attesa la prossima osservazione.
+    Serie giornaliera senza sabati e domeniche: il prossimo giorno lavorativo; altrimenti il passo più breve
+    tra le ultime osservazioni. Con una sola osservazione il passo è ignoto: vale solo la fine del periodo."""
+    d = dates.drop_duplicates().sort_values().tail(15)
+    if len(d) < 2:
+        return pd.Timestamp.max.tz_localize("UTC")
+    step = d.diff().min()
+    if step == pd.Timedelta(days=1) and (d.dt.weekday < 5).all():
+        return d.iloc[-1] + pd.offsets.BDay(1)
+    return d.iloc[-1] + step
 
 
 def aggregate(df: pd.DataFrame, tf: str, by_end: pd.Timedelta | None = None) -> pd.DataFrame:
@@ -88,7 +102,8 @@ def aggregate(df: pd.DataFrame, tf: str, by_end: pd.Timedelta | None = None) -> 
     res = res.reset_index()
     end = timeframe_end(res["date"], tf)
     res["available_at"] = res["available_at"].mask(res["available_at"] < end, end)
-    return res[(end <= pd.Timestamp.now(tz="UTC")) & res["available_at"].notna()]
+    closed = (end <= pd.Timestamp.now(tz="UTC")) & (end <= covered_until(key))
+    return res[closed & res["available_at"].notna()]
 
 
 def write(src: str, name: str, tf: str, df: pd.DataFrame) -> dict:

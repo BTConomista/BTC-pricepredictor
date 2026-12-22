@@ -32,6 +32,8 @@ python run.py --input-dir "$tmp" --out snapshots
 python -m unittest -v
 ```
 
+**Dal 1° gennaio 2027 lo storico completo di Explore21 richiede una chiave gratuita** ([annuncio](https://charts.explore21.com/data)): senza chiave restano solo gli ultimi valori. Non è confermato se la regola varrà anche per i CSV usati qui sopra. Se il download fallisce, serve la chiave: il calcolo ha bisogno di tutta la storia e non va sostituito con un'altra fonte di prezzo senza cambiare `model_version`.
+
 Al calcolo entrano solo giorni precedenti al giorno UTC corrente. Se manca la più recente
 chiusura o un input indispensabile, il comando fallisce invece di riutilizzare dati obsoleti
 o scrivere un file di valori inventati. Un file giornaliero esistente non si sovrascrive.

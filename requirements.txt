@@ -1,0 +1,8 @@
+# Dipendenze degli script di raccolta, dei modelli e dei test (Python 3.11 o successivo)
+numpy
+pandas
+requests
+openpyxl      # file .xlsx (NY Fed SCE e GSCPI, Atlanta Fed, SF Fed)
+xlrd          # file .xls (GPR, term premium ACM, stoccaggi di gas EIA)
+matplotlib    # grafici
+pytest        # test

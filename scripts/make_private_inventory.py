@@ -39,7 +39,7 @@ derivati, licenze "solo uso personale", dati di terzi o con permesso richiesto n
 in questo repository pubblico (vedi `reports/data-publications/` e `sentiment/README.md`).
 
 **Vanno aggiornati OGNI GIORNO** con `python scripts/daily_update.py` (passi `binance_extra`, `deribit`,
-`crypto_markets`, `polymarket`, `private_macro`, `features`). Le fonti segnate "senza storico" conservano
+`crypto_markets`, `polymarket`, `private_macro`, `private_flows`, `features`). Le fonti segnate "senza storico" conservano
 solo pochi giorni o mesi, o sono istantanee: un giorno saltato non si recupera più.
 
 Il container cloud in cui sono stati scaricati la prima volta è temporaneo: per conservarli serve

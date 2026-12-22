@@ -9,11 +9,12 @@ i cambi H.10 entrano solo quando sono stati pubblicati (merge "asof" su availabl
 - iv_rv_1h             DVOL Deribit (volatilità implicita a 30 giorni) meno volatilità realizzata degli ultimi 7/30 giorni
 - volatilita_btc_<tf>  volatilità realizzata (20 periodi, annualizzata) e ATR(14) su 1h, 4h, 1d, 1w, 1M (da Coinbase)
 - miner_1d             Puell multiple, hashprice (USD per PH/s al giorno), quota fee, emissione giornaliera
+- etf_emissione_1d     flussi degli ETF spot USA in BTC contro l'emissione giornaliera dei miner (144 blocchi × sussidio)
 - ath_drawdown_1d      massimo storico, drawdown e giorni dal massimo (Coinbase dal 2015; prima il massimo 2013)
 
 Da eseguire OGNI GIORNO dopo i download (passo `features` di daily_update.py).
 
-Uso:  python3 build_private_features.py [--only premio_coinbase,premio_kimchi,perp_basis,iv_rv,volatilita,miner,ath]
+Uso:  python3 build_private_features.py [--only premio_coinbase,premio_kimchi,perp_basis,iv_rv,volatilita,miner,etf,ath]
 """
 from __future__ import annotations
 
@@ -204,6 +205,26 @@ def miner() -> None:
                   rights=RIGHTS, availability_rule="massimo tra mempool (+2 giorni) e fine giornata del prezzo")
 
 
+def etf() -> None:
+    """Quante volte i flussi netti degli ETF coprono l'emissione nuova. In BTC al prezzo di fine giornata UTC."""
+    e = load("etf/flussi_btc_spot_usa.csv")[["date", "available_at", "net_flow_usd"]]
+    cb = load("coinbase/btc_usd_1h.csv")
+    px = cb.assign(day=cb["date"].dt.floor("D")).groupby("day").agg(prezzo=("close", "last"), ultimo=("date", "max"))
+    px = px[px["ultimo"].dt.hour == 23]   # solo giorni completi
+    ep = load("eventi/giorni_dal_halving.csv", public=True)[["date", "epoch"]]
+    m = e.merge(px[["prezzo"]], left_on="date", right_index=True).merge(ep, on="date")
+    m["net_flow_btc"] = m["net_flow_usd"] / m["prezzo"]
+    m["emissione_btc"] = 144 * 50 / 2.0 ** m.pop("epoch")
+    m["flusso_su_emissione"] = m["net_flow_btc"] / m["emissione_btc"]
+    m["net_flow_btc_5_sedute"] = m["net_flow_btc"].rolling(5).sum()
+    m["cumulato_btc"] = m["net_flow_btc"].cumsum()
+    write_private("derivati/etf_emissione_1d.csv", m, source="calcolato", category="etf_btc",
+                  description="Flussi netti degli ETF spot USA in BTC, rapporto con l'emissione giornaliera teorica "
+                              "(144 blocchi × sussidio), somma di 5 sedute e cumulato",
+                  rights=RIGHTS, availability_rule="quella dei flussi ETF: giorno lavorativo successivo, 12:00 ET (ora non verificata)",
+                  pit_status="ora_non_verificata")
+
+
 def ath() -> None:
     cb = load("coinbase/btc_usd_1h.csv")
     d = cb.assign(day=cb["date"].dt.floor("D")).groupby("day").agg(high=("high", "max"), close=("close", "last"),
@@ -224,7 +245,7 @@ def ath() -> None:
 
 
 TASKS = {"premio_coinbase": premio_coinbase, "premio_kimchi": premio_kimchi, "perp_basis": perp_basis,
-         "iv_rv": iv_rv, "volatilita": volatilita, "miner": miner, "ath": ath}
+         "iv_rv": iv_rv, "volatilita": volatilita, "miner": miner, "etf": etf, "ath": ath}
 
 
 def main() -> None:
