@@ -66,7 +66,7 @@ Come si calcola `available_at`:
 
 ### Stato delle serie (`pit_status` nel catalogo)
 
-- **`ok` (341)**: regola di disponibilità definita e dato non rivisto (prezzi di mercato, tassi, on-chain di base, COT, funding e open interest di Binance, prime uscite ALFRED).
+- **`ok` (342)**: regola di disponibilità definita e dato non rivisto (prezzi di mercato, tassi, on-chain di base, COT, funding e open interest di Binance, prime uscite ALFRED).
   - Attenzione: tranne il COT 2026 e le serie con data di uscita ALFRED, le regole sono *stime prudenti* dei ritardi di pubblicazione, non date di uscita verificate una per una.
 - **`serve_vintage` (70)**: serie FRED **riviste dopo la prima pubblicazione** (PIL, payrolls, CPI destagionalizzato, produzione industriale, M2, NFCI, ecc.). Il valore scaricato oggi non è quello noto all'epoca. Vanno sostituite con i *vintage* di ALFRED, che danno anche la data di pubblicazione esatta (scaricabili senza chiave API). **Fatto per 11 serie** (sezione seguente); le altre **non vanno usate per addestrare** finché non si scaricano le loro versioni.
 - **`rivista_senza_vintage` (40)**: serie riviste da fonti che non conservano le versioni passate (Coin Metrics, DefiLlama, Geopolitical Risk, TIC, BEA, Census, H.6, HICP, macchie solari). Dal 22/12/2026 le revisioni delle fonti ufficiali si conservano in [`revisioni.csv`](#registro-delle-revisioni). Utilizzabili con cautela, sapendo che il passato può essere stato ritoccato.
@@ -257,7 +257,7 @@ Cosa non si può fare con dati gratuiti:
 - **4h e 1h prima del 12/12/2024** per i mercati tradizionali: Yahoo non li dà. Esistono fonti con storico orario lungo (per esempio i prezzi CFD di un broker), ma sono quotazioni proprie del broker, non i prezzi di borsa, e hanno condizioni d'uso da verificare: non usate.
 - **Timeframe intraday per serie giornaliere o più lente** (tassi FRED, on-chain, macro): il dato non esiste. Per una decisione a 4h si usa l'ultimo valore giornaliero già pubblicato (`asof()`).
 
-## Contenuto (466 serie)
+## Contenuto (467 serie)
 
 Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARIO.md) (generato da `scripts/make_inventory.py`).
 
@@ -288,7 +288,7 @@ Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARI
 - **Calendario FOMC** (`eventi/fomc_meetings.csv`): giorno e ora di ogni comunicato delle riunioni programmate dal 2005 (le date future sono pubblicate in anticipo). Le date di uscita di CPI e payrolls sono nelle versioni ALFRED.
 - **Tesoro USA**: debito federale giornaliero (Debt to the Penny): totale, detenuto dal pubblico, intragovernativo.
 - **Capitalizzazioni (11 serie)**: Apple, Microsoft, Nvidia, Amazon, Tesla, Broadcom, Oracle, Netflix, AMD (azioni in circolazione dai documenti SEC, note dal giorno dopo il deposito, x prezzo non rettificato), oro (stima), Ether. BTC è già in CoinMarketCap e Coin Metrics.
-- **Blockchain.com (14 serie)**: hashrate, difficulty, ricavi dei miner, fee, transazioni, indirizzi, mempool, supply, dal 2009.
+- **Blockchain.com (15 serie)**: hashrate, difficulty, ricavi dei miner, fee, transazioni, indirizzi, mempool, supply, dal 2009.
 - **Coin Metrics (16 serie)**: indirizzi attivi, MVRV, flussi da e verso gli exchange, BTC sugli exchange, emissione, hashrate.
 - **DefiLlama (4 serie)**: capitalizzazione stablecoin (totale, USDT, USDC), TVL della DeFi.
 - **Alternative.me**: Crypto Fear & Greed Index (dal 2018).
@@ -319,7 +319,10 @@ Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARI
   - `yahoo/CAN.csv` (Canaan): raggruppamento ADS **1 a 25** annunciato per il 4/12/2026 ([6-K](https://www.sec.gov/Archives/edgar/data/0001780652/000110465926124805/tm2629460d1_ex99-1.htm)), prezzi precedenti non rettificati. Il +1.839% del 4 dicembre è finto;
   - `yahoo/NGN_X.csv` e `yahoo/RUB_X.csv`: chiusure sbagliate dalla fonte (per esempio 1 invece di 199, 0,72 invece di 73). Da filtrare prima dell'uso;
   - futures su cereali e metalli prima del 2012, e molte valute: circa il 2–8% delle candele (23% per la naira) ha la chiusura fuori da minimo e massimo. Usare la chiusura, non ATR o ampiezza della candela.
-- **Blockchain.com**: tre grafici (capitalizzazione, BTC in circolazione, mempool) davano un punto per blocco, salvato senza l'ora: fino a 940.000 righe con date ripetute. Dal 22/12/2026 una riga al giorno, l'ultima. Alla verifica del 22/12/2026 la fonte era ferma al 9/12.
+- **Blockchain.com**: tre grafici danno più punti al giorno, che prima erano salvati senza l'ora: fino a 940.000 righe con date ripetute. Dal 22/12/2026 i file giornalieri hanno una riga al giorno, l'ultima.
+  - Capitalizzazione e BTC in circolazione: un punto per blocco. Il dettaglio per blocco non si conserva: la prima segue il prezzo (disponibile orario in `data/btc/`), la seconda cresce del solo sussidio.
+  - **Mempool**: una lettura ogni 15 minuti, e in un giorno tipico il massimo è 11 volte il minimo. `mempool-size_15m.csv` conserva tutte le letture con l'ora; `mempool-size.csv` ha l'ultima del giorno (`value`, 23:45 UTC) e la media (`value_mean`), da preferire.
+  - Alla verifica del 22/12/2026 la fonte era ferma al 9/12.
 - **Lightning Network**: il nostro ultimo dato è del 21/10/2026. Alla verifica del 22/12/2026 mempool.space non restituiva nulla per gli ultimi 3 mesi.
 
 - **Open interest e funding**: gratuiti solo per Binance (sopra). Per il CME l'open interest è settimanale (COT); il volume Yahoo dei futures è quello del solo contratto continuo (front month), non del totale delle scadenze.

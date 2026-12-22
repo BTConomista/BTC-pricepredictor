@@ -2,8 +2,8 @@
 
 Generato da `scripts/make_inventory.py` a partire da `data/external/catalog.csv`. Non modificarlo a mano.
 
-- **466 serie esterne** più i prezzi BTC da 9 fonti.
-- Stato point-in-time: ok 341, serve vintage 70, rivista 40, tutte le versioni 11, **hindsight** 4.
+- **467 serie esterne** più i prezzi BTC da 9 fonti.
+- Stato point-in-time: ok 342, serve vintage 70, rivista 40, tutte le versioni 11, **hindsight** 4.
   - *ok*: utilizzabile per addestrare.
   - *serve vintage*: rivista dopo l'uscita; prima di usarla servono le versioni storiche ALFRED.
   - *rivista*: rivista da una fonte che non conserva le versioni passate.
@@ -594,6 +594,7 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 - `blockchain_com/cost-per-transaction.csv`: Costo per transazione (giornaliera, 2009-01-17 → 2026-12-08; ok)
 - `blockchain_com/estimated-transaction-volume-usd.csv`: Volume trasferito stimato (USD) (giornaliera, 2010-08-28 → 2026-12-08; ok)
 - `blockchain_com/mempool-size.csv`: Dimensione mempool (giornaliera, 2016-06-14 → 2026-12-08; ok)
+- `blockchain_com/mempool-size_15m.csv`: Dimensione mempool, ogni 15 minuti (15 minuti, 2016-06-14 → 2026-12-09; ok)
 - `blockchain_com/n-transactions.csv`: Numero di transazioni (giornaliera, 2009-01-17 → 2026-12-08; ok)
 - `blockchain_com/n-unique-addresses.csv`: Indirizzi unici usati (giornaliera, 2009-01-03 → 2026-12-08; ok)
 - `blockchain_com/output-volume.csv`: Volume in output (BTC) (giornaliera, 2009-01-03 → 2026-12-08; ok)

@@ -82,6 +82,15 @@ def store(source: str, key: str, df: pd.DataFrame, cat: str, desc: str) -> None:
     print(f"  {source}/{key:22s} {len(df):>6,d} righe  {df['date'].min():%Y-%m-%d} -> {df['date'].max():%Y-%m-%d}")
 
 
+def store_intraday(source: str, key: str, df: pd.DataFrame, freq: str, cat: str, desc: str) -> None:
+    """Serie più fitta del giorno: `date` con l'ora UTC, nessuna aggregazione."""
+    df.to_csv(ROOT / source / f"{key}.csv", index=False, date_format="%Y-%m-%dT%H:%M:%SZ", float_format="%.10g")
+    CATALOG.append({"source": source, "series": key, "file": f"{source}/{key}.csv", "category": cat,
+                    "description": desc, "frequency": freq, "first": df["date"].min().date(),
+                    "last": df["date"].max().date(), "rows": len(df)})
+    print(f"  {source}/{key:22s} {len(df):>6,d} righe  {df['date'].min():%Y-%m-%d} -> {df['date'].max():%Y-%m-%d}")
+
+
 def safe(fn, *args):
     try:
         fn(*args)
@@ -133,12 +142,17 @@ def blockchain(chart: str, cat: str, desc: str) -> None:
             {"timespan": "all", "format": "json", "sampled": "false"})
     df = pd.DataFrame(r.json()["values"]).rename(columns={"x": "date", "y": "value"})
     df["date"] = pd.to_datetime(df["date"], unit="s", utc=True)
-    # alcuni grafici (market-cap, total-bitcoins, mempool-size) danno più punti al giorno: si tiene l'ultimo, e si
-    # scarta il giorno finale perché può essere incompleto (la fonte a volte si ferma a metà giornata)
+    df = df.sort_values("date")
+    if chart == "mempool-size":   # una lettura ogni 15 minuti, molto variabile: si conserva intera, con l'ora
+        store_intraday("blockchain_com", "mempool-size_15m", df, "15 minuti", cat, f"{desc}, ogni 15 minuti")
+    # market-cap e total-bitcoins danno un punto per blocco: si tiene l'ultimo del giorno, e si scarta il giorno
+    # finale perché può essere incompleto (la fonte a volte si ferma a metà giornata)
     day = df["date"].dt.normalize()
     if day.duplicated().any():
-        df = df[day < day.max()]
-    df = df.sort_values("date").assign(date=lambda d: d["date"].dt.normalize()).drop_duplicates("date", keep="last")
+        df, day = df[day < day.max()], day[day < day.max()]
+    if chart == "mempool-size":
+        df = df.assign(value_mean=df.groupby(day)["value"].transform("mean"))
+    df = df.assign(date=day).drop_duplicates("date", keep="last")
     # su Blockchain.com i dati partono dal 2009: qui teniamo tutto (START è precedente)
     store("blockchain_com", chart, df, cat, desc)
     time.sleep(1)

@@ -38,6 +38,7 @@ blockchain_com,avg-block-size,blockchain_com/avg-block-size.csv,onchain_attivita
 blockchain_com,cost-per-transaction,blockchain_com/cost-per-transaction.csv,onchain_attivita,Costo per transazione,giornaliera,2009-01-17,2026-12-08,6535,daily_end/1,False,False,ok,,
 blockchain_com,estimated-transaction-volume-usd,blockchain_com/estimated-transaction-volume-usd.csv,onchain_attivita,Volume trasferito stimato (USD),giornaliera,2010-08-28,2026-12-08,5925,daily_end/1,False,False,ok,,
 blockchain_com,mempool-size,blockchain_com/mempool-size.csv,onchain_attivita,Dimensione mempool,giornaliera,2016-06-14,2026-12-08,3830,daily_end/1,False,False,ok,,
+blockchain_com,mempool-size_15m,blockchain_com/mempool-size_15m.csv,onchain_attivita,"Dimensione mempool, ogni 15 minuti",15 minuti,2016-06-14,2026-12-09,367527,daily_end/1,False,False,ok,,
 blockchain_com,n-transactions,blockchain_com/n-transactions.csv,onchain_attivita,Numero di transazioni,giornaliera,2009-01-17,2026-12-08,6532,daily_end/1,False,False,ok,,
 blockchain_com,n-unique-addresses,blockchain_com/n-unique-addresses.csv,onchain_attivita,Indirizzi unici usati,giornaliera,2009-01-03,2026-12-08,6518,daily_end/1,False,False,ok,,
 blockchain_com,output-volume,blockchain_com/output-volume.csv,onchain_attivita,Volume in output (BTC),giornaliera,2009-01-03,2026-12-08,6547,daily_end/1,False,False,ok,,

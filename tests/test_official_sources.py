@@ -172,3 +172,22 @@ def test_candela_4h_di_borsa_che_apre_alla_mezzora():
     assert out["date"].dt.strftime("%d %H").tolist() == ["10 12", "10 16", "11 12"]
     out = aggregate(df.iloc[:3], "4h", by_end=pd.Timedelta(hours=1))      # ferma alle 17:30: il periodo 16-20 è monco
     assert out["date"].dt.strftime("%d %H").tolist() == ["10 12"]
+
+
+# ------------------------------------------------------------------ Blockchain.com
+def test_mempool_conserva_tutte_le_letture(tmp_path, monkeypatch):
+    """Il file giornaliero riassume, ma le letture ogni 15 minuti restano tutte, con l'ora."""
+    import download_external as de
+    t0 = int(pd.Timestamp("2024-01-01", tz="UTC").timestamp())
+    values = [{"x": t0 + 900 * i, "y": i} for i in range(96 * 2 + 5)]          # due giorni interi più un pezzo del terzo
+    monkeypatch.setattr(de, "get", lambda *a, **k: type("R", (), {"json": lambda self: {"values": values}})())
+    monkeypatch.setattr(de, "ROOT", tmp_path)
+    monkeypatch.setattr(de, "CATALOG", [])
+    monkeypatch.setattr(de.time, "sleep", lambda s: None)
+    (tmp_path / "blockchain_com").mkdir()
+    de.blockchain("mempool-size", "onchain_attivita", "Dimensione mempool")
+    fine = pd.read_csv(tmp_path / "blockchain_com/mempool-size_15m.csv")
+    day = pd.read_csv(tmp_path / "blockchain_com/mempool-size.csv")
+    assert len(fine) == len(values) and fine["date"].is_unique and fine["date"][1] == "2024-01-01T00:15:00Z"
+    assert day["date"].tolist() == ["2024-01-01", "2024-01-02"]
+    assert day["value"].tolist() == [95, 191] and day["value_mean"].tolist() == [47.5, 143.5]
