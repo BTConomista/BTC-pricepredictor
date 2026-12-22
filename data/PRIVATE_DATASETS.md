@@ -16,7 +16,7 @@ gli stessi script.
 Caricamento: `load_pit("private/<percorso>")` con lo stesso controllo fail-closed dei dati pubblici
 (stati: `ok` ammesso; `rivista_senza_vintage` e `ora_non_verificata` rifiutati per default).
 
-Aggiornato al 2026-12-22 22:20 UTC: 51 file.
+Aggiornato al 2026-12-22 23:13 UTC: 52 file.
 
 ## Senza storico alla fonte (11): non saltare un giorno
 
@@ -68,9 +68,8 @@ Diritti: archivio pubblico Binance (data.binance.vision); uso privato, ripubblic
 Diritti: API pubblica Bitfinex; uso privato, ripubblicazione non verificata
 
 - `private/bitfinex/margin_positions_btcusd_1h.csv`: Posizioni a margine long e short su BTC/USD di Bitfinex (BTC), ultimo valore dell'ora
-  - 1h, 2016-11-06 → 2017-04-08 16:00, 3.668 righe
+  - 1h, 2016-11-06 → 2026-12-22 22:00, 88.738 righe
   - disponibilità: fine dell'ora; stato point-in-time: ok
-  - scaricamento in corso al 22/12/2026 (limite di frequenza severo): righe e date sono quelle del 15/12
 
 ## boj
 Diritti: Banca del Giappone: riuso commerciale solo con permesso; uso privato
