@@ -35,7 +35,10 @@ X = asof(df, decision_times, ["lev_money_positions_short"])  # solo valori già 
 
 Come si calcola `available_at`:
 
-- **CFTC (COT)**: venerdì alle 15:30 ET dopo il martedì di riferimento. Se tra mercoledì e venerdì cade una festività federale, slitta al lunedì successivo. La regola coincide con tutte le 52 uscite del calendario ufficiale CFTC 2026.
+- **CFTC (COT)**: fino all'8/12/2026, venerdì alle 15:30 ET dopo il martedì di riferimento; se tra mercoledì e venerdì cade una festività federale, slitta al lunedì successivo.
+  - **Dal 14/12/2026 il report esce due volte a settimana** ([comunicato CFTC 9336-26](https://www.cftc.gov/PressRoom/PressReleases/9336-26)): posizioni del lunedì il mercoledì, posizioni del mercoledì il venerdì, sempre alle 15:30 ET. Il ritardo scende da tre a due giorni.
+  - La regola coincide con il [calendario ufficiale](https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm): 50 uscite settimanali del 2026 e 21 uscite del nuovo formato fino a febbraio 2027. Il calendario non prevede un'uscita per le posizioni del 23/12/2026.
+  - **Attenzione ai confronti**: una differenza tra due righe consecutive non è più una variazione settimanale. Confrontare righe a circa 7 giorni di distanza.
   - Durante le chiusure del governo USA (ottobre 2013, dicembre 2018–gennaio 2019, ottobre–novembre 2025) i report sono usciti in ritardo, con un calendario di recupero. Lì il dato è reso disponibile solo a recupero concluso (`release_uncertain = True`): verificato per il 2025, prudente per gli anni precedenti.
 - **Yahoo**:
   - `date` è la data della seduta **locale**. Prima era la data UTC dell'apertura, che per Sydney in estate australe cadeva il giorno prima e anticipava di un giorno l'ASX 200.
@@ -63,10 +66,10 @@ Come si calcola `available_at`:
 
 ### Stato delle serie (`pit_status` nel catalogo)
 
-- **`ok` (286)**: regola di disponibilità definita e dato non rivisto (prezzi di mercato, tassi, on-chain di base, COT, funding e open interest di Binance, prime uscite ALFRED).
+- **`ok` (341)**: regola di disponibilità definita e dato non rivisto (prezzi di mercato, tassi, on-chain di base, COT, funding e open interest di Binance, prime uscite ALFRED).
   - Attenzione: tranne il COT 2026 e le serie con data di uscita ALFRED, le regole sono *stime prudenti* dei ritardi di pubblicazione, non date di uscita verificate una per una.
 - **`serve_vintage` (70)**: serie FRED **riviste dopo la prima pubblicazione** (PIL, payrolls, CPI destagionalizzato, produzione industriale, M2, NFCI, ecc.). Il valore scaricato oggi non è quello noto all'epoca. Vanno sostituite con i *vintage* di ALFRED, che danno anche la data di pubblicazione esatta (scaricabili senza chiave API). **Fatto per 11 serie** (sezione seguente); le altre **non vanno usate per addestrare** finché non si scaricano le loro versioni.
-- **`rivista_senza_vintage` (21)**: serie riviste da fonti che non conservano le versioni passate (Coin Metrics, DefiLlama, Geopolitical Risk, macchie solari). Utilizzabili con cautela, sapendo che il passato può essere stato ritoccato.
+- **`rivista_senza_vintage` (40)**: serie riviste da fonti che non conservano le versioni passate (Coin Metrics, DefiLlama, Geopolitical Risk, TIC, BEA, Census, H.6, HICP, macchie solari). Dal 22/12/2026 le revisioni delle fonti ufficiali si conservano in [`revisioni.csv`](#registro-delle-revisioni). Utilizzabili con cautela, sapendo che il passato può essere stato ritoccato.
 - **`vintage` (11)**: tabelle di tutte le versioni pubblicate delle 11 serie ALFRED. Non si uniscono con `asof()` (l'ultima riga pubblicata può essere la revisione di un mese vecchio): si usa `as_known_at()`, che per ogni istante ricostruisce la serie come era nota allora.
 - **`rischio_hindsight` (4)**: serie ricostruite col senno di poi. Sono i flussi da e verso gli exchange e i BTC sugli exchange di Coin Metrics (gli indirizzi degli exchange vengono identificati in seguito e applicati all'indietro) e il TVL della DeFi (protocolli aggiunti e riempiti a ritroso). **Da escludere dall'addestramento** o da sostituire con dati raccolti in tempo reale.
 
@@ -109,12 +112,15 @@ Il controllo quotidiano è pianificato **fuori da GitHub**: niente GitHub Action
 - Riusa gli script di download del repository dove possibile.
 - I download verificati restano in una copia di lavoro separata: la pianificazione **non fa commit né push dei CSV**.
 
+**Installazione**: `pip install -r requirements.txt`.
+
 **Un solo comando per tutti gli script**: `python scripts/daily_update.py` (opzioni `--only`, `--skip`, `--include-paused`, `--archive-out <cartella privata>` per l'archivio grezzo).
 
 **Da eseguire OGNI GIORNO** (dal 15/12/2026). Diverse fonti nuove non conservano lo storico: catena opzioni e futures Deribit, finestre di 1-6 mesi di OKX, dettaglio orario di Polymarket (circa un mese). Un giorno saltato è perso. Passi predefiniti, in ordine:
 - `public_macro`: aste del Tesoro, TIC, Fed H.10/H.6, M2 BCE, NOAA, EIA-861M, orari BEA, calendario BTC (pubblici, in questo repository);
-- `external`: solo i gruppi da enti pubblici USA di `download_external.py` (CFTC, NY Fed SCE, calendario FOMC);
-- `binance_extra`, `deribit`, `crypto_markets`, `polymarket`, `private_macro`: dati **privati** (vedi [l'elenco](../PRIVATE_DATASETS.md));
+- `official`: liquidità della Fed, TGA, reverse repo, SOFR ed EFFR, curve del Tesoro, PCE, PIL, vendite, cantieri, BCE, gas, Wikimedia (pubblici, vedi [Fonti aggiunte il 22/12/2026](#fonti-aggiunte-il-22122026));
+- `external`: i gruppi di `download_external.py` con riuso verificato (CFTC, NY Fed SCE, calendario FOMC, FDIC, Geopolitical Risk Index in CC BY) e la fase lunare calcolata;
+- `binance_extra`, `deribit`, `crypto_markets`, `polymarket`, `private_macro`, `private_flows`: dati **privati** (vedi [l'elenco](../PRIVATE_DATASETS.md));
 - `features`: variabili derivate dai dati privati (premi Coinbase e kimchi, basis, IV-RV, volatilità e ATR, Puell, hashprice, drawdown);
 - `timeframes`, `indicators`, `inventory`: altri timeframe, indicatori BTC, catalogo e inventario;
 - `freshness`: [controllo di aggiornamento](../../reports/data-freshness/) di tutti i file, pubblici e privati;
@@ -145,7 +151,7 @@ A ogni esecuzione, quattro passi.
    - Controllare duplicati, buchi e candele ancora aperte.
    - Tenere separate data di riferimento e disponibilità effettiva (`available_at`); conservare prime uscite e revisioni.
    - Rilanciare [i controlli point-in-time](../../scripts/check_point_in_time.py).
-   - Non sovrascrivere una versione storica con l'ultima revisione, né colmare una pubblicazione mancata con dati inventati.
+   - Non sovrascrivere una versione storica con l'ultima revisione, né colmare una pubblicazione mancata con dati inventati. Per le fonti scritte da `write_public` il valore sostituito finisce in [`revisioni.csv`](#registro-delle-revisioni).
 
 ### Archivio giornaliero: derivati, ETF e versioni crypto
 
@@ -157,9 +163,9 @@ Dal **11 dicembre 2026** il controllo quotidiano comprende anche un archivio sep
   - il file di ieri può uscire con qualche ora di ritardo: in quel caso l'esito è `not_published_yet`, non un errore. Lo stesso vale per il funding mensile nei primi 5 giorni del mese;
   - l'API resta disponibile con `--binance-api`, solo da un paese in cui Binance la consente.
 
-  [OKX](https://www.okx.com/docs-v5/en/): `BTC-USDT-SWAP`, storico recente del funding e un'istantanea dell'open interest (raggiungibile anche dal server cloud). [OKX](https://www.okx.com/docs-v5/en/): `BTC-USDT-SWAP`, storico recente del funding e un'istantanea dell'open interest. Conservare le unità originali e non sommare BTC, contratti e controvalori; distinguere USD da USDT. Le metriche recenti e l'[archivio Binance](https://github.com/binance/binance-public-data) sono fonti distinte.
-- **Liquidazioni.** [Kraken Pro](https://support.kraken.com/articles/analytics-widgets-on-kraken-pro), perpetual `PF_XBTUSD`: rileggere tre giorni UTC chiusi di barre orarie `liquidation-volume`. È il volume del solo strumento su Kraken, non il totale di mercato né un feed di singoli eventi. Non assumere l'unità di misura o la composizione long/short dalla risposta numerica. Uno zero esplicito del fornitore è diverso da un'ora mancante. Altri exchange richiedono una fonte storica verificata o un processo continuo (per esempio [il WebSocket di Bybit](https://bybit-exchange.github.io/docs/v5/websocket/public/all-liquidation)); un prelievo al giorno non ricostruisce un flusso live.
-- **ETF spot BTC USA.** [The Commoner Bitcoin ETF Tracker by TFTC](https://www.tftc.io/bitcoin-etf-flows/methodology), via [JSON CC BY 4.0](https://www.tftc.io/bitcoin-etf-flows/data.json): totale e dettaglio per fondo quando disponibili. La data è quella della seduta USA, non l'ora di pubblicazione. Conservare separatamente annuncio e versione vista, accettare revisioni solo in un nuovo snapshot, non trasformare i fondi non riportati o le sedute non ancora pubblicate in zeri.
+  [OKX](https://www.okx.com/docs-v5/en/): `BTC-USDT-SWAP`, storico recente del funding e un'istantanea dell'open interest (raggiungibile anche dal server cloud). Conservare le unità originali e non sommare BTC, contratti e controvalori; distinguere USD da USDT. Le metriche recenti e l'[archivio Binance](https://github.com/binance/binance-public-data) sono fonti distinte.
+- **Liquidazioni.** [Kraken Pro](https://support.kraken.com/articles/analytics-widgets-on-kraken-pro), perpetual `PF_XBTUSD`: rileggere tre giorni UTC chiusi di barre orarie `liquidation-volume`. È il volume del solo strumento su Kraken, non il totale di mercato né un feed di singoli eventi. L'API non dichiara l'unità: è coerente con BTC, perché in tutte le 41.673 ore scaricate dal 03/2022 al 22/12/2026 non supera mai il volume scambiato in BTC. La composizione long/short non è indicata. Uno zero esplicito del fornitore è diverso da un'ora mancante. Altri exchange richiedono una fonte storica verificata o un processo continuo (per esempio [il WebSocket di Bybit](https://bybit-exchange.github.io/docs/v5/websocket/public/all-liquidation)); un prelievo al giorno non ricostruisce un flusso live.
+- **ETF spot BTC USA.** [The Commoner Bitcoin ETF Tracker by TFTC](https://www.tftc.io/bitcoin-etf-flows/methodology), via [JSON](https://www.tftc.io/bitcoin-etf-flows/data.json): totale e dettaglio per fondo quando disponibili. **La licenza CC BY 4.0 copre solo i totali calcolati, i testi e i grafici di TFTC**: flussi per fondo e patrimonio sono di SoSoValue e Farside e restano soggetti alle loro condizioni, quindi i dati restano privati (`download_private_flows.py`). Nei giorni di borsa chiusa la fonte scrive zero: quelle righe si scartano. La data è quella della seduta USA, non l'ora di pubblicazione. Conservare separatamente annuncio e versione vista, accettare revisioni solo in un nuovo snapshot, non trasformare i fondi non riportati o le sedute non ancora pubblicate in zeri.
 - **Copie delle serie revisionabili.** CoinMarketCap: storico globale da cui deriva la dominance, a blocchi annuali. Coin Metrics Community: le metriche BTC già previste dal catalogo e `CapMrktCurUSD` di ETH. DefiLlama: stablecoin totali, USDT, USDC e TVL globale. Conservare i valori mancanti e non trattare ETH o stablecoin assenti come quota zero nel calcolo della dominance delle altcoin.
 
 Per ripetere la raccolta (Python 3.10+ e `curl`, nessuna chiave):
@@ -187,9 +193,49 @@ Script `scripts/download_public_macro.py`: solo enti pubblici con riuso verifica
 
 Non aggiunti al repository e perché: Atlanta Fed MPT (licenza solo personale), SF Fed USMPD (dati di mercato di terzi), M2 della Banca del Giappone (riuso commerciale con permesso), prezzi ERCOT (condizioni non verificate), dati di exchange e derivati, Polymarket: tutti in [dati privati](../PRIVATE_DATASETS.md). Non raccolti: flussi ETF dagli emittenti, premio GBTC e basis CME (servono Yahoo o dati con diritti di terzi), serie ALFRED aggiuntive e M2 globale da FRED (policy FRED), Google Trends (solo export manuale), BLS (403 dal server cloud), BitMEX e Farside (403).
 
+## Fonti aggiunte il 22/12/2026
+
+Script `scripts/download_official_sources.py`: 25 file da fonti ufficiali con riuso verificato. Sostituiscono molte serie FRED e Yahoo ferme per policy, e ne aggiungono di nuove. I file FRED restano come archivio. `available_at` è scritto nel file e `release_time_verified = False`: la regola è prudente, non un'ora certificata.
+
+**Liquidità**
+- `fed_board/h41_liquidita.csv`: H.4.1 della Fed, livelli del **mercoledì** in milioni di USD: attivo totale, Treasury, MBS, prestiti, discount window, repo, riserve, TGA, reverse repo, e `net_liquidity = attivo − TGA − ON RRP` (calcolo nostro). Le serie FRED `WTREGEN` e `WRESBAL` sono invece **medie settimanali**: non sono intercambiabili.
+- `treasury_fiscale/tga_giornaliero.csv`: saldo del TGA ogni giorno lavorativo dal 03/10/2005. Il rapporto ha cambiato formato tre volte: lo script le ricompone in una serie sola.
+- `treasury_fiscale/buybacks.csv` (un'operazione per riga) e `deficit_mensile.csv` (dal 03/2015).
+- `nyfed_mercati/reverse_repo.csv`, `repo.csv`, `soma.csv`: operazioni giornaliere e portafoglio titoli della Fed.
+
+**Tassi**
+- `treasury_curve/nominale.csv`, `reale.csv`, `spread.csv`: curva completa, TIPS, spread e breakeven.
+- `nyfed_mercati/effr.csv` (con la fascia obiettivo) e `sofr.csv` (dal 04/2018), con percentili e volumi.
+- `nyfed_modelli/acm_term_premium.csv`: term premium ACM. È un **modello diverso** da `THREEFYTP10` di FRED (Kim-Wright), con livelli anche molto lontani. Ristimato ogni volta su tutto lo storico.
+- `ecb_politica/tassi_bce.csv`: tassi ufficiali della BCE; `eurosistema_attivo.csv`: bilancio settimanale.
+
+**Economia reale e inflazione**
+- `bea_nipa/pce_redditi.csv` e `pil.csv`; `census/vendite_dettaglio.csv` ed `edilizia.csv`; `fed_board/g17_produzione.csv`; `ecb_politica/hicp.csv`; `nyfed_modelli/gscpi.csv`. Tutti rivisti: `rivista_senza_vintage`, rifiutati per default. Per i backtest restano i file `alfred/`.
+
+**Energia e attenzione**
+- `eia_gas/stoccaggi.csv`: stoccaggi settimanali di gas USA dal 2010.
+- `wikimedia/bitcoin_10_lingue.csv` e `temi_inglese.csv`: visualizzazioni dal 07/2015.
+
+**CFTC**: 7 contratti in più: Micro Ether, Solana e XRP del CME, Nano Bitcoin perp style di Coinbase Derivatives, Russell 2000, SOFR 3 mesi, Fed Funds.
+
+**Verifica contro FRED** (22/12/2026, sulle date in comune). Differenza zero: curva nominale e reale (5.485 giorni), EFFR (5.508), SOFR (2.166), PCE e core PCE, risparmio, PIL, interessi federali, deficit, permessi di costruzione, tasso sui depositi e bilancio BCE, attivo della Fed. Differenze solo negli ultimi mesi, per revisioni uscite dopo l'ultimo download FRED: vendite al dettaglio, cantieri, produzione industriale. ON RRP: 9 giorni diversi su 3.357, 8 dei quali per meno di 1 miliardo.
+
+**Attribuzioni richieste**
+- NY Fed: © Federal Reserve Bank of New York. Content from the New York Fed subject to the Terms of Use at newyorkfed.org. The SOFR and EFFR data are subject to the Terms of Use posted at newyorkfed.org. The New York Fed is not responsible for publication of the SOFR and EFFR data by this repository, does not sanction or endorse any particular republication, and has no liability for your use. SOFR usa dati forniti in licenza da DTCC Solutions LLC.
+- BCE: Source: ECB statistics.
+- Geopolitical Risk Index: Dario Caldara e Matteo Iacoviello, CC BY.
+
+### Registro delle revisioni
+
+`revisioni.csv`: quando una fonte cambia un valore già salvato, il CSV della serie prende il valore nuovo e qui resta quello vecchio (`file`, `date`, `key`, `column`, `old_value`, `new_value`, `detected_at_utc`). Prima il valore precedente andava perso (restava solo nella storia di git).
+
+- Vale per le fonti scritte da `write_public` (`download_public_macro.py` e `download_official_sources.py`), esclusi i modelli ristimati per intero (term premium ACM, GSCPI).
+- `detected_at_utc` è quando **noi** abbiamo visto la revisione, non quando è uscita: è un limite superiore prudente.
+- Una riga che la fonte non restituisce più resta nel file: una risposta troncata non cancella lo storico.
+
 ## Altri timeframe (1h, 4h, 1d, 1w, 1M)
 
-Ogni serie ha, dove i dati lo permettono, gli stessi timeframe dei prezzi BTC, con le stesse convenzioni: settimana dal lunedì 00:00 UTC, mese dal giorno 1, candele 4h allineate a 00, 04, 08, 12, 16, 20 UTC, solo periodi chiusi. File in `timeframes/<fonte>/<nome>_<tf>.csv`, elenco completo in [`timeframes/catalog.csv`](timeframes/catalog.csv) (810 file).
+Ogni serie ha, dove i dati lo permettono, gli stessi timeframe dei prezzi BTC, con le stesse convenzioni: settimana dal lunedì 00:00 UTC, mese dal giorno 1, candele 4h allineate a 00, 04, 08, 12, 16, 20 UTC, solo periodi chiusi. File in `timeframes/<fonte>/<nome>_<tf>.csv`, elenco completo in [`timeframes/catalog.csv`](timeframes/catalog.csv) (899 file).
 
 - **1h (138 file, raccolti)**: candele orarie Yahoo di tutti i ticker Yahoo (indici, futures, valute, ETF, azioni, crypto). `scripts/download_intraday.py`.
   - Yahoo dà le candele orarie solo per gli **ultimi 730 giorni**: oggi dal 12/12/2024. Lo script è incrementale e non riscrive mai le candele già salvate: **raccogliendo ogni giorno, lo storico cresce oltre i 730 giorni**. Un giorno saltato si recupera finché resta nella finestra di Yahoo.
@@ -203,14 +249,15 @@ Come si aggrega (`scripts/build_timeframes.py`):
 - candele: apertura del primo periodo, massimo, minimo, chiusura dell'ultimo, volume sommato;
 - serie a valore singolo (es. tassi FRED): apertura, massimo, minimo e chiusura del valore nel periodo;
 - altre colonne: ultimo valore; il funding è sommato (costo del periodo) e mediato;
-- `n` = periodi inclusi; `available_at` = il più tardo fra la fine del periodo UTC e la disponibilità dei dati inclusi. Una barra 20–00 UTC non è utilizzabile alle 22:20. I CSV preesistenti vanno rigenerati con `build_timeframes.py`; il caricatore applica la stessa barriera anche ai file vecchi;
+- `n` = periodi inclusi; `available_at` = il più tardo fra la fine del periodo UTC e la disponibilità dei dati inclusi. Una barra 20–00 UTC non è utilizzabile alle 22:20. Prima i CSV segnavano la chiusura dell'ultima seduta (per esempio il venerdì sera per la settimana): un istante corretto per i dati contenuti, ma diverso dalla regola del caricatore. Dal 22/12/2026 i file seguono la regola del caricatore;
+- l'ultimo periodo si salva solo se la serie lo copre fino in fondo. Se una fonte si ferma a metà settimana, quella settimana resta fuori;
 - stato point-in-time: quello della serie di partenza (una serie rivista resta rivista). `load_pit()` legge questi file come gli altri.
 
 Cosa non si può fare con dati gratuiti:
 - **4h e 1h prima del 12/12/2024** per i mercati tradizionali: Yahoo non li dà. Esistono fonti con storico orario lungo (per esempio i prezzi CFD di un broker), ma sono quotazioni proprie del broker, non i prezzi di borsa, e hanno condizioni d'uso da verificare: non usate.
 - **Timeframe intraday per serie giornaliere o più lente** (tassi FRED, on-chain, macro): il dato non esiste. Per una decisione a 4h si usa l'ultimo valore giornaliero già pubblicato (`asof()`).
 
-## Contenuto (392 serie)
+## Contenuto (466 serie)
 
 Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARIO.md) (generato da `scripts/make_inventory.py`).
 
@@ -256,8 +303,8 @@ Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARI
     - Scartate le fotografie con valori a zero (errori dell'archivio, per esempio il 07/03/2022). Mancano 2 barre (16/02/2024); i rapporti dei top trader mancano in circa 1.900 barre.
   - Ogni file scaricato è verificato con il suo checksum sha256. Script: `scripts/download_binance.py` (incrementale, con cache locale).
   - Archivio e raccolta giornaliera usano gli stessi file: il raccoglitore conserva le copie giornaliere, questo script ricostruisce le serie.
-- **CFTC (24 serie)**: report COT settimanali con **open interest** e posizioni per categoria di operatore.
-  - Finanziari (asset manager, hedge fund, dealer): BTC, Micro BTC, Ether, S&P 500, Nasdaq 100, VIX, Treasury 2/5/10/30 anni, Dollar Index, euro, yen, sterlina, franco svizzero.
+- **CFTC (31 serie)**: report COT (settimanali, due volte a settimana dal 14/12/2026) con **open interest** e posizioni per categoria di operatore.
+  - Finanziari (asset manager, hedge fund, dealer): BTC, Micro BTC, Ether, Micro Ether, Solana, XRP, Nano Bitcoin perp di Coinbase, S&P 500, Nasdaq 100, Russell 2000, SOFR 3 mesi, Fed Funds, VIX, Treasury 2/5/10/30 anni, Dollar Index, euro, yen, sterlina, franco svizzero.
   - Materie prime (produttori, swap dealer, managed money): oro, argento, rame, platino, WTI, gas naturale, mais, grano, soia.
 - **Altri**:
   - Geopolitical Risk Index giornaliero;
@@ -267,6 +314,13 @@ Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARI
 - **Placebo**: macchie solari e fasi lunari (vedi sezione 8.9 del README principale).
 
 ## Limiti e buchi noti
+
+- **Errori nei valori**: [`reports/data-quality/`](../../reports/data-quality/) li elenca a ogni giro (`scripts/check_data_quality.py`), senza correggerli. I casi da conoscere:
+  - `yahoo/CAN.csv` (Canaan): raggruppamento ADS **1 a 25** annunciato per il 4/12/2026 ([6-K](https://www.sec.gov/Archives/edgar/data/0001780652/000110465926124805/tm2629460d1_ex99-1.htm)), prezzi precedenti non rettificati. Il +1.839% del 4 dicembre è finto;
+  - `yahoo/NGN_X.csv` e `yahoo/RUB_X.csv`: chiusure sbagliate dalla fonte (per esempio 1 invece di 199, 0,72 invece di 73). Da filtrare prima dell'uso;
+  - futures su cereali e metalli prima del 2012, e molte valute: circa il 2–8% delle candele (23% per la naira) ha la chiusura fuori da minimo e massimo. Usare la chiusura, non ATR o ampiezza della candela.
+- **Blockchain.com**: tre grafici (capitalizzazione, BTC in circolazione, mempool) davano un punto per blocco, salvato senza l'ora: fino a 940.000 righe con date ripetute. Dal 22/12/2026 una riga al giorno, l'ultima. Alla verifica del 22/12/2026 la fonte era ferma al 9/12.
+- **Lightning Network**: il nostro ultimo dato è del 21/10/2026. Alla verifica del 22/12/2026 mempool.space non restituiva nulla per gli ultimi 3 mesi.
 
 - **Open interest e funding**: gratuiti solo per Binance (sopra). Per il CME l'open interest è settimanale (COT); il volume Yahoo dei futures è quello del solo contratto continuo (front month), non del totale delle scadenze.
 - **Limiti dell'archivio Binance**:
@@ -294,13 +348,21 @@ Elenco completo, serie per serie e per area: [`data/INVENTARIO.md`](../INVENTARI
 
 ## Da raccogliere in una prossima tornata (fonti gratuite individuate o da verificare)
 
-- **Derivati crypto**: DVOL di Deribit (dal 2021); funding e open interest di altri exchange (Bybit, OKX); volumi del perpetuo Binance (klines nello stesso archivio). Binance funding e open interest: fatto.
+Già fatto, da questo elenco: DVOL, funding e open interest di altre piattaforme, volumi del perpetuo Binance, flussi ETF, M2 globale, prezzi ERCOT, meteo Texas, Polymarket (dati privati salvo il meteo).
+
+Pronto, serve una chiave gratuita:
+- **BLS** (CPI, payrolls, disoccupazione, salari dalla fonte primaria): senza chiave la quota è condivisa e risulta esaurita. Registrazione su [data.bls.gov/registrationEngine](https://data.bls.gov/registrationEngine/).
+- **EIA**: elettricità oraria, scorte e prezzi del petrolio. I file .xls sono bloccati (403) dal server cloud, l'API no.
+
+Provato e raggiungibile, senza chiave:
+- **GDELT**: volume e tono delle notizie su Bitcoin dal 2017, riuso libero con citazione; massimo una richiesta ogni 5 secondi e risposte a volte interrotte.
+- **World Bank, Pink Sheet**: 71 prezzi mensili di materie prime dal 1960; licenza CC BY 4.0 da confermare sulla pagina del dataset.
+- **Census, vendite di case nuove** e **altre tabelle BEA**: stesso formato dei file già importati.
+- **CFTC**: dollaro canadese e australiano, peso, real, Nikkei; perpetui su altre crypto di Coinbase Derivatives (storico corto, dal 2025-2026).
+
+Da verificare o da costruire:
 - **Grayscale GBTC**: premio/sconto sul NAV (2015–2024). Si calcola dal prezzo di GBTC e dai BTC per quota.
-- **Flussi giornalieri degli ETF spot BTC.**
-- **M2 globale** dalle banche centrali.
-- **Elettricità ad alta frequenza**: prezzi ERCOT (Texas), EIA (chiave gratuita); meteo Texas (NOAA).
-- **Attenzione**: Google Trends, volume di notizie GDELT.
-- **Polymarket**: storico delle probabilità dei mercati su BTC e sugli eventi macro.
+- **Attenzione**: Google Trends (solo export manuale).
 - **Archivio datato di eventi**: regolamentazione, hack, fallimenti, vendite governative, ecc. (sezioni 8.2–8.5 del README principale). Va costruito a mano.
 - **Versioni ALFRED di altre serie** riviste: salari orari, PPI, NFCI, vendite di case, ecc. Fatto per 11 serie.
 - **Orari di uscita verificati** uscita per uscita (calendari storici di BLS, BEA, Fed), per i test intraday.
