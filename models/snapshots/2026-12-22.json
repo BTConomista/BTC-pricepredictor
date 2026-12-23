@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "model_version": "independent-v1",
+  "closed_day_utc": "2026-12-22",
+  "issued_at_utc": "2026-12-23T07:03:07.548300+00:00",
+  "target_definition": "End-of-day BTC/USD close on target_close_day_utc; models are experimental, bands are not probability intervals.",
+  "input_policy": "Present-day source vintages, not a reconstruction of forecasts issued historically. Raw source CSVs not included.",
+  "sources": [
+    {
+      "metric": "bitcoin-price",
+      "credit": "Data: Explore21 BTC charts (https://charts.explore21.com/bitcoin-price), CC BY 4.0; used in original calculations",
+      "method_at_setup": "v1",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "download": "https://charts.explore21.com/data/bitcoin-price.csv",
+      "sha256": "5c4e03d3dc7459db53c56fc9048ee42e98b8ec84d85df43fb62a1878d55c0d2d"
+    },
+    {
+      "metric": "bitcoin-realized-cap",
+      "credit": "Data: Explore21 BTC charts (https://charts.explore21.com/bitcoin-realized-cap), CC BY 4.0; used in original calculations",
+      "method_at_setup": "v1",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "download": "https://charts.explore21.com/data/bitcoin-realized-cap.csv",
+      "sha256": "5606ab5e0dcb53c8128e8a6a4e4b6f1b7fcd21142b11d3ae45f6f09a88e9b235"
+    },
+    {
+      "metric": "bitcoin-puell-multiple",
+      "credit": "Data: Explore21 BTC charts (https://charts.explore21.com/bitcoin-puell-multiple), CC BY 4.0; used in original calculations",
+      "method_at_setup": "v1",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "download": "https://charts.explore21.com/data/bitcoin-puell-multiple.csv",
+      "sha256": "f67bf3f84d89475e5aa85955783f72b6fbab4e9bb289e06d45633a7c5a7eeaa9"
+    }
+  ],
+  "fit_details": {
+    "power_law": {
+      "ln_intercept": -36.91556068582808,
+      "slope": 5.550043024504195,
+      "n": 5606,
+      "fit_start": "2011-08-18"
+    },
+    "stock_to_flow": {
+      "ln_intercept": 1.1830646303267542,
+      "slope": 2.2416622627113107,
+      "n": 4878,
+      "fit_start": "2013-08-15",
+      "ratio_at_origin": 123.39509709885209
+    },
+    "rainbow_hpr": {
+      "ln_intercept": -42.95754846593639,
+      "slope": 6.25276020196373,
+      "anchor_dates": [
+        "2012-11-28",
+        "2016-07-09",
+        "2020-05-11",
+        "2024-04-20"
+      ]
+    },
+    "cycle_repeat": {
+      "lag_days": 1461,
+      "reference_date": "2022-12-22"
+    }
+  },
+  "forecasts": [
+    {
+      "horizon_calendar_days_from_observation": 1,
+      "target_close_day_utc": "2026-12-23",
+      "unchanged_price_baseline_usd": 47965.23,
+      "power_law_usd": 142186.47,
+      "stock_to_flow_constant_ratio_usd": 159140.98,
+      "rainbow_hpr_mid_usd": 162629.66,
+      "rainbow_hpr_illustrative_lower_usd": 81314.83,
+      "rainbow_hpr_illustrative_upper_usd": 325259.31,
+      "cycle_repeat_scenario_usd": 47845.47
+    },
+    {
+      "horizon_calendar_days_from_observation": 7,
+      "target_close_day_utc": "2026-12-29",
+      "unchanged_price_baseline_usd": 47965.23,
+      "power_law_usd": 142909.42,
+      "stock_to_flow_constant_ratio_usd": 159140.98,
+      "rainbow_hpr_mid_usd": 163561.54,
+      "rainbow_hpr_illustrative_lower_usd": 81780.77,
+      "rainbow_hpr_illustrative_upper_usd": 327123.09,
+      "cycle_repeat_scenario_usd": 47414.89
+    },
+    {
+      "horizon_calendar_days_from_observation": 30,
+      "target_close_day_utc": "2027-01-21",
+      "unchanged_price_baseline_usd": 47965.23,
+      "power_law_usd": 145708.69,
+      "stock_to_flow_constant_ratio_usd": 159140.98,
+      "rainbow_hpr_mid_usd": 167175.45,
+      "rainbow_hpr_illustrative_lower_usd": 83587.72,
+      "rainbow_hpr_illustrative_upper_usd": 334350.9,
+      "cycle_repeat_scenario_usd": 64965.93
+    }
+  ]
+}
