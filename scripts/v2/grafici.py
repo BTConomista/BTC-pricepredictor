@@ -43,6 +43,7 @@ def volatilita():
         x.set_ylim(-0.5, 2.5)
         x.grid(axis="y", visible=False)
         x.set_title(GIORNI[h], loc="left", fontsize=10.5, color=INCHIOSTRO)
+    ax[-1].xaxis.set_major_formatter(lambda v, _: f"{v:.1f}".replace(".", ","))
     ax[-1].set_xlabel("Riduzione dell'errore (QLIKE) con intervallo al 95%. A destra dello zero il modello è migliore")
     fig.legend(*ax[0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.01, 0.925), ncol=2, frameon=False, fontsize=9)
     titolo(fig, "Volatilità: HAR e GARCH aiutano a 1 e 7 giorni", "A 30 giorni nessuno batte con certezza la semplice media storica. Previsioni 2017-2025")
@@ -72,7 +73,7 @@ def intervalli():
     ax[1, 0].set_ylabel("Esiti nell'intervallo al 90%, %")
     ax[1, 1].set_xlabel("Periodo (linea grigia = 90% promesso)")
     fig.legend(*ax[0, 0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.01, 0.92), ncol=2, frameon=False, fontsize=9)
-    titolo(fig, "Intervalli di prezzo: giusti in media, ma i benchmark fissi invecchiano", "Le frequenze storiche erano troppo strette nel 2017-19 e sono troppo larghe oggi")
+    titolo(fig, "Intervalli di prezzo: giusti in media, ma quelli fissi invecchiano", "Le frequenze storiche davano intervalli troppo stretti nel 2017-19 e troppo larghi nel 2023-25")
     fig.tight_layout(rect=(0, 0.03, 1, 0.875))
     fig.savefig(BASE / "intervalli.png", dpi=160)
 
@@ -103,9 +104,9 @@ def previsione(f: Path):
             ax.vlines(i + dx, v["q05_usd"], v["q95_usd"], color=col, lw=2, label=nome if i == 0 else None)
             ax.vlines(i + dx, v["q25_usd"], v["q75_usd"], color=col, lw=9)
             for k, va, s in (("q05_usd", "top", -4), ("q95_usd", "bottom", 4)):
-                ax.annotate(f"{v[k] / 1000:.1f}", (i + dx, v[k]), xytext=(0, s), textcoords="offset points", ha="center", va=va, fontsize=8.5)
+                ax.annotate(f"{v[k] / 1000:.1f}".replace(".", ","), (i + dx, v[k]), xytext=(0, s), textcoords="offset points", ha="center", va=va, fontsize=8.5)
     ax.axhline(p0, color=GRIGIO, lw=1)
-    ax.annotate(f"chiusura {p0:,.0f} $".replace(",", "."), (2.42, p0), xytext=(0, 3), textcoords="offset points", ha="right", fontsize=8.5, color=GRIGIO)
+    ax.annotate(f"chiusura {p0:,.0f} $".replace(",", "."), (0.5, p0), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=8.5, color=GRIGIO)
     ax.set_xticks(range(3), [f"{GIORNI[h]}\n{pd.Timestamp(giorno) + pd.Timedelta(days=h):%d/%m/%Y}" for h in GIORNI])
     ax.set_xlim(-0.45, 2.45)
     ax.margins(y=0.09)
@@ -113,7 +114,7 @@ def previsione(f: Path):
     ax.set_ylabel("Migliaia di dollari")
     ax.grid(axis="x", visible=False)
     ax.legend(loc="upper left", frameon=False, fontsize=9)
-    titolo(fig, f"Prima previsione vera, dalla chiusura del {pd.Timestamp(giorno):%d/%m/%Y}", "Barra spessa: 50% di probabilità. Linea sottile: 90%. Emessa prima dell'esito, non è una stima della direzione")
+    titolo(fig, f"Prima previsione vera, dalla chiusura del {pd.Timestamp(giorno):%d/%m/%Y}", "Barra spessa: 50% di probabilità. Linea sottile: 90%. Nessuna stima della direzione")
     fig.tight_layout(rect=(0, 0.03, 1, 0.9))
     fig.savefig(BASE / "prima_previsione.png", dpi=160)
 

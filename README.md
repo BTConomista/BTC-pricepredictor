@@ -574,6 +574,13 @@ Stesso schema dello studio sulle medie, esteso ai livelli orizzontali:
 
 ### 9.5 Primi backtest
 
+**Backtest V2** (23/12/2026, su una sola fonte con diritti verificati, esplorativo fino al 07/12/2025): [`analysis/backtest-v2/`](analysis/backtest-v2/README.md).
+
+- **Volatilità**: HAR e GARCH battono persistenza e media storica a 1 e 7 giorni (QLIKE), non a 30. In errore assoluto medio il vantaggio non c'è.
+- **Intervalli di prezzo**: adattarli alla volatilità aiuta a 1 giorno (−2,5% di errore), non è dimostrato a 7 e 30.
+- **Barriere, supporti e resistenze, direzione, Power Law, S2F, Rainbow, Cycle Repeat**: nessuno batte il proprio benchmark semplice.
+- **Prospettico**: specifica congelata e prima previsione archiviata, da emettere ogni giorno.
+
 Archivio **pre-correzione** (160 regole, 14 tipi di supporto e resistenza e un modello multi-variabile): [`analysis/backtest.md`](analysis/backtest.md). I risultati riportati originariamente, non riconfermati dopo l'audit, erano:
 
 - **Nessuna regola supera la soglia** corretta per il numero di tentativi. Le più vicine sono quelle di trend, ma dal 2024 il loro vantaggio è quasi zero.
