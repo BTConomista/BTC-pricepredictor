@@ -1,0 +1,32 @@
+{
+  "nota": "Registro fail-closed del Backtest V2. Solo le esportazioni elencate qui possono essere lette. La presenza di un file nel repository non basta.",
+  "esportazioni": {
+    "explore21_btcusd_1d": {
+      "file": "explore21_btcusd_1d_fino_2025-12-07.csv",
+      "url": "https://data.explore21.com/v1/metrics/bitcoin-price?format=csv&to=2025-12-07",
+      "sha256": "4b7841fdb89eacc9700e9f2ca2ed6f35c7a068f0151347de2e1ffb7a8c677b47",
+      "hash_di": "colonne date, open, high, low, close in USD, testo originale, fine riga LF",
+      "righe": 5226, "primo_giorno": "2011-08-18", "ultimo_giorno": "2025-12-07",
+      "unita": "USD per BTC, candele giornaliere UTC del mercato BTC/USD di Bitstamp; chiusura = ultimo scambio del giorno UTC",
+      "licenza": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "attribuzione": "Data: Explore21 (https://charts.explore21.com), CC BY 4.0, https://charts.explore21.com/bitcoin-price",
+      "catturato_il": "2026-12-23",
+      "verifica": {
+        "diritti": "Pagina della serie: 'Free to reuse under CC BY 4.0, with a link back'; l'intestazione HTTP X-License e il changelog della serie riportano la stessa licenza. Condizioni d'uso (https://explore21.com/terms) lette: vietano di rallentare il sito, non limitano l'analisi. /data cita i backtest tra gli usi. Il machine learning non è nominato; CC BY 4.0 non lo limita.",
+        "cutoff": "Troncata dalla fonte con il parametro 'to': le righe dall'08/12/2025 non sono mai state salvate per gli esperimenti storici.",
+        "vintage": "Metodo v1, unica versione nel changelog (02/09/2026). Il vintage pubblicato il 18/11/2026, il più vecchio disponibile e con prova OpenTimestamps confermata, ha le stesse 5.226 righe cella per cella. Dal 30/11/2026 il file ha una colonna in EUR in più, esclusa dall'hash.",
+        "qualita": "Nessun giorno mancante, nessuna candela incoerente. 5 rendimenti giornalieri esattamente nulli dal 2014.",
+        "limiti": "Diritti verificati su Explore21, che dichiara di pubblicare le candele di Bitstamp; le condizioni di Bitstamp non sono state verificate separatamente. Prima del 18/11/2026 non esiste una prova di pubblicazione: per una chiusura di mercato l'ipotesi è che fosse nota a fine giornata."
+      }
+    }
+  },
+  "escluse": [
+    {"input": "CSV in data/btc, data/external, data/private", "motivo": "FRED/ALFRED, Yahoo, Blockchain.com, exchange e vendor non ammessi; la presenza nel repository non prova i diritti"},
+    {"input": "Explore21: realized cap, puell multiple, mining difficulty (storico)", "motivo": "Licenza CC BY 4.0, ma nessun vintage prima del 18/11/2026: solo uso prospettico"},
+    {"input": "Prezzo BTC al minuto", "motivo": "Nessuna fonte con diritti verificati: event study macro non eseguibile"},
+    {"input": "Consenso storico su CPI, PCE, lavoro, banche centrali", "motivo": "Nessuna fonte gratuita con vintage e diritti verificati"},
+    {"input": "Cleveland Fed, Inflation Nowcasting", "motivo": "Condizioni di riuso non trovate sul sito (pagine 'terms' 404). Il PCE di novembre 2026 era inoltre già uscito (23/12/2026 13:30 UTC) prima della cattura"},
+    {"input": "Calendario BLS (CPI, lavoro)", "motivo": "Il sito risponde 403 da questo ambiente: date non verificate"},
+    {"input": "Funding, open interest, basis, carry", "motivo": "Manca uno strumento coerente (stesso contratto, valuta e sede) con diritti verificati"}
+  ]
+}

@@ -1,0 +1,21 @@
+evento,area,data,uscita_prevista_utc,ora_verificata,fonte,nota
+Decisione Bank of Japan,Giappone,2027-01-22,,no,https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm,nessun orario fisso: registrare l'ora effettiva
+Decisione FOMC,USA,2027-01-27,2027-01-27T19:00:00Z,no,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,"data provvisoria secondo la Fed; ora consueta 14:00 New York, non indicata nel calendario"
+Personal Income and Outlays (PCE),USA,2027-01-28,2027-01-28T13:30:00Z,si,https://apps.bea.gov/API/signup/release_dates.json,
+Decisione BCE,UE,2027-02-04,2027-02-04T13:15:00Z,no,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html,"ora consueta 14:15 Francoforte, non indicata nel calendario"
+Personal Income and Outlays (PCE),USA,2027-02-25,2027-02-25T13:30:00Z,si,https://apps.bea.gov/API/signup/release_dates.json,
+Decisione FOMC,USA,2027-03-17,2027-03-17T18:00:00Z,no,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,"data provvisoria secondo la Fed; ora consueta 14:00 New York, non indicata nel calendario"
+Decisione BCE,UE,2027-03-18,2027-03-18T13:15:00Z,no,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html,"ora consueta 14:15 Francoforte, non indicata nel calendario"
+Decisione Bank of Japan,Giappone,2027-03-18,,no,https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm,nessun orario fisso: registrare l'ora effettiva
+Personal Income and Outlays (PCE),USA,2027-03-31,2027-03-31T12:30:00Z,si,https://apps.bea.gov/API/signup/release_dates.json,
+Decisione FOMC,USA,2027-04-28,2027-04-28T18:00:00Z,no,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,"data provvisoria secondo la Fed; ora consueta 14:00 New York, non indicata nel calendario"
+Decisione Bank of Japan,Giappone,2027-04-28,,no,https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm,nessun orario fisso: registrare l'ora effettiva
+Personal Income and Outlays (PCE),USA,2027-04-29,2027-04-29T12:30:00Z,si,https://apps.bea.gov/API/signup/release_dates.json,
+Decisione BCE,UE,2027-04-29,2027-04-29T12:15:00Z,no,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html,"ora consueta 14:15 Francoforte, non indicata nel calendario"
+Personal Income and Outlays (PCE),USA,2027-05-27,2027-05-27T12:30:00Z,si,https://apps.bea.gov/API/signup/release_dates.json,
+Decisione FOMC,USA,2027-06-09,2027-06-09T18:00:00Z,no,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,"data provvisoria secondo la Fed; ora consueta 14:00 New York, non indicata nel calendario"
+Decisione BCE,UE,2027-06-10,2027-06-10T12:15:00Z,no,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html,"ora consueta 14:15 Francoforte, non indicata nel calendario"
+Decisione Bank of Japan,Giappone,2027-06-11,,no,https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm,nessun orario fisso: registrare l'ora effettiva
+Personal Income and Outlays (PCE),USA,2027-06-25,2027-06-25T12:30:00Z,si,https://apps.bea.gov/API/signup/release_dates.json,
+CPI e mercato del lavoro (BLS),USA,,,no,https://www.bls.gov/schedule/,date non verificate: il sito risponde 403 da questo ambiente
+HICP (Eurostat) e CPI (Statistics Bureau),"UE, Giappone",,,no,,calendari non ancora raccolti
