@@ -143,3 +143,36 @@ def test_modelli_trovano_un_segnale_vero_e_non_vedono_il_futuro():
     assert np.allclose(M.probabilita(X[:w], np.nan_to_num(K.esito(c[:w], 1)), D.index[:w], 1, 1461), p[:w], equal_nan=True)
     r = M.valuta({(1, "f", "i"): (y, p)}, D.index[:q + 1], 300)
     assert (r[(r["modello"] == "MEDIA4") & (r["soglia"] == 0.7)]["azzeccate"] > 0.8).all() and r["p_corretto"].min() < 0.05
+
+
+def test_specifica_v3_emette_una_volta_valuta_solo_il_maturato_e_copia_la_fase_storica(tmp_path, monkeypatch):
+    import json
+
+    import prospettico_v3 as P3
+    s = P3.congela(D, "x", {h: (0.7, 0.6) for h in P3.ORIZZONTI}, [])
+    monkeypatch.setattr(P3, "SPEC", tmp_path / "s.json")
+    P3.SPEC.write_text(json.dumps(s))
+    a, b = D.iloc[-231:-1], D.iloc[-230:]
+    ora = lambda x: (x.index[-1] + pd.Timedelta(hours=10)).to_pydatetime()  # noqa: E731
+    P3.passo(a, "x", ora(a), ora(a), "c", tmp_path)
+    prima = {f: f.read_bytes() for f in tmp_path.rglob("*.jsonl")}
+    assert len(prima) == 1 and "già presente" in P3.passo(a, "x", ora(a), ora(a), "c", tmp_path)[0] and "nessun esito maturato" in "\n".join(P3.stato(tmp_path))
+    P3.passo(b, "x", ora(b), ora(b), "c", tmp_path)
+    assert all(f.read_bytes() == v for f, v in prima.items()) and [f.name[-10:] for f in (tmp_path / "esiti").iterdir()] == ["h001.jsonl"]
+    r = [json.loads(x) for x in next(iter(prima)).read_text().splitlines()]
+    lc, i = np.log(D["close"].to_numpy()), len(D) - 2
+    for x in r[:3]:
+        assert (x["forecast"]["direzione"] == "su") == (CI.analogo(lc, D.index, x["horizon_days"])[i] > 0)
+    q = next(x["forecast"] for x in r if x["experiment_id"] == "V3-D-fasce70" and x["horizon_days"] == 30)
+    assert q["non_tocca_sotto_usd"] < q["chiude_sopra_usd"] < q["chiude_sotto_usd"] < q["non_tocca_sopra_usd"] and q["fascia_da_usd"] < q["chiude_sopra_usd"]
+    with pytest.raises(ValueError):
+        P3.emetti(a, s, (a.index[-1] + pd.Timedelta(days=1)).to_pydatetime(), ora(a), "x", "c")
+
+
+def test_crolli_e_regolarita():
+    import verifiche as W
+    lc = np.log(np.array([1, 10, 8, 2, 5, 11, 12, 9, 2.5, 13, 14, 3, 4], float))
+    assert W.crolli(lc, 0.7)[0] == [(1, 3, True), (6, 8, True), (10, 11, False)]
+    assert W.regolarita([(0, 5, True), (100, 110, True), (230, 221, False)]) == (30.0, 6.0)
+    x = W.percorsi_a_blocchi(D["close"].to_numpy(), 3, 180)
+    assert x.shape == (3, len(D)) and np.isin(np.round(np.diff(x[0]), 9), np.round(np.diff(np.log(D["close"])), 9)).all()

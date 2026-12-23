@@ -15,11 +15,12 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent.parent)]
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent.parent / "v3")]
 import pandas as pd  # noqa: E402
 
 import esperimenti as X  # noqa: E402
 import prospettico as P  # noqa: E402
+import prospettico_v3 as P3  # noqa: E402
 import volatilita as V  # noqa: E402
 
 STATO = P.CARTELLA / "STATO.md"
@@ -73,17 +74,31 @@ def stato_v2(cartella=P.CARTELLA) -> list[str]:
     return out + ([] if e else ["- nessun esito maturato"])
 
 
-PASSI, STATI = [passo_v2], [stato_v2]
+def passo_v3(d, sha, preso, ora) -> list[str]:
+    return P3.passo(d, sha, preso, ora, X.commit())
+
+
+PASSI, STATI = [passo_v2, passo_v3], [stato_v2, P3.stato]
 
 
 def main():
     d, sha, preso = P.recenti(datetime.now(timezone.utc), os.environ.get("EXPLORE21_KEY"))
-    note = [z for p in PASSI for z in p(d, sha, preso, None)]
+    note, errori = [], []
+    for p in PASSI:                                                            # un guasto in una specifica non ferma le altre
+        try:
+            note += p(d, sha, preso, None)
+        except Exception as e:  # noqa: BLE001
+            errori.append(f"ERRORE in {p.__name__}: {e!r}")
     righe = ["# Stato delle previsioni", "", f"Riscritto dal passo giornaliero il {preso:%d/%m/%Y} alle {preso:%H:%M} UTC. Gli originali sono nei file `.jsonl` e non cambiano mai.", ""]
     for s in STATI:
-        righe += s() + [""]
+        try:
+            righe += s() + [""]
+        except Exception as e:  # noqa: BLE001
+            errori.append(f"ERRORE nel riassunto {s.__name__}: {e!r}")
     STATO.write_text("\n".join(righe) + "\nData: Explore21 (https://charts.explore21.com), CC BY 4.0. Ricerca, non un consiglio di investimento.\n")
-    print("\n".join(note + [str(STATO)]))
+    print("\n".join(note + errori + [str(STATO)]))
+    if errori:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

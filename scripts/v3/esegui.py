@@ -5,6 +5,8 @@
   python scripts/v3/esegui.py regole|modelli|cicli|fasce --dati D --out CARTELLA_NUOVA
   python scripts/v3/esegui.py finti --dati D --out CARTELLA --da 0 --quanti 50    # mercati finti, a pezzi
   python scripts/v3/esegui.py giudica --out CARTELLA                 # unisce regole e mercati finti
+  python scripts/v3/esegui.py verifiche --dati D --out CARTELLA      # aggiunte dopo i risultati: prove più severe sulla fase del ciclo
+  python scripts/v3/esegui.py congela --dati D                       # specifica prospettica v3.0 (una volta)
 
 D e' la cartella creata da `scripts/v2/esperimenti.py prepara`. Protocollo: analysis/backtest-v3/protocollo.md.
 """
@@ -33,7 +35,9 @@ import cicli as CI  # noqa: E402
 import dati  # noqa: E402
 import fasce as F  # noqa: E402
 import modelli as M  # noqa: E402
+import prospettico_v3 as P3  # noqa: E402
 import ricerca as R  # noqa: E402
+import verifiche as W  # noqa: E402
 
 
 def commit() -> str:
@@ -76,7 +80,27 @@ def fasce(d, uff):
     return {"fasce": F.valuta(F.previsioni(d), d.index)}
 
 
-COMANDI = {"regole": regole, "modelli": modelli, "cicli": cicli, "fasce": fasce}
+def verifiche(d, uff):
+    ev, pr = W.tempi_crolli(d)
+    return {"dopo_fase_severa": W.fase_severa(d), "dopo_fase_per_ciclo": W.fase_per_ciclo(d), "dopo_fase_filtrata": W.fase_filtrata(d), "dopo_crolli": ev, "dopo_crolli_prove": pr,
+            "dopo_calendario": W.calendario_crolli(d), "dopo_quattro_anni_fissi": W.quattro_anni_fissi(d)}
+
+
+def congela(d):
+    c, t = d["close"].to_numpy(), d.index
+    st = {}
+    for h in P3.ORIZZONTI:
+        z = R.punteggio(CI.analogo(np.log(c), t, h), K.esito(c, h), t, h)
+        st[h] = (round(float(z["azzeccate"]), 4), round(float(z["sempre_su"]), 4))
+    cal = W.calendario_crolli(d)
+    cal = [{"evento": r.evento, "data_attesa": str(r.previsto)} for r in cal[cal["reale"].isna()].itertuples()]
+    P3.SPEC.parent.mkdir(parents=True, exist_ok=True)
+    with P3.SPEC.open("x") as f:
+        f.write(json.dumps(P3.congela(d, dati.registro()[dati.SERIE]["sha256"], st, cal)) + "\n")
+    print(P3.SPEC, st, cal)
+
+
+COMANDI = {"regole": regole, "modelli": modelli, "cicli": cicli, "fasce": fasce, "verifiche": verifiche}
 
 
 def registra():
@@ -104,7 +128,7 @@ def prova():
 
 def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("comando", choices=["prova", "registra", *COMANDI, "finti", "giudica"])
+    a.add_argument("comando", choices=["prova", "registra", *COMANDI, "finti", "giudica", "congela"])
     a.add_argument("--dati", type=Path)
     a.add_argument("--out", type=Path)
     a.add_argument("--da", type=int, default=0)
@@ -114,6 +138,8 @@ def main(argv=None):
         return prova()
     if x.comando == "registra":
         return registra()
+    if x.comando == "congela":
+        return congela(dati.carica(x.dati))
     out = dati.fuori_repo(x.out)
     out.mkdir(parents=True, exist_ok=True)
     if x.comando == "giudica":
