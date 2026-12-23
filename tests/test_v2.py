@@ -191,6 +191,7 @@ def test_confronti_volatilita(vol):
     t, spa = V.confronti(vol, 200)
     assert len(t) == 15 and (t["p_holm"] >= t["p"]).all() and len(spa) == 5
     assert (t.groupby("h")["n"].nunique() == 1).all()          # stesse date per tutti
+    assert len(V.aggiunte_dopo_i_risultati(vol, 200)) == 9 and "promosso" not in V.aggiunte_dopo_i_risultati(vol, 200)
 
 
 # ------------------------------------------------------------------ intervalli

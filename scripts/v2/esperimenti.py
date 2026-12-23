@@ -4,6 +4,7 @@
   python scripts/v2/esperimenti.py prepara   --dati /percorso/dati         # scarica l'esportazione troncata e ne verifica l'hash
   python scripts/v2/esperimenti.py volatilita|intervalli|barriere|modelli|blocchi --dati /percorso/dati --out /percorso/nuovo
   python scripts/v2/esperimenti.py tutto     --dati /percorso/dati --out /percorso/nuovo     # i cinque sopra, in parallelo
+  python scripts/v2/esperimenti.py fotografie --out /percorso/nuovo  # punteggio degli snapshot gia' archiviati in models/
   python scripts/v2/esperimenti.py congela   --dati /percorso/dati         # scrive la specifica prospettica (una volta per versione)
   python scripts/v2/esperimenti.py emetti                                  # previsioni di oggi, file nuovo, mai riscritto
   python scripts/v2/esperimenti.py esiti                                   # punteggi delle previsioni maturate
@@ -46,7 +47,8 @@ def volatilita(d, B_=st.REPLICHE):
     per = pd.concat([st.per_periodo(pd.DataFrame({m: V.qlike(g["y"], g[m]) for m in g.columns[1:]})).rename_axis("modello").reset_index().assign(h=h)
                      for h, g in ((h, V.eleggibili(f)) for h, f in p.items())], ignore_index=True)
     return {"volatilita_metriche": met, "volatilita_confronti": con, "volatilita_spa": spa, "volatilita_qlike_periodi": per,
-            "volatilita_convenzione_storica": V.convenzione_storica(d["close"])}
+            "volatilita_convenzione_storica": V.convenzione_storica(d["close"]),
+            "volatilita_aggiunte_dopo": V.aggiunte_dopo_i_risultati(p, B_)}
 
 
 def intervalli(d, B_=st.REPLICHE):
@@ -108,7 +110,7 @@ def prova():
 
 def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("comando", choices=["prova", "prepara", *ESPERIMENTI, "tutto", "congela", "emetti", "esiti"])
+    a.add_argument("comando", choices=["prova", "prepara", *ESPERIMENTI, "tutto", "fotografie", "congela", "emetti", "esiti"])
     a.add_argument("--dati", type=Path)
     a.add_argument("--out", type=Path)
     x = a.parse_args(argv)
@@ -123,6 +125,11 @@ def main(argv=None):
         if not x.out:
             a.error("serve --out, una cartella nuova fuori dal repository")
         esegui(list(ESPERIMENTI) if x.comando == "tutto" else [x.comando], x.dati, x.out)
+    elif x.comando == "fotografie":
+        if not x.out:
+            a.error("serve --out")
+        dati.fuori_repo(x.out).mkdir(parents=True, exist_ok=False)
+        P.fotografie(dati.REPO / "models" / "snapshots").round(4).to_csv(x.out / "fotografie_modelli.csv", index=False)
     elif x.comando == "congela":
         s = P.congela(dati.carica(x.dati), dati.registro()[dati.SERIE]["sha256"])
         spec.parent.mkdir(parents=True, exist_ok=True)

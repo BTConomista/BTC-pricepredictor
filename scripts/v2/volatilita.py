@@ -150,3 +150,17 @@ def convenzione_storica(close: pd.Series) -> pd.DataFrame:
     import backtest_model as M
     f, p = M.standalone_har(close)
     return pd.DataFrame([{"bersaglio": "log vol 7 giorni, rendimenti da t+2 a t+8", **M.score(f, 7), **p}]).drop(columns=["hit", "up_share"])
+
+
+def aggiunte_dopo_i_risultati(prev: dict[int, pd.DataFrame], B: int = st.REPLICHE) -> pd.DataFrame:
+    """FUORI PROTOCOLLO, aggiunto dopo aver visto i risultati. La QLIKE punisce chi sottostima: anche la media
+    storica batte la persistenza. Qui i candidati si misurano contro la media storica. Famiglia a parte: 9 test."""
+    righe = []
+    for h, f in prev.items():
+        g = eleggibili(f)
+        L = {m: qlike(g["y"], g[m]) for m in g.columns[1:]}
+        D = pd.DataFrame({m: L["MEDIA"] - L[m] for m in CANDIDATI})
+        righe.append(st.tabella(D, h, B).rename_axis("modello").reset_index().assign(h=h, benchmark="MEDIA", media_batte_pers30=(L["PERS30"] - L["MEDIA"]).mean()))
+    t = pd.concat(righe, ignore_index=True)
+    t["p_holm"] = st.holm(t["p"])
+    return t.assign(supererebbe=st.promosso(t))
