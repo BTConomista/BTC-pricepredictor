@@ -111,16 +111,17 @@ Eseguito il 23/12/2026 secondo [`backtest v2.md`](../../backtest%20v2.md). Regol
 
 ## Prossimi passi, in ordine
 
-1. **Emettere ogni giorno.** Senza serie prospettica non c'è conferma. Vedi il piano sotto.
+1. **Emettere ogni giorno.** Senza serie prospettica non c'è conferma. Attivo, vedi sotto.
 2. **Aspettative macro:** archiviare un consenso prima di ogni evento in [`macro/calendario_eventi.csv`](macro/calendario_eventi.csv). Serve una fonte con diritti chiari. Il calendario BLS è da verificare (403 da questo ambiente).
 3. **Prezzo al minuto o orario con licenza:** sblocca event study, barriere ambigue e volatilità realizzata intraday, che è il miglioramento più promettente per HAR.
 4. **v2.1 della volatilità:** media storica tra i benchmark, media semplice di HAR e GARCH come candidato. Da congelare prima di guardare gli esiti prospettici.
 5. **MVRV e difficulty:** valutazione prospettica con gli snapshot giornalieri, dopo almeno 90 giorni.
 
-### Piano per l'automazione (non attivato)
+### Automazione (attiva dal 24/12/2026)
 
-- Ogni giorno, dopo la pubblicazione della chiusura UTC: `python scripts/v2/esperimenti.py emetti`, poi `esiti`, poi commit dei soli file nuovi in `prospettico/`.
-- Il comando si ferma da solo se il file del giorno esiste, se manca l'ultima chiusura o se l'esito è già osservabile. **Un giorno saltato resta saltato**: niente emissioni retrodatate.
+- Un'attività pianificata lancia ogni mattina `python scripts/v2/quotidiano.py` e fa commit dei soli file in `prospettico/`. Il riassunto leggibile è [`prospettico/STATO.md`](prospettico/STATO.md).
+- Il comando si ferma da solo se manca l'ultima chiusura o se l'esito è già osservabile. **Un giorno saltato resta saltato**: niente emissioni retrodatate.
+- **Dopo ogni novità** (nuovo backtest, nuova specifica, file spostati) si controlla che il comando giri ancora. Una specifica nuova si aggiunge a `PASSI` in `quotidiano.py` e parte dal giorno dopo, senza riscrivere l'attività.
 - Nessuna ristima automatica. Una modifica richiede una nuova `specifica_vX.Y.json`; la vecchia versione continua a emettere.
 - **Dal 1° gennaio 2027** Explore21 chiede una chiave gratuita per lo storico completo via API. Lo script la legge da `EXPLORE21_KEY`, mai dal repository. Se servirà anche per le ultime 230 chiusure, non è chiaro dalla documentazione.
 - Prima lettura dopo 90 giorni, conferma non prima di 12 mesi.

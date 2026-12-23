@@ -446,3 +446,18 @@ def test_cli_senza_dati_non_scrive(tmp_path):
     with pytest.raises(FileNotFoundError):
         m.esegui(["volatilita"], tmp_path, tmp_path / "out")
     assert not (tmp_path / "out").exists()
+
+
+def test_passo_giornaliero_emette_una_volta_e_valuta_solo_il_maturato(tmp_path):
+    import quotidiano as Q
+    d = P.dati.sintetiche(3000)
+    a, b = d.iloc[:-1].iloc[-P.FINESTRA:], d.iloc[-P.FINESTRA:]
+    t = lambda x: (x.index[-1] + pd.Timedelta(hours=10)).to_pydatetime()  # noqa: E731
+    Q.passo_v2(a, "x", t(a), t(a), tmp_path)
+    prima = {f: f.read_bytes() for f in tmp_path.rglob("*.jsonl")}
+    assert len(prima) == 1 and "già presente" in Q.passo_v2(a, "x", t(a), t(a), tmp_path)[0]
+    assert "nessun esito maturato" in "\n".join(Q.stato_v2(tmp_path))
+    Q.passo_v2(b, "x", t(b), t(b), tmp_path)
+    assert all(f.read_bytes() == v for f, v in prima.items())
+    e = list((tmp_path / "esiti").glob("*.jsonl"))
+    assert len(e) == 1 and e[0].stem.endswith("_h01") and "(1 esiti)" in "\n".join(Q.stato_v2(tmp_path))
