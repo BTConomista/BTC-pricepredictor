@@ -1,0 +1,20 @@
+{
+  "natura": "storico esplorativo",
+  "esperimenti": [
+    "volatilita",
+    "intervalli",
+    "barriere",
+    "modelli",
+    "blocchi"
+  ],
+  "eseguito_at_utc": "2026-12-23T14:59:07+00:00",
+  "commit": "fb8eec1cd0b4bab027684f6703f1523dd9afe133",
+  "sha256_dati": "4b7841fdb89eacc9700e9f2ca2ed6f35c7a068f0151347de2e1ffb7a8c677b47",
+  "ultimo_giorno_letto": "2025-12-07",
+  "valutazione_dal": "2017-01-01",
+  "repliche_bootstrap": 10000,
+  "seme": 20261223,
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5"
+}
