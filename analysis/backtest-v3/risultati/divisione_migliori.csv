@@ -1,0 +1,127 @@
+divisione,h,regola,verso,n_prima,prima,n_dopo,dopo,base_dopo
+"cerca 2012-21, prova 2022-25",1,trimestre 4 + halving: semestre 2,su,110,0.73636,73,0.54795,0.49548
+"cerca 2012-21, prova 2022-25",1,giorno chiuso: lunedì + halving: semestre 2,su,78,0.74359,26,0.5,0.49548
+"cerca 2012-21, prova 2022-25",1,giorno chiuso: giovedì + halving: semestre 6,su,52,0.78846,26,0.38462,0.49548
+"cerca 2012-21, prova 2022-25",1,RSI14 > 70 + giorno chiuso: martedì,su,91,0.7033,20,0.55,0.49548
+"cerca 2012-21, prova 2022-25",1,ribasso 5-20% + giorno chiuso: domenica,su,60,0.73333,58,0.55172,0.49548
+"cerca 2012-21, prova 2022-25",1,rottura minimo 20g + chiusura nel quinto basso,su,43,0.74419,29,0.51724,0.49548
+"cerca 2012-21, prova 2022-25",1,chiusura nel quinto basso + giorno chiuso: venerdì,su,46,0.71739,28,0.57143,0.49548
+"cerca 2012-21, prova 2022-25",1,3+ ribassi di fila + COT fondi a leva 28g > 0,su,41,0.70732,69,0.53623,0.49548
+"cerca 2012-21, prova 2022-25",3,RSI14 > 70 + liquidità netta Fed 91g > 0,su,437,0.71396,89,0.60674,0.52683
+"cerca 2012-21, prova 2022-25",3,RSI14 > 70 + liquidità netta Fed 28g > 0,su,453,0.71082,81,0.61728,0.52683
+"cerca 2012-21, prova 2022-25",3,Bollinger50 > 2 + liquidità netta Fed 28g > 0,su,401,0.7182,66,0.60606,0.52683
+"cerca 2012-21, prova 2022-25",3,distanza SMA350 > 0 + Bollinger50 > 2,su,463,0.70626,119,0.57143,0.52683
+"cerca 2012-21, prova 2022-25",3,Bollinger50 > 2 + liquidità netta Fed 91g > 0,su,386,0.71503,68,0.63235,0.52683
+"cerca 2012-21, prova 2022-25",3,SMA50/SMA200 > 0 + Bollinger50 > 2,su,430,0.70233,85,0.57647,0.52683
+"cerca 2012-21, prova 2022-25",3,halving: semestre 2 + tasso reale 90g <= 0,su,194,0.76804,67,0.61194,0.52683
+"cerca 2012-21, prova 2022-25",3,trimestre 4 + halving: semestre 2,su,110,0.81818,73,0.60274,0.52683
+"cerca 2012-21, prova 2022-25",3,Bollinger50 > 2 + quinto alto del range 365g,su,338,0.7071,96,0.59375,0.52683
+"cerca 2012-21, prova 2022-25",3,MACD > 0 + halving: semestre 2,su,302,0.71523,83,0.51807,0.52683
+"cerca 2012-21, prova 2022-25",7,MACD > 0 + quinto alto del range 90g,su,692,0.73121,229,0.57205,0.51922
+"cerca 2012-21, prova 2022-25",7,SMA50/SMA200 > 0 + halving: semestre 4,giù,181,0.72376,41,0.78049,0.48078
+"cerca 2012-21, prova 2022-25",7,rendimento 90g > 0 + halving: semestre 4,giù,173,0.72254,20,0.95,0.48078
+"cerca 2012-21, prova 2022-25",7,halving: semestre 1 + decennale USA 90g > 0,su,294,0.79252,69,0.42029,0.51922
+"cerca 2012-21, prova 2022-25",7,SMA50/SMA200 > 0 + Bollinger50 > 2,su,430,0.75116,85,0.57647,0.51922
+"cerca 2012-21, prova 2022-25",7,distanza SMA200 > 0 + Bollinger50 > 2,su,487,0.73922,127,0.67717,0.51922
+"cerca 2012-21, prova 2022-25",7,Bollinger50 > 2 + liquidità netta Fed 28g > 0,su,401,0.75561,66,0.62121,0.51922
+"cerca 2012-21, prova 2022-25",7,entro 3% dalla resistenza 20g + trimestre 4,su,284,0.78873,119,0.51261,0.51922
+"cerca 2012-21, prova 2022-25",7,Bollinger50 > 2 + liquidità netta Fed 91g > 0,su,386,0.75648,68,0.66176,0.51922
+"cerca 2012-21, prova 2022-25",7,rendimento 180g > 0 + Bollinger50 > 2,su,453,0.74172,117,0.64103,0.51922
+"cerca 2012-21, prova 2022-25",14,SMA50/SMA200 > 0 + halving: semestre 4,giù,174,0.83333,41,1.0,0.46419
+"cerca 2012-21, prova 2022-25",14,halving: semestre 4 + dollaro 30g > 0,giù,302,0.71523,83,0.6506,0.46419
+"cerca 2012-21, prova 2022-25",14,halving: semestre 4 + liquidità netta Fed 28g > 0,giù,220,0.75,28,0.28571,0.46419
+"cerca 2012-21, prova 2022-25",14,halving: semestre 4 + dollaro 90g > 0,giù,257,0.72374,128,0.67969,0.46419
+"cerca 2012-21, prova 2022-25",14,vol30 nel terzo basso + halving: semestre 4,giù,106,0.87736,65,0.86154,0.46419
+"cerca 2012-21, prova 2022-25",14,entro 3% dalla resistenza 20g + Mayer 1-1.5,su,475,0.78947,263,0.62357,0.53581
+"cerca 2012-21, prova 2022-25",14,distanza SMA100 > 0 + halving: semestre 4,giù,127,0.83465,22,0.90909,0.46419
+"cerca 2012-21, prova 2022-25",14,rendimento 60g > 0 + halving: semestre 4,giù,126,0.83333,37,0.89189,0.46419
+"cerca 2012-21, prova 2022-25",14,rendimento 90g > 0 + halving: semestre 4,giù,167,0.77844,20,1.0,0.46419
+"cerca 2012-21, prova 2022-25",14,SMA20/SMA50 > 0 + halving: semestre 4,giù,144,0.80556,46,0.76087,0.46419
+"cerca 2012-21, prova 2022-25",30,vol30 nel terzo basso + sopra Power Law,giù,175,0.88571,231,0.61472,0.45952
+"cerca 2012-21, prova 2022-25",30,halving: semestre 4 + 2 anni USA 90g > 0,giù,358,0.74022,131,0.61832,0.45952
+"cerca 2012-21, prova 2022-25",30,halving: semestre 4,giù,386,0.72021,150,0.66667,0.45952
+"cerca 2012-21, prova 2022-25",30,halving: semestre 4 + curva 2-10 > 0,giù,386,0.72021,148,0.66216,0.45952
+"cerca 2012-21, prova 2022-25",30,ATH da 181-365g + vol30 nel terzo basso,giù,167,0.88024,112,0.60714,0.45952
+"cerca 2012-21, prova 2022-25",30,Mayer 1-1.5 + sopra Power Law,giù,277,0.76173,333,0.56757,0.45952
+"cerca 2012-21, prova 2022-25",30,rendimento 365g > 0 + halving: semestre 4,giù,372,0.70968,57,0.66667,0.45952
+"cerca 2012-21, prova 2022-25",30,dollaro 90g > 0 + COT fondi a leva 28g <= 0,giù,319,0.72727,368,0.5163,0.45952
+"cerca 2012-21, prova 2022-25",30,rendimento 90g > 0 + halving: semestre 4,giù,155,0.86452,20,1.0,0.45952
+"cerca 2012-21, prova 2022-25",30,SMA50/SMA200 > 0 + halving: semestre 4,giù,158,0.85443,33,0.84848,0.45952
+"cerca 2012-21, prova 2022-25",60,rendimento 180g <= 0 + ATH da 181-365g,giù,376,0.8484,217,0.69124,0.45428
+"cerca 2012-21, prova 2022-25",60,halving: semestre 4,giù,364,0.8544,131,0.77099,0.45428
+"cerca 2012-21, prova 2022-25",60,halving: semestre 4 + curva 2-10 > 0,giù,364,0.8544,129,0.76744,0.45428
+"cerca 2012-21, prova 2022-25",60,rendimento 365g > 0 + halving: semestre 4,giù,350,0.84857,38,0.52632,0.45428
+"cerca 2012-21, prova 2022-25",60,distanza SMA200 <= 0 + ATH da 181-365g,giù,335,0.84478,213,0.70423,0.45428
+"cerca 2012-21, prova 2022-25",60,halving: semestre 4 + 2 anni USA 90g > 0,giù,336,0.84226,131,0.77099,0.45428
+"cerca 2012-21, prova 2022-25",60,ATH da 181-365g + 2 anni USA 90g > 0,giù,365,0.81644,188,0.79787,0.45428
+"cerca 2012-21, prova 2022-25",60,SMA50/SMA200 <= 0 + ATH da 181-365g,giù,316,0.83544,232,0.64655,0.45428
+"cerca 2012-21, prova 2022-25",60,distanza SMA350 <= 0 + ATH da 181-365g,giù,293,0.82594,185,0.81081,0.45428
+"cerca 2012-21, prova 2022-25",60,rendimento 365g > 0 + ATH da 181-365g,giù,344,0.7907,56,0.0,0.45428
+"cerca 2012-21, prova 2022-25",90,halving: semestre 4,giù,364,0.93407,131,0.85496,0.40875
+"cerca 2012-21, prova 2022-25",90,halving: semestre 4 + curva 2-10 > 0,giù,364,0.93407,129,0.85271,0.40875
+"cerca 2012-21, prova 2022-25",90,rendimento 365g > 0 + halving: semestre 4,giù,350,0.93143,38,0.52632,0.40875
+"cerca 2012-21, prova 2022-25",90,halving: semestre 4 + 2 anni USA 90g > 0,giù,336,0.92857,131,0.85496,0.40875
+"cerca 2012-21, prova 2022-25",90,rendimento 180g <= 0 + ATH da 181-365g,giù,373,0.88472,217,0.70507,0.40875
+"cerca 2012-21, prova 2022-25",90,distanza SMA200 <= 0 + ATH da 181-365g,giù,335,0.88657,213,0.71831,0.40875
+"cerca 2012-21, prova 2022-25",90,ATH da 181-365g + 2 anni USA 90g > 0,giù,357,0.86275,188,0.81383,0.40875
+"cerca 2012-21, prova 2022-25",90,SMA50/SMA200 <= 0 + ATH da 181-365g,giù,316,0.87975,232,0.65948,0.40875
+"cerca 2012-21, prova 2022-25",90,rendimento 365g > 0 + ATH da 181-365g,giù,336,0.85119,56,0.0,0.40875
+"cerca 2012-21, prova 2022-25",90,distanza SMA350 <= 0 + ATH da 181-365g,giù,293,0.87031,185,0.82703,0.40875
+"cerca 2022-23, prova 2024-25",1,distanza SMA7 > 0 + trimestre 2,giù,65,0.70769,87,0.52874,0.48656
+"cerca 2022-23, prova 2024-25",1,distanza SMA7 > 0 + giorno chiuso: mercoledì,giù,53,0.71698,55,0.52727,0.48656
+"cerca 2022-23, prova 2024-25",1,distanza SMA50 > 0 + ATH da 181-365g,giù,44,0.70455,50,0.48,0.48656
+"cerca 2022-23, prova 2024-25",1,RSI14 50-70 + giorno chiuso: mercoledì,giù,41,0.70732,48,0.52083,0.48656
+"cerca 2022-23, prova 2024-25",3,trimestre 2 + COT gestori 28g > 0,giù,105,0.71429,87,0.48276,0.46099
+"cerca 2022-23, prova 2024-25",3,rendimento 7g > 0 + ATH da 181-365g,giù,80,0.7,39,0.35897,0.46099
+"cerca 2022-23, prova 2024-25",3,rendimento 7g > 0 + trimestre 3,giù,75,0.70667,104,0.47115,0.46099
+"cerca 2022-23, prova 2024-25",3,chiusura nel quinto alto + trimestre 1,su,40,0.75,36,0.47222,0.53901
+"cerca 2022-23, prova 2024-25",7,rendimento 60g > 0 + trimestre 3,giù,69,0.82609,77,0.49351,0.45934
+"cerca 2022-23, prova 2024-25",7,trimestre 2 + dollaro 90g > 0,giù,98,0.76531,91,0.6044,0.45934
+"cerca 2022-23, prova 2024-25",7,trimestre 2 + COT gestori 28g > 0,giù,105,0.75238,87,0.47126,0.45934
+"cerca 2022-23, prova 2024-25",7,vol7 < metà vol30 + dollaro/yen 30g <= 0,su,59,0.81356,26,0.80769,0.54066
+"cerca 2022-23, prova 2024-25",7,RSI14 50-70 + liquidità netta Fed 28g <= 0,giù,131,0.70992,169,0.43787,0.45934
+"cerca 2022-23, prova 2024-25",7,distanza SMA200 <= 0 + trimestre 2,giù,91,0.74725,21,0.19048,0.45934
+"cerca 2022-23, prova 2024-25",7,SMA50/SMA200 <= 0 + trimestre 2,giù,91,0.74725,45,0.08889,0.45934
+"cerca 2022-23, prova 2024-25",7,vol7 < metà vol30 + COT fondi a leva 28g > 0,su,67,0.77612,25,0.88,0.54066
+"cerca 2022-23, prova 2024-25",7,trimestre 2 + curva 2-10 > 0,giù,89,0.74157,91,0.28571,0.45934
+"cerca 2022-23, prova 2024-25",7,liquidità netta Fed 91g > 0 + COT fondi a leva 28g > 0,su,107,0.71028,92,0.51087,0.54066
+"cerca 2022-23, prova 2024-25",14,distanza SMA1400 > 0 + liquidità netta Fed 28g <= 0,giù,224,0.70536,376,0.44681,0.4611
+"cerca 2022-23, prova 2024-25",14,ATH da 181-365g + dollaro 30g <= 0,giù,48,0.95833,26,0.46154,0.4611
+"cerca 2022-23, prova 2024-25",14,distanza SMA350 > 0 + trimestre 4,su,78,0.89744,132,0.59091,0.5389
+"cerca 2022-23, prova 2024-25",14,rendimento 365g > 0 + trimestre 4,su,79,0.88608,142,0.5493,0.5389
+"cerca 2022-23, prova 2024-25",14,trimestre 2 + dollaro 90g > 0,giù,98,0.78571,91,0.68132,0.4611
+"cerca 2022-23, prova 2024-25",14,trimestre 2 + COT gestori 28g > 0,giù,105,0.77143,87,0.48276,0.4611
+"cerca 2022-23, prova 2024-25",14,rendimento 60g > 0 + trimestre 3,giù,69,0.84058,77,0.53247,0.4611
+"cerca 2022-23, prova 2024-25",14,halving: semestre 4 + liquidità netta Fed 28g <= 0,giù,103,0.76699,35,0.85714,0.4611
+"cerca 2022-23, prova 2024-25",14,trimestre 3 + dollaro 30g <= 0,giù,58,0.86207,138,0.49275,0.4611
+"cerca 2022-23, prova 2024-25",14,ATH da 30-180g + liquidità netta Fed 28g <= 0,giù,102,0.76471,158,0.36709,0.4611
+"cerca 2022-23, prova 2024-25",30,distanza SMA1400 > 0 + liquidità netta Fed 28g <= 0,giù,224,0.80804,360,0.41944,0.43953
+"cerca 2022-23, prova 2024-25",30,ATH da > 365g + dollaro 30g > 0,su,159,0.91195,43,0.97674,0.56047
+"cerca 2022-23, prova 2024-25",30,distanza SMA1400 > 0 + liquidità netta Fed 91g <= 0,giù,260,0.76154,386,0.40415,0.43953
+"cerca 2022-23, prova 2024-25",30,distanza SMA1400 > 0 + trimestre 2,giù,156,0.8141,182,0.32418,0.43953
+"cerca 2022-23, prova 2024-25",30,trimestre 2 + liquidità netta Fed 28g <= 0,giù,135,0.83704,77,0.19481,0.43953
+"cerca 2022-23, prova 2024-25",30,dollaro 30g > 0 + tasso reale > 1%,su,199,0.81407,310,0.59032,0.56047
+"cerca 2022-23, prova 2024-25",30,distanza SMA1400 > 0 + vol30 nel terzo basso,giù,216,0.75,256,0.41406,0.43953
+"cerca 2022-23, prova 2024-25",30,rendimento 60g <= 0 + distanza SMA350 > 0,su,93,0.93548,250,0.532,0.56047
+"cerca 2022-23, prova 2024-25",30,distanza SMA1400 > 0 + 2 anni USA 90g > 0,giù,288,0.70486,243,0.53086,0.43953
+"cerca 2022-23, prova 2024-25",30,distanza SMA350 > 0 + dollaro 30g > 0,su,143,0.84615,310,0.59032,0.56047
+"cerca 2022-23, prova 2024-25",60,distanza SMA1400 > 0 + liquidità netta Fed 91g <= 0,giù,260,0.83846,356,0.49438,0.43056
+"cerca 2022-23, prova 2024-25",60,distanza SMA1400 > 0 + 2 anni USA 90g > 0,giù,275,0.80364,243,0.68313,0.43056
+"cerca 2022-23, prova 2024-25",60,ATH da > 365g,su,356,0.73876,65,0.93846,0.56944
+"cerca 2022-23, prova 2024-25",60,ATH da > 365g + sotto Power Law,su,356,0.73876,59,1.0,0.56944
+"cerca 2022-23, prova 2024-25",60,ATH da > 365g + curva 2-10 <= 0,su,356,0.73876,65,0.93846,0.56944
+"cerca 2022-23, prova 2024-25",60,ATH da > 365g + tasso reale > 1%,su,356,0.73876,65,0.93846,0.56944
+"cerca 2022-23, prova 2024-25",60,ATH da > 365g + dollaro/yen 30g > 0,su,207,0.81643,48,0.91667,0.56944
+"cerca 2022-23, prova 2024-25",60,distanza SMA200 <= 0 + distanza SMA1400 > 0,giù,193,0.82902,108,0.07407,0.43056
+"cerca 2022-23, prova 2024-25",60,distanza SMA1400 > 0 + decennale USA 90g > 0,giù,272,0.76838,308,0.57468,0.43056
+"cerca 2022-23, prova 2024-25",60,rendimento 180g <= 0 + ATH da 181-365g,giù,185,0.81081,32,0.0,0.43056
+"cerca 2022-23, prova 2024-25",90,ATH da > 365g,su,326,0.78834,65,0.98462,0.64725
+"cerca 2022-23, prova 2024-25",90,ATH da > 365g + sotto Power Law,su,326,0.78834,59,1.0,0.64725
+"cerca 2022-23, prova 2024-25",90,ATH da > 365g + curva 2-10 <= 0,su,326,0.78834,65,0.98462,0.64725
+"cerca 2022-23, prova 2024-25",90,ATH da > 365g + tasso reale > 1%,su,326,0.78834,65,0.98462,0.64725
+"cerca 2022-23, prova 2024-25",90,sotto Power Law + tasso reale > 1%,su,382,0.74346,283,0.91519,0.64725
+"cerca 2022-23, prova 2024-25",90,tassi a 3 mesi 180g > 0 + tasso reale > 1%,su,382,0.74346,100,0.49,0.64725
+"cerca 2022-23, prova 2024-25",90,curva 2-10 <= 0 + tasso reale > 1%,su,382,0.74346,251,0.66534,0.64725
+"cerca 2022-23, prova 2024-25",90,tasso reale > 1%,su,382,0.74346,618,0.64725,0.64725
+"cerca 2022-23, prova 2024-25",90,vol30 nel terzo basso + tasso reale > 1%,su,298,0.7651,223,0.69507,0.64725
+"cerca 2022-23, prova 2024-25",90,SMA50/SMA200 <= 0 + dollaro/yen 30g > 0,giù,275,0.76727,29,0.0,0.35275

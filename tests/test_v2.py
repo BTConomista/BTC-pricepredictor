@@ -461,3 +461,20 @@ def test_passo_giornaliero_emette_una_volta_e_valuta_solo_il_maturato(tmp_path):
     assert all(f.read_bytes() == v for f, v in prima.items())
     e = list((tmp_path / "esiti").glob("*.jsonl"))
     assert len(e) == 1 and e[0].stem.endswith("_h01") and "(1 esiti)" in "\n".join(Q.stato_v2(tmp_path))
+
+
+def test_un_guasto_in_una_specifica_non_ferma_le_altre(tmp_path, monkeypatch, capsys):
+    import quotidiano as Q
+
+    def rotto(*_):
+        raise RuntimeError("guasto")
+    monkeypatch.setattr(Q.P, "recenti", lambda *_: (None, "x", datetime(2030, 1, 1, tzinfo=timezone.utc)))
+    monkeypatch.setattr(Q, "STATO", tmp_path / "S.md")
+    monkeypatch.setattr(Q, "STATI", [lambda: ["## Sana"]])
+    monkeypatch.setattr(Q, "PASSI", [rotto, lambda *_: ["emessa"]])
+    Q.main()
+    s = Q.STATO.read_text()
+    assert "## Sana" in s and "ERRORE in rotto" in s and "emessa" in capsys.readouterr().out
+    monkeypatch.setattr(Q, "PASSI", [rotto])
+    with pytest.raises(SystemExit):
+        Q.main()

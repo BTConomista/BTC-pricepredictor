@@ -1,0 +1,7 @@
+prova,osservato,mediana_finti,p
+tre cicli chiusi: distanza massima tra i giorni halving-massimo,1031.0,376.5,0.76572
+tre cicli chiusi: distanza massima tra i giorni massimo-minimo,371.0,198.0,0.72793
+le due insieme,,,0.63164
+"errore medio previsione del massimo, cicli 2-3 (giorni)",554.0,252.25,0.68653
+"errore medio previsione del minimo, cicli 2-3 (giorni)",196.0,126.25,0.64354
+"errore medio previsione del massimo, cicli 2-4, il quarto provvisorio (giorni)",446.66667,408.88889,0.56284

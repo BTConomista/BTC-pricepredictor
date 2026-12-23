@@ -1,0 +1,9 @@
+evento,previsto,prezzo_previsto,reale,errore_giorni,provvisorio,prezzo_reale,errore_prezzo_pct
+minimo,2019-01-26,2905.43137,2018-12-15,-42.0,False,3179.54,-8.62102
+massimo,2021-12-28,,2021-11-08,-50.0,False,67559.0,
+minimo,2022-11-28,10712.40605,2022-11-21,-7.0,False,15766.0,-32.05375
+massimo,2025-10-26,,2025-10-06,-20.0,True,124728.0,
+minimo,2026-10-23,22887.33113,,,True,,
+prossimo massimo,2029-09-16,,,,,,
+minimo successivo,2030-10-04,,,,,,
+"minimo, da minimo a minimo",2026-10-25,,,,,,

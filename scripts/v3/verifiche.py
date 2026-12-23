@@ -193,3 +193,43 @@ def quattro_anni_fissi(d: pd.DataFrame) -> pd.DataFrame:
             for periodo, da in (("dal 2017", R.VALUTAZIONE), ("dal 2022", R.DAL_2022)):
                 righe.append({"regola": nome, "h": h, "periodo": periodo, **R.punteggio(p, y, t, h, da)})
     return pd.DataFrame(righe)
+
+
+# ---------------------------------------------------------------- il 54% a un giorno dei modelli: basta a coprire i costi?
+UN_GIORNO = (("FORESTA", "prezzo", "ultimi 4 anni", 0.5), ("FORESTA", "prezzo e macro", "tutto il passato", 0.5), ("FORESTA", "prezzo e macro", "ultimi 4 anni", 0.5), ("BOOST", "prezzo", "tutto il passato", 0.6))
+
+
+def _un_giorno(a):
+    import modelli as M
+    return M.lavoro(a)
+
+
+def un_giorno(d: pd.DataFrame, uff: pd.DataFrame, lavori: int = 3) -> pd.DataFrame:
+    """Le quattro celle promosse, più la regola banale «il contrario di ieri». Rendimenti medi per giorno, in punti base; costo per ogni cambio di posizione."""
+    from concurrent.futures import ProcessPoolExecutor
+
+    import modelli as M
+    X, c, t = K.caratteristiche(d, uff), d["close"].to_numpy(), d.index
+    ins, y = {"prezzo": K.PER_MODELLI, "prezzo e macro": K.PER_MODELLI + K.PER_MODELLI_UFF}, K.esito(c, 1)
+    chiavi = list(dict.fromkeys((i, f) for _, i, f, _ in UN_GIORNO))
+    with ProcessPoolExecutor(lavori) as ex:
+        P = dict(zip(chiavi, ex.map(_un_giorno, [(X[ins[i]].to_numpy(), c, t, 1, f, R.FINESTRE[f]) for i, f in chiavi])))
+    r1 = np.r_[np.diff(np.log(c)), np.nan]
+    m = (t >= R.VALUTAZIONE) & np.isfinite(y)
+    casi = {}
+    for modello, i, f, soglia in UN_GIORNO:
+        x = np.nan_to_num(P[i, f][3][:, M.NOMI.index(modello)], nan=0.5)
+        casi[f"{modello} | {i} | {f} | {soglia}"] = np.where(x >= soglia, 1, np.where(1 - x >= soglia, -1, 0))
+    casi["il contrario di ieri"] = -np.sign(np.r_[0, r1[:-1]])
+    casi["come ieri"] = np.sign(np.r_[0, r1[:-1]])
+    casi["sempre su"] = np.ones(len(c))
+    righe = []
+    for nome, p in casi.items():
+        p = np.where(m, np.nan_to_num(p), 0)
+        for per, da in (("dal 2017", R.VALUTAZIONE), ("dal 2022", R.DAL_2022)):
+            q = m & (t >= da)
+            s, u = p[q], r1[q]
+            lordo, giri = (s * u).mean(), np.abs(np.diff(np.r_[0, s])).mean()
+            righe.append({"regola": nome, "periodo": per, "giorni": int((s != 0).sum()), "azzeccate": ((s > 0) == (u > 0))[s != 0].mean(), "lordo_bp_giorno": 1e4 * lordo, "cambi_per_giorno": giri,
+                          "netto_bp_costo_10": 1e4 * lordo - 10 * giri, "netto_bp_costo_30": 1e4 * lordo - 30 * giri, "costo_di_pareggio_bp": 1e4 * lordo / giri if giri else np.nan})
+    return pd.DataFrame(righe)

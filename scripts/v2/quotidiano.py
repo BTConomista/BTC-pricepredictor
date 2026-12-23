@@ -95,15 +95,18 @@ def main():
             note += p(d, sha, preso, None)
         except Exception as e:  # noqa: BLE001
             errori.append(f"ERRORE in {p.__name__}: {e!r}")
+    falliti = len(errori)
     righe = ["# Stato delle previsioni", "", f"Riscritto dal passo giornaliero il {preso:%d/%m/%Y} alle {preso:%H:%M} UTC. Gli originali sono nei file `.jsonl` e non cambiano mai.", ""]
     for s in STATI:
         try:
             righe += s() + [""]
         except Exception as e:  # noqa: BLE001
             errori.append(f"ERRORE nel riassunto {s.__name__}: {e!r}")
+    if errori:
+        righe += ["## Problemi", "", *[f"- {e}" for e in errori], ""]
     STATO.write_text("\n".join(righe) + "\nData: Explore21 (https://charts.explore21.com), CC BY 4.0. Ricerca, non un consiglio di investimento.\n")
     print("\n".join(note + errori + [str(STATO)]))
-    if errori:
+    if falliti == len(PASSI):                 # si ferma solo se non è uscita nessuna previsione
         raise SystemExit(1)
 
 

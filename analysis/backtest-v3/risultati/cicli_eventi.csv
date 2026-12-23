@@ -1,0 +1,5 @@
+epoca,halving,conclusa,massimo,prezzo_massimo,giorni_halving_massimo,minimo,prezzo_minimo,giorni_massimo_minimo,ribasso_pct,previsto_giorni_massimo,errore_massimo,previsto_giorni_minimo,errore_minimo
+1,2012-11-28,True,2013-12-04,1132.01,371,2015-01-14,171.41,406,-84.85791,,,,
+2,2016-07-09,True,2017-12-16,19187.78,525,2018-12-15,3179.54,364,-83.42935,371.0,154.0,406.0,-42.0
+3,2020-05-11,True,2024-03-13,73121.0,1402,2024-04-17,61278.0,35,-16.19644,448.0,954.0,385.0,-350.0
+4,2024-04-20,False,2025-10-06,124728.0,534,2025-11-22,84679.0,47,-32.10907,766.0,-232.0,268.33333,-221.33333

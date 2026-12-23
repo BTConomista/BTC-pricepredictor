@@ -1,0 +1,9 @@
+soglia,crolli_osservati,finti,finti_con_3_crolli,scarto_intervalli_massimi,scarto_intervalli_minimi,mediana_finti_massimi,mediana_finti_minimi,p_massimi,p_minimi,p_insieme
+0.6,5,segno casuale,0.67967,50.0,6.0,577.0,533.0,0.05735,0.0098,0.00245
+0.6,5,blocchi da 180 giorni,0.89667,50.0,6.0,279.0,235.5,0.1375,0.02155,0.00557
+0.7,5,segno casuale,0.23167,50.0,6.0,962.0,892.0,0.02874,0.00575,0.00144
+0.7,5,blocchi da 180 giorni,0.68633,50.0,6.0,541.0,439.0,0.07718,0.01214,0.00146
+0.75,4,segno casuale,0.087,50.0,6.0,1028.0,1086.0,0.03053,0.00382,0.00382
+0.75,4,blocchi da 180 giorni,0.273,50.0,6.0,731.0,650.0,0.05,0.00732,0.00122
+0.8,3,segno casuale,0.02267,636.0,249.0,1113.5,1022.5,0.27536,0.11594,0.10145
+0.8,3,blocchi da 180 giorni,0.13667,636.0,249.0,737.0,661.5,0.44769,0.22628,0.15572

@@ -1,0 +1,142 @@
+condizione,giorni
+rendimento 1g > 0,2721
+rendimento 1g <= 0,2475
+rendimento 3g > 0,2878
+rendimento 3g <= 0,2318
+rendimento 7g > 0,2879
+rendimento 7g <= 0,2317
+rendimento 14g > 0,2917
+rendimento 14g <= 0,2279
+rendimento 30g > 0,2962
+rendimento 30g <= 0,2234
+rendimento 60g > 0,3042
+rendimento 60g <= 0,2124
+rendimento 90g > 0,3172
+rendimento 90g <= 0,1964
+rendimento 180g > 0,3443
+rendimento 180g <= 0,1603
+rendimento 365g > 0,3717
+rendimento 365g <= 0,1144
+distanza SMA7 > 0,2886
+distanza SMA7 <= 0,2334
+distanza SMA20 > 0,2859
+distanza SMA20 <= 0,2348
+distanza SMA50 > 0,2979
+distanza SMA50 <= 0,2198
+distanza SMA100 > 0,3075
+distanza SMA100 <= 0,2052
+distanza SMA200 > 0,3297
+distanza SMA200 <= 0,1730
+distanza SMA350 > 0,3547
+distanza SMA350 <= 0,1330
+distanza SMA1400 > 0,3474
+distanza SMA1400 <= 0,353
+SMA10/SMA30 > 0,2895
+SMA10/SMA30 <= 0,2302
+SMA20/SMA50 > 0,2978
+SMA20/SMA50 <= 0,2199
+SMA50/SMA200 > 0,3345
+SMA50/SMA200 <= 0,1682
+MACD > 0,2650
+MACD <= 0,2543
+RSI14 < 30,173
+RSI14 30-50,2089
+RSI14 50-70,2202
+RSI14 > 70,748
+RSI7 < 20,133
+RSI7 > 80,546
+RSI 14 sett < 45,432
+RSI 14 sett > 65,375
+Bollinger20 > 2,434
+Bollinger20 < -2,213
+Bollinger50 > 2,688
+Bollinger50 < -2,204
+ribasso da ATH < 5%,394
+ribasso 5-20%,836
+ribasso 20-50%,1404
+ribasso > 50%,2592
+ATH da < 30g,1008
+ATH da 30-180g,1477
+ATH da 181-365g,733
+ATH da > 365g,2008
+rottura massimo 20g,450
+rottura minimo 20g,176
+rottura massimo 55g,301
+rottura minimo 55g,73
+quinto alto del range 90g,1483
+quinto basso del range 90g,719
+quinto alto del range 365g,1442
+quinto basso del range 365g,725
+entro 3% dalla resistenza 90g,623
+entro 3% dal supporto 90g,60
+entro 3% dalla resistenza 20g,1224
+entro 3% dal supporto 20g,499
+vol7 > vol30,2047
+vol7 < metà vol30,668
+vol30 nel terzo basso,1840
+vol30 nel terzo alto,1352
+3+ rialzi di fila,678
+5+ rialzi di fila,194
+3+ ribassi di fila,487
+5+ ribassi di fila,86
+barra ampia rialzista,239
+barra ampia ribassista,212
+chiusura nel quinto alto,1248
+chiusura nel quinto basso,631
+barra interna,1088
+ultimi 3 giorni del mese,516
+primi 3 giorni del mese,516
+Mayer < 0.8,764
+Mayer 1-1.5,2318
+Mayer > 1.5,979
+Mayer > 2.4,205
+Pi Cycle attivo,325
+sotto Power Law,2567
+sopra Power Law,1860
+molto sotto Power Law (< -0.2),1466
+molto sopra Power Law (> 0.3),521
+giorno chiuso: lunedì,746
+giorno chiuso: martedì,746
+giorno chiuso: mercoledì,746
+giorno chiuso: giovedì,747
+giorno chiuso: venerdì,747
+giorno chiuso: sabato,747
+giorno chiuso: domenica,747
+trimestre 1,1264
+trimestre 2,1274
+trimestre 3,1332
+trimestre 4,1356
+halving: semestre 1,732
+halving: semestre 2,728
+halving: semestre 3,732
+halving: semestre 4,595
+halving: semestre 5,549
+halving: semestre 6,546
+halving: semestre 7,549
+halving: semestre 8,327
+dollaro 30g > 0,2660
+dollaro 30g <= 0,2276
+dollaro 90g > 0,2735
+dollaro 90g <= 0,2050
+dollaro/yen 30g > 0,2759
+dollaro/yen 30g <= 0,2177
+decennale USA 90g > 0,2613
+decennale USA 90g <= 0,2523
+2 anni USA 90g > 0,2994
+2 anni USA 90g <= 0,2142
+tassi a 3 mesi 180g > 0,2753
+tassi a 3 mesi 180g <= 0,2293
+tasso reale 90g > 0,2495
+tasso reale 90g <= 0,2641
+curva 2-10 > 0,4421
+curva 2-10 <= 0,805
+liquidità netta Fed 28g > 0,2838
+liquidità netta Fed 28g <= 0,2360
+liquidità netta Fed 91g > 0,2726
+liquidità netta Fed 91g <= 0,2409
+COT fondi a leva 28g > 0,1246
+COT fondi a leva 28g <= 0,1359
+COT gestori 28g > 0,1386
+COT gestori 28g <= 0,1219
+tasso reale > 1%,1257
+tasso reale < 0,1392

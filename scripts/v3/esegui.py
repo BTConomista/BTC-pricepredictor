@@ -83,7 +83,7 @@ def fasce(d, uff):
 def verifiche(d, uff):
     ev, pr = W.tempi_crolli(d)
     return {"dopo_fase_severa": W.fase_severa(d), "dopo_fase_per_ciclo": W.fase_per_ciclo(d), "dopo_fase_filtrata": W.fase_filtrata(d), "dopo_crolli": ev, "dopo_crolli_prove": pr,
-            "dopo_calendario": W.calendario_crolli(d), "dopo_quattro_anni_fissi": W.quattro_anni_fissi(d)}
+            "dopo_calendario": W.calendario_crolli(d), "dopo_quattro_anni_fissi": W.quattro_anni_fissi(d), "dopo_un_giorno": W.un_giorno(d, uff)}
 
 
 def congela(d):

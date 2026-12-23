@@ -1,0 +1,11 @@
+{
+ "natura": "storico esplorativo",
+ "comando": "regole",
+ "eseguito_at_utc": "2026-12-23T18:57:12+00:00",
+ "commit": "faa89a5255fd56f435f7d97d450d9c43376f45af",
+ "sha256_prezzo": "4b7841fdb89eacc9700e9f2ca2ed6f35c7a068f0151347de2e1ffb7a8c677b47",
+ "ultimo_giorno_letto": "2025-12-07",
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "pandas": "3.0.5"
+}
