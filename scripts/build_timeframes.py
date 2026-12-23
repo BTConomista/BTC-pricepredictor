@@ -20,7 +20,9 @@ Come si aggrega:
 - altre colonne numeriche: ultimo valore; `*_mean` media; `n_obs` somma; `funding_rate`
   somma (costo totale del periodo) e media;
 - `available_at` = massimo fra chiusura del periodo e disponibilità di tutti i dati inclusi;
-  `n` = numero di periodi inclusi;
+  `n` = numero di periodi inclusi, `coverage_status` = complete / gap / calendar_unverified;
+  solo una griglia di calendario esplicita e verificata può certificare che non mancano osservazioni.
+  Le sedute/ferie sconosciute non vengono classificate falsamente come buchi; restano non verificate.
 - stato point-in-time: lo stesso della serie di partenza (una serie rivista resta rivista).
 
 Output: data/external/timeframes/<fonte>/<nome>_<tf>.csv e il catalogo
@@ -39,7 +41,13 @@ OUT = ROOT / "timeframes"
 ALL = {"ok", "serve_vintage", "rivista_senza_vintage", "rischio_hindsight"}
 SKIP_SOURCES = {"alfred", "placebo", "treasurydirect", "eventi"}   # versioni, placebo, aste e calendari (più righe per data)
 SKIP_FILES = {"altri/fdic_bank_failures.csv", "treasury_fiscale/buybacks.csv"}   # elenchi di eventi, non serie numeriche
-HELPERS = {"release_uncertain", "release_time_verified", "vintage", "interval_hours", "split_after"}
+HELPERS = {"release_uncertain", "release_time_verified", "vintage", "interval_hours", "split_after", "coverage_status"}
+# I file sospesi non vengono letti, rigenerati o cancellati.
+QUARANTINED_SOURCES = {"blockchain_com", "yahoo", "fred", "alfred", "binance", "coinmetrics",
+                       "defillama", "cmc_global", "mcap"}
+# Questi conteggi sono definiti su giorni UTC consecutivi, indipendentemente
+# dalle sedute di mercato. Non inferire calendari di borsa da giorni osservati.
+UTC_DAILY_SOURCES = {"wikimedia", "alternative_me"}
 
 
 def period_start(dates: pd.Series, tf: str) -> pd.Series:
@@ -65,10 +73,22 @@ def covered_until(dates: pd.Series) -> pd.Timestamp:
     return d.iloc[-1] + step
 
 
-def aggregate(df: pd.DataFrame, tf: str, by_end: pd.Timedelta | None = None) -> pd.DataFrame:
+def aggregate(df: pd.DataFrame, tf: str, by_end: pd.Timedelta | None = None, *,
+              calendar: str = "unknown", step: pd.Timedelta | None = None,
+              holidays: set | None = None) -> pd.DataFrame:
     """Aggrega una serie (già con available_at) nel timeframe tf.
-    by_end: durata delle righe di partenza; se data, ogni riga va nel periodo che contiene la sua
-    FINE (serve per le candele 1h di borse che aprono alla mezz'ora, es. 15:30-16:30 UTC)."""
+    by_end: durata delle righe di partenza; assegna ogni riga per fine barra.
+    calendar="continuous": griglia UTC senza interruzioni, con passo esplicito.
+    calendar="weekdays": solo giornaliero e festività esplicite; non è un
+    calendario universale di borsa. Se manca il calendario non si dichiara
+    completa la candela, ma si mantiene il dato descrittivo.
+    """
+    if calendar not in ("unknown", "continuous", "weekdays"):
+        raise ValueError(f"calendario non supportato: {calendar}")
+    if calendar == "continuous" and (step is None or step <= pd.Timedelta(0) or by_end is not None):
+        raise ValueError("calendario continuo: serve il passo UTC positivo delle date di inizio")
+    if calendar == "weekdays" and (step != pd.Timedelta(days=1) or holidays is None or by_end is not None):
+        raise ValueError("calendario lavorativo: serve il passo giornaliero e l'elenco delle festività")
     df = df.sort_values("date")
     key = df["date"] + by_end - pd.Timedelta(seconds=1) if by_end is not None else df["date"]
     g = df.assign(_p=period_start(key, tf)).groupby("_p")
@@ -102,7 +122,28 @@ def aggregate(df: pd.DataFrame, tf: str, by_end: pd.Timedelta | None = None) -> 
     res = res.reset_index()
     end = timeframe_end(res["date"], tf)
     res["available_at"] = res["available_at"].mask(res["available_at"] < end, end)
-    closed = (end <= pd.Timestamp.now(tz="UTC")) & (end <= covered_until(key))
+    # Per ogni periodo confronta le timestamp attese con quelle effettive.
+    # Gli scambi chiusi per ferie non sono buchi: o conosciamo il calendario,
+    # oppure dichiariamo "calendar_unverified", non "complete".
+    def coverage(row) -> str:
+        part = g.get_group(row["date"])
+        actual = pd.DatetimeIndex(part["date"])
+        essential = [c for c in ("value", "open", "high", "low", "close", "funding_rate") if c in part]
+        if actual.has_duplicates or (essential and part[essential].isna().any().any()):
+            return "gap"
+        if calendar == "unknown":
+            return "calendar_unverified"
+        finish = timeframe_end(pd.Series([row["date"]]), tf).iloc[0]
+        expected = pd.date_range(row["date"], finish, freq=step, inclusive="left")
+        if calendar == "weekdays":
+            expected = expected[(expected.weekday < 5) & ~expected.normalize().isin(
+                pd.to_datetime(list(holidays), utc=True))]
+        return "complete" if actual.equals(expected) else "gap"
+    res["coverage_status"] = res.apply(coverage, axis=1) if not res.empty else pd.Series(dtype=str)
+    # A verified complete grid is sufficient even if the last open day
+    # precedes a holiday or the source has not yet produced its next row.
+    closed = (end <= pd.Timestamp.now(tz="UTC")) & ((end <= covered_until(key)) |
+                                                    res["coverage_status"].eq("complete"))
     return res[closed & res["available_at"].notna()]
 
 
@@ -122,10 +163,11 @@ def write(src: str, name: str, tf: str, df: pd.DataFrame) -> dict:
 
 def main() -> None:
     cat = pd.read_csv(ROOT / "catalog.csv")
+    previous = pd.read_csv(OUT / "catalog.csv") if (OUT / "catalog.csv").exists() else pd.DataFrame()
     rows = []
     for _, r in cat.iterrows():
         f, src = r["file"], r["source"]
-        if src in SKIP_SOURCES or f in SKIP_FILES:
+        if src in SKIP_SOURCES | QUARANTINED_SOURCES or f in SKIP_FILES:
             continue
         tfs = {"giornaliera": ["1w", "1M"], "settimanale": ["1M"],
                "8 ore": ["1d", "1w", "1M"], "4 ore": ["1d", "1w", "1M"]}.get(r["frequency"], [])
@@ -137,24 +179,22 @@ def main() -> None:
                         unverified_time="end_of_day")
         name = f.split("/", 1)[1].removesuffix(".csv")
         for tf in tfs:
-            rows.append({**write(src, name, tf, aggregate(base, tf)), "base_file": f,
-                         "base_frequency": r["frequency"], "pit_status": r["pit_status"], "kind": "derivato"})
-    # candele orarie raccolte da Yahoo -> 4h
-    for p in sorted((OUT / "yahoo").glob("*_1h.csv")):
-        h = pd.read_csv(p)
-        h["date"] = pd.to_datetime(h["date"], utc=True)
-        h["available_at"] = pd.to_datetime(h["available_at"], utc=True)
-        name = p.name.removesuffix("_1h.csv")
-        base = f"yahoo/{name}.csv"
-        status = cat.loc[cat["file"] == base, "pit_status"]
-        status = status.iloc[0] if len(status) else "rischio_hindsight"
-        rows.append({"file": f"timeframes/yahoo/{p.name}", "timeframe": "1h", "rows": len(h),
-                     "first": h["date"].min().date(), "last": h["date"].max().date(), "base_file": base,
-                     "base_frequency": "oraria", "pit_status": status, "kind": "raccolto (Yahoo, ultimi 730 giorni + archivio)"})
-        rows.append({**write("yahoo", name, "4h", aggregate(h, "4h", by_end=pd.Timedelta(hours=1))),
-                     "base_file": f"timeframes/yahoo/{p.name}", "base_frequency": "oraria",
-                     "pit_status": status, "kind": "derivato"})
-    tfcat = pd.DataFrame(rows).sort_values(["base_file", "timeframe"])
+            continuous = src in UTC_DAILY_SOURCES and r["frequency"] == "giornaliera"
+            agg = aggregate(base, tf, calendar="continuous" if continuous else "unknown",
+                            step=pd.Timedelta(days=1) if continuous else None)
+            rows.append({**write(src, name, tf, agg), "base_file": f,
+                         "base_frequency": r["frequency"], "pit_status": r["pit_status"], "kind": "derivato",
+                         "complete_periods": int(agg["coverage_status"].eq("complete").sum()),
+                         "gap_periods": int(agg["coverage_status"].eq("gap").sum()),
+                         "unverified_periods": int(agg["coverage_status"].eq("calendar_unverified").sum())})
+    # Mantieni le righe storiche non rigenerate, senza rileggere i dati sospesi.
+    new = pd.DataFrame(rows)
+    if new.empty:
+        print("Nessuna serie rigenerata")
+        return
+    if not previous.empty:
+        previous = previous.loc[~previous["file"].isin(new["file"])]
+    tfcat = pd.concat([previous, new], ignore_index=True).sort_values(["base_file", "timeframe"])
     tfcat.to_csv(OUT / "catalog.csv", index=False)
     print(f"{len(tfcat)} file di altri timeframe:", tfcat["timeframe"].value_counts().to_dict())
 

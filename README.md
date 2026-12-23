@@ -5,6 +5,8 @@ Progetto per costruire un modello di forecast del prezzo di Bitcoin (BTC) combin
 > **Stato:** fase di brainstorming. Questo documento elenca *cosa* vogliamo monitorare e studiare, e *perché*.
 > Le fonti dei dati (API, provider, scraping) verranno decise in una fase successiva.
 
+> **Audit backtest, 23 dicembre 2026.** Il rapporto precedente e i suoi grafici/CSV rimangono archiviati come risultati esplorativi pre-correzione, non come risultati convalidati. Sono state introdotte correzioni a ritardi, dati mancanti, finestre, validazione e controllo degli input. Non si apre il precedente holdout né si rilancia lo storico con fonti non autorizzate: la pipeline si ferma se mancano esportazioni specifiche con diritti e disponibilità verificati. Vedi [protocollo ed errata](analysis/backtest_protocollo.md) e [piano dei backtest V2](analysis/backtest_proposte_v2.md).
+
 ---
 
 ## Indice
@@ -30,13 +32,13 @@ Prima ancora della lista dei dati, alcune regole che influenzano *quali* dati ha
 
 - **L'orizzonte del forecast decide quali dati contano.** Su un orizzonte intraday (minuti/ore) domina la microstructure: order book, funding, liquidazioni. Su un orizzonte di settimane/mesi dominano liquidità globale, tassi reali, dollaro e cicli on-chain. Un dato macro mensile è quasi inutile per prevedere le prossime 4 ore, e viceversa.
 - **Data di pubblicazione ≠ periodo di riferimento.** Il CPI di ottobre esce a metà novembre: nel dataset deve "esistere" solo dal giorno di pubblicazione, altrimenti il modello usa informazioni che nel passato non erano disponibili (*look-ahead bias*).
-- **Point-in-time: ogni dato porta con sé l'istante in cui era disponibile (`available_at`).** Il backtest aggancia i dati solo tramite `available_at`, mai tramite la data di riferimento. Esempio: i report COT della CFTC fotografano le posizioni del martedì, ma escono il venerdì alle 15:30 ET (il lunedì dopo, se in settimana c'è una festività federale). Agganciati al martedì, darebbero al modello tre giorni di futuro. Le regole sono in `scripts/point_in_time.py` e i controlli automatici in `scripts/check_point_in_time.py`. Il catalogo indica per ogni serie se è pronta (`pit_status`).
+- **Point-in-time: ogni dato porta con sé l'istante in cui era disponibile (`available_at`).** Il backtest aggancia i dati solo tramite `available_at`, mai tramite la data di riferimento. Esempio: storicamente i report COT della CFTC fotografavano le posizioni del martedì e uscivano il venerdì alle 15:30 ET (con eccezioni di calendario). Dal 14/12/2026 è cambiata la frequenza: si deve verificare il calendario effettivo, non ancorare la posizione alla data di osservazione. Le regole sono in `scripts/point_in_time.py` e i controlli automatici in `scripts/check_point_in_time.py`. Il catalogo descrive lo stato della temporalità (`pit_status`), ma non certifica da solo diritti, completezza o autenticità del vintage; valgono anche i controlli al caricamento.
 - **Revisioni dei dati.** GDP, payrolls e altri dati vengono rivisti più volte. Per un backtest onesto servono i *vintage* (il valore così come era noto in quella data), non solo il valore finale.
 - **Frequenze miste.** Si va da tick/minuto (order book) a trimestrale (GDP). Serve una strategia di allineamento (forward-fill fino alla nuova release, modelli mixed-frequency, ecc.).
 - **BTC è 24/7, le borse no.** Weekend e festività creano buchi nei dati tradizionali; i fusi orari (sessione Asia / Europa / USA) vanno gestiti esplicitamente.
 - **Stazionarietà.** Lavorare su rendimenti, variazioni e spread più che su livelli assoluti: due serie che salgono entrambe nel tempo risultano "correlate" anche senza alcun legame (*spurious correlation*).
-- **Solo dati gratuiti.** Per scelta, il progetto usa esclusivamente fonti gratuite. Alcune metriche (on-chain avanzate, liquidazioni storiche) hanno quindi storici più corti o vanno ricostruite da noi.
-- **Periodo di verifica tenuto da parte (holdout).** Gli ultimi 12 mesi di dati non vengono usati per *scegliere* variabili, parametri o regole: servono solo alla verifica finale. Non significa ignorarli nel trading: significa non usarli per costruire il modello, così da avere un banco di prova "mai visto" che dica se il modello funziona davvero o se ha solo imparato a memoria il passato.
+- **Fonti gratuite e diritti verificati.** Accesso gratuito o presenza nel repository non implicano permesso di riuso, pubblicazione o ricerca automatizzata/ML. FRED/ALFRED e Yahoo non sono ammessi al nuovo backtest; per exchange, vendor e dati on-chain con diritti o vintage non verificati vale la quarantena. Le serie già archiviate non vengono cancellate né interpretate come utilizzabili per default.
+- **Periodo di verifica tenuto da parte (holdout).** Prima di ogni nuovo esperimento si fissa un cutoff e si separano fisicamente gli input di addestramento. Il cutoff del vecchio backtest era 08/12/2025, ma altri studi descrittivi del repository usavano date diverse. Per una conferma indipendente si registra un nuovo test prospettico; non si usa il vecchio holdout per scegliere i modelli.
 - **Ridondanza e overfitting.** Molte variabili sono fortemente correlate tra loro (es. DAX e CAC 40). Più feature non significa modello migliore: servirà una fase di feature selection e validazione out-of-sample rigorosa.
 
 ---
@@ -572,12 +574,12 @@ Stesso schema dello studio sulle medie, esteso ai livelli orizzontali:
 
 ### 9.5 Primi backtest
 
-160 regole, 14 tipi di supporto e resistenza e un modello multi-variabile, con protocollo scritto prima e holdout chiuso: [`analysis/backtest.md`](analysis/backtest.md). In sintesi:
+Archivio **pre-correzione** (160 regole, 14 tipi di supporto e resistenza e un modello multi-variabile): [`analysis/backtest.md`](analysis/backtest.md). I risultati riportati originariamente, non riconfermati dopo l'audit, erano:
 
 - **Nessuna regola supera la soglia** corretta per il numero di tentativi. Le più vicine sono quelle di trend, ma dal 2024 il loro vantaggio è quasi zero.
 - **Supporti e resistenze**: i livelli veri non tengono più di quelli finti. La media 50 su 4h come resistenza (candidata della sezione 9.3) non è confermata: +5 punti, z = 1,7.
 - **Altri asset, macro e on-chain** non migliorano la previsione del rendimento a 1 e 7 giorni.
-- **La volatilità è prevedibile** (R² fuori campione del 26% a 7 giorni), il rendimento quasi per niente (0,3% a 1 giorno).
+- **Volatilità**: R² fuori campione del 26% sul log della volatilità realizzata a 7 giorni contro la media storica, non contro persistenza, e su date condizionate dagli altri input. È un'indicazione preliminare, non una conferma di capacità predittiva. Il test di rendimento riportava circa 0,3% di R² a 1 giorno. Il prossimo passo è confrontare HAR autonomo e persistenza su date identiche, prima di aggiungere feature.
 
 ---
 
@@ -656,11 +658,11 @@ Una prima batteria di backtest esplorativi è stata fatta il 23/12/2026 ([`analy
    - il momento in cui era disponibile;
    - la versione del valore nota in quel momento.
 
-   Spostare il CPI alla data di uscita risolve il primo problema; usare il valore rivisto mesi dopo reintroduce il senno di poi. Per le serie coperte si usa ALFRED: le versioni storiche sono scaricabili gratis, anche senza chiave API. Poi si costruisce il backtest di base, prima di raccogliere altro.
+   Spostare il CPI alla data di uscita risolve il primo problema; usare il valore rivisto mesi dopo reintroduce il senno di poi. Il progetto aveva raccolto vintage ALFRED. Il nuovo backtest non li usa per le restrizioni di riuso: si dovranno ottenere vintage autorizzati direttamente dalle fonti ufficiali e archiviare prospetticamente le release. Poi si costruisce il backtest di base, prima di raccogliere altro.
    - **Fatto per 11 serie**: CPI, CPI core, payrolls, disoccupazione, M2, PCE, PCE core, PIL reale, jobless claims, produzione industriale, vendite al dettaglio (`data/external/alfred/`, vedi `data/external/README.md`).
    - Le date reali di uscita ora sostituiscono le regole stimate per queste serie e per quelle dello stesso comunicato. La vecchia regola del CPI (entro il 20 del mese dopo) era in anticipo in 10 mesi su 261, fino a 6 giorni.
    - **Data verificata, ora assegnata**: la data viene da ALFRED, l'ora è quella abituale del comunicato, non verificata uscita per uscita. Per i test intraday si usa l'opzione prudente (`unverified_time="end_of_day"`).
-   - Il backtest usa le **versioni storiche dei valori** (`alfred/`), non il CSV FRED di oggi con le sole date corrette.
+   - Il backtest corretto richiede versioni storiche di valori **ammissibili per la ricerca**; i file ALFRED archiviati non sono una fonte abilitata per il nuovo test.
 2. **Primo gruppo da aggiungere: funding rate e open interest**, testati insieme su una finestra comune e confrontati con lo stesso modello senza derivati. **Storico raccolto** per il perpetuo BTCUSDT di Binance: funding dal 2020, open interest e rapporti long/short in barre di 4 ore da settembre 2020 (`data/external/binance/`). Subito dopo i **flussi degli ETF spot**, solo sul periodo in cui esistono e dal momento in cui sono effettivamente noti.
 3. **Il resto in coda.**
    - L'M2 globale va in un modello a settimane o mesi, non nel giornaliero.

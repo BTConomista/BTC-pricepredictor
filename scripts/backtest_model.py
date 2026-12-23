@@ -48,23 +48,9 @@ def features(d: pd.DataFrame) -> dict[str, pd.DataFrame]:
         "vol30": np.log(lr.rolling(30).std()), "volr": np.log(lr.rolling(7).std() / lr.rolling(30).std())})
     ath = d["high"].cummax()
     lev = level_features(d).assign(dd_ath=np.log(c / ath))
-    cross = {}
-    for k in ("ndx", "rut", "dxy", "gold", "copper", "vix", "hyg", "us10y", "real10"):
-        f = next(a[1] for a in S.ASSETS if a[0] == k)
-        for n in (5, 20):
-            tr = (lambda x, n=n: S.col(x).diff(n)) if f.startswith("fred/") else (lambda x, n=n: np.log(S.col(x)).diff(n))
-            cross[f"{k}_{n}"] = S.series(f, t, tr)
-    macro = pd.DataFrame({"netliq13": np.log(S.net_liquidity(t)).diff(91), "tga4": np.log(S.series("fred/WTREGEN.csv", t, S.col)).diff(28),
-                          "ff180": S.series("fred/DFEDTARU.csv", t, S.col).diff(180)})
-    chain = pd.DataFrame({
-        "hash": S.series("blockchain_com/hash-rate.csv", t, lambda x: np.log(S.sma(S.col(x), 30) / S.sma(S.col(x), 60))),
-        "addr": S.series("blockchain_com/n-unique-addresses.csv", t, lambda x: np.log(S.sma(S.col(x), 7) / S.sma(S.col(x), 90))),
-        "puell": S.series("blockchain_com/miners-revenue.csv", t, lambda x: np.log(S.sma(S.col(x), 7) / S.sma(S.col(x), 365)))})
-    der = pd.DataFrame({
-        "fund7": S.funding7(t), "oi7": np.log(S.metric("open_interest_btc", t)).diff(7), "oi30": np.log(S.metric("open_interest_btc", t)).diff(30),
-        "ls": np.log(S.metric("account_ls_ratio", t)), "top": np.log(S.metric("top_trader_position_ls_ratio", t)),
-        "taker7": S.metric("taker_buy_sell_ratio_mean", t).rolling(7).mean()})
-    return {"prezzo": price, "livelli": lev, "altri asset": pd.DataFrame(cross), "macro": macro, "on-chain": chain, "derivati": der}
+    # Le fonti esterne non sono lette: senza un export autorizzato, vintage
+    # reali e cutoff separato si omette il blocco, non si imputa zero.
+    return {"prezzo": price, "livelli": lev}
 
 
 def ridge(X, y, lam):
@@ -72,32 +58,68 @@ def ridge(X, y, lam):
     return np.linalg.solve(G + lam * np.eye(G.shape[0]), X.T @ y)
 
 
+def scale_on(Z, rows):
+    mu, sd = Z[rows].mean(0), Z[rows].std(0)
+    sd = np.where(sd == 0, 1, sd)
+    return np.clip((Z - mu) / sd, -5, 5)
+
+
+def select_penalty(Z, Y, a, v, lambdas=LAMBDAS):
+    """Fit del preprocessing sull'inner train purgato, non sulla validazione."""
+    W = scale_on(Z, a)
+    m = Y[a].mean()
+    err = [((Y[v] - m - W[v] @ ridge(W[a], Y[a] - m, lam)) ** 2).mean() for lam in lambdas]
+    return lambdas[int(np.argmin(err))]
+
+
 def walk_forward(X: pd.DataFrame, y: pd.Series, h: int, min_train: int = MIN_TRAIN) -> pd.DataFrame:
-    """Previsioni fuori campione. y[i] è noto solo h+1 candele dopo i."""
-    Z, Y = X.to_numpy(float), y.to_numpy(float)
+    """Previsioni daily out-of-sample; target noto solo a t + (h+1) giorni UTC.
+    Il purge usa i timestamp, non le righe rimaste dopo complete-case; refit
+    almeno ogni 30 giorni effettivi. Le feature devono essere note a t.
+    """
+    t = X.index
+    if not isinstance(t, pd.DatetimeIndex) or t.tz is None or not t.is_unique or not t.is_monotonic_increasing:
+        raise ValueError("Indice temporale UTC ordinato e univoco richiesto")
+    utc = t.tz_convert("UTC")
+    if not (utc == utc.normalize()).all():
+        raise ValueError("Attesa una serie di decisioni daily UTC")
+    Z, Y = X.to_numpy(float), y.reindex(t).to_numpy(float)
     n = len(Y)
     pred, base = np.full(n, np.nan), np.full(n, np.nan)
-    gap = h + 1
-    for s in range(min_train + gap, n, REFIT):
-        tr = np.arange(0, s - gap + 1)
-        tr = tr[tr + gap <= s]                  # obiettivo già osservato quando si stima, alla chiusura s
-        tr = tr[~np.isnan(Y[tr])]
-        mu, sd = Z[tr].mean(0), Z[tr].std(0)
-        sd[sd == 0] = 1
-        W = np.clip((Z - mu) / sd, -5, 5)
-        cut = int(len(tr) * 0.75)
-        a, v = tr[:cut - gap], tr[cut:]
-        err = [((Y[v] - Y[a].mean() - W[v] @ ridge(W[a], Y[a] - Y[a].mean(), lam)) ** 2).mean() for lam in LAMBDAS]
-        lam = LAMBDAS[int(np.argmin(err))]
-        m = Y[tr].mean()
-        beta = ridge(W[tr], Y[tr] - m, lam)
-        te = np.arange(s, min(n, s + REFIT))
-        pred[te], base[te] = m + W[te] @ beta, m
-    return pd.DataFrame({"y": Y, "pred": pred, "base": base}, index=X.index).dropna()
+    known = t + pd.Timedelta(days=h + 1)
+    good = np.isfinite(Z).all(axis=1)
+    last_refit = None
+    W = beta = m = None
+    for s, ts in enumerate(t):
+        if not good[s]:
+            continue
+        if last_refit is None or ts - last_refit >= pd.Timedelta(days=REFIT):
+            tr = np.flatnonzero((known <= ts) & np.isfinite(Y) & good)
+            if len(tr) < min_train:
+                continue
+            cut = int(len(tr) * 0.75)
+            if cut <= 0 or cut >= len(tr):
+                continue
+            v = tr[cut:]
+            a = tr[:cut]
+            a = a[known[a] <= t[v[0]]]
+            if len(a) < 2 or len(v) < 2:
+                continue
+            lam = select_penalty(Z, Y, a, v)
+            W = scale_on(Z, tr)
+            m = Y[tr].mean()
+            beta = ridge(W[tr], Y[tr] - m, lam)
+            last_refit = ts
+        if beta is not None:
+            pred[s], base[s] = m + W[s] @ beta, m
+    return pd.DataFrame({"y": Y, "pred": pred, "base": base}, index=t).dropna()
 
 
 def hac_t(x: np.ndarray, lags: int) -> float:
     e = x - x.mean()
+    if len(x) < 2:
+        return np.nan
+    lags = min(lags, len(x) - 1)
     v = (e @ e) / len(x)
     for k in range(1, lags + 1):
         v += 2 * (1 - k / (lags + 1)) * (e[k:] @ e[:-k]) / len(x)
@@ -105,50 +127,103 @@ def hac_t(x: np.ndarray, lags: int) -> float:
 
 
 def score(f: pd.DataFrame, h: int, bench: pd.Series | None = None) -> dict:
-    """R² fuori campione contro `bench` (default: media storica) e Clark-West (una coda)."""
+    """R² OOS. Clark-West si usa solo contro media/modelli nested, non per persistenza."""
     b = f["base"] if bench is None else bench.reindex(f.index)
+    m = np.isfinite(b) & np.isfinite(f["y"]) & np.isfinite(f["pred"])
+    f, b = f[m], b[m]
+    if f.empty:
+        raise ValueError("Nessuna data comune per valutare modello e baseline")
     e0, e1 = f["y"] - b, f["y"] - f["pred"]
     cw = (e0 ** 2 - (e1 ** 2 - (b - f["pred"]) ** 2)).to_numpy()
     t = hac_t(cw, 2 * h)
-    return {"n": len(f), "from": f.index[0].date().isoformat(), "r2_oos": 1 - (e1 ** 2).sum() / (e0 ** 2).sum(), "cw_t": t,
-            "p": norm_p(t) / 2 if t > 0 else 1 - norm_p(t) / 2, "hit": ((f["pred"] > 0) == (f["y"] > 0)).mean(), "up_share": (f["y"] > 0).mean()}
+    den = (e0 ** 2).sum()
+    return {"n": len(f), "from": f.index[0].date().isoformat(),
+            "r2_oos": 1 - (e1 ** 2).sum() / den if den else np.nan,
+            "cw_t": t, "p": norm_p(t) / 2 if t > 0 else 1 - norm_p(t) / 2,
+            "hit": ((f["pred"] > 0) == (f["y"] > 0)).mean(), "up_share": (f["y"] > 0).mean()}
+
+
+def har_inputs(close: pd.Series):
+    """Griglia daily UTC completa, NaN sui giorni mancanti: rolling non comprime il tempo.
+    Decisione al close t; target sui 7 close-to-close rendimenti da t+1 a t+8
+    (r_t+2,...,r_t+8); persistenza = RV ultimi 7 rendimenti noti al close t.
+    """
+    t = close.index
+    if not isinstance(t, pd.DatetimeIndex) or t.tz is None or not t.is_unique or not t.is_monotonic_increasing:
+        raise ValueError("Indici daily UTC ordinati e senza duplicati")
+    t = t.tz_convert("UTC")
+    if not (t == t.normalize()).all():
+        raise ValueError("I close devono essere a mezzanotte UTC")
+    close = close.set_axis(t).reindex(pd.date_range(t[0], t[-1], freq="D", tz="UTC"))
+    close = close.where(np.isfinite(close) & (close > 0))
+    lr = np.log(close).diff()
+    def rv(n):
+        v = (lr ** 2).rolling(n, min_periods=n).mean() * 365
+        return np.log(np.sqrt(v.where(v > 0)))
+    hx = pd.DataFrame({"v1": np.log(np.maximum(lr.abs() * np.sqrt(365), 1e-4)), "v7": rv(7), "v30": rv(30)})
+    yv = rv(7).shift(-8)
+    return hx, yv
+
+
+def persistence_score(f, persistence):
+    """Errori comparabili ESATTAMENTE sulle stesse date; nessun p-value nested."""
+    b = persistence.reindex(f.index)
+    m = np.isfinite(b) & np.isfinite(f["pred"]) & np.isfinite(f["y"])
+    f, b = f[m], b[m]
+    if f.empty:
+        raise ValueError("Nessuna data comune per HAR/persistenza")
+    a, e = f["y"] - b, f["y"] - f["pred"]
+    den = (a ** 2).sum()
+    return {"n_persistence": len(f), "r2_vs_persistence": 1 - (e ** 2).sum() / den if den else np.nan,
+            "mae_har": e.abs().mean(), "mae_persistence": a.abs().mean(),
+            "rmse_har": np.sqrt((e ** 2).mean()), "rmse_persistence": np.sqrt((a ** 2).mean())}
+
+
+def standalone_har(close: pd.Series, start=EVAL_START, min_train=MIN_TRAIN):
+    """Non carica alcun'altra serie; prende tutte le date BTC eleggibili."""
+    hx, yv = har_inputs(close)
+    hx = hx.loc[hx.index >= start].dropna()
+    f = walk_forward(hx, yv, 7, min_train)
+    return f, persistence_score(f, hx["v7"])
 
 
 def run() -> tuple[pd.DataFrame, pd.DataFrame, dict[str, pd.Series]]:
     d = load_bars()
-    F = features(d)
     o = d["open"]
     y = {h: np.log(o.shift(-1 - h) / o.shift(-1)) for h in (1, 7)}
-    lr = np.log(d["close"]).diff()
-    rv = lambda n: np.log(np.sqrt((lr ** 2).rolling(n).mean() * 365))
-    yv = rv(7).shift(-8)                       # volatilità dei 7 giorni che iniziano DOPO la candela successiva
-    har = pd.DataFrame({"v1": np.log(np.maximum(lr.abs(), 1e-4)), "v7": rv(7), "v30": rv(30)})
-    base = ["prezzo"]
-    long_sets = {"solo prezzo": base, "+ livelli": base + ["livelli"], "+ altri asset": base + ["altri asset"], "+ macro": base + ["macro"],
-                 "+ on-chain": base + ["on-chain"], "tutto (senza derivati)": base + ["livelli", "altri asset", "macro", "on-chain"]}
-    der_sets = {"solo prezzo (dal 2020)": base, "+ derivati (dal 2020)": base + ["derivati"]}
-    rows, vol, pos = [], [], {}
-    for sets, start, mt in [(long_sets, EVAL_START, MIN_TRAIN), (der_sets, pd.Timestamp("2020-11-01", tz="UTC"), 2 * 365)]:
-        blocks = sorted({b for s in sets.values() for b in s})
-        allx = pd.concat({b: F[b] for b in blocks}, axis=1)
-        idx = allx.index[(allx.index >= start) & allx.notna().all(axis=1)]    # finestra comune a tutti i modelli
-        first = None
-        for h in (1, 7):
-            ref = None
-            for name, bl in sets.items():
-                f = walk_forward(pd.concat([F[b] for b in bl], axis=1).loc[idx], y[h].loc[idx], h, mt)
-                r = {"h": h, "modello": name, **score(f, h)}
-                ref = f if ref is None else ref
-                r["r2_vs_prezzo"] = 1 - ((f["y"] - f["pred"]) ** 2).sum() / ((ref["y"] - ref["pred"]) ** 2).sum()
-                rows.append(r)
-                if h == 1:
-                    pos[f"modello: {name}"] = (f["pred"] > 0).astype(float)
-        hx = har.loc[idx].dropna()
-        ref = walk_forward(hx, yv.loc[hx.index], 7, mt)
-        vol.append({"modello": f"HAR ({'dal 2020' if mt != MIN_TRAIN else 'dal 2014'})", **score(ref, 7), "r2_vs_har": 0.0})
-        extra = [b for b in blocks if b != "prezzo"]
-        for b in extra:
-            f = walk_forward(pd.concat([hx, F[b].loc[hx.index]], axis=1), yv.loc[hx.index], 7, mt)
-            s = score(f, 7, ref["pred"])
-            vol.append({"modello": f"HAR + {b}", **score(f, 7), "r2_vs_har": s["r2_oos"], "cw_t": s["cw_t"], "p": s["p"]})
+    # Prima HAR autonomo senza complete-case delle altre feature.
+    full, ps = standalone_har(d["close"])
+    vol = [{"modello": "HAR solo BTC (standalone)", "campione": "tutte le date BTC eleggibili",
+            **score(full, 7), **ps, "r2_vs_har": np.nan}]
+    # Confronto abbinato dei soli blocchi già autorizzati (qui OHLCV e livelli derivati).
+    # I blocchi esterni non vengono letti finché non esistono export PIT verificati.
+    F = features(d)
+    sets = {"solo prezzo": ["prezzo"], "+ livelli": ["prezzo", "livelli"]}
+    allx = pd.concat(F, axis=1).replace([np.inf, -np.inf], np.nan)
+    idx = allx.index[(allx.index >= EVAL_START) & allx.notna().all(axis=1)]
+    rows, pos = [], {}
+    for h in (1, 7):
+        ref = None
+        for name, bl in sets.items():
+            f = walk_forward(pd.concat([F[b] for b in bl], axis=1).loc[idx], y[h], h)
+            ref = f if ref is None else ref
+            common = f.index.intersection(ref.index)
+            f, r0 = f.loc[common], ref.loc[common]
+            result = {"h": h, "modello": name, **score(f, h)}
+            den = ((r0["y"] - r0["pred"]) ** 2).sum()
+            result["r2_vs_prezzo"] = 1 - ((f["y"] - f["pred"]) ** 2).sum() / den if den else np.nan
+            rows.append(result)
+            if h == 1:
+                pos[f"modello: {name}"] = (f["pred"] > 0).astype(float)
+    har, yv = har_inputs(d["close"])
+    hx = har.loc[idx].dropna()
+    ref = walk_forward(hx, yv, 7)
+    f = walk_forward(pd.concat([hx, F["livelli"].loc[hx.index]], axis=1), yv, 7)
+    common = f.index.intersection(ref.index)
+    ref, f = ref.loc[common], f.loc[common]
+    vol.append({"modello": "HAR (campione abbinato)", "campione": "intersezione prezzo/livelli", **score(ref, 7),
+                **persistence_score(ref, hx["v7"]), "r2_vs_har": 0.0})
+    inc = score(f, 7, ref["pred"])
+    vol.append({"modello": "HAR + livelli", "campione": "intersezione prezzo/livelli", **score(f, 7),
+                **persistence_score(f, hx["v7"]), "r2_vs_har": inc["r2_oos"], "cw_t": inc["cw_t"], "p": inc["p"]})
     return pd.DataFrame(rows), pd.DataFrame(vol), pos

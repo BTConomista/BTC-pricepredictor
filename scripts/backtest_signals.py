@@ -16,7 +16,18 @@ from typing import Callable
 import numpy as np
 import pandas as pd
 
-from point_in_time import as_known_at, asof, load_pit
+from point_in_time import asof
+from backtest_engine import InputNotCleared
+
+
+def load_pit(file, **kwargs):
+    # Nessuna sorgente esterna dispone ancora di un export PIT separato,
+    # verificato per diritti, vintage e cutoff. Non aprire i CSV del repo.
+    raise InputNotCleared(f"{file}: fonte esterna non autorizzata per questo backtest")
+
+
+def as_known_at(file, *args, **kwargs):
+    raise InputNotCleared(f"{file}: vintage esterne non autorizzate per questo backtest")
 
 ALL = {"ok", "rivista_senza_vintage", "rischio_hindsight"}
 
@@ -364,7 +375,7 @@ def eth_btc(kind, n):
 
 def net_liquidity(times):
     w = series("fred/WALCL.csv", times, col)
-    return w - series("fred/WTREGEN.csv", times, col) - 1000 * series("fred/RRPONTSYD.csv", times, col).fillna(0)
+    return w - series("fred/WTREGEN.csv", times, col) - 1000 * series("fred/RRPONTSYD.csv", times, col)
 
 
 def net_liq_up(d):
@@ -459,11 +470,7 @@ def taker_buying(d):
 
 
 def cvd_up(d):
-    v = pd.read_csv(BINANCE_1D)
-    v.index = pd.to_datetime(v["open_time"], utc=True) + pd.Timedelta(days=1)
-    delta = (2 * v["taker_buy_volume"] - v["volume"]).rolling(20).sum()
-    x = delta.reindex(d.index)
-    return b(x > 0, x)
+    raise InputNotCleared("CVD Binance: OHLCV e provenienza non verificati")
 
 
 def cot_rising(kind):
@@ -544,9 +551,7 @@ def halving_window(d):
 
 
 def pre_fomc(d):
-    f = pd.read_csv(EXT / "eventi" / "fomc_meetings.csv")
-    days = pd.to_datetime(f["date"], utc=True)     # calendario annunciato con mesi di anticipo
-    return b(pd.Series(d.index.isin(days) | d.index.isin(days - pd.Timedelta(days=1)), index=d.index))
+    raise InputNotCleared("Calendario FOMC: serve un export con vintage effettivamente noto a ogni decisione")
 
 
 def moon(d):

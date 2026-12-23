@@ -180,14 +180,16 @@ def test_mempool_conserva_tutte_le_letture(tmp_path, monkeypatch):
     import download_external as de
     t0 = int(pd.Timestamp("2024-01-01", tz="UTC").timestamp())
     values = [{"x": t0 + 900 * i, "y": i} for i in range(96 * 2 + 5)]          # due giorni interi più un pezzo del terzo
-    monkeypatch.setattr(de, "get", lambda *a, **k: type("R", (), {"json": lambda self: {"values": values}})())
-    monkeypatch.setattr(de, "ROOT", tmp_path)
-    monkeypatch.setattr(de, "CATALOG", [])
-    monkeypatch.setattr(de.time, "sleep", lambda s: None)
-    (tmp_path / "blockchain_com").mkdir()
-    de.blockchain("mempool-size", "onchain_attivita", "Dimensione mempool")
-    fine = pd.read_csv(tmp_path / "blockchain_com/mempool-size_15m.csv")
-    day = pd.read_csv(tmp_path / "blockchain_com/mempool-size.csv")
-    assert len(fine) == len(values) and fine["date"].is_unique and fine["date"][1] == "2024-01-01T00:15:00Z"
-    assert day["date"].tolist() == ["2024-01-01", "2024-01-02"]
+    fine, day = de.normalize_blockchain("mempool-size", values)
+    assert len(fine) == len(values) and fine["date"].is_unique and fine.iloc[1]["date"] == pd.Timestamp("2024-01-01T00:15:00Z")
+    assert day["date"].dt.strftime("%Y-%m-%d").tolist() == ["2024-01-01", "2024-01-02"]
     assert day["value"].tolist() == [95, 191] and day["value_mean"].tolist() == [47.5, 143.5]
+
+
+def test_blockchain_quarantena_prima_della_rete(monkeypatch):
+    import download_external as de
+    def forbidden(*args, **kwargs):
+        pytest.fail("La quarantena deve precedere qualsiasi richiesta")
+    monkeypatch.setattr(de, "get", forbidden)
+    with pytest.raises(PermissionError, match="quarantena"):
+        de.blockchain("mempool-size", "onchain_attivita", "Dimensione mempool")

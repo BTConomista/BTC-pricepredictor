@@ -9,8 +9,10 @@ Serie scaricate (Gamma API, parametro series_id), dalla più utile per l'obietti
 Esclusi: "Up or Down" (15 minuti / 1 ora) e le soglie orarie (bitcoin-multi-strikes-hourly): troppi e rumorosi.
 
 Uscite in data/private/polymarket/:
-- markets.csv        un mercato per riga: serie, evento, domanda, livello, direzione, inizio, fine, chiusura,
-                     esito del "Yes" (1/0 a mercato chiuso), token, storico completo sì/no
+- markets.csv        inventario operativo corrente, NON utilizzabile point-in-time
+- markets_snapshots.csv  istantanee append-only dei mercati raccolte realmente a ogni giro;
+                         date/available_at = acquisizione, start/end = termini del mercato.
+                         Non retrodatare volume, stato, esito o altri metadati alla data di apertura.
 - prices_12h.csv.gz  storico completo a 12 ore del primo esito (di solito "Yes") = probabilità implicita
 - prices_1h.csv.gz   dettaglio orario: l'API lo conserva solo per circa un mese (prima risponde vuoto),
                      quindi lo storico orario esiste solo da quando il download gira ogni giorno
@@ -28,6 +30,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -184,6 +187,52 @@ def _store(rel: str, rows: list, old: pd.DataFrame | None, bucket: pd.Timedelta,
     print(f"    +{n:,} punti")
 
 
+def capture_market_snapshots(fresh: pd.DataFrame, now: pd.Timestamp) -> pd.DataFrame:
+    """Timestamp del riscontro effettivo (non della creazione o chiusura del mercato).
+    Conserva anche le modifiche a domanda, termini, esito e volume, senza affermare di
+    conoscere a posteriori le versioni storiche. Una riga per mercato per acquisizione."""
+    stamp = pd.Timestamp(now).ceil("s")
+    out = fresh.copy()
+    out["date"] = stamp
+    out["available_at"] = stamp
+    return out
+
+
+def save_market_metadata(meta: pd.DataFrame, fresh_ids: set[str], old_meta: pd.DataFrame | None,
+                         captured: pd.Timestamp) -> None:
+    # Inventario storico preesistente: mantieni ciò che non abbiamo osservato oggi
+    # (anche data/available_at originali, NON PIT), senza trasformarlo in nuovi vintage.
+    rel = "polymarket/markets.csv"
+    legacy = private_path(rel)
+    backup = private_path("polymarket/markets_legacy_unverified.csv")
+    if legacy.exists() and not backup.exists():
+        # Non distruggere le precedenti rilevazioni grezze: conservare byte per
+        # byte la versione non verificata prima di migrare l'inventario.
+        shutil.copyfile(legacy, backup)
+    fresh = capture_market_snapshots(meta[meta["market_id"].astype(str).isin(fresh_ids)], captured)
+    if old_meta is not None:
+        unchanged = old_meta[~old_meta["market_id"].astype(str).isin(fresh_ids)].copy()
+        latest = pd.concat([unchanged, fresh], ignore_index=True)
+    else:
+        latest = fresh
+    if not latest.empty:
+        write_private(rel, latest, source="polymarket", category="derivati_crypto",
+                      description="Polymarket: inventario operativo corrente (non point-in-time)",
+                      rights=RIGHTS, availability_rule="inventario operativo; vintage storici non verificati",
+                      pit_status="rischio_hindsight")
+    if fresh.empty:
+        return
+    snapshots_rel = "polymarket/markets_snapshots.csv"
+    old = read(private_path(snapshots_rel))
+    fresh["market_id"] = fresh["market_id"].astype(str)
+    if old is not None:
+        old["market_id"] = old["market_id"].astype(str)
+    out, _ = append_new(old, fresh, keys=["market_id", "available_at"])
+    write_private(snapshots_rel, out, source="polymarket", category="derivati_crypto",
+                  description="Polymarket: osservazioni dei metadati a ogni acquisizione; filtrare per mercato",
+                  rights=RIGHTS, availability_rule="acquisizione effettiva; nessuna retrodatazione",
+                  pit_status="ok")
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--series", default=",".join(map(str, SERIES)))
@@ -194,7 +243,7 @@ def main() -> None:
     meta_rel, rel12, rel1 = "polymarket/markets.csv", "polymarket/prices_12h.csv.gz", "polymarket/prices_1h.csv.gz"
     old_meta = read(private_path(meta_rel))
     old12, old1 = read(private_path(rel12)), read(private_path(rel1))
-    done = set(old_meta.loc[old_meta["history_complete"].astype(bool), "market_id"].astype(str)) if old_meta is not None else set()
+    done = set(old_meta.loc[old_meta["history_complete"].astype(str).str.strip().str.lower().eq("true"), "market_id"].astype(str)) if old_meta is not None else set()
     last1 = old1.groupby(old1["market_id"].astype(str))["date"].max() if old1 is not None and len(old1) else pd.Series(dtype=object)
 
     metas = []
@@ -203,6 +252,7 @@ def main() -> None:
         print(f"{SERIES[sid]}: {len(m)} mercati")
         metas.append(m)
     meta = pd.concat(metas, ignore_index=True).drop_duplicates("market_id")
+    fresh_ids = set(meta["market_id"].astype(str))
     if old_meta is not None:   # i mercati di serie non richieste in questo giro restano nell'elenco
         keep = old_meta[~old_meta["market_id"].astype(str).isin(meta["market_id"])].copy()
         keep["market_id"] = keep["market_id"].astype(str)
@@ -242,11 +292,9 @@ def main() -> None:
     _store(rel12, rows12, old12, pd.Timedelta(hours=12), now, "a 12 ore")
     _store(rel1, rows1, old1, pd.Timedelta(hours=1), now, "orario (solo ultimo mese per giro)")
     meta["history_complete"] = meta["market_id"].isin(done | complete_ids)
-    meta = meta.assign(date=meta["start"], available_at=meta["start"])   # i mercati sono noti dall'apertura
-    write_private(meta_rel, meta.sort_values(["series", "start", "market_id"]), source="polymarket",
-                  category="derivati_crypto",
-                  description="Polymarket: elenco dei mercati BTC su livelli di prezzo (serie, livello, direzione, date, esito)",
-                  rights=RIGHTS, availability_rule="apertura del mercato; l'esito solo alla chiusura (closed_time)")
+    # Il timestamp è dopo le richieste API e il calcolo di history_complete.
+    save_market_metadata(meta, fresh_ids, old_meta, now_utc())
+
 
 
 if __name__ == "__main__":

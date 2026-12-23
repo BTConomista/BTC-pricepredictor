@@ -232,7 +232,9 @@ _set("GGGDTAUSA188N GGGDTAJPA188N GGGDTAITA188N GGGDTADEA188N GGGDTAFRA188N GGGD
 
 # Fonti non FRED: (regola, rivista?, rischio hindsight?)
 OTHER_RULES = {
-    "blockchain_com": (("daily_end", 1), False, False),
+    # La disponibilità storica e i diritti non sono verificati: le letture
+    # intraday e l'ultimo campione giornaliero sono cambiati tra acquisizioni.
+    "blockchain_com": (("daily_end", 1), True, True),
     "coinmetrics": (("daily_end", 1), True, False),
     "defillama": (("daily_end", 1), True, False),
     "alternative_me": (("daily_end", 1), False, False),
@@ -394,6 +396,12 @@ _CATALOG_CACHE: dict[str, str] | None = None
 
 
 def _status_of(file: str) -> str:
+    # Il catalogo storico può ancora dire "ok": questi file non sono
+    # utilizzabili neppure con uno sblocco esplorativo della temporalità.
+    if file.startswith(("blockchain_com/", "timeframes/blockchain_com/")):
+        raise PointInTimeError(f"{file}: quarantena Blockchain.com (diritti e vintage non verificati)")
+    if file in {"private/polymarket/markets.csv", "private/polymarket/markets_legacy_unverified.csv"}:
+        raise PointInTimeError(f"{file}: inventario NON point-in-time; usare solo istantanee con data di acquisizione verificata")
     global _CATALOG_CACHE
     if _CATALOG_CACHE is None:
         cat = pd.read_csv(ROOT / "catalog.csv")
@@ -409,7 +417,25 @@ def _status_of(file: str) -> str:
     if file not in _CATALOG_CACHE:
         # fail-closed: una serie senza stato nel catalogo non è ammessa
         raise PointInTimeError(f"{file}: assente dal catalogo, stato point-in-time sconosciuto")
-    return _CATALOG_CACHE[file]
+    status = _CATALOG_CACHE[file]
+    # The revision log is not a vintage reconstruction. Even if an older
+    # catalog says "ok", a replaced value may carry its original release
+    # timestamp. Block this path (and its derived timeframes) until a
+    # genuine vintage reconstruction is implemented.
+    if status == "ok":
+        from data_store import REVISIONS
+        log = ROOT / REVISIONS
+        if log.exists():
+            bases = {file}
+            if file.startswith("timeframes/"):
+                tc = ROOT / "timeframes" / "catalog.csv"
+                if tc.exists():
+                    tf = pd.read_csv(tc, usecols=["file", "base_file"])
+                    bases.update(tf.loc[tf["file"].eq(file), "base_file"].dropna())
+            revised = set(pd.read_csv(log, usecols=["file"])["file"])
+            if bases & revised:
+                status = "rivista_senza_vintage"
+    return status
 
 
 def _end_of_et_day(avail: pd.Series, mask: pd.Series) -> pd.Series:
@@ -476,6 +502,15 @@ def load_pit(file: str, allow: frozenset[str] | set[str] = BACKTEST_STATUSES,
         if tf in BAR_SPANS or tf == "1M":
             end = timeframe_end(df["date"], tf)
             df["available_at"] = df["available_at"].mask(df["available_at"] < end, end)
+        if tf != "1h":   # 1h = raccolto direttamente, gli altri sono aggregati
+            if "coverage_status" not in df:
+                if "rischio_hindsight" not in allow:
+                    raise PointInTimeError(f"{file}: aggregato storico senza verifica calendario/copertura")
+                status = "rischio_hindsight"
+            elif "rischio_hindsight" not in allow:
+                df = df.loc[df["coverage_status"].eq("complete")].copy()
+            elif not df["coverage_status"].eq("complete").all():
+                status = "rischio_hindsight"
     if "is_estimate" in df:
         # Never mistake an unknown flag for a verified official value.
         estimated = df["is_estimate"].astype(str).str.strip().str.lower().ne("false")
@@ -507,6 +542,9 @@ def asof(df: pd.DataFrame, decision_times, cols: list[str],
         raise PointInTimeError("DataFrame non caricato con load_pit(): provenienza non verificabile")
     if status not in allow:
         raise PointInTimeError(f"{df.attrs.get('pit_file')}: pit_status='{status}' non ammesso nel join")
+    if str(df.attrs.get("pit_file", "")).startswith("private/polymarket/") and "market_id" in df:
+        if df["market_id"].nunique() > 1:
+            raise PointInTimeError("Polymarket: filtrare un singolo market_id prima del join asof")
     t = pd.DataFrame({"decision_time": pd.to_datetime(decision_times, utc=True).astype("datetime64[ns, UTC]")})
     t = t.sort_values("decision_time")
     right = df[["available_at"] + cols].dropna(subset=["available_at"])

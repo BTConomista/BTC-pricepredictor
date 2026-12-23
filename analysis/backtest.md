@@ -1,6 +1,9 @@
 # Backtest: cosa ha funzionato su BTC
 
-Eseguiti il 23/12/2026 con `scripts/run_backtests.py`. Regole e soglie erano fissate prima, in [`backtest_protocollo.md`](backtest_protocollo.md). Periodo: 01/01/2014 - 07/12/2025. **L'holdout, dall'08/12/2025, non è stato letto.**
+> **Archivio storico, non validato dopo l'audit del 23/12/2026.** Tutti i risultati e i CSV in `analysis/backtest/` sono precedenti alle correzioni: non vanno interpretati come risultati confermati, né usati per concludere su rendimento, volatilità, livelli o operatività. Ritardo 4h, missingness, censura dei livelli, scaling e diritti/PIT richiedono un nuovo esperimento. Nessun holdout aperto o numero rigenerato in questa correzione. Vedi [protocollo aggiornato](backtest_protocollo.md) e [proposte v2](backtest_proposte_v2.md).
+
+
+Eseguiti il 23/12/2026 con `scripts/run_backtests.py`. Regole e soglie erano fissate prima, in [`backtest_protocollo.md`](backtest_protocollo.md). Periodo: 01/01/2014 - 07/12/2025. Il protocollo originario escludeva dal calcolo le barre successive al cutoff dell'08/12/2025; l'audit ha però rilevato che il caricatore originale leggeva il file prima di filtrarlo e altri studi avevano un cutoff diverso. Non è quindi dimostrato un holdout mai esaminato in tutto il progetto.
 
 ## In breve
 

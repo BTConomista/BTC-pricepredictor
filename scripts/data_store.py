@@ -153,28 +153,77 @@ def keep_history(file: str, old: pd.DataFrame | None, new: pd.DataFrame, keys: l
         raise ValueError(f"{file}: chiavi {keys} non univoche")
     norm = lambda x: x.assign(**{k: pd.to_datetime(x[k], utc=True) for k in keys if k == "date"})   # noqa: E731
     o, n = norm(old).set_index(keys), norm(new).set_index(keys)
+    # Treat a blank/NA as missing, not as a withdrawal. Preserve columns absent
+    # from a partial response, too. Explicit withdrawals require a separate
+    # source-specific event; inferring one here would destroy the last value.
+    for table in (o, n):
+        for c in table.select_dtypes(include=["object", "string"]).columns:
+            blank = table[c].map(lambda v: isinstance(v, str) and not v.strip())
+            table[c] = table[c].mask(blank)
+    both = o.index.intersection(n.index)
+    common_values = [c for c in o.columns if c in n.columns and c not in NOT_VALUES]
+    retained = pd.Series(False, index=both)
+    changed = pd.Series(False, index=both)
+    rows = []
+    for c in common_values:
+        a, b = o.loc[both, c], n.loc[both, c]
+        keep = a.notna() & b.isna()
+        retained |= keep
+        # combine_first also handles a text column returned entirely as NA
+        # (which pandas otherwise infers as float64).
+        n[c] = n[c].combine_first(o[c].reindex(n.index))
+        b = n.loc[both, c]
+        na, nb = pd.to_numeric(a, errors="coerce"), pd.to_numeric(b, errors="coerce")
+        numeric = na.notna() & nb.notna()
+        same = (a.isna() & b.isna()) | (a.notna() & b.notna() & a.eq(b))
+        same = same | (numeric & np.isclose(na.astype(float), nb.astype(float), rtol=1e-9, atol=0))
+        revised = ~same
+        changed |= revised
+        if log_revisions:
+            for i in np.flatnonzero(revised.to_numpy()):
+                k = both[i] if isinstance(both[i], tuple) else (both[i],)
+                stamp = pd.Timestamp(k[keys.index("date")])
+                rows.append({"file": file, "date": stamp.strftime(ISO) if stamp != stamp.normalize() else stamp.strftime("%Y-%m-%d"),
+                             "key": "|".join(str(x) for x, name in zip(k, keys) if name != "date"), "column": c,
+                             "old_value": a.iloc[i], "new_value": b.iloc[i]})
+    # New fields added to an already-known date have no proven vintage;
+    # record first observed non-null values in the revision log as well.
+    for c in [c for c in n.columns if c not in o and c not in NOT_VALUES]:
+        b = n.loc[both, c]
+        known = b.notna()
+        changed |= known
+        if log_revisions:
+            for i in np.flatnonzero(known.to_numpy()):
+                k = both[i] if isinstance(both[i], tuple) else (both[i],)
+                stamp = pd.Timestamp(k[keys.index("date")])
+                rows.append({"file": file, "date": stamp.strftime(ISO) if stamp != stamp.normalize() else stamp.strftime("%Y-%m-%d"),
+                             "key": "|".join(str(x) for x, name in zip(k, keys) if name != "date"), "column": c,
+                             "old_value": np.nan, "new_value": b.iloc[i]})
+    # Keep omitted old columns as well as complete old rows. Do not silently
+    # change old availability metadata solely because a partial fetch omitted
+    # a value. A genuinely changed row has only been verified at capture.
+    for c in o.columns:
+        if c not in n:
+            n[c] = o[c].reindex(n.index)
+            if c not in NOT_VALUES:
+                retained |= o.loc[both, c].notna()
+        elif c in NOT_VALUES:
+            n.loc[both, c] = n.loc[both, c].where(n.loc[both, c].notna(), o.loc[both, c])
+    if retained.any():
+        k = both[retained & ~changed]
+        for c in (set(o.columns) & set(n.columns) & NOT_VALUES):
+            n.loc[k, c] = o.loc[k, c]
+    # Leave provider-reported release times untouched in the value table; the
+    # revision log records detection time, and such sources still need vintages.
+    if rows:
+        log = pd.DataFrame(rows).assign(detected_at_utc=now_utc().strftime(ISO))
+        path = PUBLIC / REVISIONS
+        with _LOCK:
+            log.to_csv(path, mode="a", header=not path.exists(), index=False, float_format="%.10g")
+        print(f"  ~ {file}: {len(rows)} valori rivisti, versione precedente in {REVISIONS}")
     gone = o.index.difference(n.index)
     if len(gone):
         print(f"  ~ {file}: {len(gone)} righe non più restituite dalla fonte, conservate")
-    if log_revisions:
-        both, rows = o.index.intersection(n.index), []
-        for c in [c for c in o.columns if c in n.columns and c not in NOT_VALUES]:
-            a, b = (x.loc[both, c].mask(lambda v: v.astype(str) == "") for x in (o, n))   # "" nel CSV è un vuoto
-            na, nb = pd.to_numeric(a, errors="coerce"), pd.to_numeric(b, errors="coerce")
-            same = (a.isna() & b.isna()).to_numpy() | np.isclose(na.astype(float), nb.astype(float), rtol=1e-9, atol=0)
-            text = na.isna().to_numpy() & a.notna().to_numpy()     # colonne di testo: confronto diretto
-            same = np.where(text, a.astype(str).to_numpy() == b.astype(str).to_numpy(), same)
-            for i in np.flatnonzero(~same):
-                k = both[i] if isinstance(both[i], tuple) else (both[i],)
-                rows.append({"file": file, "date": pd.Timestamp(k[keys.index("date")]).strftime("%Y-%m-%d"),
-                             "key": "|".join(str(x) for x, name in zip(k, keys) if name != "date"), "column": c,
-                             "old_value": a.iloc[i], "new_value": b.iloc[i]})
-        if rows:
-            log = pd.DataFrame(rows).assign(detected_at_utc=now_utc().strftime(ISO))
-            path = PUBLIC / REVISIONS
-            with _LOCK:
-                log.to_csv(path, mode="a", header=not path.exists(), index=False, float_format="%.10g")
-            print(f"  ~ {file}: {len(rows)} valori rivisti, versione precedente in {REVISIONS}")
     out = pd.concat([n, o.loc[gone]]).reset_index() if len(gone) else n.reset_index()
     return out[[*new.columns, *[c for c in out.columns if c not in new.columns]]]
 

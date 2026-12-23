@@ -138,25 +138,27 @@ def yahoo(ticker: str, cat: str, desc: str) -> None:
     time.sleep(0.6)
 
 
-def blockchain(chart: str, cat: str, desc: str) -> None:
-    r = get(f"https://api.blockchain.info/charts/{chart}",
-            {"timespan": "all", "format": "json", "sampled": "false"})
-    df = pd.DataFrame(r.json()["values"]).rename(columns={"x": "date", "y": "value"})
+def normalize_blockchain(chart: str, values: list[dict]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Trasformazione pura del formato della risposta (nessun accesso alla fonte).
+    Il risultato NON stabilisce la data di acquisizione o i diritti dei dati.
+    L'ultimo giorno di una serie intraday può essere incompleto e si esclude."""
+    df = pd.DataFrame(values).rename(columns={"x": "date", "y": "value"})
     df["date"] = pd.to_datetime(df["date"], unit="s", utc=True)
-    df = df.sort_values("date")
-    if chart == "mempool-size":   # una lettura ogni 15 minuti, molto variabile: si conserva intera, con l'ora
-        store_intraday("blockchain_com", "mempool-size_15m", df, "15 minuti", cat, f"{desc}, ogni 15 minuti")
-    # market-cap e total-bitcoins danno un punto per blocco: si tiene l'ultimo del giorno, e si scarta il giorno
-    # finale perché può essere incompleto (la fonte a volte si ferma a metà giornata)
+    df = df.sort_values("date").drop_duplicates("date", keep="last")
+    raw = df.copy()
     day = df["date"].dt.normalize()
     if day.duplicated().any():
         df, day = df[day < day.max()], day[day < day.max()]
     if chart == "mempool-size":
         df = df.assign(value_mean=df.groupby(day)["value"].transform("mean"))
-    df = df.assign(date=day).drop_duplicates("date", keep="last")
-    # su Blockchain.com i dati partono dal 2009: qui teniamo tutto (START è precedente)
-    store("blockchain_com", chart, df, cat, desc)
-    time.sleep(1)
+    return raw, df.assign(date=day).drop_duplicates("date", keep="last")
+
+
+def blockchain(chart: str, cat: str, desc: str) -> None:
+    # L'API aperta non conferma il diritto di ripubblicare o usare i dati per
+    # ricerca modellistica, né la provenienza delle versioni storiche.
+    # Nessuna richiesta e nessuna sovrascrittura dei CSV esistenti.
+    raise PermissionError("Blockchain.com in quarantena: verificare condizioni di riuso e vintage prima di acquisire")
 
 
 def coinmetrics() -> None:

@@ -145,11 +145,7 @@ def yahoo() -> pd.DataFrame:
 
 
 def blockchain_com() -> pd.DataFrame:
-    data = get_json("https://api.blockchain.info/charts/market-price",
-                    {"timespan": "all", "format": "json", "sampled": "false"})
-    df = pd.DataFrame(data["values"]).rename(columns={"x": "date", "y": "price_avg"})
-    df["date"] = pd.to_datetime(df["date"], unit="s", utc=True)
-    return df[df["price_avg"] > 0].reset_index(drop=True)
+    raise PermissionError("Blockchain.com in quarantena: diritti e vintage non verificati")
 
 
 # ---------------------------------------------------------------- main

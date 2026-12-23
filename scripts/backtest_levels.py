@@ -50,6 +50,11 @@ def volume_profile(h1: pd.DataFrame) -> pd.DataFrame:
     key = h1["open_time"].dt.tz_localize(None).dt.to_period("M")
     rows = []
     for m, g in h1.groupby(key.to_numpy()):
+        month_start = m.start_time.tz_localize("UTC")
+        month_end = (m + 1).start_time.tz_localize("UTC")
+        expected = pd.date_range(month_start, month_end, freq="h", inclusive="left")
+        if not pd.DatetimeIndex(g["open_time"]).equals(expected):
+            continue
         x, v = np.log(((g["high"] + g["low"] + g["close"]) / 3).to_numpy()), g["volume"].to_numpy()
         if v.sum() <= 0:
             continue
@@ -117,10 +122,13 @@ def catalog(d: pd.DataFrame, h1: pd.DataFrame, tf: str) -> dict[str, list[tuple[
     C = d["close"].to_numpy()
     dec = np.floor(np.log10(C))
     out["tondo"] = []
-    for k in np.unique(dec):
-        idx = np.flatnonzero(dec == k)
+    # Una decade è attiva soltanto quando il close precedente la segnala.
+    # Intervalli contigui: nessun ultimo ritorno nella decade deciso col futuro.
+    starts = np.r_[0, np.flatnonzero(dec[1:] != dec[:-1]) + 1]
+    ends = np.r_[starts[1:], n]
+    for s, e in zip(starts, ends):
         for m in range(1, 11):
-            out["tondo"].append((int(idx[0]) + 1, int(idx[-1]) + 1, m * 10.0 ** k))
+            out["tondo"].append((int(s) + 1, min(n, int(e) + 1), m * 10.0 ** dec[s]))
     return out
 
 
@@ -149,14 +157,14 @@ def touches(d: pd.DataFrame, A: np.ndarray, s: int, e: int, level) -> list[tuple
 
 def outcome(H, L, C, i, x, w, side):
     """(tiene?, risultato in ATR) seguendo il prezzo dal livello x. None se la finestra non finisce prima dell'holdout."""
-    if not w > 0:
+    # Escludere TUTTI i tocchi senza orizzonte completo, anche se la rottura
+    # sarebbe osservabile sulla prima candela: evitare censura asimmetrica.
+    if not w > 0 or i + HORIZON >= len(C):
         return None
     good, bad = x + side * w, x - side * w
     # candela del tocco: oltre il livello ci si arriva per forza DOPO averlo toccato, quindi la rottura è certa
     if (L[i] <= bad) if side == 1 else (H[i] >= bad):
         return 0.0, -1.0
-    if i + HORIZON >= len(C):
-        return None
     for j in range(i + 1, i + HORIZON + 1):
         if (L[j] <= bad) if side == 1 else (H[j] >= bad):
             return 0.0, -1.0
@@ -204,6 +212,8 @@ def study(tf: str) -> pd.DataFrame:
     I, X = ev["i"].to_numpy(), ev["level"].to_numpy()
     tol = 0.5 * A[I - 1]
     for typ, lv in fixed.items():
+        if not lv:
+            continue
         S, E, V = (np.array(z) for z in zip(*lv))
         for q in range(0, len(ev), 2000):
             sl = slice(q, q + 2000)

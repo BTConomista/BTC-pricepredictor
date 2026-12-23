@@ -16,6 +16,8 @@ class ScenariosTest(unittest.TestCase):
         self.path.write_text("date,open_interest_all,lev_money_positions_long,lev_money_positions_short,available_at,release_uncertain\n2026-12-01,100,20,10,2026-12-04T20:30:00Z,False\n2026-12-08,100,10,20,2026-12-11T20:30:00Z,False\n2026-12-15,200,30,20,2026-12-18T20:30:00Z,False\n")
         x=position(self.path,"nasdaq100",date(2026,12,8),self.cutoff)
         self.assertEqual((x["cohort"],x["net_contracts"],x["change_vs_prior_week_pct_points"]),("leveraged_funds",-10,-20))
+        self.assertEqual((x["comparison_observation_date"], x["comparison_release_at_utc"], x["comparison_interval_days"]),
+                         ("2026-12-01", "2026-12-04T20:30:00+00:00", 7))
         with self.assertRaisesRegex(ValueError,"confirmed"):
             position(self.path,"nasdaq100",date(2026,12,15),self.cutoff)
 
