@@ -78,7 +78,13 @@ def passo_v3(d, sha, preso, ora) -> list[str]:
     return P3.passo(d, sha, preso, ora, X.commit())
 
 
-PASSI, STATI = [passo_v2, passo_v3], [stato_v2, P3.stato]
+def stato_ciclo() -> list[str]:
+    s = json.loads(P3.SPEC.read_text())
+    return ["## Calendario del ciclo (v3.0, congelato)", "", "Date attese dagli intervalli dei tre crolli oltre il 75%. Tre casi soli: indicazione, non previsione affidabile.", "",
+            *[f"- {x['evento']}: intorno al {x['data_attesa'][8:]}/{x['data_attesa'][5:7]}/{x['data_attesa'][:4]}" for x in s["calendario"]]]
+
+
+PASSI, STATI = [passo_v2, passo_v3], [stato_v2, P3.stato, stato_ciclo]
 
 
 def main():
