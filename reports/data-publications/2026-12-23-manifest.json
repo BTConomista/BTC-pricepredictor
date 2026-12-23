@@ -1,0 +1,138 @@
+{
+  "base_commit": "99344390007d49b8e174af8ecdd0de3be2912974",
+  "base_tree": "7b6e427674a076439ae566c0c65e836bf0a3e75e",
+  "captured_by_utc": "2026-12-23T07:04:21.107631+00:00",
+  "date_utc": "2026-12-23",
+  "inventory_paths": 1285,
+  "coverage": {
+    "rights_not_verified": 55,
+    "not_verified_this_run": 56,
+    "derived_not_regenerated": 262,
+    "paused_collection_yahoo": 279,
+    "paused_fred_alfred": 155,
+    "published_append": 9,
+    "verified_no_new_release": 52,
+    "published_separate_release_vintage": 3,
+    "derived_blocked_input": 414
+  },
+  "appended_rows": 9,
+  "updates": [
+    {
+      "path": "data/external/altri/wikipedia_en_Bitcoin.csv",
+      "count": 1,
+      "last_before": "2026-12-21",
+      "last_after": "2026-12-22",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Bitcoin/daily/20261222/20261222",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-23T07:04:21.107631+00:00",
+      "git_blob": "560b664397f5480015effc6eddae37c9bf585fed",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/altri/wikipedia_it_Bitcoin.csv",
+      "count": 1,
+      "last_before": "2026-12-21",
+      "last_after": "2026-12-22",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/it.wikipedia/all-access/user/Bitcoin/daily/20261222/20261222",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-23T07:04:21.107631+00:00",
+      "git_blob": "ae80ba2beb8b02a4335a9009c381565efa56162e",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/altri/wikipedia_en_Cryptocurrency.csv",
+      "count": 1,
+      "last_before": "2026-12-21",
+      "last_after": "2026-12-22",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Cryptocurrency/daily/20261222/20261222",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-23T07:04:21.107631+00:00",
+      "git_blob": "e50780d7be69725432c960d1b9486fe897d0067c",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/alternative_me/fear_greed.csv",
+      "count": 1,
+      "last_before": "2026-12-22",
+      "last_after": "2026-12-23",
+      "url": "https://api.alternative.me/fng/",
+      "credit": "Alternative.me Crypto Fear & Greed Index (BTC), https://alternative.me/crypto/fear-and-greed-index/",
+      "capture_upper_bound_utc": "2026-12-23T07:04:21.107631+00:00",
+      "git_blob": "17779425ca7e83411bd7a9a5fc65e4f9dfa05265",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/treasury/debt_to_penny.csv",
+      "count": 1,
+      "last_before": "2026-12-18",
+      "last_after": "2026-12-21",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny",
+      "credit": "U.S. Treasury Fiscal Data — Debt to the Penny; USD, original precision",
+      "capture_upper_bound_utc": "2026-12-23T07:04:21.107631+00:00",
+      "git_blob": "b809633fc764e07d9e03fc4ed6b2804540d6fd52",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/mof_japan/jgb_2Y.csv",
+      "count": 1,
+      "last_before": "2026-12-21",
+      "last_after": "2026-12-22",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+      "credit": "Japan Ministry of Finance; calculated JGB yields (%), PDL 1.0; original precision, date normalized ISO; not underlying JSDA prices.",
+      "capture_upper_bound_utc": "2026-12-23T07:04:21.107631+00:00",
+      "git_blob": "fd9f6af950aba1ef271057573034646d1fbd7d0a",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/mof_japan/jgb_5Y.csv",
+      "count": 1,
+      "last_before": "2026-12-21",
+      "last_after": "2026-12-22",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+      "credit": "Japan Ministry of Finance; calculated JGB yields (%), PDL 1.0; original precision, date normalized ISO; not underlying JSDA prices.",
+      "capture_upper_bound_utc": "2026-12-23T07:04:21.107631+00:00",
+      "git_blob": "1d6145913e1dd560f5d9ab9cbb1aee89fa5b982b",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/mof_japan/jgb_10Y.csv",
+      "count": 1,
+      "last_before": "2026-12-21",
+      "last_after": "2026-12-22",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+      "credit": "Japan Ministry of Finance; calculated JGB yields (%), PDL 1.0; original precision, date normalized ISO; not underlying JSDA prices.",
+      "capture_upper_bound_utc": "2026-12-23T07:04:21.107631+00:00",
+      "git_blob": "013f9b7ac26b7fd2716080d4ddb9478403a858df",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/mof_japan/jgb_30Y.csv",
+      "count": 1,
+      "last_before": "2026-12-21",
+      "last_after": "2026-12-22",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+      "credit": "Japan Ministry of Finance; calculated JGB yields (%), PDL 1.0; original precision, date normalized ISO; not underlying JSDA prices.",
+      "capture_upper_bound_utc": "2026-12-23T07:04:21.107631+00:00",
+      "git_blob": "ca40b967c38d0d41826d8a8499a6a21fecb6660e",
+      "release_at_utc": null
+    }
+  ],
+  "primary_macro_release_vintage": {
+    "path": "reports/data-publications/primary-macro-2026-12-23.json",
+    "new_observations": 3,
+    "revisions": 6,
+    "source": "Board of Governors H.6, December 22, 2026"
+  },
+  "strategy": "Verified EDGAR recent filings; three new Form 4, no new 8-K/8-K/A after previous accession 0001193125-26-504333.",
+  "priority": "No priority raw archive: acquisition/reuse limits remain unverified, no suspended sources queried.",
+  "models": {
+    "closed_day_utc": "2026-12-22",
+    "tests_passed": 11
+  },
+  "market_scenarios": {
+    "tests_passed": 7,
+    "cot_latest": "2026-12-16",
+    "energy_inventory": "prior verified vintages, not new release",
+    "prior_week_caveat": "COT metric actually compares previous observed release Dec14, not a calendar week."
+  }
+}
