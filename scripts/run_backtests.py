@@ -50,7 +50,8 @@ def run_rules() -> tuple[pd.DataFrame, dict[str, pd.Series], dict]:
     res["periods_n"] = res[A].notna().sum(axis=1)
     stable = (res["periods_pos"] == res["periods_n"]) & (res["periods_n"] >= 2) & (res["alpha_stress"] > 0) & (res["alpha_delay"] > 0)
     res["verdict"] = np.select([(res["p_fwer"] < 0.05) & stable, (res["q_bh"] < 0.10) & stable], ["supera", "indizio"], "no")
-    return res.sort_values("t", ascending=False).reset_index(drop=True), pos, {"bars": bars, "ret": ret, "skipped": skipped}
+    ctx = {"bars": bars, "ret": ret, "skipped": skipped, "t_crit": res.attrs["t_crit_5pct"]}
+    return res.sort_values("t", ascending=False).reset_index(drop=True), pos, ctx
 
 
 def grid(d: pd.DataFrame, ret: pd.Series) -> pd.DataFrame:
@@ -77,7 +78,7 @@ def selection(res: pd.DataFrame, pos: dict, ret: pd.Series) -> tuple[pd.DataFram
         a, z = pd.Timestamp(f"{y}-01-01", tz="UTC"), pd.Timestamp(f"{y + 1}-01-01", tz="UTC")
         past = P.index < a - pd.Timedelta(days=2)
         nobs = P[past].notna().sum()
-        ok = nobs[nobs >= 3 * 365].index
+        ok = nobs[nobs >= 3 * 365 - 10].index     # tre anni, meno i giorni di margine a cavallo del 1° gennaio
         sh = net.loc[past, ok].mean() / net.loc[past, ok].std()
         al = pd.Series({i: tstat(active(P.loc[past, i].dropna().to_numpy(), r[past][P.loc[past, i].notna()].to_numpy(), COST)) for i in ok})
         yr = (P.index >= a) & (P.index < z)
@@ -130,6 +131,11 @@ def variants(pos: dict, bars: dict, ret: dict) -> pd.DataFrame:
         rows.append({"variante": name, "from": idx[0].date().isoformat(), "exposure": a.mean(), **curve_stats(net, ppy)})
 
     add("Compra e tieni", pd.Series(1.0, index=v.index).where(v.notna()), r, COST)
+    # aggiunto dopo il protocollo: il drawdown più basso viene dal timing o solo dall'essere meno investiti?
+    for k in ("vote", "h4_don55", "vote_vol"):
+        q = pos[k]
+        w = q[q.index >= EVAL_START].mean()
+        add(f"Posizione costante al {w:.0%} (esposizione media di {k})", pd.Series(w, index=v.index).where(v.notna()), r, COST)
     for c in (0.0, 0.0005, COST, COST_STRESS, 0.005):
         add(f"Voto di trend, costo {c:.2%} per lato", v, r, c)
     for k in (1, 2, 3):
@@ -160,11 +166,12 @@ def stage_rules() -> dict:
     transfer().round(5).to_csv(OUT / "altri_mercati.csv", index=False)
     variants(pos, ctx["bars"], ctx["ret"]).round(5).to_csv(OUT / "varianti_trend.csv", index=False)
     cur = {}
-    for k, p in {"compra e tieni": pd.Series(1.0, index=pos["vote"].index), "voto di trend": pos["vote"], "trend x volatilità": pos["vote_vol"]}.items():
+    for k, p in {"compra e tieni": pd.Series(1.0, index=pos["vote"].index), "voto di trend": pos["vote"], 
+                 "costante stessa esposizione": pd.Series(pos["vote"][pos["vote"].index >= EVAL_START].mean(), index=pos["vote"].index)}.items():
         a, b_, idx = align(p, r)
         cur[k] = pd.Series(np.cumprod(1 + a * b_ - costs(a, COST)), index=idx)
     pd.DataFrame(cur).round(5).to_csv(OUT / "curve.csv", index_label="t")
-    return {"rules": len(res), "skipped": ctx["skipped"], "verdicts": {k: int(v) for k, v in res["verdict"].value_counts().items()}}
+    return {"rules": len(res), "skipped": ctx["skipped"], "t_crit_5pct": round(ctx["t_crit"], 3), "verdicts": {k: int(v) for k, v in res["verdict"].value_counts().items()}}
 
 
 def stage_levels() -> dict:
@@ -183,7 +190,7 @@ def stage_model() -> dict:
             e.pop("_shifts")
             ms.append({"strategia": k, **e})
     mod.round(5).to_csv(OUT / "modello.csv", index=False)
-    vol.round(5).to_csv(OUT / "modello_volatilita.csv", index=False)
+    vol.drop(columns=["hit", "up_share"]).round(5).to_csv(OUT / "modello_volatilita.csv", index=False)
     pd.DataFrame(ms).round(5).to_csv(OUT / "modello_strategia.csv", index=False)
     return {"models": len(mod) + len(vol)}
 

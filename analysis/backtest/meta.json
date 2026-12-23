@@ -1,0 +1,14 @@
+{
+  "holdout_start": "2025-12-08",
+  "eval_start": "2014-01-01",
+  "cost_per_side": 0.0015,
+  "rules": 160,
+  "skipped": [],
+  "t_crit_5pct": 3.762,
+  "verdicts": {
+    "no": 160
+  },
+  "touches_real": 57309,
+  "touches_control": 208645,
+  "models": 23
+}

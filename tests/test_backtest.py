@@ -23,13 +23,48 @@ def test_holdout_never_loaded():
         assert E.load_bars(tf=tf).index.max() <= E.HOLDOUT_START
 
 
-@pytest.mark.parametrize("rule", [r for r in S.RULES if r.tf == "1d"], ids=lambda r: r.id)
-def test_no_lookahead(rule, bars):
-    """Tagliando la storia a una data, le posizioni precedenti non devono cambiare."""
-    d = bars[bars.index >= "2018-06-01"]
-    cut = d[d.index <= "2023-03-15"]
-    a, c = rule.fn(d).reindex(cut.index), rule.fn(cut)
-    pd.testing.assert_series_equal(a.iloc[-400:], c.iloc[-400:], check_names=False, check_freq=False)
+CUTS = pd.date_range("2023-02-01", periods=14, freq="17D", tz="UTC")
+_REAL_LOAD = S.load_pit
+
+
+def last_positions(fn, d, monkeypatch, cuts=CUTS):
+    """Posizione all'ultima candela: con tutta la storia e con prezzi E dati esterni troncati a quella data."""
+    cache = {}
+
+    def load(cut):
+        def f(file, allow=frozenset({"ok"}), **k):
+            key = (file, frozenset(allow))
+            if key not in cache:
+                cache[key] = _REAL_LOAD(file, allow=set(allow), **k)
+            x = cache[key]
+            y = x[x["available_at"] <= cut].reset_index(drop=True) if cut is not None else x.copy()
+            y.attrs.update(x.attrs)
+            return y
+        return f
+
+    monkeypatch.setattr(S, "load_pit", load(None))
+    full = fn(d).reindex(cuts).to_numpy(float)
+    part = []
+    for c in cuts:
+        monkeypatch.setattr(S, "load_pit", load(c))
+        part.append(float(fn(d[d.index <= c]).iloc[-1]))
+    return full, np.array(part)
+
+
+@pytest.mark.parametrize("rule", S.RULES, ids=lambda r: r.id)
+def test_no_lookahead(rule, bars, monkeypatch):
+    """La posizione presa a una data non cambia se tutto ciò che viene dopo non esiste ancora."""
+    d = bars if rule.tf == "1d" else E.load_bars(tf="4h")
+    d = d[d.index >= ("2020-06-01" if rule.tf == "1d" else "2022-01-01")]
+    cuts = CUTS[:5] if rule.id in ("m2", "cpi") else CUTS      # le versioni ALFRED sono lente da ricostruire
+    full, part = last_positions(rule.fn, d, monkeypatch, cuts)
+    np.testing.assert_allclose(full, part, atol=1e-6)
+
+
+def test_lookahead_check_catches_a_one_day_peek(bars, monkeypatch):
+    d = bars[bars.index >= "2022-01-01"]
+    full, part = last_positions(lambda x: (x["close"].shift(-1) > x["close"]).astype(float), d, monkeypatch)
+    assert not np.array_equal(full, part)
 
 
 def test_levels_known_only_after_confirmation(bars):

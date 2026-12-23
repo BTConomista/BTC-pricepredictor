@@ -570,6 +570,15 @@ Stesso schema dello studio sulle medie, esteso ai livelli orizzontali:
 5. **Correzione per i test multipli** (si registrano tutti i confronti fatti) e stabilità tra periodi diversi; l'holdout si apre una sola volta, alla fine.
 6. Ciò che supera i test diventa feature: distanza dal supporto e dalla resistenza più vicini, loro forza, confluenza.
 
+### 9.5 Primi backtest
+
+160 regole, 14 tipi di supporto e resistenza e un modello multi-variabile, con protocollo scritto prima e holdout chiuso: [`analysis/backtest.md`](analysis/backtest.md). In sintesi:
+
+- **Nessuna regola supera la soglia** corretta per il numero di tentativi. Le più vicine sono quelle di trend, ma dal 2024 il loro vantaggio è quasi zero.
+- **Supporti e resistenze**: i livelli veri non tengono più di quelli finti. La media 50 su 4h come resistenza (candidata della sezione 9.3) non è confermata: +5 punti, z = 1,7.
+- **Altri asset, macro e on-chain** non migliorano la previsione del rendimento a 1 e 7 giorni.
+- **La volatilità è prevedibile** (R² fuori campione del 26% a 7 giorni), il rendimento quasi per niente (0,3% a 1 giorno).
+
 ---
 
 ## 10. Studio storico: cosa ha mosso BTC in passato
@@ -640,7 +649,7 @@ Per non partire con centinaia di variabili, una prima classificazione (da discut
 
 ### Piano concordato per il primo modello (rendimento BTC/USD del giorno dopo)
 
-Nessun backtest finché non c'è un'ipotesi concreta da provare. Quando ci sarà, si procede in quest'ordine.
+Una prima batteria di backtest esplorativi è stata fatta il 23/12/2026 ([`analysis/backtest.md`](analysis/backtest.md)). Per il primo modello vale ancora quest'ordine.
 
 1. **Date di rilascio e revisioni, su poche serie.** Per ogni osservazione si salvano tre campi:
    - il periodo a cui si riferisce il dato;

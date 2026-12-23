@@ -143,6 +143,11 @@ def add_multiple_testing(res: pd.DataFrame, shifts: list[np.ndarray], n_draws: i
     mx = np.max([s[(u * len(s)).astype(int)] for s in shifts], axis=0)
     res = res.copy()
     res["p_fwer"] = [(1 + (mx >= t).sum()) / (n_draws + 1) for t in res["t"]]
+    res.attrs["t_crit_5pct"] = float(np.quantile(mx, 0.95))     # t che la regola più fortunata supera nel 5% dei casi
+    # aggiunto DOPO aver visto i risultati (fuori protocollo): lo stesso controllo sul lato opposto,
+    # per le regole che scelgono i giorni peggio del caso
+    mn = np.min([s[(u * len(s)).astype(int)] for s in shifts], axis=0)
+    res["p_fwer_neg"] = [(1 + (mn <= t).sum()) / (n_draws + 1) for t in res["t"]]
     p = res["p"].to_numpy()
     o = np.argsort(p)
     q = np.minimum.accumulate((p[o] * len(p) / np.arange(1, len(p) + 1))[::-1])[::-1]

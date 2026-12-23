@@ -1,0 +1,10 @@
+anno,candidate,top1,top1_alpha,top5,rend_top1,rend_btc
+2017,120,obv,macd,obv macd wti_mom don55 t_swing,4.1718,13.3635
+2018,120,macd,wti_mom,macd wti_mom obv sma20 m_open,-0.2939,-0.7339
+2019,122,macd,macd,macd y_open sma20 don20 bb_brk,0.3643,0.9385
+2020,122,macd,y_open,macd sma20 y_open don20 vote_vol,2.6572,3.0498
+2021,127,macd,macd,macd don20 vote_vol sma20 bb_brk,0.3561,0.5942
+2022,132,macd,macd,macd don20 sma50 vote_vol vwma50,-0.3972,-0.6424
+2023,134,macd,t_swing,macd don20 t_swing sma140 vote_vol,0.7166,1.5564
+2024,139,retail,y_open,retail macd don20 sma50 t_swing,0.4566,1.209
+2025,143,retail,y_open,retail macd vote_vol y_open don20,0.0435,-0.0438
