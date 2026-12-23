@@ -5,4 +5,5 @@ requests
 openpyxl      # file .xlsx (NY Fed SCE e GSCPI, Atlanta Fed, SF Fed)
 xlrd          # file .xls (GPR, term premium ACM, stoccaggi di gas EIA)
 matplotlib    # grafici
+scikit-learn>=1.10  # solo scripts/v3/modelli.py
 pytest        # test

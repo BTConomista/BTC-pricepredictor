@@ -1,0 +1,45 @@
+{
+ "nota": "Prezzo: registro V2 (analysis/backtest-v2/fonti.json), stessa esportazione. Qui le serie ufficiali aggiunte in V3.",
+ "ufficiali": {
+  "nominale": {
+   "file": "data/external/treasury_curve/nominale.csv",
+   "sha256": "af2e5390fe0c59d3aa604996033a5495164afcdd6782239c5b4fb6248e6552e5",
+   "hash_di": "righe con available_at <= 2025-12-08T00:00Z, testo originale"
+  },
+  "reale": {
+   "file": "data/external/treasury_curve/reale.csv",
+   "sha256": "ae4ed50298e5c29e9a5f0a75dcb08218c1b00c3f349821ac978c4f7975b3c6c5",
+   "hash_di": "righe con available_at <= 2025-12-08T00:00Z, testo originale"
+  },
+  "dollaro": {
+   "file": "data/external/fed_board/h10_JRXWTFN_N_B.csv",
+   "sha256": "05cdc1ec1216b1b547f00db0b93ae45f0fd06f14c5c691d7d712170168a64678",
+   "hash_di": "righe con available_at <= 2025-12-08T00:00Z, testo originale"
+  },
+  "yen": {
+   "file": "data/external/fed_board/h10_RXI_N_B_JA.csv",
+   "sha256": "ef2025b9d1e2e3c4b7159fc62fab859a7c477df8402e728c36f30efe882455ca",
+   "hash_di": "righe con available_at <= 2025-12-08T00:00Z, testo originale"
+  },
+  "liquidita": {
+   "file": "data/external/fed_board/h41_liquidita.csv",
+   "sha256": "a72062a6a7309b3517a18d7101e652adb4dfb19a5debda7c0e0d6fb62fdaaa14",
+   "hash_di": "righe con available_at <= 2025-12-08T00:00Z, testo originale"
+  },
+  "cot": {
+   "file": "data/external/cftc/cot_cme_bitcoin.csv",
+   "sha256": "b1d631c541481abe58fc371c952aa53e33202881acf32964f917a19659946e2e",
+   "hash_di": "righe con available_at <= 2025-12-08T00:00Z, testo originale"
+  }
+ },
+ "diritti": "Opere del governo federale USA (Tesoro, Federal Reserve Board, CFTC): pubblico dominio. Verifica del repo in data/external/README.md.",
+ "disponibilita": "Colonna available_at dei file: ora di uscita prudente, mai quella dell'osservazione. Durante gli shutdown il COT resta vecchio finché non esce davvero; oltre 21 giorni diventa mancante.",
+ "verifica": "Curva nominale 2011 e 2025 riscaricata dal Tesoro il 23/12/2026: 499 giorni, 3 scadenze, nessuna differenza. Le altre serie: confronto con FRED già registrato nel README dei dati.",
+ "limite": "Nessuna prova di vintage prima della cattura: l'ipotesi è che tassi, cambi, bilancio della Fed e COT non siano stati corretti dopo la pubblicazione.",
+ "escluse": [
+  "Azioni, oro, ETF, altre crypto: fonti con diritti non verificati",
+  "M2, CPI, PIL: rivisti senza vintage ammesso",
+  "MVRV, realized cap, difficulty, Puell: nessun vintage prima del 18/11/2026",
+  "Funding, open interest e liquidazioni degli exchange: diritti non verificati"
+ ]
+}
