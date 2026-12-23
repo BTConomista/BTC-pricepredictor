@@ -91,6 +91,26 @@ def orizzonti():
     fig.savefig(BASE / "fase_ciclo.png", dpi=160)
 
 
+def forza():
+    r = pd.read_csv(R / "dopo_segnale_forza.csv")
+    r = r[(r["h"] == 14) & r["periodo"].isin([n for n, *_ in W.TRATTI])]
+    fig, ax = plt.subplots(figsize=(7.2, 5))
+    y = np.arange(len(r))[::-1]
+    ax.hlines(y, 100 * r["sempre_su"], 100 * r["azzeccate"], color=G2.GRIGLIA, lw=3)
+    ax.plot(100 * r["sempre_su"], y, "o", color=ARANCIO, ms=9, mec="white", mew=1.4, label="dire sempre «su»")
+    ax.plot(100 * r["azzeccate"], y, "o", color=BLU, ms=9, mec="white", mew=1.4, label="solo quando il segnale è acceso")
+    for k, v, g, n in zip(y, r["azzeccate"], r["giorni"], r["indipendenti"]):
+        ax.annotate(f"{100 * v:.0f}%  ({g} giorni, {n} episodi)", (100 * v, k), xytext=(9, 0), textcoords="offset points", va="center", fontsize=9)
+    ax.axvline(70, color=GRIGIO, lw=1)
+    ax.set_yticks(y, r["periodo"])
+    ax.set(xlim=(45, 100), ylim=(-0.6, len(r) - 0.4), xlabel="Prezzo più alto dopo 2 settimane, % (linea grigia = 70%)")
+    ax.grid(axis="y", visible=False)
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.01, 0.90), ncol=2, frameon=False, fontsize=9)
+    G2.titolo(fig, "Sul breve il candidato migliore è la forza del prezzo", "Chiusura oltre 2 deviazioni standard sopra la media a 50 giorni: si accende 1 giorno su 7")
+    fig.tight_layout(rect=(0, 0.04, 1, 0.84))
+    fig.savefig(BASE / "forza.png", dpi=160)
+
+
 def fasce():
     f = sorted((BASE / "prospettico" / "previsioni").glob("*.jsonl"))
     if not f:
@@ -124,4 +144,5 @@ if __name__ == "__main__":
     promesse()
     ciclo(dati.carica(x.dati))
     orizzonti()
+    forza()
     fasce()

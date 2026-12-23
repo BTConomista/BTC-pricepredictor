@@ -176,3 +176,33 @@ def test_crolli_e_regolarita():
     assert W.regolarita([(0, 5, True), (100, 110, True), (230, 221, False)]) == (30.0, 6.0)
     x = W.percorsi_a_blocchi(D["close"].to_numpy(), 3, 180)
     assert x.shape == (3, len(D)) and np.isin(np.round(np.diff(x[0]), 9), np.round(np.diff(np.log(D["close"])), 9)).all()
+
+
+def test_segnale_forza_v31_stessa_condizione_della_ricerca_e_giorni_muti(tmp_path, monkeypatch):
+    import json
+
+    import prospettico_v31 as P31
+    C = K.condizioni(K.caratteristiche(D))["Bollinger50 > 2"].to_numpy() > 0
+    assert np.array_equal(C, (P31.zeta(D["close"]) > P31.SOGLIA).to_numpy()) and 0 < C.sum() < len(C) / 2
+    st = {str(h): {"azzeccate": 0.7, "sempre_su": 0.55} for h in P31.ORIZZONTI}
+    monkeypatch.setattr(P31, "SPEC", tmp_path / "s.json")
+    P31.SPEC.write_text(json.dumps(P31.congela(D, "x", st)))
+    ora = lambda x: (x.index[-1] + pd.Timedelta(hours=10)).to_pydatetime()  # noqa: E731
+    i, j = np.flatnonzero(C[300:-10])[-1] + 300, np.flatnonzero(~C[300:-10])[-1] + 300
+    for n, (k, acceso) in enumerate(((i, True), (j, False))):
+        g, a, b = tmp_path / str(n), D.iloc[k - 229:k + 1], D.iloc[k - 221:k + 9]
+        P31.passo(a, "x", ora(a), ora(a), "c", g)
+        r = [json.loads(x) for x in next((g / "previsioni").iterdir()).read_text().splitlines()]
+        assert {x["forecast"]["direzione"] for x in r} == {"su" if acceso else None} and ("ACCESO" in "\n".join(P31.stato(g))) == acceso
+        P31.passo(b, "x", ora(b), ora(b), "c", g)
+        e = [json.loads(f.read_text()) for f in (g / "esiti").iterdir()]
+        assert len(e) == 1 and e[0]["acceso"] == acceso and e[0]["outcome"]["su"] == bool(D["close"].iloc[k + 7] > D["close"].iloc[k]) and (e[0]["loss"] is None) == (not acceso)
+    with pytest.raises(ValueError):
+        P31.emetti(a, json.loads(P31.SPEC.read_text()), (a.index[-1] + pd.Timedelta(days=1)).to_pydatetime(), ora(a), "x", "c")
+
+
+def test_condizioni_singole_tasso_di_base_per_tratto():
+    import verifiche as W
+    N, U, B = np.array([[[10.0], [10.0]]]), np.array([[[9.0], [3.0]]]), np.array([[0.9, 0.3]])
+    n, z = W._forza_statistica(N, U, B, (0, 1))
+    assert n[0, 0] == 20 and z[0, 0] == pytest.approx(0)       # accesa a caso in due periodi diversi: nessun vantaggio

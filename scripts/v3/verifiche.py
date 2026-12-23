@@ -233,3 +233,119 @@ def un_giorno(d: pd.DataFrame, uff: pd.DataFrame, lavori: int = 3) -> pd.DataFra
             righe.append({"regola": nome, "periodo": per, "giorni": int((s != 0).sum()), "azzeccate": ((s > 0) == (u > 0))[s != 0].mean(), "lordo_bp_giorno": 1e4 * lordo, "cambi_per_giorno": giri,
                           "netto_bp_costo_10": 1e4 * lordo - 10 * giri, "netto_bp_costo_30": 1e4 * lordo - 30 * giri, "costo_di_pareggio_bp": 1e4 * lordo / giri if giri else np.nan})
     return pd.DataFrame(righe)
+
+
+def senza_halving(d: pd.DataFrame, uff: pd.DataFrame) -> pd.DataFrame:
+    """La stessa ricerca di regole (1 e 2 condizioni) togliendo le condizioni sul semestre dall'halving."""
+    C = K.condizioni(K.caratteristiche(d, uff))
+    via = [c for c in C.columns if "halving" in c]
+    r = R.esegui(d, C.drop(columns=via), False)
+    return r.assign(condizioni_tolte=len(via))
+
+
+def regole_scelte(d: pd.DataFrame, uff: pd.DataFrame, h: int = 14, anni: str = "ultimi 4 anni") -> pd.DataFrame:
+    """Quali condizioni singole sono state scelte, in quanti trimestri, e come sono andate nei trimestri in cui erano in uso."""
+    C, y, t = K.condizioni(K.caratteristiche(d, uff)), np.nan_to_num(K.esito(d["close"].to_numpy(), h)), d.index
+    ok, A, Q, a0, g = np.isfinite(K.esito(d["close"].to_numpy(), h)), C.to_numpy() > 0, R.trimestri(t), t.searchsorted(R.INIZIO), R.FINESTRE[anni]
+    righe = []
+    for q, qf in zip(Q[:-1], Q[1:]):
+        f = max(q - h + 1, a0)
+        s = a0 if g is None else max(a0, q - g)
+        if f - s < 365:
+            continue
+        k, v, _, _ = R.scegli(A[s:f].sum(0).astype(float), (A[s:f] * y[s:f, None]).sum(0), y[s:f].mean(), h)
+        for i, z in zip(k, v):
+            w = np.flatnonzero(A[q:qf, i] & ok[q:qf]) + q
+            righe.append({"regola": C.columns[i], "verso": "su" if z > 0 else "giù", "giorni": len(w), "giuste": int(((y[w] > 0) == (z > 0)).sum())})
+    r = pd.DataFrame(righe).groupby(["regola", "verso"]).agg(trimestri=("giorni", "size"), giorni=("giorni", "sum"), giuste=("giuste", "sum")).reset_index()
+    return r.assign(h=h, azzeccate=r["giuste"] / r["giorni"].where(r["giorni"] > 0)).sort_values("giorni", ascending=False)
+
+
+FORZA = ("entro 3% dalla resistenza 20g", "entro 3% dalla resistenza 90g", "Bollinger50 > 2", "RSI7 > 80", "RSI14 > 70", "rottura massimo 20g")
+
+
+def forza(d: pd.DataFrame, uff: pd.DataFrame) -> pd.DataFrame:
+    """Le condizioni di forza scelte più spesso a 14 giorni, guardate anno per anno. Descrizione: sono state scelte su questi stessi dati."""
+    C, t, righe = K.condizioni(K.caratteristiche(d, uff)), d.index, []
+    for h in (7, 14, 30):
+        y = K.esito(d["close"].to_numpy(), h)
+        for k in FORZA:
+            p = np.where(C[k].to_numpy() > 0, 1, 0)
+            for n, a, b in (("2012-16", "2012-01-01", "2017-01-01"), ("2017-21", "2017-01-01", "2022-01-01"), ("2022-23", "2022-01-01", "2024-01-01"), ("2024-25", "2024-01-01", "2026-01-01")):
+                z = R.punteggio(p, y, t, h, pd.Timestamp(a, tz="UTC"), pd.Timestamp(b, tz="UTC"))
+                righe.append({"h": h, "condizione": k, "periodo": n, **{q: z[q] for q in ("n", "n_indip", "azzeccate", "sempre_su")}})
+    return pd.DataFrame(righe)
+
+
+# ---------------------------------------------------------------- tutte le condizioni singole, giudicate insieme
+TRATTI = (("2012-16", "2012-01-01", "2017-01-01"), ("2017-21", "2017-01-01", "2022-01-01"), ("2022-23", "2022-01-01", "2024-01-01"), ("2024-25", "2024-01-01", "2026-01-01"))
+FAMIGLIE = {"2012-25": (0, 1, 2, 3), "2017-25": (1, 2, 3), "2022-25": (2, 3)}
+BREVI = tuple(h for h in K.ORIZZONTI if h <= 90)
+
+
+def _conti(d: pd.DataFrame, uff: pd.DataFrame):
+    """(orizzonti x tratti x condizioni): giorni attivi, rialzi; e (orizzonti x tratti): tasso di base."""
+    A, c, t = K.condizioni(K.caratteristiche(d, uff)).to_numpy(np.float32), d["close"].to_numpy(), d.index
+    N, U, B = [], [], []
+    for h in BREVI:
+        y = K.esito(c, h)
+        for _, a, b in TRATTI:
+            q = (t >= pd.Timestamp(a, tz="UTC")) & (t < pd.Timestamp(b, tz="UTC")) & np.isfinite(y)
+            N.append(A[q].sum(0)), U.append(y[q].astype(np.float32) @ A[q]), B.append(y[q].mean())
+    f = (len(BREVI), len(TRATTI))
+    return np.array(N, float).reshape(*f, -1), np.array(U, float).reshape(*f, -1), np.array(B).reshape(f)
+
+
+def _finto_conti(a):
+    d, uff, seme = a
+    return _conti(K.segno_casuale(d, seme), uff)
+
+
+def _forza_statistica(N, U, B, tratti):
+    """Rialzi oltre il tasso di base del proprio tratto, per radice dei giorni attivi. Il segno dice il verso."""
+    i = list(tratti)
+    n = N[..., i, :].sum(-2)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return n, np.where(n > 0, (U[..., i, :] - B[..., i, None] * N[..., i, :]).sum(-2) / np.sqrt(n), 0.0)
+
+
+def condizioni_singole(d: pd.DataFrame, uff: pd.DataFrame, S: int = 400, lavori: int = 4) -> pd.DataFrame:
+    from concurrent.futures import ProcessPoolExecutor
+    nomi = list(K.condizioni(K.caratteristiche(d, uff)).columns)
+    N, U, B = _conti(d, uff)
+    with ProcessPoolExecutor(lavori) as ex:
+        F = [np.array(z) for z in zip(*ex.map(_finto_conti, [(d, uff, 50_000 + s) for s in range(S)], chunksize=10))]
+    out = []
+    for fam, tr in FAMIGLIE.items():
+        n, z = _forza_statistica(N, U, B, tr)
+        _, fz = _forza_statistica(*F, tr)
+        sd = fz.std(0)
+        ok = (n >= np.maximum(40, 3 * np.array(BREVI))[:, None]) & (sd > 0)
+        zs, fs = np.where(ok, z / np.where(sd > 0, sd, 1), 0), np.where(ok, fz / np.where(sd > 0, sd, 1), 0)
+        massimo = np.abs(fs).reshape(S, -1).max(1)
+        for i, h in enumerate(BREVI):
+            for j in np.flatnonzero(ok[i]):
+                su = z[i, j] > 0
+                r = {"famiglia": fam, "celle_provate": int(ok.sum()), "h": h, "condizione": nomi[j], "verso": "su" if su else "giù", "giorni": int(n[i, j]),
+                     "p": (1 + (np.abs(fz[:, i, j]) >= abs(z[i, j])).sum()) / (S + 1), "p_corretto": (1 + (massimo >= abs(zs[i, j])).sum()) / (S + 1)}
+                u = U[i, list(tr), j].sum() / n[i, j]
+                r["azzeccate"] = u if su else 1 - u
+                for k in tr:
+                    b, w = B[i, k], N[i, k, j]
+                    r |= {f"azz_{TRATTI[k][0]}": np.nan if not w else (U[i, k, j] / w if su else 1 - U[i, k, j] / w), f"base_{TRATTI[k][0]}": b if su else 1 - b, f"giorni_{TRATTI[k][0]}": int(w)}
+                out.append(r)
+    return pd.DataFrame(out).sort_values(["famiglia", "p_corretto", "p"]).reset_index(drop=True)
+
+
+def segnale_forza(d: pd.DataFrame, uff: pd.DataFrame, nome: str = "Bollinger50 > 2") -> pd.DataFrame:
+    """Il candidato breve: quanto spesso si accende, quanto rende e che cosa succede quando sbaglia. Un episodio = giorni accesi a meno di h giorni."""
+    a, c, t, righe = K.condizioni(K.caratteristiche(d, uff))[nome].to_numpy() > 0, d["close"].to_numpy(), d.index, []
+    for h in (7, 14, 30):
+        r = np.r_[c[h:] / c[:-h] - 1, np.full(h, np.nan)]
+        for n, x, z in (("2012-25", "2012-01-01", "2026-01-01"), *TRATTI, ("2022-25", "2022-01-01", "2026-01-01")):
+            m = (t >= pd.Timestamp(x, tz="UTC")) & (t < pd.Timestamp(z, tz="UTC")) & np.isfinite(r)
+            q = m & a
+            i = R.indipendenti(np.flatnonzero(q), h)
+            righe.append({"h": h, "periodo": n, "giorni": int(q.sum()), "quota_giorni": q.sum() / m.sum(), "indipendenti": len(i), "azzeccate": (r[q] > 0).mean(), "azzeccate_indipendenti": (r[i] > 0).mean(), "sempre_su": (r[m] > 0).mean(),
+                          "medio_pct": 100 * r[q].mean(), "mediano_pct": 100 * np.median(r[q]), "medio_sempre_pct": 100 * r[m].mean(), "medio_quando_sbaglia_pct": 100 * r[q & (r < 0)].mean(), "peggiore_pct": 100 * r[q].min()})
+    return pd.DataFrame(righe)
