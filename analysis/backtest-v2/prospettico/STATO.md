@@ -1,6 +1,6 @@
 # Stato delle previsioni
 
-Riscritto dal passo giornaliero il 23/12/2026 alle 19:04 UTC. Gli originali sono nei file `.jsonl` e non cambiano mai.
+Riscritto dal passo giornaliero il 23/12/2026 alle 19:33 UTC. Gli originali sono nei file `.jsonl` e non cambiano mai.
 
 ## Volatilità, intervalli e barriere (v2.0)
 
@@ -36,6 +36,14 @@ Ogni affermazione è costruita per essere vera circa 7 volte su 10. Non dicono l
 Esiti finora:
 
 - nessun esito maturato
+
+## Segnale di forza (v3.1)
+
+Si accende quando il prezzo è oltre 2 deviazioni standard sopra la media a 50 giorni. Oggi: -0,93. **Spento: nessuna previsione.**
+
+- 7 giorni: nel 2012-25 giusto nel 71% dei giorni accesi, contro 55% di «sempre su». Esiti veri finora: 0 giusti su 0.
+- 14 giorni: nel 2012-25 giusto nel 72% dei giorni accesi, contro 56% di «sempre su». Esiti veri finora: 0 giusti su 0.
+- 30 giorni: nel 2012-25 giusto nel 73% dei giorni accesi, contro 57% di «sempre su». Esiti veri finora: 0 giusti su 0.
 
 ## Calendario del ciclo (v3.0, congelato)
 

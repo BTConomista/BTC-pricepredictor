@@ -576,10 +576,11 @@ Stesso schema dello studio sulle medie, esteso ai livelli orizzontali:
 
 **Backtest V3** (23/12/2026, direzione, cicli e fasce al 70%, esplorativo fino al 07/12/2025): [`analysis/backtest-v3/`](analysis/backtest-v3/README.md).
 
-- **Direzione da 1 giorno a 2 mesi**: il 70% non si raggiunge, né con circa 467.000 combinazioni di condizioni né con i modelli.
+- **Direzione ogni giorno, da 1 giorno a 2 mesi**: il 70% non si raggiunge, né con circa 467.000 combinazioni di condizioni né con i modelli.
+- **Segnale di forza** (oltre 2 deviazioni standard sopra la media a 50 giorni): dopo 14 giorni più alto nel 72% dei casi contro il 56%. Acceso 1 giorno su 7, scelto dopo i risultati: da confermare.
 - **Direzione a 3 mesi**: la fase del ciclo di quattro anni arriva al 70,0% (sempre «su»: 60,1%) e passa il protocollo per un soffio. Pochi cicli: candidato, non prova. A 6 mesi e 1 anno 78% e 86%, non confermabili.
 - **Fasce di prezzo vere 7 volte su 10**: riuscite da 1 a 60 giorni.
-- **Prospettico**: specifica v3.0 emessa ogni giorno, riassunto in [`STATO.md`](analysis/backtest-v2/prospettico/STATO.md).
+- **Prospettico**: specifiche v3.0 e v3.1 emesse ogni giorno, riassunto in [`STATO.md`](analysis/backtest-v2/prospettico/STATO.md).
 
 **Backtest V2** (23/12/2026, su una sola fonte con diritti verificati, esplorativo fino al 07/12/2025): [`analysis/backtest-v2/`](analysis/backtest-v2/README.md).
 

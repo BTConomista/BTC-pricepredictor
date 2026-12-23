@@ -1,0 +1,36 @@
+regola,verso,trimestri,giorni,giuste,h,azzeccate
+halving: semestre 2,su,18,364,251,14,0.68956
+halving: semestre 6,su,26,364,249,14,0.68407
+entro 3% dalla resistenza 20g,su,17,338,234,14,0.69231
+Bollinger50 > 2,su,24,263,192,14,0.73004
+entro 3% dalla resistenza 90g,su,15,174,112,14,0.64368
+RSI7 > 80,su,21,167,116,14,0.69461
+COT fondi a leva 28g <= 0,giù,4,136,87,14,0.63971
+halving: semestre 4,giù,15,135,86,14,0.63704
+RSI14 > 70,su,17,132,75,14,0.56818
+tassi a 3 mesi 180g <= 0,su,2,131,56,14,0.42748
+Bollinger20 > 2,su,19,113,73,14,0.64602
+ATH da 181-365g,giù,3,106,48,14,0.45283
+tasso reale > 1%,giù,16,106,53,14,0.5
+quinto alto del range 90g,su,5,94,33,14,0.35106
+dollaro 90g <= 0,su,1,92,66,14,0.71739
+ribasso da ATH < 5%,su,14,69,38,14,0.55072
+3+ rialzi di fila,su,6,67,41,14,0.61194
+ribasso 5-20%,su,2,66,29,14,0.43939
+rottura massimo 20g,su,7,65,39,14,0.6
+Pi Cycle attivo,giù,1,63,43,14,0.68254
+5+ rialzi di fila,su,20,60,41,14,0.68333
+Mayer 1-1.5,su,2,55,11,14,0.2
+halving: semestre 3,su,13,50,13,14,0.26
+quinto basso del range 90g,su,1,50,21,14,0.42
+molto sotto Power Law (< -0.2),su,9,42,27,14,0.64286
+halving: semestre 8,su,1,20,1,14,0.05
+vol7 < metà vol30,su,2,18,7,14,0.38889
+rottura massimo 55g,su,2,17,8,14,0.47059
+entro 3% dal supporto 20g,su,1,14,6,14,0.42857
+barra ampia rialzista,su,5,13,9,14,0.69231
+halving: semestre 1,su,1,8,2,14,0.25
+RSI 14 sett > 65,su,1,5,0,14,0.0
+Mayer > 2.4,giù,1,0,0,14,
+rendimento 365g <= 0,su,1,0,0,14,
+tasso reale < 0,su,1,0,0,14,

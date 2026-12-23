@@ -1,0 +1,27 @@
+{
+ "versione": "v3.1",
+ "stimata_fino_a": "2025-12-07",
+ "sha256_dati": "4b7841fdb89eacc9700e9f2ca2ed6f35c7a068f0151347de2e1ffb7a8c677b47",
+ "finestra": 50,
+ "soglia": 2.0,
+ "orizzonti": [
+  7,
+  14,
+  30
+ ],
+ "scelta": "dopo i risultati di V3, tra 141 condizioni e 7 orizzonti",
+ "storico": {
+  "7": {
+   "azzeccate": 0.7053,
+   "sempre_su": 0.5543
+  },
+  "14": {
+   "azzeccate": 0.7243,
+   "sempre_su": 0.5635
+  },
+  "30": {
+   "azzeccate": 0.7302,
+   "sempre_su": 0.5736
+  }
+ }
+}
