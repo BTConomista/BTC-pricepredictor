@@ -54,6 +54,17 @@ Analisi **esplorativa**, chiesta dal proprietario del repo il 25/12/2026. Resta 
 - **E1, letture singole:** ogni variabile divisa in terzi con soglie calcolate sul solo passato (almeno 365 giorni). Differenza tra terzo alto e terzo basso in: quota di volte in rialzo; tocco di −10% meno la probabilità ufficiale di A. Orizzonti 7, 30, 90. Confronto con tutti gli spostamenti circolari di almeno 90 giorni, due code, Holm su 78.
 - **E2, tutto insieme:** regressione logistica (stessa regolarizzazione di V3), riaddestrata ogni 91 giorni su esiti maturi, valutata dal 01/01/2021. Rialzo: quattro famiglie insieme e una alla volta, contro la frequenza storica. Tocco di −10%: quattro famiglie più la probabilità ufficiale, contro la sola probabilità ufficiale. Brier, bootstrap come in A, Holm su 18. Promosso con la regola di A, sui periodi 2021-22 e 2023-25.
 
+## F. Volatilità da massimi e minimi (aggiunta)
+
+Scritta il 25/12/2026, **dopo** i risultati di A-E e **prima** di eseguire questa prova. Nasce dal controllo su che cosa mancava: V2, V3 e V4 stimano la volatilità solo dalle chiusure. L'idea non è alla cieca: una prova privata su candele orarie, non pubblicabile, suggeriva che una misura più fine della volatilità aiuti.
+
+- **Domanda:** la probabilità di toccare un livello migliora se la volatilità si legge da apertura, massimo, minimo e chiusura di giornata (varianza di Garman e Klass)?
+- **Due scale, nessun'altra:**
+  - ESCURSIONE: media esponenziale della varianza di Garman e Klass, con lo stesso peso 0,94 della EWMA;
+  - HAR_ESC: regressione del logaritmo della varianza media dei prossimi h giorni su quella di 1, 7 e 30 giorni, ristimata ogni 91 giorni su esiti maturi, almeno 365.
+- **Confronto:** contro il metodo ufficiale di A, a 1, 3, 7, 14, 30, 60 e 90 giorni. Stessi livelli, stessi giorni, stesso Brier, stesso bootstrap. Holm su 14. Promosso con la regola di A.
+- **Se promossa:** la v4.0 resta com'è; la scala nuova può entrare solo in una specifica separata.
+
 ## Dopo
 
 - Tutto viene riportato, anche i fallimenti. Aggiunte successive saranno etichettate.

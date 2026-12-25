@@ -2,7 +2,7 @@
 
   python scripts/v4/esegui.py registra                                  # impronte di calendari e sentiment (una volta)
   python scripts/v4/esegui.py tocchi|eventi|economia --dati D --out C   # C: cartella fuori dal repository
-  python scripts/v4/esegui.py ritocco|quattro --dati D --out C          # dopo «tocchi», nella stessa cartella
+  python scripts/v4/esegui.py ritocco|quattro|escursione --dati D --out C   # dopo «tocchi», nella stessa cartella
   python scripts/v4/esegui.py congela --dati D --out C                  # specifica prospettica v4.0 (una volta), dopo «tocchi»
   python scripts/v4/esegui.py dopo --dati D --out C                     # controlli aggiunti dopo i risultati, dopo «congela»
 
@@ -34,7 +34,7 @@ def impronte() -> dict:
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument("comando", choices=["registra", "tocchi", "eventi", "economia", "ritocco", "quattro", "congela", "dopo"])
+    a.add_argument("comando", choices=["registra", "tocchi", "eventi", "economia", "ritocco", "quattro", "escursione", "congela", "dopo"])
     a.add_argument("--dati", type=Path)
     a.add_argument("--out", type=Path)
     x = a.parse_args()
@@ -44,7 +44,7 @@ def main():
         return
     d, out = dati.carica(x.dati), dati.fuori_repo(x.out)
     out.mkdir(parents=True, exist_ok=True)
-    metodo = T.ufficiale(pd.read_csv(out / "tocchi.csv")) if x.comando in ("ritocco", "quattro", "congela", "dopo") else None
+    metodo = T.ufficiale(pd.read_csv(out / "tocchi.csv")) if x.comando in ("ritocco", "quattro", "escursione", "congela", "dopo") else None
     if x.comando == "congela":
         import prospettico_v4 as P4
         return P4.scrivi_specifica(d, metodo, pd.read_csv(out / "tocchi_calibrazione.csv"))
@@ -60,6 +60,9 @@ def main():
     elif x.comando == "quattro":
         V, P = Q.variabili(d), ufficiali(d, metodo)
         tab = {"quattro_letture": Q.letture(d, V, P, sum(Q.FAMIGLIE.values(), [])), "quattro_modelli": Q.modelli(d, V, P)}
+    elif x.comando == "escursione":
+        import escursione as F
+        tab = {"escursione": F.valuta(d, metodo)}
     elif x.comando == "dopo":
         import dopo as D
         import prospettico_v4 as P4

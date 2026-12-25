@@ -16,6 +16,7 @@ sys.path.insert(0, str(REPO / "scripts" / "v4"))
 import tocchi as T  # noqa: E402, I001
 import altri as A  # noqa: E402
 import dopo as DO  # noqa: E402
+import escursione as F  # noqa: E402
 import prospettico_v4 as P4  # noqa: E402
 import quattro as Q  # noqa: E402
 import ritocco as R  # noqa: E402
@@ -230,3 +231,45 @@ def test_minimi_di_ciclo():
     r = DO.minimi(pd.DataFrame({"open": c, "high": c, "low": c, "close": c}), 1.1)
     assert r["giorni_dal_massimo"].tolist() == [300, 300] and np.allclose(r["calo_pct"], -90)
     assert r["toccato_dopo_giorni"].iloc[0] == pytest.approx(18, abs=1) and np.isnan(r["toccato_dopo_giorni"].iloc[1])
+
+
+# ---------------------------------------------------------------- F, volatilità da massimi e minimi
+def test_garman_klass_a_mano():
+    d = pd.DataFrame({"open": [100.0, 100], "high": [110.0, 105], "low": [100.0, 105], "close": [105.0, 105]})
+    g = F.garman_klass(d)
+    assert g[0] == pytest.approx(0.5 * np.log(1.1) ** 2 - (2 * np.log(2) - 1) * np.log(1.05) ** 2)
+    assert g[1] == pytest.approx(0.01 ** 2 / 365)          # candela incoerente: pavimento, mai varianza negativa
+
+
+def test_escursione_non_guarda_avanti():
+    """Cambiare i prezzi dopo t non cambia né le scale né le probabilità fino a t."""
+    k, e = 3000, D.copy()
+    e.iloc[k + 1:] *= 1.7
+    e.iloc[k + 1:, e.columns.get_loc("high")] *= 1.3
+    a, b = F.scale(D), F.scale(e)
+    for m in F.NUOVI:
+        for h in (1, 30, 90):
+            np.testing.assert_allclose(a[m][h][:k + 1], b[m][h][:k + 1])
+    np.testing.assert_allclose(F.con_scala(D, 30, a["HAR_ESC"][30])[:k + 1], F.con_scala(e, 30, b["HAR_ESC"][30])[:k + 1])
+
+
+def test_har_impara_la_persistenza():
+    """Varianza che alterna 400 giorni bassi e 400 alti: la previsione segue il regime."""
+    n = 3000
+    t = pd.date_range("2013-06-01", periods=n, freq="D", tz="UTC")
+    alto = (np.arange(n) // 400) % 2 == 1
+    g = pd.Series(np.where(alto, 9e-4, 1e-4) * np.random.default_rng(3).gamma(8, 1 / 8, n), t)
+    p, centro = F.har(g, 7), np.arange(n) % 400 > 60
+    v = np.isfinite(p) & centro & (np.arange(n) % 400 < 390)
+    assert np.median(p[v & alto]) == pytest.approx(9e-4, rel=0.25) and np.median(p[v & ~alto]) == pytest.approx(1e-4, rel=0.25)
+
+
+def test_valuta_scala_uguale_non_vince():
+    """Se la scala nuova coincide con quella ufficiale la differenza è zero e nulla è promosso."""
+    vera, lunga = F.scale, dati.sintetiche(5400)          # arriva fino all'ultimo triennio
+    try:
+        F.scale = lambda d: {m: T.scale(d)["EWMA"] for m in F.NUOVI}
+        r = F.valuta(lunga, {h: "EWMA" for h in F.ORIZZONTI}, B=200)
+    finally:
+        F.scale = vera
+    assert len(r) == 14 and np.allclose(r["brier"], r["brier_ufficiale"]) and not r["promosso"].any()
