@@ -3,7 +3,7 @@
 Generato da `scripts/make_inventory.py` a partire da `data/external/catalog.csv`. Non modificarlo a mano.
 
 - **467 serie esterne** più i prezzi BTC da 9 fonti.
-- Stato point-in-time: ok 342, serve vintage 70, rivista 40, tutte le versioni 11, **hindsight** 4.
+- Stato point-in-time: ok 327, serve vintage 70, rivista 40, **hindsight** 19, tutte le versioni 11.
   - *ok*: utilizzabile per addestrare.
   - *serve vintage*: rivista dopo l'uscita; prima di usarla servono le versioni storiche ALFRED.
   - *rivista*: rivista da una fonte che non conserva le versioni passate.
@@ -86,7 +86,7 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 
 ## Macro USA: inflazione
 
-- `bea_nipa/pce_redditi.csv`: BEA, mensile: indici dei prezzi PCE e core PCE (2017=100), consumi e redditi (milioni USD annualizzati), tasso di risparmio (%) (mensile, 2005-01-01 → 2026-10-01; rivista)
+- `bea_nipa/pce_redditi.csv`: BEA, mensile: indici dei prezzi PCE e core PCE (2017=100), consumi e redditi (milioni USD annualizzati), tasso di risparmio (%) (mensile, 2005-01-01 → 2026-11-01; rivista)
 - `ecb_politica/hicp.csv`: Inflazione area euro HICP, totale e core (senza energia e alimentari), variazione annua %. Source: ECB statistics (mensile, 2005-01-01 → 2026-11-01; rivista)
 - `fred/CPIAUCSL.csv`: CPI headline (mensile, 2005-01-01 → 2026-10-01; serve vintage)
 - `fred/CPILFESL.csv`: CPI core (mensile, 2005-01-01 → 2026-10-01; serve vintage)
@@ -193,7 +193,7 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 - `fred/GGGDTAJPA188N.csv`: Debito pubblico/PIL Giappone (FMI, annuale) (annuale, 2005-01-01 → 2023-01-01; serve vintage)
 - `fred/GGGDTAUSA188N.csv`: Debito pubblico/PIL USA (FMI, annuale) (annuale, 2005-01-01 → 2024-01-01; serve vintage)
 - `fred/MTSDS133FMS.csv`: Deficit/surplus federale mensile (mensile, 2005-01-01 → 2026-10-01; serve vintage)
-- `treasury/debt_to_penny.csv`: Debito federale USA giornaliero: totale, detenuto dal pubblico, intragovernativo (USD) (giornaliera, 2005-01-03 → 2026-12-18; ok)
+- `treasury/debt_to_penny.csv`: Debito federale USA giornaliero: totale, detenuto dal pubblico, intragovernativo (USD) (giornaliera, 2005-01-03 → 2026-12-22; ok)
 - `treasury_fiscale/deficit_mensile.csv`: Entrate, uscite e deficit federale mensile in USD (positivo = deficit; Monthly Treasury Statement) (mensile, 2015-03-01 → 2026-11-01; rivista)
 
 ## Politica monetaria e liquidità
@@ -217,19 +217,19 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 - `fred/WRESBAL.csv`: Riserve bancarie presso la Fed (settimanale, 2005-01-05 → 2026-12-02; ok)
 - `fred/WRMFNS.csv`: Fondi monetari retail (cash in attesa) (settimanale, 2005-01-03 → 2026-11-02; ok)
 - `fred/WTREGEN.csv`: Treasury General Account (TGA) (settimanale, 2005-01-05 → 2026-12-02; ok)
-- `nyfed_mercati/repo.csv`: Repo della Fed (dal 2021 Standing Repo Facility): importo accettato nel giorno, USD. Fonte: NY Fed (giornaliera, 2005-01-03 → 2026-12-22; ok)
-- `nyfed_mercati/reverse_repo.csv`: Reverse repo della Fed (ON RRP e a termine): importo accettato nel giorno, USD. Fonte: NY Fed (giornaliera, 2007-04-26 → 2026-12-22; ok)
-- `nyfed_mercati/soma.csv`: Portafoglio titoli della Fed (SOMA), settimanale, USD: bills, note e bond, TIPS, FRN, MBS. Fonte: NY Fed (settimanale, 2005-01-05 → 2026-12-16; ok)
+- `nyfed_mercati/repo.csv`: Repo della Fed (dal 2021 Standing Repo Facility): importo accettato nel giorno, USD. Fonte: NY Fed (giornaliera, 2005-01-03 → 2026-12-24; ok)
+- `nyfed_mercati/reverse_repo.csv`: Reverse repo della Fed (ON RRP e a termine): importo accettato nel giorno, USD. Fonte: NY Fed (giornaliera, 2007-04-26 → 2026-12-24; ok)
+- `nyfed_mercati/soma.csv`: Portafoglio titoli della Fed (SOMA), settimanale, USD: bills, note e bond, TIPS, FRN, MBS. Fonte: NY Fed (settimanale, 2005-01-05 → 2026-12-23; ok)
 - `treasury_fiscale/buybacks.csv`: Riacquisti di titoli del Tesoro USA: un'operazione per riga, importi offerti e accettati in USD (settimanale, 2014-10-09 → 2026-12-22; ok)
-- `treasury_fiscale/tga_giornaliero.csv`: Treasury General Account: saldo di chiusura giornaliero, milioni USD (Daily Treasury Statement) (giornaliera, 2005-10-03 → 2026-12-21; ok)
-- `ecb_politica/tassi_bce.csv`: Tassi ufficiali della BCE (%): depositi, rifinanziamento principale, marginale. Source: ECB statistics (giornaliera, 2005-01-01 → 2026-12-22; ok)
+- `treasury_fiscale/tga_giornaliero.csv`: Treasury General Account: saldo di chiusura giornaliero, milioni USD (Daily Treasury Statement) (giornaliera, 2005-10-03 → 2026-12-23; ok)
+- `ecb_politica/tassi_bce.csv`: Tassi ufficiali della BCE (%): depositi, rifinanziamento principale, marginale. Source: ECB statistics (giornaliera, 2005-01-01 → 2026-12-25; ok)
 - `fred/DFEDTARU.csv`: Fed funds target, limite superiore (giornaliera, 2008-12-16 → 2026-12-07; ok)
 - `fred/DFF.csv`: Fed funds effective rate (giornaliera, 2005-01-01 → 2026-12-04; ok)
 - `fred/ECBDFR.csv`: BCE deposit facility rate (giornaliera, 2005-01-01 → 2026-12-07; ok)
 - `fred/IRSTCI01JPM156N.csv`: Giappone, tasso a breve (call rate) (mensile, 2005-01-01 → 2026-10-01; ok)
 - `fred/SOFR.csv`: SOFR (giornaliera, 2018-04-03 → 2026-12-04; ok)
-- `nyfed_mercati/effr.csv`: Effective Federal Funds Rate, percentili, volume e fascia obiettivo della Fed (%). Fonte: NY Fed (giornaliera, 2005-01-03 → 2026-12-21; ok)
-- `nyfed_mercati/sofr.csv`: Secured Overnight Financing Rate, percentili e volume (%). Fonte: NY Fed (giornaliera, 2018-04-02 → 2026-12-21; ok)
+- `nyfed_mercati/effr.csv`: Effective Federal Funds Rate, percentili, volume e fascia obiettivo della Fed (%). Fonte: NY Fed (giornaliera, 2005-01-03 → 2026-12-23; ok)
+- `nyfed_mercati/sofr.csv`: Secured Overnight Financing Rate, percentili e volume (%). Fonte: NY Fed (giornaliera, 2018-04-02 → 2026-12-23; ok)
 
 ## Tassi e obbligazioni USA
 
@@ -264,11 +264,11 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 - `fred/T10Y2Y.csv`: Spread 10y-2y (giornaliera, 2005-01-03 → 2026-12-07; ok)
 - `fred/T10Y3M.csv`: Spread 10y-3m (giornaliera, 2005-01-03 → 2026-12-07; ok)
 - `fred/THREEFYTP10.csv`: Term premium 10 anni (Kim-Wright) (giornaliera, 2005-01-03 → 2026-11-27; serve vintage)
-- `nyfed_modelli/acm_term_premium.csv`: Term premium e tasso atteso medio (modello ACM, %), 2, 5 e 10 anni; ristimato a ogni aggiornamento. Fonte: NY Fed (giornaliera, 2005-01-03 → 2026-12-21; rivista)
-- `treasury_curve/nominale.csv`: Curva dei rendimenti del Tesoro USA (par yield, %), da 1 mese a 30 anni (giornaliera, 2005-01-03 → 2026-12-22; ok)
-- `treasury_curve/reale.csv`: Curva reale del Tesoro USA (TIPS, par yield, %), da 5 a 30 anni (giornaliera, 2005-01-03 → 2026-12-22; ok)
-- `treasury_curve/spread.csv`: Spread 2s10s, 3m10y, 5s30s e breakeven 5, 10 anni e 5y5y (approssimato), punti percentuali; calcolo nostro dalle curve del Tesoro (giornaliera, 2005-01-03 → 2026-12-22; ok)
-- `treasurydirect/auctions.csv`: Aste del Tesoro USA (TreasuryDirect): bid-to-cover, rendimento, quote primary dealer/diretti/indiretti; un'asta per riga, esito 15 min dopo la chiusura (giornaliera, 2005-01-03 → 2026-12-22; ok)
+- `nyfed_modelli/acm_term_premium.csv`: Term premium e tasso atteso medio (modello ACM, %), 2, 5 e 10 anni; ristimato a ogni aggiornamento. Fonte: NY Fed (giornaliera, 2005-01-03 → 2026-12-23; rivista)
+- `treasury_curve/nominale.csv`: Curva dei rendimenti del Tesoro USA (par yield, %), da 1 mese a 30 anni (giornaliera, 2005-01-03 → 2026-12-24; ok)
+- `treasury_curve/reale.csv`: Curva reale del Tesoro USA (TIPS, par yield, %), da 5 a 30 anni (giornaliera, 2005-01-03 → 2026-12-24; ok)
+- `treasury_curve/spread.csv`: Spread 2s10s, 3m10y, 5s30s e breakeven 5, 10 anni e 5y5y (approssimato), punti percentuali; calcolo nostro dalle curve del Tesoro (giornaliera, 2005-01-03 → 2026-12-24; ok)
+- `treasurydirect/auctions.csv`: Aste del Tesoro USA (TreasuryDirect): bid-to-cover, rendimento, quote primary dealer/diretti/indiretti; un'asta per riga, esito 15 min dopo la chiusura (giornaliera, 2005-01-03 → 2026-12-24; ok)
 
 ## Tassi esteri (Europa, Giappone)
 
@@ -277,10 +277,10 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 - `ecb/yc_aaa_2Y.csv`: Area euro: curva AAA, scadenza 2Y (BCE) (giornaliera, 2005-01-03 → 2026-12-07; ok)
 - `ecb/yc_aaa_30Y.csv`: Area euro: curva AAA, scadenza 30Y (BCE) (giornaliera, 2005-01-03 → 2026-12-07; ok)
 - `ecb/yc_aaa_5Y.csv`: Area euro: curva AAA, scadenza 5Y (BCE) (giornaliera, 2005-01-03 → 2026-12-07; ok)
-- `mof_japan/jgb_10Y.csv`: Giappone: JGB 10Y (Ministero delle Finanze) (giornaliera, 2005-01-04 → 2026-12-21; ok)
-- `mof_japan/jgb_2Y.csv`: Giappone: JGB 2Y (Ministero delle Finanze) (giornaliera, 2005-01-04 → 2026-12-21; ok)
-- `mof_japan/jgb_30Y.csv`: Giappone: JGB 30Y (Ministero delle Finanze) (giornaliera, 2005-01-04 → 2026-12-21; ok)
-- `mof_japan/jgb_5Y.csv`: Giappone: JGB 5Y (Ministero delle Finanze) (giornaliera, 2005-01-04 → 2026-12-21; ok)
+- `mof_japan/jgb_10Y.csv`: Giappone: JGB 10Y (Ministero delle Finanze) (giornaliera, 2005-01-04 → 2026-12-23; ok)
+- `mof_japan/jgb_2Y.csv`: Giappone: JGB 2Y (Ministero delle Finanze) (giornaliera, 2005-01-04 → 2026-12-23; ok)
+- `mof_japan/jgb_30Y.csv`: Giappone: JGB 30Y (Ministero delle Finanze) (giornaliera, 2005-01-04 → 2026-12-23; ok)
+- `mof_japan/jgb_5Y.csv`: Giappone: JGB 5Y (Ministero delle Finanze) (giornaliera, 2005-01-04 → 2026-12-23; ok)
 
 ## Credito e stress finanziario
 
@@ -315,7 +315,7 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 - `eventi/bea_release_times.csv`: Orari ufficiali dei comunicati BEA (PIL, redditi e spese/PCE, commercio estero), dal calendario ICS della BEA: ora verificata; available_at = ora del comunicato, noto_dal = annuncio prudente 28 giorni prima (settimanale, 2025-01-07 → 2027-12-22; ok)
 - `eventi/calendario_btc.csv`: Calendario BTC calcolato: scadenze opzioni Deribit e futures CME, fine mese/trimestre, chiusure della borsa USA, halving; available_at = istante dell'evento, noto_dal = da quando è noto (regole fisse: 28 giorni prima; halving all'istante) (mensile, 2005-01-17 → 2027-12-31; ok)
 - `eventi/fomc_meetings.csv`: Riunioni programmate del FOMC: giorno e ora del comunicato (le date future sono note in anticipo) (trimestrale, 2005-02-02 → 2027-11-17; ok)
-- `eventi/giorni_dal_halving.csv`: Giorni dall'ultimo halving (o dal blocco genesi) a fine giornata, ed epoca (0 = prima del 2012) (giornaliera, 2009-01-03 → 2026-12-22; ok)
+- `eventi/giorni_dal_halving.csv`: Giorni dall'ultimo halving (o dal blocco genesi) a fine giornata, ed epoca (0 = prima del 2012) (giornaliera, 2009-01-03 → 2026-12-25; ok)
 
 ## Azionario USA
 
@@ -390,41 +390,41 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 
 ## Posizionamento, open interest e funding (CFTC, Binance)
 
-- `cftc/cot_cme_bitcoin.csv`: COT Futures BTC CME: open interest e posizioni per categoria di operatore (settimanale, 2018-04-10 → 2026-12-16; ok)
-- `cftc/cot_cme_ether.csv`: COT Futures Ether CME: open interest e posizioni per categoria di operatore (settimanale, 2021-04-06 → 2026-12-16; ok)
-- `cftc/cot_cme_micro_bitcoin.csv`: COT Futures Micro BTC CME: open interest e posizioni per categoria di operatore (settimanale, 2021-05-04 → 2026-12-16; ok)
-- `cftc/cot_cme_micro_ether.csv`: COT Futures Micro Ether CME: open interest e posizioni per categoria di operatore (settimanale, 2021-12-14 → 2026-12-16; ok)
-- `cftc/cot_cme_sol.csv`: COT Futures Solana CME: open interest e posizioni per categoria di operatore (settimanale, 2025-07-22 → 2026-12-16; ok)
-- `cftc/cot_cme_xrp.csv`: COT Futures XRP CME: open interest e posizioni per categoria di operatore (settimanale, 2025-07-22 → 2026-12-16; ok)
-- `cftc/cot_coinbase_btc_perp.csv`: COT Nano Bitcoin perp style (Coinbase Derivatives): open interest e posizioni per categoria di operatore (settimanale, 2025-07-22 → 2026-12-16; ok)
+- `cftc/cot_cme_bitcoin.csv`: COT Futures BTC CME: open interest e posizioni per categoria di operatore (settimanale, 2018-04-10 → 2026-12-21; ok)
+- `cftc/cot_cme_ether.csv`: COT Futures Ether CME: open interest e posizioni per categoria di operatore (settimanale, 2021-04-06 → 2026-12-21; ok)
+- `cftc/cot_cme_micro_bitcoin.csv`: COT Futures Micro BTC CME: open interest e posizioni per categoria di operatore (settimanale, 2021-05-04 → 2026-12-21; ok)
+- `cftc/cot_cme_micro_ether.csv`: COT Futures Micro Ether CME: open interest e posizioni per categoria di operatore (settimanale, 2021-12-14 → 2026-12-21; ok)
+- `cftc/cot_cme_sol.csv`: COT Futures Solana CME: open interest e posizioni per categoria di operatore (settimanale, 2025-07-22 → 2026-12-21; ok)
+- `cftc/cot_cme_xrp.csv`: COT Futures XRP CME: open interest e posizioni per categoria di operatore (settimanale, 2025-07-22 → 2026-12-21; ok)
+- `cftc/cot_coinbase_btc_perp.csv`: COT Nano Bitcoin perp style (Coinbase Derivatives): open interest e posizioni per categoria di operatore (settimanale, 2025-07-22 → 2026-12-21; ok)
 - `yahoo/BTC_F.csv`: Futures BTC CME (contratto continuo) (giornaliera, 2017-12-18 → 2026-12-07; ok)
 - `yahoo/ETH_F.csv`: Futures Ether CME (giornaliera, 2021-02-05 → 2026-12-07; ok)
 - `binance/funding_btcusdt.csv`: Funding rate del perpetuo BTCUSDT di Binance (USDⓈ-M), per periodo di regolamento (8 ore, 2019-12-31 → 2026-12-10; ok)
 - `binance/metrics_btcusdt_4h.csv`: Open interest e rapporti long/short del perpetuo BTCUSDT di Binance, barre di 4 ore (4 ore, 2020-09-01 → 2026-12-10; ok)
-- `cftc/cot_chf.csv`: COT Futures franco svizzero: open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-16; ok)
-- `cftc/cot_cme_jpy.csv`: COT Futures yen (carry trade): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-16; ok)
-- `cftc/cot_copper.csv`: COT Futures rame (COMEX): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-16; ok)
-- `cftc/cot_corn.csv`: COT Futures mais (CBOT): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-16; ok)
-- `cftc/cot_dxy.csv`: COT Futures Dollar Index (ICE): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-16; ok)
-- `cftc/cot_eur.csv`: COT Futures euro: open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-16; ok)
-- `cftc/cot_fed_funds.csv`: COT Futures Fed Funds 30 giorni (attese sui tassi): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-16; ok)
-- `cftc/cot_gbp.csv`: COT Futures sterlina: open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-16; ok)
-- `cftc/cot_gold.csv`: COT Futures oro (COMEX): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-16; ok)
-- `cftc/cot_nasdaq_mini.csv`: COT Futures E-mini Nasdaq 100: open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-16; ok)
-- `cftc/cot_natgas.csv`: COT Futures gas naturale (NYMEX): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-16; ok)
-- `cftc/cot_platinum.csv`: COT Futures platino (NYMEX): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-16; ok)
-- `cftc/cot_russell_mini.csv`: COT Futures E-mini Russell 2000: open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-16; ok)
-- `cftc/cot_silver.csv`: COT Futures argento (COMEX): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-16; ok)
-- `cftc/cot_sofr_3m.csv`: COT Futures SOFR 3 mesi (attese sui tassi): open interest e posizioni per categoria di operatore (settimanale, 2018-07-24 → 2026-12-16; ok)
-- `cftc/cot_soybeans.csv`: COT Futures soia (CBOT): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-16; ok)
-- `cftc/cot_sp500_emini.csv`: COT Futures E-mini S&P 500: open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-16; ok)
-- `cftc/cot_ust_10y.csv`: COT Futures Treasury 10 anni: open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-16; ok)
-- `cftc/cot_ust_2y.csv`: COT Futures Treasury 2 anni: open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-16; ok)
-- `cftc/cot_ust_5y.csv`: COT Futures Treasury 5 anni: open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-16; ok)
-- `cftc/cot_ust_bond.csv`: COT Futures Treasury Bond: open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-16; ok)
-- `cftc/cot_vix.csv`: COT Futures VIX (Cboe): open interest e posizioni per categoria di operatore (settimanale, 2006-08-29 → 2026-12-16; ok)
-- `cftc/cot_wheat.csv`: COT Futures grano (CBOT): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-16; ok)
-- `cftc/cot_wti.csv`: COT Futures petrolio WTI (NYMEX): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-16; ok)
+- `cftc/cot_chf.csv`: COT Futures franco svizzero: open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-21; ok)
+- `cftc/cot_cme_jpy.csv`: COT Futures yen (carry trade): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-21; ok)
+- `cftc/cot_copper.csv`: COT Futures rame (COMEX): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-21; ok)
+- `cftc/cot_corn.csv`: COT Futures mais (CBOT): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-21; ok)
+- `cftc/cot_dxy.csv`: COT Futures Dollar Index (ICE): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-21; ok)
+- `cftc/cot_eur.csv`: COT Futures euro: open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-21; ok)
+- `cftc/cot_fed_funds.csv`: COT Futures Fed Funds 30 giorni (attese sui tassi): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-21; ok)
+- `cftc/cot_gbp.csv`: COT Futures sterlina: open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-21; ok)
+- `cftc/cot_gold.csv`: COT Futures oro (COMEX): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-21; ok)
+- `cftc/cot_nasdaq_mini.csv`: COT Futures E-mini Nasdaq 100: open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-21; ok)
+- `cftc/cot_natgas.csv`: COT Futures gas naturale (NYMEX): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-21; ok)
+- `cftc/cot_platinum.csv`: COT Futures platino (NYMEX): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-21; ok)
+- `cftc/cot_russell_mini.csv`: COT Futures E-mini Russell 2000: open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-21; ok)
+- `cftc/cot_silver.csv`: COT Futures argento (COMEX): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-21; ok)
+- `cftc/cot_sofr_3m.csv`: COT Futures SOFR 3 mesi (attese sui tassi): open interest e posizioni per categoria di operatore (settimanale, 2018-07-24 → 2026-12-21; ok)
+- `cftc/cot_soybeans.csv`: COT Futures soia (CBOT): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-21; ok)
+- `cftc/cot_sp500_emini.csv`: COT Futures E-mini S&P 500: open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-21; ok)
+- `cftc/cot_ust_10y.csv`: COT Futures Treasury 10 anni: open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-21; ok)
+- `cftc/cot_ust_2y.csv`: COT Futures Treasury 2 anni: open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-21; ok)
+- `cftc/cot_ust_5y.csv`: COT Futures Treasury 5 anni: open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-21; ok)
+- `cftc/cot_ust_bond.csv`: COT Futures Treasury Bond: open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-21; ok)
+- `cftc/cot_vix.csv`: COT Futures VIX (Cboe): open interest e posizioni per categoria di operatore (settimanale, 2006-08-29 → 2026-12-21; ok)
+- `cftc/cot_wheat.csv`: COT Futures grano (CBOT): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-21; ok)
+- `cftc/cot_wti.csv`: COT Futures petrolio WTI (NYMEX): open interest e posizioni per categoria di operatore (settimanale, 2006-06-13 → 2026-12-21; ok)
 
 ## Capitalizzazioni di mercato
 
@@ -441,8 +441,8 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 - `mcap/ORCL.csv`: Capitalizzazione di mercato ORCL (USD): azioni SEC x prezzo non rettificato (giornaliera, 2009-09-22 → 2026-12-07; ok)
 - `mcap/TSLA.csv`: Capitalizzazione di mercato TSLA (USD): azioni SEC x prezzo non rettificato (giornaliera, 2011-08-15 → 2026-12-07; ok)
 - `mcap/gold_estimate.csv`: Capitalizzazione stimata dell'oro (USD): prezzo x stock sopra il suolo WGC interpolato (stima) (giornaliera, 2005-01-03 → 2026-12-07; rivista)
-- `blockchain_com/market-cap.csv`: Capitalizzazione (giornaliera, 2009-01-03 → 2026-12-08; ok)
-- `blockchain_com/trade-volume.csv`: Volume scambiato sugli exchange (USD) (giornaliera, 2009-01-03 → 2026-12-09; ok)
+- `blockchain_com/market-cap.csv`: Capitalizzazione (giornaliera, 2009-01-03 → 2026-12-08; **hindsight**)
+- `blockchain_com/trade-volume.csv`: Volume scambiato sugli exchange (USD) (giornaliera, 2009-01-03 → 2026-12-09; **hindsight**)
 - `coinmetrics/CapMrktCurUSD.csv`: Capitalizzazione (giornaliera, 2010-07-18 → 2026-12-07; rivista)
 - `coinmetrics/ROI30d.csv`: Rendimento 30 giorni (giornaliera, 2010-08-17 → 2026-12-07; rivista)
 - `coinmetrics/volume_reported_spot_usd_1d.csv`: Volume spot riportato (giornaliera, 2010-07-18 → 2026-12-07; rivista)
@@ -524,7 +524,7 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 - `yahoo/ZS_F.csv`: Soia (giornaliera, 2005-01-03 → 2026-12-07; ok)
 - `yahoo/ZW_F.csv`: Grano (giornaliera, 2005-01-03 → 2026-12-07; ok)
 - `eia_861m/texas_electricity_price.csv`: Texas: prezzo medio dell'elettricità per settore (cent/kWh) e vendite (EIA-861M); gli ultimi mesi sono preliminari (mensile, 2010-01-01 → 2026-09-01; rivista)
-- `eia_gas/stoccaggi.csv`: Stoccaggi di gas naturale USA (48 stati e area South Central, miliardi di piedi cubi) e variazione settimanale (EIA) (settimanale, 2010-01-01 → 2026-12-11; rivista)
+- `eia_gas/stoccaggi.csv`: Stoccaggi di gas naturale USA (48 stati e area South Central, miliardi di piedi cubi) e variazione settimanale (EIA) (settimanale, 2010-01-01 → 2026-12-18; rivista)
 - `fred/APU000072610.csv`: Prezzo medio elettricità retail USA (kWh) (mensile, 2005-01-01 → 2026-10-01; ok)
 - `fred/DCOILBRENTEU.csv`: Petrolio Brent (giornaliera, 2005-01-04 → 2026-12-01; ok)
 - `fred/DCOILWTICO.csv`: Petrolio WTI (giornaliera, 2005-01-03 → 2026-12-01; ok)
@@ -590,14 +590,14 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 
 ## On-chain
 
-- `blockchain_com/avg-block-size.csv`: Dimensione media dei blocchi (giornaliera, 2009-01-17 → 2026-12-08; ok)
-- `blockchain_com/cost-per-transaction.csv`: Costo per transazione (giornaliera, 2009-01-17 → 2026-12-08; ok)
-- `blockchain_com/estimated-transaction-volume-usd.csv`: Volume trasferito stimato (USD) (giornaliera, 2010-08-28 → 2026-12-08; ok)
-- `blockchain_com/mempool-size.csv`: Dimensione mempool (giornaliera, 2016-06-14 → 2026-12-08; ok)
-- `blockchain_com/mempool-size_15m.csv`: Dimensione mempool, ogni 15 minuti (15 minuti, 2016-06-14 → 2026-12-09; ok)
-- `blockchain_com/n-transactions.csv`: Numero di transazioni (giornaliera, 2009-01-17 → 2026-12-08; ok)
-- `blockchain_com/n-unique-addresses.csv`: Indirizzi unici usati (giornaliera, 2009-01-03 → 2026-12-08; ok)
-- `blockchain_com/output-volume.csv`: Volume in output (BTC) (giornaliera, 2009-01-03 → 2026-12-08; ok)
+- `blockchain_com/avg-block-size.csv`: Dimensione media dei blocchi (giornaliera, 2009-01-17 → 2026-12-08; **hindsight**)
+- `blockchain_com/cost-per-transaction.csv`: Costo per transazione (giornaliera, 2009-01-17 → 2026-12-08; **hindsight**)
+- `blockchain_com/estimated-transaction-volume-usd.csv`: Volume trasferito stimato (USD) (giornaliera, 2010-08-28 → 2026-12-08; **hindsight**)
+- `blockchain_com/mempool-size.csv`: Dimensione mempool (giornaliera, 2016-06-14 → 2026-12-08; **hindsight**)
+- `blockchain_com/mempool-size_15m.csv`: Dimensione mempool, ogni 15 minuti (15 minuti, 2016-06-14 → 2026-12-09; **hindsight**)
+- `blockchain_com/n-transactions.csv`: Numero di transazioni (giornaliera, 2009-01-17 → 2026-12-08; **hindsight**)
+- `blockchain_com/n-unique-addresses.csv`: Indirizzi unici usati (giornaliera, 2009-01-03 → 2026-12-08; **hindsight**)
+- `blockchain_com/output-volume.csv`: Volume in output (BTC) (giornaliera, 2009-01-03 → 2026-12-08; **hindsight**)
 - `coinmetrics/AdrActCnt.csv`: Indirizzi attivi (giornaliera, 2009-01-03 → 2026-12-07; rivista)
 - `coinmetrics/TxCnt.csv`: Transazioni (giornaliera, 2009-01-03 → 2026-12-07; rivista)
 - `coinmetrics/TxTfrCnt.csv`: Trasferimenti (giornaliera, 2009-01-03 → 2026-12-07; rivista)
@@ -606,30 +606,30 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 - `coinmetrics/SplyExNtv.csv`: BTC detenuti sugli exchange (giornaliera, 2011-04-24 → 2026-12-07; **hindsight**)
 - `coinmetrics/AdrBalCnt.csv`: Indirizzi con saldo > 0 (giornaliera, 2009-01-03 → 2026-12-07; rivista)
 - `altri/lightning_network.csv`: Lightning Network: canali, nodi, capacità (sat) (giornaliera, 2018-03-21 → 2026-10-21; ok)
-- `blockchain_com/difficulty.csv`: Difficulty (giornaliera, 2009-01-03 → 2026-12-08; ok)
-- `blockchain_com/hash-rate.csv`: Hashrate (giornaliera, 2009-01-03 → 2026-12-08; ok)
-- `blockchain_com/miners-revenue.csv`: Ricavi dei miner (USD) (giornaliera, 2009-01-17 → 2026-12-08; ok)
-- `blockchain_com/transaction-fees-usd.csv`: Fee totali (USD) (giornaliera, 2009-01-17 → 2026-12-08; ok)
+- `blockchain_com/difficulty.csv`: Difficulty (giornaliera, 2009-01-03 → 2026-12-08; **hindsight**)
+- `blockchain_com/hash-rate.csv`: Hashrate (giornaliera, 2009-01-03 → 2026-12-08; **hindsight**)
+- `blockchain_com/miners-revenue.csv`: Ricavi dei miner (USD) (giornaliera, 2009-01-17 → 2026-12-08; **hindsight**)
+- `blockchain_com/transaction-fees-usd.csv`: Fee totali (USD) (giornaliera, 2009-01-17 → 2026-12-08; **hindsight**)
 - `coinmetrics/BlkCnt.csv`: Blocchi al giorno (giornaliera, 2009-01-03 → 2026-12-07; rivista)
 - `coinmetrics/FeeTotNtv.csv`: Fee totali (BTC) (giornaliera, 2009-01-03 → 2026-12-07; rivista)
 - `coinmetrics/HashRate.csv`: Hashrate (giornaliera, 2009-01-09 → 2026-12-07; rivista)
-- `blockchain_com/total-bitcoins.csv`: BTC in circolazione (giornaliera, 2009-01-03 → 2026-12-08; ok)
+- `blockchain_com/total-bitcoins.csv`: BTC in circolazione (giornaliera, 2009-01-03 → 2026-12-08; **hindsight**)
 - `coinmetrics/IssTotNtv.csv`: Nuova emissione (BTC) (giornaliera, 2009-01-09 → 2026-12-07; rivista)
 - `coinmetrics/SplyCur.csv`: Supply corrente (giornaliera, 2009-01-03 → 2026-12-07; rivista)
 - `coinmetrics/CapMVRVCur.csv`: MVRV (giornaliera, 2010-07-18 → 2026-12-07; rivista)
 
 ## Sentiment e attenzione
 
-- `altri/wikipedia_en_Bitcoin.csv`: Visualizzazioni Wikipedia en: Bitcoin (giornaliera, 2015-07-01 → 2026-12-21; ok)
-- `altri/wikipedia_en_Cryptocurrency.csv`: Visualizzazioni Wikipedia en: Cryptocurrency (giornaliera, 2015-07-01 → 2026-12-21; ok)
-- `altri/wikipedia_it_Bitcoin.csv`: Visualizzazioni Wikipedia it: Bitcoin (giornaliera, 2015-07-01 → 2026-12-21; ok)
-- `wikimedia/bitcoin_10_lingue.csv`: Visualizzazioni della voce Bitcoin in 10 lingue diverse da inglese e italiano, e totale (Wikimedia, CC0) (giornaliera, 2015-07-01 → 2026-12-21; ok)
-- `wikimedia/temi_inglese.csv`: Visualizzazioni in inglese delle voci Ethereum, Tether (cryptocurrency), Recession, Inflation, Federal Reserve, Gold (Wikimedia, CC0) (giornaliera, 2015-07-01 → 2026-12-21; ok)
-- `alternative_me/fear_greed.csv`: Crypto Fear & Greed Index (0-100) (giornaliera, 2018-02-01 → 2026-12-22; ok)
+- `altri/wikipedia_en_Bitcoin.csv`: Visualizzazioni Wikipedia en: Bitcoin (giornaliera, 2015-07-01 → 2026-12-23; ok)
+- `altri/wikipedia_en_Cryptocurrency.csv`: Visualizzazioni Wikipedia en: Cryptocurrency (giornaliera, 2015-07-01 → 2026-12-23; ok)
+- `altri/wikipedia_it_Bitcoin.csv`: Visualizzazioni Wikipedia it: Bitcoin (giornaliera, 2015-07-01 → 2026-12-23; ok)
+- `wikimedia/bitcoin_10_lingue.csv`: Visualizzazioni della voce Bitcoin in 10 lingue diverse da inglese e italiano, e totale (Wikimedia, CC0) (giornaliera, 2015-07-01 → 2026-12-23; ok)
+- `wikimedia/temi_inglese.csv`: Visualizzazioni in inglese delle voci Ethereum, Tether (cryptocurrency), Recession, Inflation, Federal Reserve, Gold (Wikimedia, CC0) (giornaliera, 2015-07-01 → 2026-12-23; ok)
+- `alternative_me/fear_greed.csv`: Crypto Fear & Greed Index (0-100) (giornaliera, 2018-02-01 → 2026-12-24; ok)
 
 ## Placebo (controllo dei falsi positivi)
 
-- `placebo/moon_phase.csv`: Fase lunare 0-1 (0 = luna nuova, 0.5 = luna piena; variabile placebo) (giornaliera, 2005-01-01 → 2026-12-22; ok)
+- `placebo/moon_phase.csv`: Fase lunare 0-1 (0 = luna nuova, 0.5 = luna piena; variabile placebo) (giornaliera, 2005-01-01 → 2026-12-25; ok)
 - `placebo/sunspots_daily.csv`: Numero giornaliero di macchie solari (variabile placebo) (giornaliera, 2005-01-01 → 2026-11-30; rivista)
 
 ## Altri timeframe (1h, 4h, 1d, 1w, 1M)
