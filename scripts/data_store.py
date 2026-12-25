@@ -58,6 +58,10 @@ def _fmt(df: pd.DataFrame) -> pd.DataFrame:
             out[col] = ts.dt.strftime("%Y-%m-%d")
         else:
             out[col] = ts.dt.strftime(ISO)
+    for col in out.select_dtypes("float"):   # interi grandi per esteso: "%.10g" li arrotonderebbe a 10 cifre
+        v = out[col].dropna()
+        if len(v) and v.abs().max() >= 1e10 and v.abs().max() < 2**53 and (v == v.round()).all():
+            out[col] = out[col].astype("Int64")
     return out
 
 

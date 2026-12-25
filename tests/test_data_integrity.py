@@ -177,3 +177,11 @@ def test_pit_adj_close_not_default_and_vintage_as_known_at(temp_catalog, monkeyp
     got = pit.as_known_at(vintage, [utc("2026-02-10"), utc("2026-03-10")], lags=(0, 1))
     assert got["value_lag0"].tolist() == [10., 20.]
     assert pd.isna(got["value_lag1"].iloc[0]) and got["value_lag1"].iloc[1] == 11.
+
+
+def test_interi_grandi_scritti_per_esteso(tmp_path):
+    """Una riga mancante rende decimale la colonna: gli importi non devono perdere cifre ne' cambiare forma."""
+    d = pd.DataFrame({"date": pd.to_datetime(["2026-01-01", "2026-01-02"], utc=True), "usd": [1004739446200.0, None],
+                      "misto": [1004739446200.5, 1.0], "piccolo": [5.0, None]})
+    ds._fmt(d).to_csv(tmp_path / "x.csv", index=False, float_format="%.10g")
+    assert (tmp_path / "x.csv").read_text().splitlines()[1:] == ["2026-01-01,1004739446200,1.004739446e+12,5", "2026-01-02,,1,"]
