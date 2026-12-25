@@ -1,0 +1,56 @@
+{
+ "nota": "Prezzo: registro V2. Dollaro, tassi, liquidità, COT Bitcoin: registro V3. Sentiment: registro V4. Impronte calcolate sulle sole righe note al 07/12/2025.",
+ "file": {
+  "cot_ndx": {
+   "file": "data/external/cftc/cot_nasdaq_mini.csv",
+   "sha256": "497e84eb36b8c2fa587be67712fd0fd8d5536dea1bc806ff35b8576f414fd0fb",
+   "fonte": "CFTC, Commitments of Traders",
+   "diritti": "pubblico dominio USA"
+  },
+  "cot_spx": {
+   "file": "data/external/cftc/cot_sp500_emini.csv",
+   "sha256": "16657b5840cae0c253e942d8ef02a12765c1b31e11f0a6e70723bdf39b52a33c",
+   "fonte": "CFTC, Commitments of Traders",
+   "diritti": "pubblico dominio USA"
+  },
+  "cot_oro": {
+   "file": "data/external/cftc/cot_gold.csv",
+   "sha256": "49f42c0253ed15189672e113d467ec7d788dabccf31f11bacd78333365ed9a45",
+   "fonte": "CFTC, Commitments of Traders",
+   "diritti": "pubblico dominio USA"
+  },
+  "cot_vix": {
+   "file": "data/external/cftc/cot_vix.csv",
+   "sha256": "9e16a4b6ed21c8a0c4b19ca4cfb7ec282977dba065cb2cf871b075042e0e3771",
+   "fonte": "CFTC, Commitments of Traders",
+   "diritti": "pubblico dominio USA"
+  },
+  "wiki": {
+   "file": "data/external/wikimedia/bitcoin_10_lingue.csv",
+   "sha256": "1fd4489a8cf5d5b6b294ba87833d80f36300f2fbf0eeaca96858a80324e521dd",
+   "fonte": "Wikimedia Pageviews API, voce Bitcoin in 10 lingue",
+   "diritti": "CC0"
+  },
+  "gpr": {
+   "file": "data/external/altri/geopolitical_risk_daily.csv",
+   "sha256": "25f311bf5bcc341983a91b76518dd6d2448c56f0a3ab7b5e5ee7df6e3064a43f",
+   "fonte": "Geopolitical Risk Index, Dario Caldara e Matteo Iacoviello (https://www.matteoiacoviello.com/gpr.htm)",
+   "diritti": "CC BY",
+   "stato": "rivisto senza vintage: solo esplorativo"
+  },
+  "realized_cap": {
+   "file": "https://data.explore21.com/v1/metrics/bitcoin-realized-cap?format=csv&to=2025-12-07",
+   "sha256": "006c64c4042c5c2ad112b6ab2b324cf39b680b5432fb4290bbf2d2fddc4d359d",
+   "fonte": "Data: Explore21 (https://charts.explore21.com/bitcoin-realized-cap)",
+   "diritti": "CC BY 4.0",
+   "stato": "vintage di oggi: solo esplorativo"
+  },
+  "puell": {
+   "file": "https://data.explore21.com/v1/metrics/bitcoin-puell-multiple?format=csv&to=2025-12-07",
+   "sha256": "f8fccdac4a83006c413ef8c803ce4d045808fd406a177b0bee0aa181f57899f9",
+   "fonte": "Data: Explore21 (https://charts.explore21.com/bitcoin-puell-multiple)",
+   "diritti": "CC BY 4.0",
+   "stato": "vintage di oggi: solo esplorativo"
+  }
+ }
+}

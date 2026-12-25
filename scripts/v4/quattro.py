@@ -89,7 +89,7 @@ def spostamenti(s: np.ndarray, y: np.ndarray, scarto: int) -> tuple[float, float
     return o, (1 + (np.abs(f - f.mean()) >= abs(o - f.mean())).sum()) / (len(f) + 1)
 
 
-def letture(d: pd.DataFrame, X: dict[int, pd.DataFrame], P: dict[int, np.ndarray], colonne: list[str]) -> pd.DataFrame:
+def letture(d: pd.DataFrame, X: dict[int, pd.DataFrame], P: dict[int, np.ndarray], colonne: list[str], prova=spostamenti) -> pd.DataFrame:
     """P[h]: probabilità ufficiale di toccare LIVELLO entro h giorni."""
     c, righe = d["close"].to_numpy(), []
     for h in ORIZZONTI:
@@ -102,7 +102,7 @@ def letture(d: pd.DataFrame, X: dict[int, pd.DataFrame], P: dict[int, np.ndarray
                 v = np.isfinite(s) & np.isfinite(y)
                 if v.sum() < 2 * SCARTO + 365:
                     continue
-                o, p = spostamenti(s[v], y[v], max(SCARTO, h))
+                o, p = prova(s[v], y[v], max(SCARTO, h))
                 q = lambda k, a=s[v], b=y[v]: b[a == k].mean() if (a == k).any() else np.nan  # noqa: E731
                 righe.append({"variabile": nome, "misura": cosa, "h": h, "giorni": int(v.sum()), "dal": d.index[v][0].date().isoformat(), "terzo_basso": q(-1), "terzo_medio": q(0), "terzo_alto": q(1),
                               "tutti": y[v].mean(), "alto_meno_basso": o, "p": p})
