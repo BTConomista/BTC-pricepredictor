@@ -1,0 +1,36 @@
+h,metodo,giorni_scelti,stima_di_oggi,previsto,vero,giorni,finestre_indipendenti
+1,EWMA,tutti i giorni,0.0616,0.04838,0.04628,3263,3263
+1,EWMA,volatilità tra 60 e 100%,0.0616,0.06027,0.05457,1301,1301
+1,EWMA,oltre 50% sotto il massimo storico,0.0616,0.04865,0.03502,1342,1342
+1,EWMA,entrambe,0.0616,0.06192,0.03704,540,540
+1,EWMA,stima entro 4 punti da quella di oggi,0.0616,0.0482,0.0474,1962,1962
+3,EWMA,tutti i giorni,0.1849,0.13762,0.14137,3261,1087
+3,EWMA,volatilità tra 60 e 100%,0.1849,0.17123,0.16141,1301,468
+3,EWMA,oltre 50% sotto il massimo storico,0.1849,0.13804,0.1073,1342,454
+3,EWMA,entrambe,0.1849,0.1763,0.12778,540,195
+3,EWMA,stima entro 4 punti da quella di oggi,0.1849,0.17746,0.1617,705,268
+7,EWMA,tutti i giorni,0.3429,0.25781,0.26282,3257,466
+7,EWMA,volatilità tra 60 e 100%,0.3429,0.31378,0.299,1301,218
+7,EWMA,oltre 50% sotto il massimo storico,0.3429,0.25872,0.2161,1342,198
+7,EWMA,entrambe,0.3429,0.32108,0.26481,540,92
+7,EWMA,stima entro 4 punti da quella di oggi,0.3429,0.33741,0.32642,530,112
+14,EWMA,tutti i giorni,0.4702,0.37557,0.39354,3250,233
+14,EWMA,volatilità tra 60 e 100%,0.4702,0.4376,0.42736,1301,121
+14,EWMA,oltre 50% sotto il massimo storico,0.4702,0.37767,0.33159,1342,102
+14,EWMA,entrambe,0.4702,0.44717,0.36481,540,53
+14,EWMA,stima entro 4 punti da quella di oggi,0.4702,0.46611,0.4507,497,64
+30,MEDIA,tutti i giorni,0.538,0.49191,0.52814,3234,108
+30,MEDIA,volatilità tra 60 e 100%,0.538,0.50959,0.57879,1301,68
+30,MEDIA,oltre 50% sotto il massimo storico,0.538,0.50044,0.46721,1342,51
+30,MEDIA,entrambe,0.538,0.52263,0.52037,540,31
+30,MEDIA,stima entro 4 punti da quella di oggi,0.538,0.52638,0.56857,1298,75
+60,FREQ,tutti i giorni,0.6142,0.6054,0.63171,3204,54
+60,FREQ,volatilità tra 60 e 100%,0.6142,0.59858,0.67333,1301,39
+60,FREQ,oltre 50% sotto il massimo storico,0.6142,0.61495,0.58346,1342,27
+60,FREQ,entrambe,0.6142,0.60968,0.60926,540,18
+60,FREQ,stima entro 4 punti da quella di oggi,0.6142,0.6108,0.6242,2826,50
+90,FREQ,tutti i giorni,0.6627,0.65324,0.6821,3174,36
+90,FREQ,volatilità tra 60 e 100%,0.6627,0.6456,0.74251,1301,28
+90,FREQ,oltre 50% sotto il massimo storico,0.6627,0.66284,0.64903,1342,19
+90,FREQ,entrambe,0.6627,0.65623,0.7037,540,14
+90,FREQ,stima entro 4 punti da quella di oggi,0.6627,0.66067,0.6708,2740,31

@@ -574,6 +574,14 @@ Stesso schema dello studio sulle medie, esteso ai livelli orizzontali:
 
 ### 9.5 Primi backtest
 
+**Backtest V4** (25/12/2026, probabilità di toccare un livello, eventi noti, valore economico, quattro ingredienti; esplorativo fino al 07/12/2025): [`analysis/backtest-v4/`](analysis/backtest-v4/README.md).
+
+- **Probabilità di toccare un livello**: riuscita da 1 a 90 giorni, scarto medio tra 1 e 3 punti. Per 45.000 $ dal 24/12/2026: 34% entro 7 giorni, 54% entro 30, 66% entro 90 ([lettura del giorno](analysis/backtest-v4/lettura_2026-12-24.md)).
+- **Zone di prezzo, sentiment, ciclo e posizioni insieme**: direzione giusta nel 51%, 47% e 51% dei casi a 7, 30 e 90 giorni, meno di «sempre su». Da solo il ciclo a 90 giorni arriva al 70% contro il 57%, ma non supera la correzione per il numero di prove.
+- **Livelli già visitati, FOMC, scadenze, festivi**: nessun effetto dimostrato.
+- **Regole di V3 con i costi**: Sharpe tra 1,33 e 1,46 contro 1,08 di comprare e tenere, sugli stessi anni in cui sono state trovate.
+- **Prospettico**: specifica v4.0 emessa ogni giorno, in [`STATO.md`](analysis/backtest-v2/prospettico/STATO.md).
+
 **Backtest V3** (23/12/2026, direzione, cicli e fasce al 70%, esplorativo fino al 07/12/2025): [`analysis/backtest-v3/`](analysis/backtest-v3/README.md).
 
 - **Direzione ogni giorno, da 1 giorno a 2 mesi**: il 70% non si raggiunge, né con circa 467.000 combinazioni di condizioni né con i modelli.

@@ -15,6 +15,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts" / "v4"))
 import tocchi as T  # noqa: E402, I001
 import altri as A  # noqa: E402
+import dopo as DO  # noqa: E402
 import prospettico_v4 as P4  # noqa: E402
 import quattro as Q  # noqa: E402
 import ritocco as R  # noqa: E402
@@ -208,3 +209,24 @@ def test_v40_passo_non_riscrive(spec, tmp_path, monkeypatch):
     assert "già presente" in P4.passo(d, "x", ora, ora, "c", tmp_path)[0] and next((tmp_path / "previsioni").glob("*.jsonl")).read_bytes() == prima
     s = "\n".join(P4.stato(tmp_path))
     assert "Probabilità di toccare un livello" in s and "nessun esito maturato" in s
+
+
+# ---------------------------------------------------------------- controlli aggiunti dopo
+def test_una_distanza_non_cambia_le_altre():
+    y, P = T.probabilita(D, 7, S)
+    prima, j = T.DISTANZE, T.DISTANZE.index(-0.10)
+    a, b = DO.una_distanza(D, 7, S, -0.10)
+    assert T.DISTANZE == prima and np.array_equal(a, y[:, j], equal_nan=True)
+    assert all(np.allclose(b[m], P[m][:, j], equal_nan=True) for m in T.METODI)
+    r = DO.simili(D, {h: "EWMA" for h in DO.ORIZZONTI}, -0.085, {h: 0.3 for h in DO.ORIZZONTI}).set_index(["h", "giorni_scelti"])
+    assert (r.loc[7, "giorni"].drop("tutti i giorni") <= r.loc[(7, "tutti i giorni"), "giorni"]).all() and r.loc[(7, "tutti i giorni"), "finestre_indipendenti"] <= r.loc[(7, "tutti i giorni"), "giorni"] / 7 + 1
+
+
+def test_minimi_di_ciclo():
+    """Due crolli del 90%: dopo il primo il prezzo torna vicino al minimo, dopo il secondo no."""
+    t = pd.date_range("2013-07-01", periods=2400, freq="D", tz="UTC")
+    x = np.interp(np.arange(2400), [0, 200, 500, 519, 540, 900, 1200, 1219, 1240, 2399], np.log([50, 100, 10, 14, 10.5, 200, 20, 28, 60, 900]))
+    c = pd.Series(np.exp(x), t)
+    r = DO.minimi(pd.DataFrame({"open": c, "high": c, "low": c, "close": c}), 1.1)
+    assert r["giorni_dal_massimo"].tolist() == [300, 300] and np.allclose(r["calo_pct"], -90)
+    assert r["toccato_dopo_giorni"].iloc[0] == pytest.approx(18, abs=1) and np.isnan(r["toccato_dopo_giorni"].iloc[1])
