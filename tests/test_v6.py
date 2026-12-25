@@ -16,13 +16,19 @@ pytest.importorskip("talib")
 if shutil.which("gcc") is None:
     pytest.skip("serve gcc", allow_module_level=True)
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / "scripts" / "v6")]
+import aggiunte_v6 as G  # noqa: E402
 import bersagli as B  # noqa: E402
 import esegui_v6 as V  # noqa: E402
 import fuori as U  # noqa: E402
 import insieme as Z  # noqa: E402
+import leggi_v6 as L  # noqa: E402
 import motore as M  # noqa: E402
+import oggi_v6 as O  # noqa: E402
+import pubblica_v6 as K  # noqa: E402
+import quaterne_v6 as Q  # noqa: E402
 import regole as R  # noqa: E402
 import tecnica as T  # noqa: E402
+import tutti as A6  # noqa: E402
 
 
 def finto(n=1500, seme=0, inizio="2011-09-02", ore=24):
@@ -300,3 +306,231 @@ def test_una_cella_intera_e_la_promozione():
     r["insieme"] = t.reset_index()
     u = V.giudica([r])["insieme"]
     assert u.loc[u["promosso"], "modello"].tolist() == ["lineare: economia e liquidità"]
+
+
+# ---------------------------------------------------------------- letture dopo la ricerca
+def test_guadagni_e_soldi():
+    d = finto(400, 5)
+    m = {k: np.log(d[[k]].to_numpy()) for k in ("open", "high", "low", "close")}
+    a, b = -0.05, 0.08
+    g, (y, quando) = L.guadagni(m, a, b, 30), B.gara(m, a, b, 30)
+    for i in range(0, 370, 7):
+        atteso = d["close"].iloc[i + 30] / d["close"].iloc[i] - 1 if quando[i, 0] == 0 else b if y[i, 0] else a
+        np.testing.assert_allclose(g[i, 0], atteso, atol=1e-9)
+    x = np.full((370, 3), 0.1, np.float32)
+    x[:100] = -0.1
+    r = L.soldi(x, np.tile(y[:370], 3), np.tile(g[:370], 3), d.index[:370], {})
+    np.testing.assert_allclose([r["ottimista"], r["medio_se_ottimista"], r["medio_se_no"], r["sopra_prima_se_no"], r["p"]], [270, g[100:370, 0].mean(), g[:100, 0].mean(), y[:100, 0].mean(), 1], rtol=1e-5)
+
+
+def test_con_tendenza_contro_una_simulazione():
+    g = np.random.default_rng(3)
+    x = (0.004 + g.normal(size=(4000, 1500)).astype(np.float32) * 0.02).cumsum(1)
+    a, b = np.log1p(-0.15), np.log1p(0.25)
+    su, giu = (x >= b).argmax(1) + 9999 * ~(x >= b).any(1), (x <= a).argmax(1) + 9999 * ~(x <= a).any(1)
+    p = L.con_tendenza(np.array([0.004, 0.0]), 0.02**2, -0.15, 0.25)
+    np.testing.assert_allclose(p[0], (su < giu).mean(), atol=0.03)
+    np.testing.assert_allclose(p[1], -a / (b - a))
+
+
+def test_voti_contro_il_conto_lento():
+    d, g = finto(5200, 6), np.random.default_rng(0)
+    X = pd.DataFrame({"a": g.normal(size=5200).cumsum(), "segnale": g.integers(-1, 2, 5200).astype(float), "spento": g.integers(-1, 2, 5200).astype(float)}, d.index)
+    S = pd.DataFrame({"indicatore": list(X), "blocco": "analisi tecnica", "famiglia": "tendenza"})
+    x = pd.Series({"a": 1e6, "segnale": -1.0, "spento": 0.0})
+    r = O.voti(("direzione", 30, "dal 2017"), d, X, S, x, B.mondi(d, 9)).set_index("indicatore")
+    assert list(r.index) == ["a", "segnale"] and r.loc["a", "terzo"] == "alto"
+    i0, n = B.riga(d.index, "2017-01-01"), len(d) - 30
+    y, t = B.direzione({"close": np.log(d[["close"]].to_numpy())}, 30)[i0:n, 0], R.terzi(X)
+    for k, v in (("a", 1), ("segnale", -1)):
+        q = t[k].to_numpy()[i0:n] == v
+        np.testing.assert_allclose(r.loc[k, ["giorni", "successo", "solito"]].astype(float), [q.sum(), y[q].mean(), y.mean()], atol=1e-6)
+
+
+def test_giorni_simili_lontani_tra_loro():
+    d, g = finto(3000, 7), np.random.default_rng(1)
+    X = pd.DataFrame(g.normal(size=(3000, 4)).cumsum(0), d.index, list("abcd"))
+    S = pd.DataFrame({"indicatore": list(X), "blocco": ["analisi tecnica", "analisi tecnica", "sentiment e attenzione", "controllo"]})
+    r, c = O.simili(d, X, S, X.iloc[1500])                                     # «oggi» identico a un giorno passato
+    assert r["giorno"][0] == (d.index[1500] - pd.Timedelta(days=1)).date() and r["distanza"][0] < 1e-6 and r["distanza"].is_monotonic_increasing
+    assert np.diff(sorted(pd.to_datetime(r["giorno"]))).min() >= pd.Timedelta(days=30)
+    np.testing.assert_allclose(c.iloc[30, 0], d["close"].iloc[1530] / d["close"].iloc[1500] - 1)
+
+
+def test_ogni_mercato_con_i_suoi_indicatori():
+    """La regressione su tutti i mercati insieme è quella di insieme.prevedi, un mercato alla volta."""
+    g = np.random.default_rng(4)
+    X, Y = g.normal(size=(1500, 3, 4)).astype(np.float32), g.integers(0, 2, (1500, 4)).astype(np.float32)
+    X[:300, 1], X[:500, 2] = np.nan, np.nan
+    gruppi = {"uno": np.array([0]), "due": np.array([1, 2])}
+    P, a0 = G.lineare(X, Y, gruppi, 700, 900, 30, 30, 50)
+    for w in range(4):
+        atteso, _, b0 = Z.prevedi(X[:, :, w].astype(float), Y[:, [w]], gruppi, 700, 900, 30, 30, 50)
+        assert a0 == b0
+        for k in gruppi:
+            np.testing.assert_allclose(P[k][:, w], atteso[f"lineare: {k}"][:, 0], atol=2e-5)
+    x = P["due"]
+    r, z = G.giudica(x[:700], Y[a0:a0 + 700] - 0.5, pd.date_range("2016-06-01", periods=700, tz="UTC"))
+    e = Y[a0:a0 + 700, 0] - 0.5
+    np.testing.assert_allclose(r["tolto"], (e**2 - (e - x[:700, 0]) ** 2).mean(), atol=1e-6)
+    assert len(z) == 4 and {"tolto_2014-16", "tolto_2017-20"} <= set(r)
+
+
+def test_indicatori_ricalcolati_come_nella_ricerca(monkeypatch):
+    d = finto(2000, 8)
+    monkeypatch.setattr(G, "spiega", lambda t: {"power_law": np.log((t - pd.Timestamp("2009-01-03", tz="UTC")).days.to_numpy(float))})
+    X = G.indicatori({k: np.log(d[[k]].to_numpy()) for k in ("open", "high", "low", "close")}, d.index)
+    pl = U.residuo(np.log(d["close"]), pd.Series(np.log((d.index - pd.Timestamp("2009-01-03", tz="UTC")).days.to_numpy(float)), d.index))
+    zone = G.A.I.Q.zone(d)
+    for k, atteso in (("power_law", pl), ("rainbow", pl / pl.expanding(365).std()), ("dd", zone["dd"]), ("g_ath", zone["g_ath"])):
+        np.testing.assert_allclose(X[k][:, 0], atteso, atol=1e-8)
+
+
+def test_fasce_contro_il_conto_lento():
+    d = finto(5200, 9)
+    m, t, n = B.mondi(d, 1), d.index, len(d)
+    pl = pd.Series(np.random.default_rng(2).uniform(-1.2, 0.8, n), t)
+    lento = np.full((n, 3, 4, 1), np.nan, np.float32)
+    for a, h in enumerate(B.TOCCO):
+        for b, v in enumerate(B.LIVELLI):
+            for i in range(1900, n - h):
+                lento[i, a, b] = d["low"].iloc[i + 1:i + h + 1].min() <= d["close"].iloc[i] * (1 + v) if v < 0 else d["high"].iloc[i + 1:i + h + 1].max() >= d["close"].iloc[i] * (1 + v)
+    r = G.fasce({"d": d, "m": m, "X": pd.DataFrame({"power_law": pl}), "errori": lento - 0.3}).set_index(["bersaglio", "fascia"])
+    q = np.asarray((pl > -0.6) & (pl <= -0.3) & (t >= pd.Timestamp("2017-01-01", tz="UTC"))) & (np.arange(n) < n - 30)
+    np.testing.assert_allclose(r.loc[("-20% entro 30 giorni", "(-0.6, -0.3]"), ["giorni", "successo", "detto"]].astype(float), [q.sum(), lento[q, 1, 2, 0].mean(), 0.3], atol=1e-5)
+    q = np.asarray((pl > 0.4) & (t >= pd.Timestamp("2013-01-01", tz="UTC"))) & (np.arange(n) < n - B.TEMPO)
+    y = B.gara({k: v[:, :1] for k, v in m.items()}, *B.GARE["45k o 60k"])[0][:, 0]
+    np.testing.assert_allclose(r.loc[("45k o 60k", "(0.4, ]"), ["giorni", "successo"]].astype(float), [q.sum(), y[q].mean()], atol=1e-5)
+
+
+def test_gare_di_oggi():
+    basi = pd.DataFrame([{"bersaglio": g, "metodo": k, "p": p} for g in B.GARE for k, p in (("solo distanze, nessuna tendenza", 0.4), ("tendenza di 4 anni e volatilità di 90 giorni", 0.5))])
+    s = pd.DataFrame([{"bersaglio": g, "si_parte_da": k, "insieme": i, "spostamento": x} for g in B.GARE for k, x in (("solo distanze", 0.1), ("tendenza di 4 anni", 0.04)) for i in (G.CORREZIONE, "altro")])
+    r = G.gare_oggi(s, basi).set_index(["bersaglio", "metodo"])["p"]
+    np.testing.assert_allclose(r["40k o 60k"].to_numpy(), [0.4, 0.5, 0.5, 0.54, 0.485])
+
+
+def test_alberi_con_meno_mercati_di_quelli_preparati(tmp_path, monkeypatch):
+    d, g = finto(5200, 10), np.random.default_rng(3)
+    X = pd.DataFrame(g.normal(size=(5200, 6)), d.index, [f"x{i}" for i in range(6)])
+    S = pd.DataFrame({"indicatore": list(X), "famiglia": "tendenza", "file": "", "di_allora": True, "blocco": "analisi tecnica"})
+    pd.to_pickle({"d": d, "X": X, "S": S, "m": B.mondi(d, 5)}, tmp_path / "preparato.pkl")
+    monkeypatch.setattr(V, "PRINCIPALI", [("direzione", 30, "dal 2021")])
+    V.alberi(tmp_path, mondi=2, processi=1)
+    r = pd.read_csv(tmp_path / "alberi.csv")
+    assert r["mercati"][0] == 2 and r["p"][0] in (0.5, 1.0) and abs(r["tolto"][0]) < 0.1
+
+
+def test_quaterne_con_il_primo_indicatore():
+    """Le stesse z della ricerca completa, solo per le combinazioni che contengono il primo; il motore vero resta com'era."""
+    d, g = finto(5211, 11), np.random.default_rng(11)
+    X = pd.DataFrame({f"i{k}": g.normal(size=len(d)) for k in range(7)}, d.index)
+    X[Q.PRIMO] = X["i0"] + 1.5 * g.normal(size=len(d))                         # somiglia a i0 per 0,55: nella ricerca restava fuori dalle quaterne
+    S = pd.DataFrame({"indicatore": list(X), "famiglia": "oscillatori", "file": "", "di_allora": True, "blocco": "analisi tecnica"})
+    assert Q.PRIMO in A6.scelti(X, S, "dal 2017", 0.70) and Q.PRIMO not in A6.scelti(X, S, "dal 2017", 0.40)
+    m, sorgente = B.mondi(d, 9), M.SORGENTE
+    s, r, z = Q.cella(("direzione", 30, "dal 2017"), {"d": d, "X": X, "S": S, "m": m, "errori": None}, elenco=2000)
+    assert M.SORGENTE == sorgente and s["combinazioni"] == comb(s["indicatori"] - 1, 3) == 56 and s["indicatori"] == 9 and len(z) == 10
+    assert r["combinazione"].str.startswith(Q.PRIMO).all() and abs(r["z"][0] - z[0]) < 1e-4 and r["z"].is_monotonic_decreasing
+    A = np.c_[X[[Q.PRIMO, *(f"i{k}" for k in range(6))]].to_numpy()]
+    Y, h, peso, prima = V.bersaglio(m, None, "direzione", 30)
+    c = M.prepara(A, Y, 1000, 2000, h, 50.0, prima)
+    s0 = M.dispersione(c)
+    tutto, col = M.cerca_semplice(c, 4, 25, s0), Q.cerca_col_primo(c, elenco=2000, s0=s0)
+    k = tutto["S"][:, 0] == 0
+    np.testing.assert_allclose(col["zmax"], tutto["z"][k].max(0), atol=2e-3)
+    assert col["quante"] == k.sum() == 20 == len(col["z"]) and {tuple(x) for x in col["migliori"]} == {tuple(x) for x in tutto["S"][k]}
+
+
+def test_pubblica_alleggerisce_e_non_sovrascrive(tmp_path):
+    C, R0, D = tmp_path / "c", tmp_path / "r", tmp_path / "fuori"
+    C.mkdir()
+    R0.mkdir()
+    u = pd.DataFrame([{"bersaglio": b, "arena": a, "quante_insieme": q, "combinazione": n, "blocchi": "analisi tecnica", "di_allora": True, "z": z, "p_corretto": 0.5} for b, a in (("45k o 55k", "dal 2014"), ("30 giorni", "dal 2017")) for q, n, z in ((1, "x", 1.0), (1, "y", 2.0), (2, "x + y", 3.0))])
+    u.to_csv(C / "combinazioni.csv", index=False)
+    for k in K.INTERI:
+        if k != "taratura":
+            pd.DataFrame({"a": [1]}).to_csv(C / f"{k}.csv", index=False)
+    for k in K.OGGI:
+        pd.DataFrame({"a": [1]}).to_csv(R0 / f"{k}_2026-12-24.csv", index=False)
+    pd.DataFrame({"bersaglio": ["45k o 55k", "40k o 55k", "30 giorni"], "arena": ["dal 2014", "dal 2014", "dal 2014"]}).to_csv(R0 / "voti_2026-12-24.csv", index=False)
+    (C / "meta.json").write_text("{}")
+    assert K.main(C, R0, "2026-12-24", D) == ["taratura"] and not (D / "taratura.csv").exists()
+    s = pd.read_csv(D / "singoli.csv")
+    assert s["indicatore"].tolist() == ["y", "x"] and s["z_medio"].tolist() == [2, 1] and s["45k o 55k, dal 2014"].tolist() == [2, 1]
+    assert len(pd.read_csv(D / "combinazioni.csv")) == 2 and pd.read_csv(D / "voti_2026-12-24.csv")["bersaglio"].tolist() == ["45k o 55k"]
+    pd.DataFrame({"a": [3]}).to_csv(C / "taratura.csv", index=False)            # arriva dopo: si aggiunge
+    assert K.main(C, R0, "2026-12-24", D) == [] and pd.read_csv(D / "taratura.csv")["a"].tolist() == [3]
+    pd.DataFrame({"a": [4]}).to_csv(C / "taratura.csv", index=False)
+    with pytest.raises(FileExistsError):                                       # diversa da quella pubblicata: si ferma
+        K.main(C, R0, "2026-12-24", D)
+    assert pd.read_csv(D / "taratura.csv")["a"].tolist() == [3]
+
+
+def test_media_dei_quattro_su_tutti_i_mercati(monkeypatch):
+    """La versione su tutti i mercati dà sul vero lo stesso errore di metodi(); i conti dei giorni indovinati tornano con quelli fatti a mano."""
+    d = finto(4200, 12)
+    t, m = d.index, B.mondi(d, 6)
+    monkeypatch.setattr(G, "spiega", lambda t: {k: np.log((t - pd.Timestamp("2009-01-03", tz="UTC")).days.to_numpy(float)) + (i > 0) * np.sin(np.arange(len(t)) / (50 * i + 40)) for i, k in enumerate(("power_law", *G.MODELLI))})
+    X = {k: v[:, 0] for k, v in G.indicatori(m, t).items()}
+    dati_ = {"d": d, "m": m, "X": pd.DataFrame(X, t)}
+    monkeypatch.setattr(B, "ARENE", {k: B.ARENE[k] for k in ("dal 2014", "dal 2017")})
+    monkeypatch.setattr(B, "GARE", {k: B.GARE[k] for k in ("45k o 55k", "40k o 60k")})
+    r = G.quattro(dati_).set_index(["bersaglio", "arena"])
+    e, _ = G.metodi(dati_)
+    e = e[e["metodo"] == "media dei quattro"].set_index("bersaglio")
+    for g, a in r.index:
+        assert abs(0.25 - r.loc[(g, a), "tolto_a_una_moneta"] - e.loc[g, f"errore {a}"]) < 1e-6
+    x = np.stack([G.indicatori(m, t)[k] for k in ("power_law", "rainbow")], 1).astype(np.float32)
+    P, y, s = G.media_dei_quattro(m, t, x, "45k o 55k")
+    q = r.loc[("45k o 55k", "dal 2014")]
+    assert abs(q["giusti"] - ((P[:, 0] > 0.5) == (y[:, 0] > 0.5)).mean()) < 1e-9 and len(P) == q["giorni"] == len(d) - B.TEMPO - B.riga(t, "2014-01-01")
+    v = G.vicino(dati_, pd.Series({"45k o 55k": 0.5})).set_index("periodo")
+    k = np.abs(P[:, 0] - 0.5) <= 0.02
+    assert v.loc["tutti", "giorni"] == k.sum() == v.drop("tutti")["giorni"].sum() and abs(v.loc["tutti", "successo"] - y[k, 0].mean()) < 1e-9
+
+
+def test_celle_buone_per_fortuna(tmp_path):
+    g = np.random.default_rng(1)
+    comune = g.normal(size=100)
+    for i in range(4):
+        z = {f"combinazioni {s}": (comune if s < 3 else g.normal(size=100)).copy() for s in (1, 2, 3)}
+        z["combinazioni 1"][0] = 9.0                                           # il vero vince ovunque
+        z["combinazioni 2"][0] = -9.0
+        pd.to_pickle({"massimi": z}, tmp_path / f"cella_{i:02d}.pkl")
+    r = G.celle(tmp_path).set_index("quante_insieme")
+    assert r.loc[1, "sotto_5"] == 4 and r.loc[2, "sotto_5"] == 0 and r.loc[2, "p"] == 1
+    assert abs(r.loc[1, "p"] - 0.04) < 1e-9 and abs(r.loc[2, "sotto_5_per_caso"] - 4 * 4 / 99) < 1e-9      # celle uguali: i 4 mercati migliori le vincono tutte
+
+
+def test_con_i_dati(monkeypatch):
+    """Con un indicatore che conosce il futuro la correzione lo trova e aiuta; senza aggiunte resta la media dei quattro; oggi cambia solo con i valori di oggi."""
+    d, g = finto(4200, 21), np.random.default_rng(21)
+    t, m = d.index, B.mondi(d, 5)
+    monkeypatch.setattr(G, "spiega", lambda t: {k: np.log((t - pd.Timestamp("2009-01-03", tz="UTC")).days.to_numpy(float)) + (i > 0) * np.sin(np.arange(len(t)) / (50 * i + 40)) for i, k in enumerate(("power_law", *G.MODELLI))})
+    monkeypatch.setattr(B, "ARENE", {"dal 2014": B.ARENE["dal 2014"]})
+    monkeypatch.setattr(B, "GARE", {"45k o 55k": B.GARE["45k o 55k"]})
+    y = B.gara(m, *B.GARE["45k o 55k"])[0][:, 0]
+    X = pd.DataFrame({f"i{k}": g.normal(size=len(d)) for k in range(6)}, t).assign(spia=y + 0.7 * g.normal(size=len(d)))
+    S = pd.DataFrame({"indicatore": list(X), "famiglia": "oscillatori", "file": "", "di_allora": True, "blocco": "analisi tecnica"})
+    D = {"d": d, "m": m, "X": X, "S": S}
+    oggi, quando, detto = pd.Series({**dict.fromkeys(X, 0.0), "spia": 3.0}).drop("i5"), t[-1] + pd.Timedelta(days=30), pd.Series({"45k o 55k": 0.5})
+    r = G.con_i_dati(D, oggi, quando, detto, quanti=(1, 3)).set_index("aggiunta")
+    q = G.quattro(D).iloc[0]
+    assert abs(r.loc["niente", "giusti"] - q["giusti"]) < 1e-9 and abs(0.25 - r.loc["niente", "errore"] - q["tolto_a_una_moneta"]) < 1e-6 and r.loc["niente", "p_tolto"] == 1 and r.loc["niente", "oggi"] == 0.5
+    assert r.loc["col senno di poi: spia", "tolto_alla_media"] > 0.05 and r.loc["fino a quel giorno: 1", "tolto_alla_media"] > 0.03 and r.loc["fino a quel giorno: 1", "p_tolto"] == 1 / 6
+    assert r.loc["col senno di poi: spia", "oggi"] > 0.6 and np.isnan(r.loc["i due conti senza Power Law", "oggi"])
+    s = G.con_i_dati(D, oggi.replace(3.0, -2.0), quando, detto, quanti=(1, 3)).set_index("aggiunta")
+    assert s.loc["col senno di poi: spia", "oggi"] < 0.4
+    k = [c for c in r if c not in ("bersaglio", "arena", "oggi")]
+    np.testing.assert_allclose(r[k], s[k])
+
+
+def test_senno_di_poi():
+    t = pd.date_range("2012-01-01", "2025-12-07", tz="UTC")
+    u = pd.DataFrame({"tipo": "gara", "bersaglio": "45k o 55k", "arena": "dal 2014", "combinazione": ["curva5_30_91", "prima", "sempre"], "tolto_2014-16": [0.0, 0.03, 0.02], "tolto_2017-20": [0.0, -0.01, 0.02], "tolto_2021-22": [0.05, -0.01, 0.02], "tolto_2023-25": [0.08, -0.01, np.nan]})
+    r = G.senno(pd.concat([u, u.assign(arena="dal 2017")]), t, "curva5_30_91").set_index("scelta_a_fine")
+    assert list(r.index) == ["2016", "2020", "2022"] and r["posto"].tolist() == [3, 3, 2] and r["posto_dopo"].tolist() == [1, 1, 1]
+    assert abs(r.loc["2016", "dopo_i_primi_1"] + 0.01) < 1e-9 and r.loc["2016", "prima_e_dopo"] < 0
+    a, b = (t >= "2021-01-01") & (t < "2023-01-01"), (t >= "2023-01-01") & (t < t[len(t) - B.TEMPO])
+    assert abs(r.loc["2020", "dopo_i_primi_1"] - 0.02 * a.sum() / (a.sum() + b.sum())) < 1e-9

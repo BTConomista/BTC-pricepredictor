@@ -1,0 +1,1294 @@
+indicatore,blocco,famiglia,valore
+pos90,zone di prezzo,zone di prezzo,0.180986
+dgiu90,zone di prezzo,zone di prezzo,0.187377
+dsu90,zone di prezzo,zone di prezzo,0.572805
+affollamento,zone di prezzo,zone di prezzo,0.055
+dd,ciclo e modelli di prezzo,ciclo,-0.610471
+g_ath,ciclo e modelli di prezzo,ciclo,444.0
+fng,sentiment e attenzione,sentiment,10.0
+fng30,sentiment e attenzione,sentiment,-1.0
+cot_leva,posizioni long/short,posizioni BTC,-0.299042
+cot_gestori,posizioni long/short,posizioni BTC,0.106959
+cot_leva28,posizioni long/short,posizioni BTC,-0.236155
+cot_gestori28,posizioni long/short,posizioni BTC,-0.0117
+mom30,analisi tecnica,tendenza,-0.757514
+mom90,analisi tecnica,tendenza,-1.206211
+z50,analisi tecnica,tendenza,-0.754166
+sma200,analisi tecnica,tendenza,-0.331368
+vol30,analisi tecnica,tendenza,-3.060525
+usd30,"borse, oro, dollaro, tassi",dollaro,0.02073
+usd90,"borse, oro, dollaro, tassi",dollaro,0.051826
+yen30,"borse, oro, dollaro, tassi",dollaro,0.018164
+t10_90,"borse, oro, dollaro, tassi",tassi,-0.15
+reale,"borse, oro, dollaro, tassi",tassi,2.86
+reale90,"borse, oro, dollaro, tassi",tassi,0.01
+curva,"borse, oro, dollaro, tassi",tassi,0.17
+liq28,economia e liquidità,liquidità Fed,-0.005727
+liq91,economia e liquidità,liquidità Fed,0.002666
+ndx_leva,posizioni long/short,posizioni Nasdaq,-0.038395
+ndx_leva28,posizioni long/short,posizioni Nasdaq,-0.001529
+ndx_gestori,posizioni long/short,posizioni Nasdaq,0.280727
+spx_leva,posizioni long/short,posizioni S&P 500,-0.200776
+spx_leva28,posizioni long/short,posizioni S&P 500,-0.08872
+spx_gestori,posizioni long/short,posizioni S&P 500,0.48018
+vix_leva,posizioni long/short,posizioni VIX,-0.052191
+vix_leva28,posizioni long/short,posizioni VIX,0.131235
+oro_fondi,posizioni long/short,posizioni oro,0.28499
+oro_fondi28,posizioni long/short,posizioni oro,0.032579
+wiki7_90,sentiment e attenzione,attenzione,-0.046516
+wiki30_365,sentiment e attenzione,attenzione,-0.008022
+gpr30,politica e notizie,geopolitica,5.00305
+gpr30_365,politica e notizie,geopolitica,-0.173335
+mvrv,on-chain e altre cripto,on-chain,-0.050794
+puell,on-chain e altre cripto,on-chain,-0.62878
+ht_dcperiod,analisi tecnica,cicli di TA-Lib,23.125055
+ht_dcphase,analisi tecnica,cicli di TA-Lib,61.947569
+ht_phasor_inphase,analisi tecnica,cicli di TA-Lib,0.641463
+ht_phasor_quadrature,analisi tecnica,cicli di TA-Lib,1.248857
+ht_sine_sine,analisi tecnica,cicli di TA-Lib,0.882518
+ht_sine_leadsine,analisi tecnica,cicli di TA-Lib,0.956572
+ht_trendmode,analisi tecnica,cicli di TA-Lib,1.0
+swak_2php,analisi tecnica,cicli di TA-Lib,0.40388
+swak_bp,analisi tecnica,cicli di TA-Lib,-0.055231
+swak_hp,analisi tecnica,cicli di TA-Lib,0.77538
+ac,analisi tecnica,oscillatori,0.552797
+adx,analisi tecnica,oscillatori,37.506329
+adxr,analisi tecnica,oscillatori,44.356419
+ao,analisi tecnica,oscillatori,-1.565269
+apo,analisi tecnica,oscillatori,-0.940179
+aroon_aroondown,analisi tecnica,oscillatori,42.857143
+aroon_aroonup,analisi tecnica,oscillatori,0.0
+aroonosc,analisi tecnica,oscillatori,-42.857143
+asi,analisi tecnica,oscillatori,-0.704202
+bop,analisi tecnica,oscillatori,0.717176
+cci,analisi tecnica,oscillatori,139.803438
+cg,analisi tecnica,oscillatori,-5.414402
+chop,analisi tecnica,oscillatori,56.481701
+choptr,analisi tecnica,oscillatori,56.481701
+cmo,analisi tecnica,oscillatori,-5.202712
+cmou,analisi tecnica,oscillatori,14.845483
+coppock,analisi tecnica,oscillatori,-3.090155
+crsi,analisi tecnica,oscillatori,79.041508
+cti,analisi tecnica,oscillatori,0.070509
+dosc,analisi tecnica,oscillatori,6.167228
+dpo,analisi tecnica,oscillatori,0.358231
+dx,analisi tecnica,oscillatori,4.048617
+er,analisi tecnica,oscillatori,0.269962
+eri_bullpower,analisi tecnica,oscillatori,0.899597
+eri_bearpower,analisi tecnica,oscillatori,-0.139977
+fisher_fisher,analisi tecnica,oscillatori,0.833542
+fisher_trigger,analisi tecnica,oscillatori,0.329324
+fosc,analisi tecnica,oscillatori,4.175234
+gator_upper,analisi tecnica,oscillatori,0.962757
+gator_lower,analisi tecnica,oscillatori,-0.161223
+ibs,analisi tecnica,oscillatori,0.760273
+imi,analisi tecnica,oscillatori,57.468871
+kdj_k,analisi tecnica,oscillatori,70.061686
+kdj_d,analisi tecnica,oscillatori,58.141928
+kdj_j,analisi tecnica,oscillatori,93.901201
+kst_kst,analisi tecnica,oscillatori,-187.767087
+kst_kstsignal,analisi tecnica,oscillatori,-236.021041
+macd_macd,analisi tecnica,oscillatori,-0.940179
+macd_macdsignal,analisi tecnica,oscillatori,-1.303503
+macd_macdhist,analisi tecnica,oscillatori,0.363323
+macdv_macdv,analisi tecnica,oscillatori,-93.525939
+macdv_macdvsignal,analisi tecnica,oscillatori,-127.286367
+macdv_macdvhist,analisi tecnica,oscillatori,33.760428
+mfi,analisi tecnica,oscillatori,45.253684
+minus_di,analisi tecnica,oscillatori,24.701925
+minus_dm,analisi tecnica,oscillatori,3.458269
+mom,analisi tecnica,oscillatori,1.191338
+plus_di,analisi tecnica,oscillatori,22.779581
+plus_dm,analisi tecnica,oscillatori,3.189141
+ppo,analisi tecnica,oscillatori,-5.520344
+pso,analisi tecnica,oscillatori,0.427347
+psy,analisi tecnica,oscillatori,41.666667
+qstick,analisi tecnica,oscillatori,0.119731
+roc,analisi tecnica,oscillatori,7.645475
+rocp,analisi tecnica,oscillatori,0.076455
+rsi,analisi tecnica,oscillatori,47.398644
+si,analisi tecnica,oscillatori,15.194072
+smi_smi,analisi tecnica,oscillatori,-30.979129
+smi_smisignal,analisi tecnica,oscillatori,-38.58081
+sqzmom_momentum,analisi tecnica,oscillatori,-0.133842
+sqzmom_squeeze,analisi tecnica,oscillatori,2.0
+stc,analisi tecnica,oscillatori,99.711845
+stoch_slowk,analisi tecnica,oscillatori,69.98593
+stoch_slowd,analisi tecnica,oscillatori,61.188101
+stochf_fastk,analisi tecnica,oscillatori,86.692391
+stochf_fastd,analisi tecnica,oscillatori,69.98593
+stochrsi_fastk,analisi tecnica,oscillatori,100.0
+stochrsi_fastd,analisi tecnica,oscillatori,92.821856
+trix,analisi tecnica,oscillatori,-0.808153
+tsi,analisi tecnica,oscillatori,-26.795603
+ultosc,analisi tecnica,oscillatori,56.994965
+vhf,analisi tecnica,oscillatori,0.370347
+vortex_plusvi,analisi tecnica,oscillatori,1.006573
+vortex_minusvi,analisi tecnica,oscillatori,1.015359
+wad,analisi tecnica,oscillatori,-1.367847
+wavetrend_wt1,analisi tecnica,oscillatori,-21.346257
+wavetrend_wt2,analisi tecnica,oscillatori,-34.200905
+willr,analisi tecnica,oscillatori,-9.794156
+accbands_upperband,analisi tecnica,medie e bande,-0.085556
+accbands_middleband,analisi tecnica,medie e bande,0.055599
+accbands_lowerband,analisi tecnica,medie e bande,0.214369
+alligator_jaw,analisi tecnica,medie e bande,-0.010033
+alligator_teeth,analisi tecnica,medie e bande,0.036192
+alligator_lips,analisi tecnica,medie e bande,0.048446
+alma,analisi tecnica,medie e bande,0.045596
+bbands_upperband,analisi tecnica,medie e bande,-0.016007
+bbands_middleband,analisi tecnica,medie e bande,0.055599
+bbands_lowerband,analisi tecnica,medie e bande,0.132731
+ce_long,analisi tecnica,medie e bande,-0.029677
+ce_short,analisi tecnica,medie e bande,-0.009934
+cksp_highstop,analisi tecnica,medie e bande,0.022812
+cksp_lowstop,analisi tecnica,medie e bande,0.085707
+cpr_upperband,analisi tecnica,medie e bande,0.043731
+cpr_middleband,analisi tecnica,medie e bande,0.044218
+cpr_lowerband,analisi tecnica,medie e bande,0.044704
+dema,analisi tecnica,medie e bande,0.1269
+donchian_upperband,analisi tecnica,medie e bande,-0.037885
+donchian_middleband,analisi tecnica,medie e bande,0.068417
+donchian_lowerband,analisi tecnica,medie e bande,0.187377
+ema,analisi tecnica,medie e bande,-0.035989
+frama,analisi tecnica,medie e bande,0.055074
+hma,analisi tecnica,medie e bande,0.059792
+ht_trendline,analisi tecnica,medie e bande,0.022252
+ichimoku_tenkansen,analisi tecnica,medie e bande,0.062931
+ichimoku_kijunsen,analisi tecnica,medie e bande,-0.038264
+ichimoku_senkouspana,analisi tecnica,medie e bande,0.011054
+ichimoku_senkouspanb,analisi tecnica,medie e bande,-0.214329
+kama,analisi tecnica,medie e bande,0.042847
+kc_upperband,analisi tecnica,medie e bande,-0.096221
+kc_middleband,analisi tecnica,medie e bande,0.014901
+kc_lowerband,analisi tecnica,medie e bande,0.139933
+maenv_upperband,analisi tecnica,medie e bande,-0.039711
+maenv_middleband,analisi tecnica,medie e bande,0.055599
+maenv_lowerband,analisi tecnica,medie e bande,0.160959
+mama_mama,analisi tecnica,medie e bande,0.054563
+mama_fama,analisi tecnica,medie e bande,0.021475
+midpoint,analisi tecnica,medie e bande,0.054419
+midprice,analisi tecnica,medie e bande,0.062931
+rma,analisi tecnica,medie e bande,-0.160117
+sar,analisi tecnica,medie e bande,0.178912
+sma,analisi tecnica,medie e bande,-0.020883
+ssf,analisi tecnica,medie e bande,0.042412
+supertrend_supertrend,analisi tecnica,medie e bande,-0.078252
+supertrend_trend,analisi tecnica,medie e bande,-1.0
+swak_butter,analisi tecnica,medie e bande,0.058309
+swak_gauss,analisi tecnica,medie e bande,0.048776
+t3,analisi tecnica,medie e bande,0.05077
+tema,analisi tecnica,medie e bande,0.122454
+trima,analisi tecnica,medie e bande,0.009979
+vidya,analisi tecnica,medie e bande,-0.040869
+vwma,analisi tecnica,medie e bande,0.01213
+wma,analisi tecnica,medie e bande,0.031508
+zlema,analisi tecnica,medie e bande,0.110207
+bbw,analisi tecnica,volatilità,14.846437
+cvi,analisi tecnica,volatilità,-6.523614
+massi,analisi tecnica,volatilità,24.373173
+natr,analisi tecnica,volatilità,5.961749
+percentb,analisi tecnica,volatilità,0.885098
+rogerssatchell,analisi tecnica,volatilità,0.584555
+rvi,analisi tecnica,volatilità,50.456451
+rvir,analisi tecnica,volatilità,48.674358
+ulcer,analisi tecnica,volatilità,3.942511
+ulcer_roll,analisi tecnica,volatilità,15.142011
+ad,analisi tecnica,volumi,-1.381049
+adosc,analisi tecnica,volumi,0.204593
+cmf,analisi tecnica,volumi,0.045747
+efi,analisi tecnica,volumi,0.243139
+emv,analisi tecnica,volumi,0.603814
+marketfi,analisi tecnica,volumi,-0.45535
+nvi,analisi tecnica,volumi,-1.590582
+obv,analisi tecnica,volumi,-1.635662
+pvi,analisi tecnica,volumi,-0.332503
+pvo,analisi tecnica,volumi,-7.379329
+pvt,analisi tecnica,volumi,-2.008145
+rvol,analisi tecnica,volumi,0.879859
+beta,analisi tecnica,statistica,0.030563
+kurtosis,analisi tecnica,statistica,-1.037572
+linearreg,analisi tecnica,statistica,0.046142
+linearreg_angle,analisi tecnica,statistica,89.38365
+linearreg_intercept,analisi tecnica,statistica,0.072208
+linearreg_slope,analisi tecnica,statistica,0.0317
+median,analisi tecnica,statistica,0.038103
+percentile,analisi tecnica,statistica,-0.434733
+percentrank,analisi tecnica,statistica,19.0
+sharpe,analisi tecnica,statistica,1.877609
+sortino,analisi tecnica,statistica,3.103621
+stddev,analisi tecnica,statistica,0.483419
+tsf,analisi tecnica,statistica,0.044165
+sma7,analisi tecnica,medie e bande,0.047592
+sma20,analisi tecnica,medie e bande,0.055599
+sma50,analisi tecnica,medie e bande,-0.149692
+sma100,analisi tecnica,medie e bande,-0.346576
+ema20,analisi tecnica,medie e bande,0.014324
+ema50,analisi tecnica,medie e bande,-0.128339
+ema100,analisi tecnica,medie e bande,-0.24857
+incrocio20_50,analisi tecnica,medie e bande,-0.205291
+incrocio50_200,analisi tecnica,medie e bande,-0.181676
+giudizio,analisi tecnica,medie e bande,-0.333333
+apertura_mese,zone di prezzo,livelli,-3.530412
+apertura_settimana,zone di prezzo,livelli,0.952665
+massimo_mese_prima,zone di prezzo,livelli,-10.884884
+minimo_mese_prima,zone di prezzo,livelli,-2.010201
+volumi_poc,zone di prezzo,livelli,-9.636227
+volumi_alto,zone di prezzo,livelli,-13.022517
+volumi_basso,zone di prezzo,livelli,-4.106611
+tondo,zone di prezzo,livelli,0.837326
+sett_aroonosc,analisi tecnica,settimanale,-71.428571
+sett_cci,analisi tecnica,settimanale,-128.527362
+sett_mfi,analisi tecnica,settimanale,22.990907
+sett_roc,analisi tecnica,settimanale,-44.54258
+sett_stoch_slowk,analisi tecnica,settimanale,18.723428
+sett_stoch_slowd,analisi tecnica,settimanale,17.817324
+sett_ultosc,analisi tecnica,settimanale,39.448351
+sett_vortex_plusvi,analisi tecnica,settimanale,0.698656
+sett_vortex_minusvi,analisi tecnica,settimanale,1.291087
+sett_willr,analisi tecnica,settimanale,-87.928995
+sett_bbw,analisi tecnica,settimanale,72.250279
+sett_percentb,analisi tecnica,settimanale,0.021913
+sett_cmf,analisi tecnica,settimanale,-0.052966
+sett_sma20,analisi tecnica,settimanale,-0.42376
+sett_c_saldo,analisi tecnica,settimanale,2.0
+c_2crows,analisi tecnica,candele,0.0
+c_3blackcrows,analisi tecnica,candele,0.0
+c_3inside,analisi tecnica,candele,0.0
+c_3linestrike,analisi tecnica,candele,0.0
+c_3outside,analisi tecnica,candele,0.0
+c_3starsinsouth,analisi tecnica,candele,0.0
+c_3whitesoldiers,analisi tecnica,candele,0.0
+c_abandonedbaby,analisi tecnica,candele,0.0
+c_advanceblock,analisi tecnica,candele,0.0
+c_belthold,analisi tecnica,candele,0.0
+c_breakaway,analisi tecnica,candele,0.0
+c_closingmarubozu,analisi tecnica,candele,0.0
+c_concealbabyswall,analisi tecnica,candele,0.0
+c_counterattack,analisi tecnica,candele,0.0
+c_darkcloudcover,analisi tecnica,candele,0.0
+c_doji,analisi tecnica,candele,0.0
+c_dojistar,analisi tecnica,candele,0.0
+c_dragonflydoji,analisi tecnica,candele,0.0
+c_engulfing,analisi tecnica,candele,1.0
+c_eveningdojistar,analisi tecnica,candele,0.0
+c_eveningstar,analisi tecnica,candele,0.0
+c_gapsidesidewhite,analisi tecnica,candele,0.0
+c_gravestonedoji,analisi tecnica,candele,0.0
+c_hammer,analisi tecnica,candele,0.0
+c_hangingman,analisi tecnica,candele,0.0
+c_harami,analisi tecnica,candele,-1.0
+c_haramicross,analisi tecnica,candele,0.0
+c_highwave,analisi tecnica,candele,0.0
+c_hikkake,analisi tecnica,candele,1.0
+c_hikkakemod,analisi tecnica,candele,0.0
+c_homingpigeon,analisi tecnica,candele,0.0
+c_identical3crows,analisi tecnica,candele,0.0
+c_inneck,analisi tecnica,candele,0.0
+c_invertedhammer,analisi tecnica,candele,0.0
+c_kicking,analisi tecnica,candele,0.0
+c_kickingbylength,analisi tecnica,candele,0.0
+c_ladderbottom,analisi tecnica,candele,0.0
+c_longleggeddoji,analisi tecnica,candele,0.0
+c_longline,analisi tecnica,candele,-1.0
+c_marubozu,analisi tecnica,candele,0.0
+c_matchinglow,analisi tecnica,candele,0.0
+c_mathold,analisi tecnica,candele,0.0
+c_morningdojistar,analisi tecnica,candele,0.0
+c_morningstar,analisi tecnica,candele,0.0
+c_onneck,analisi tecnica,candele,0.0
+c_piercing,analisi tecnica,candele,0.0
+c_rickshawman,analisi tecnica,candele,0.0
+c_risefall3methods,analisi tecnica,candele,0.0
+c_separatinglines,analisi tecnica,candele,0.0
+c_shootingstar,analisi tecnica,candele,0.0
+c_shortline,analisi tecnica,candele,0.0
+c_spinningtop,analisi tecnica,candele,0.0
+c_stalledpattern,analisi tecnica,candele,0.0
+c_sticksandwich,analisi tecnica,candele,0.0
+c_takuri,analisi tecnica,candele,0.0
+c_tasukigap,analisi tecnica,candele,0.0
+c_thrusting,analisi tecnica,candele,0.0
+c_tristar,analisi tecnica,candele,0.0
+c_unique3river,analisi tecnica,candele,0.0
+c_upsidegap2crows,analisi tecnica,candele,0.0
+c_xsidegap3methods,analisi tecnica,candele,0.0
+c_saldo,analisi tecnica,candele,0.0
+golden_cross,analisi tecnica,incroci,0.0
+sopra_sma50,analisi tecnica,incroci,0.0
+sopra_sma200,analisi tecnica,incroci,0.0
+macd_incrocio,analisi tecnica,incroci,1.0
+sar_giro,analisi tecnica,incroci,1.0
+supertrend_giro,analisi tecnica,incroci,0.0
+donchian20,analisi tecnica,incroci,0.0
+donchian55,analisi tecnica,incroci,0.0
+rsi_rientro,analisi tecnica,incroci,1.0
+squeeze_rottura,analisi tecnica,incroci,0.0
+nuvola_rottura,analisi tecnica,incroci,0.0
+volume_estremo,analisi tecnica,incroci,0.0
+doppio,analisi tecnica,figure,0.0
+triplo,analisi tecnica,figure,0.0
+testa_spalle,analisi tecnica,figure,0.0
+triangolo_simmetrico,analisi tecnica,figure,1.0
+triangolo_ascendente,analisi tecnica,figure,0.0
+triangolo_discendente,analisi tecnica,figure,0.0
+cuneo,analisi tecnica,figure,1.0
+rettangolo,analisi tecnica,figure,0.0
+bandiera,analisi tecnica,figure,-1.0
+doppio_m,analisi tecnica,figure,0.0
+triplo_m,analisi tecnica,figure,0.0
+testa_spalle_m,analisi tecnica,figure,0.0
+triangolo_simmetrico_m,analisi tecnica,figure,0.0
+triangolo_ascendente_m,analisi tecnica,figure,0.0
+triangolo_discendente_m,analisi tecnica,figure,0.0
+cuneo_m,analisi tecnica,figure,0.0
+rettangolo_m,analisi tecnica,figure,0.0
+a_gartley,analisi tecnica,armonici,0.0
+a_bat,analisi tecnica,armonici,0.0
+a_butterfly,analisi tecnica,armonici,0.0
+a_crab,analisi tecnica,armonici,0.0
+a_deep crab,analisi tecnica,armonici,0.0
+a_shark,analisi tecnica,armonici,0.0
+a_cypher,analisi tecnica,armonici,0.0
+a_ab=cd,analisi tecnica,armonici,0.0
+a_tutti,analisi tecnica,armonici,0.0
+a_gartley_m,analisi tecnica,armonici,0.0
+a_bat_m,analisi tecnica,armonici,0.0
+a_butterfly_m,analisi tecnica,armonici,0.0
+a_crab_m,analisi tecnica,armonici,0.0
+a_deep crab_m,analisi tecnica,armonici,0.0
+a_shark_m,analisi tecnica,armonici,0.0
+a_cypher_m,analisi tecnica,armonici,0.0
+a_ab=cd_m,analisi tecnica,armonici,0.0
+a_tutti_m,analisi tecnica,armonici,0.0
+d_rsi,analisi tecnica,divergenze,0.0
+d_rsi_nascosta,analisi tecnica,divergenze,-1.0
+d_macd,analisi tecnica,divergenze,0.0
+d_macd_nascosta,analisi tecnica,divergenze,-1.0
+d_obv,analisi tecnica,divergenze,0.0
+d_obv_nascosta,analisi tecnica,divergenze,1.0
+d_rsi_m,analisi tecnica,divergenze,0.0
+d_rsi_nascosta_m,analisi tecnica,divergenze,0.0
+d_macd_m,analisi tecnica,divergenze,0.0
+d_macd_nascosta_m,analisi tecnica,divergenze,0.0
+d_obv_m,analisi tecnica,divergenze,0.0
+d_obv_nascosta_m,analisi tecnica,divergenze,0.0
+h4_doppio,analisi tecnica,figure 4 ore,1.0
+h4_triplo,analisi tecnica,figure 4 ore,0.0
+h4_testa_spalle,analisi tecnica,figure 4 ore,1.0
+h4_triangolo_simmetrico,analisi tecnica,figure 4 ore,0.0
+h4_triangolo_ascendente,analisi tecnica,figure 4 ore,1.0
+h4_triangolo_discendente,analisi tecnica,figure 4 ore,0.0
+h4_cuneo,analisi tecnica,figure 4 ore,0.0
+h4_rettangolo,analisi tecnica,figure 4 ore,0.0
+h4_bandiera,analisi tecnica,figure 4 ore,0.0
+h4_doppio_m,analisi tecnica,figure 4 ore,0.0
+h4_triplo_m,analisi tecnica,figure 4 ore,0.0
+h4_testa_spalle_m,analisi tecnica,figure 4 ore,1.0
+h4_triangolo_simmetrico_m,analisi tecnica,figure 4 ore,1.0
+h4_triangolo_ascendente_m,analisi tecnica,figure 4 ore,0.0
+h4_triangolo_discendente_m,analisi tecnica,figure 4 ore,0.0
+h4_cuneo_m,analisi tecnica,figure 4 ore,1.0
+h4_rettangolo_m,analisi tecnica,figure 4 ore,0.0
+h4_a_gartley,analisi tecnica,armonici 4 ore,0.0
+h4_a_bat,analisi tecnica,armonici 4 ore,0.0
+h4_a_butterfly,analisi tecnica,armonici 4 ore,0.0
+h4_a_crab,analisi tecnica,armonici 4 ore,0.0
+h4_a_deep crab,analisi tecnica,armonici 4 ore,0.0
+h4_a_shark,analisi tecnica,armonici 4 ore,0.0
+h4_a_cypher,analisi tecnica,armonici 4 ore,0.0
+h4_a_ab=cd,analisi tecnica,armonici 4 ore,1.0
+h4_a_tutti,analisi tecnica,armonici 4 ore,1.0
+h4_a_gartley_m,analisi tecnica,armonici 4 ore,0.0
+h4_a_bat_m,analisi tecnica,armonici 4 ore,1.0
+h4_a_butterfly_m,analisi tecnica,armonici 4 ore,0.0
+h4_a_crab_m,analisi tecnica,armonici 4 ore,0.0
+h4_a_deep crab_m,analisi tecnica,armonici 4 ore,0.0
+h4_a_shark_m,analisi tecnica,armonici 4 ore,0.0
+h4_a_cypher_m,analisi tecnica,armonici 4 ore,0.0
+h4_a_ab=cd_m,analisi tecnica,armonici 4 ore,-1.0
+h4_a_tutti_m,analisi tecnica,armonici 4 ore,0.0
+h4_d_rsi,analisi tecnica,divergenze 4 ore,1.0
+h4_d_rsi_nascosta,analisi tecnica,divergenze 4 ore,1.0
+h4_d_macd,analisi tecnica,divergenze 4 ore,0.0
+h4_d_macd_nascosta,analisi tecnica,divergenze 4 ore,1.0
+h4_d_obv,analisi tecnica,divergenze 4 ore,-1.0
+h4_d_obv_nascosta,analisi tecnica,divergenze 4 ore,1.0
+h4_d_rsi_m,analisi tecnica,divergenze 4 ore,0.0
+h4_d_rsi_nascosta_m,analisi tecnica,divergenze 4 ore,-1.0
+h4_d_macd_m,analisi tecnica,divergenze 4 ore,-1.0
+h4_d_macd_nascosta_m,analisi tecnica,divergenze 4 ore,0.0
+h4_d_obv_m,analisi tecnica,divergenze 4 ore,0.0
+h4_d_obv_nascosta_m,analisi tecnica,divergenze 4 ore,0.0
+h4_adx,analisi tecnica,4 ore,31.843372
+h4_aroonosc,analisi tecnica,4 ore,85.714286
+h4_cci,analisi tecnica,4 ore,127.770617
+h4_macd_macd,analisi tecnica,4 ore,0.702291
+h4_macd_macdsignal,analisi tecnica,4 ore,0.458254
+h4_macd_macdhist,analisi tecnica,4 ore,0.244037
+h4_mfi,analisi tecnica,4 ore,66.508123
+h4_roc,analisi tecnica,4 ore,3.810939
+h4_rsi,analisi tecnica,4 ore,64.113699
+h4_stoch_slowk,analisi tecnica,4 ore,68.49037
+h4_stoch_slowd,analisi tecnica,4 ore,77.010472
+h4_tsi,analisi tecnica,4 ore,19.745018
+h4_ultosc,analisi tecnica,4 ore,55.805097
+h4_vortex_plusvi,analisi tecnica,4 ore,1.195149
+h4_vortex_minusvi,analisi tecnica,4 ore,0.761446
+h4_willr,analisi tecnica,4 ore,-14.565055
+h4_sar,analisi tecnica,4 ore,0.071262
+h4_supertrend_supertrend,analisi tecnica,4 ore,0.066017
+h4_supertrend_trend,analisi tecnica,4 ore,1.0
+h4_bbw,analisi tecnica,4 ore,11.737213
+h4_natr,analisi tecnica,4 ore,2.12516
+h4_percentb,analisi tecnica,4 ore,0.92704
+h4_cmf,analisi tecnica,4 ore,0.124864
+h4_giudizio,analisi tecnica,4 ore,0.466667
+h4_sma20,analisi tecnica,4 ore,0.048907
+h4_sma50,analisi tecnica,4 ore,0.062467
+h4_sma200,analisi tecnica,4 ore,-0.04456
+h4_incrocio20_50,analisi tecnica,4 ore,0.013561
+h4_c_saldo,analisi tecnica,4 ore,-1.0
+gspc_28,"borse, oro, dollaro, tassi",azioni USA,0.033965
+gspc_91,"borse, oro, dollaro, tassi",azioni USA,-0.036105
+gspc_anno,"borse, oro, dollaro, tassi",azioni USA,0.020348
+ndx_28,"borse, oro, dollaro, tassi",azioni USA,0.072431
+ndx_91,"borse, oro, dollaro, tassi",azioni USA,-0.084703
+ndx_anno,"borse, oro, dollaro, tassi",azioni USA,0.013331
+dji_28,"borse, oro, dollaro, tassi",azioni USA,0.007072
+dji_91,"borse, oro, dollaro, tassi",azioni USA,-0.015917
+dji_anno,"borse, oro, dollaro, tassi",azioni USA,0.001264
+rut_28,"borse, oro, dollaro, tassi",azioni USA,-0.000985
+rut_91,"borse, oro, dollaro, tassi",azioni USA,-0.048474
+rut_anno,"borse, oro, dollaro, tassi",azioni USA,-0.027916
+sox_28,"borse, oro, dollaro, tassi",azioni USA,0.104684
+sox_91,"borse, oro, dollaro, tassi",azioni USA,-0.248557
+sox_anno,"borse, oro, dollaro, tassi",azioni USA,-0.064273
+xlk_28,"borse, oro, dollaro, tassi",azioni USA,0.072833
+xlk_91,"borse, oro, dollaro, tassi",azioni USA,-0.15017
+xlk_anno,"borse, oro, dollaro, tassi",azioni USA,0.003413
+xlf_28,"borse, oro, dollaro, tassi",azioni USA,-0.007282
+xlf_91,"borse, oro, dollaro, tassi",azioni USA,0.028385
+xlf_anno,"borse, oro, dollaro, tassi",azioni USA,0.034752
+kre_28,"borse, oro, dollaro, tassi",azioni USA,-0.126376
+kre_91,"borse, oro, dollaro, tassi",azioni USA,-0.142147
+kre_anno,"borse, oro, dollaro, tassi",azioni USA,-0.132424
+smh_28,"borse, oro, dollaro, tassi",azioni USA,0.060148
+smh_91,"borse, oro, dollaro, tassi",azioni USA,-0.291553
+smh_anno,"borse, oro, dollaro, tassi",azioni USA,-0.110013
+arkk_28,"borse, oro, dollaro, tassi",azioni USA,0.136348
+arkk_91,"borse, oro, dollaro, tassi",azioni USA,-0.172123
+arkk_anno,"borse, oro, dollaro, tassi",azioni USA,-0.00369
+xle_28,"borse, oro, dollaro, tassi",azioni USA,0.019191
+xle_91,"borse, oro, dollaro, tassi",azioni USA,-0.008341
+xle_anno,"borse, oro, dollaro, tassi",azioni USA,0.061895
+xlu_28,"borse, oro, dollaro, tassi",azioni USA,0.001833
+xlu_91,"borse, oro, dollaro, tassi",azioni USA,0.104369
+xlu_anno,"borse, oro, dollaro, tassi",azioni USA,-0.009462
+es_28,"borse, oro, dollaro, tassi",azioni USA,0.040645
+es_91,"borse, oro, dollaro, tassi",azioni USA,-0.035748
+es_anno,"borse, oro, dollaro, tassi",azioni USA,0.025073
+nq_28,"borse, oro, dollaro, tassi",azioni USA,0.079945
+nq_91,"borse, oro, dollaro, tassi",azioni USA,-0.084545
+nq_anno,"borse, oro, dollaro, tassi",azioni USA,0.018593
+ym_28,"borse, oro, dollaro, tassi",azioni USA,0.012897
+ym_91,"borse, oro, dollaro, tassi",azioni USA,-0.016317
+ym_anno,"borse, oro, dollaro, tassi",azioni USA,0.004994
+rty_28,"borse, oro, dollaro, tassi",azioni USA,0.00494
+rty_91,"borse, oro, dollaro, tassi",azioni USA,-0.049254
+rty_anno,"borse, oro, dollaro, tassi",azioni USA,-0.024454
+000001ss_28,"borse, oro, dollaro, tassi",azioni mondo,0.030267
+000001ss_91,"borse, oro, dollaro, tassi",azioni mondo,-0.081589
+000001ss_anno,"borse, oro, dollaro, tassi",azioni mondo,-0.09355
+acwi_28,"borse, oro, dollaro, tassi",azioni mondo,0.026339
+acwi_91,"borse, oro, dollaro, tassi",azioni mondo,-0.052122
+acwi_anno,"borse, oro, dollaro, tassi",azioni mondo,-0.000742
+ashr_28,"borse, oro, dollaro, tassi",azioni mondo,-0.021934
+ashr_91,"borse, oro, dollaro, tassi",azioni mondo,-0.139792
+ashr_anno,"borse, oro, dollaro, tassi",azioni mondo,-0.147009
+eem_28,"borse, oro, dollaro, tassi",azioni mondo,0.01251
+eem_91,"borse, oro, dollaro, tassi",azioni mondo,-0.163438
+eem_anno,"borse, oro, dollaro, tassi",azioni mondo,-0.091456
+ftsemibmi_28,"borse, oro, dollaro, tassi",azioni mondo,0.056888
+ftsemibmi_91,"borse, oro, dollaro, tassi",azioni mondo,-0.006814
+ftsemibmi_anno,"borse, oro, dollaro, tassi",azioni mondo,0.041027
+axjo_28,"borse, oro, dollaro, tassi",azioni mondo,0.029579
+axjo_91,"borse, oro, dollaro, tassi",azioni mondo,0.036656
+axjo_anno,"borse, oro, dollaro, tassi",azioni mondo,0.021501
+bvsp_28,"borse, oro, dollaro, tassi",azioni mondo,-0.057103
+bvsp_91,"borse, oro, dollaro, tassi",azioni mondo,-0.096835
+bvsp_anno,"borse, oro, dollaro, tassi",azioni mondo,-0.067842
+fchi_28,"borse, oro, dollaro, tassi",azioni mondo,0.033168
+fchi_91,"borse, oro, dollaro, tassi",azioni mondo,0.036542
+fchi_anno,"borse, oro, dollaro, tassi",azioni mondo,0.021761
+ftse_28,"borse, oro, dollaro, tassi",azioni mondo,0.030512
+ftse_91,"borse, oro, dollaro, tassi",azioni mondo,0.02387
+ftse_anno,"borse, oro, dollaro, tassi",azioni mondo,0.038891
+gdaxi_28,"borse, oro, dollaro, tassi",azioni mondo,0.042323
+gdaxi_91,"borse, oro, dollaro, tassi",azioni mondo,0.040302
+gdaxi_anno,"borse, oro, dollaro, tassi",azioni mondo,0.050948
+gsptse_28,"borse, oro, dollaro, tassi",azioni mondo,0.029574
+gsptse_91,"borse, oro, dollaro, tassi",azioni mondo,-0.00692
+gsptse_anno,"borse, oro, dollaro, tassi",azioni mondo,0.027084
+hsi_28,"borse, oro, dollaro, tassi",azioni mondo,0.020948
+hsi_91,"borse, oro, dollaro, tassi",azioni mondo,-0.087024
+hsi_anno,"borse, oro, dollaro, tassi",azioni mondo,-0.096444
+ibex_28,"borse, oro, dollaro, tassi",azioni mondo,0.024588
+ibex_91,"borse, oro, dollaro, tassi",azioni mondo,-0.002102
+ibex_anno,"borse, oro, dollaro, tassi",azioni mondo,0.044943
+ks11_28,"borse, oro, dollaro, tassi",azioni mondo,0.107603
+ks11_91,"borse, oro, dollaro, tassi",azioni mondo,-0.299856
+ks11_anno,"borse, oro, dollaro, tassi",azioni mondo,-0.173633
+mxx_28,"borse, oro, dollaro, tassi",azioni mondo,0.006622
+mxx_91,"borse, oro, dollaro, tassi",azioni mondo,0.097148
+mxx_anno,"borse, oro, dollaro, tassi",azioni mondo,0.043638
+n225_28,"borse, oro, dollaro, tassi",azioni mondo,0.052778
+n225_91,"borse, oro, dollaro, tassi",azioni mondo,-0.077715
+n225_anno,"borse, oro, dollaro, tassi",azioni mondo,-0.007229
+nsei_28,"borse, oro, dollaro, tassi",azioni mondo,-0.023615
+nsei_91,"borse, oro, dollaro, tassi",azioni mondo,0.091795
+nsei_anno,"borse, oro, dollaro, tassi",azioni mondo,0.039515
+ssmi_28,"borse, oro, dollaro, tassi",azioni mondo,0.018267
+ssmi_91,"borse, oro, dollaro, tassi",azioni mondo,0.08178
+ssmi_anno,"borse, oro, dollaro, tassi",azioni mondo,0.084771
+stoxx50e_28,"borse, oro, dollaro, tassi",azioni mondo,0.039518
+stoxx50e_91,"borse, oro, dollaro, tassi",azioni mondo,-0.002444
+stoxx50e_anno,"borse, oro, dollaro, tassi",azioni mondo,0.026171
+twii_28,"borse, oro, dollaro, tassi",azioni mondo,-0.028808
+twii_91,"borse, oro, dollaro, tassi",azioni mondo,-0.233075
+twii_anno,"borse, oro, dollaro, tassi",azioni mondo,-0.056174
+aapl_28,"borse, oro, dollaro, tassi",singole azioni,-0.028266
+aapl_91,"borse, oro, dollaro, tassi",singole azioni,0.028612
+aapl_anno,"borse, oro, dollaro, tassi",singole azioni,0.135694
+amd_28,"borse, oro, dollaro, tassi",singole azioni,0.169648
+amd_91,"borse, oro, dollaro, tassi",singole azioni,-0.268469
+amd_anno,"borse, oro, dollaro, tassi",singole azioni,0.169552
+amzn_28,"borse, oro, dollaro, tassi",singole azioni,0.114965
+amzn_91,"borse, oro, dollaro, tassi",singole azioni,0.094916
+amzn_anno,"borse, oro, dollaro, tassi",singole azioni,0.11268
+asml_28,"borse, oro, dollaro, tassi",singole azioni,0.031321
+asml_91,"borse, oro, dollaro, tassi",singole azioni,-0.247725
+asml_anno,"borse, oro, dollaro, tassi",singole azioni,-0.135225
+avgo_28,"borse, oro, dollaro, tassi",singole azioni,0.280761
+avgo_91,"borse, oro, dollaro, tassi",singole azioni,0.128445
+avgo_anno,"borse, oro, dollaro, tassi",singole azioni,0.097562
+baba_28,"borse, oro, dollaro, tassi",singole azioni,-0.011309
+baba_91,"borse, oro, dollaro, tassi",singole azioni,-0.260134
+baba_anno,"borse, oro, dollaro, tassi",singole azioni,-0.361463
+googl_28,"borse, oro, dollaro, tassi",singole azioni,0.070027
+googl_91,"borse, oro, dollaro, tassi",singole azioni,-0.155997
+googl_anno,"borse, oro, dollaro, tassi",singole azioni,-0.120982
+intc_28,"borse, oro, dollaro, tassi",singole azioni,0.046628
+intc_91,"borse, oro, dollaro, tassi",singole azioni,-0.802975
+intc_anno,"borse, oro, dollaro, tassi",singole azioni,-0.333405
+meta_28,"borse, oro, dollaro, tassi",singole azioni,0.18916
+meta_91,"borse, oro, dollaro, tassi",singole azioni,-0.053761
+meta_anno,"borse, oro, dollaro, tassi",singole azioni,0.15156
+msft_28,"borse, oro, dollaro, tassi",singole azioni,-0.048726
+msft_91,"borse, oro, dollaro, tassi",singole azioni,-0.064923
+msft_anno,"borse, oro, dollaro, tassi",singole azioni,0.04363
+nflx_28,"borse, oro, dollaro, tassi",singole azioni,0.098961
+nflx_91,"borse, oro, dollaro, tassi",singole azioni,-0.089346
+nflx_anno,"borse, oro, dollaro, tassi",singole azioni,-0.188998
+nvda_28,"borse, oro, dollaro, tassi",singole azioni,-0.051329
+nvda_91,"borse, oro, dollaro, tassi",singole azioni,-0.459603
+nvda_anno,"borse, oro, dollaro, tassi",singole azioni,-0.319933
+orcl_28,"borse, oro, dollaro, tassi",singole azioni,0.144589
+orcl_91,"borse, oro, dollaro, tassi",singole azioni,-0.150526
+orcl_anno,"borse, oro, dollaro, tassi",singole azioni,-0.240896
+tsla_28,"borse, oro, dollaro, tassi",singole azioni,0.034592
+tsla_91,"borse, oro, dollaro, tassi",singole azioni,0.040396
+tsla_anno,"borse, oro, dollaro, tassi",singole azioni,0.012334
+tsm_28,"borse, oro, dollaro, tassi",singole azioni,0.016714
+tsm_91,"borse, oro, dollaro, tassi",singole azioni,-0.259281
+tsm_anno,"borse, oro, dollaro, tassi",singole azioni,-0.11059
+005930ks_28,"borse, oro, dollaro, tassi",singole azioni,0.069888
+005930ks_91,"borse, oro, dollaro, tassi",singole azioni,-0.440938
+005930ks_anno,"borse, oro, dollaro, tassi",singole azioni,-0.213949
+0700hk_28,"borse, oro, dollaro, tassi",singole azioni,0.050883
+0700hk_91,"borse, oro, dollaro, tassi",singole azioni,-0.200367
+0700hk_anno,"borse, oro, dollaro, tassi",singole azioni,-0.263519
+9984t_28,"borse, oro, dollaro, tassi",singole azioni,0.445208
+9984t_91,"borse, oro, dollaro, tassi",singole azioni,-0.340922
+9984t_anno,"borse, oro, dollaro, tassi",singole azioni,-0.09974
+vst_28,"borse, oro, dollaro, tassi",singole azioni,0.203768
+vst_91,"borse, oro, dollaro, tassi",singole azioni,0.075381
+vst_anno,"borse, oro, dollaro, tassi",singole azioni,-0.013298
+pypl_28,"borse, oro, dollaro, tassi",singole azioni,-0.011133
+pypl_91,"borse, oro, dollaro, tassi",singole azioni,0.083313
+pypl_anno,"borse, oro, dollaro, tassi",singole azioni,0.105334
+xyz_28,"borse, oro, dollaro, tassi",singole azioni,-0.023265
+xyz_91,"borse, oro, dollaro, tassi",singole azioni,-0.031639
+xyz_anno,"borse, oro, dollaro, tassi",singole azioni,0.034186
+gc_28,"borse, oro, dollaro, tassi",oro e materie prime,0.030883
+gc_91,"borse, oro, dollaro, tassi",oro e materie prime,-0.164327
+gc_anno,"borse, oro, dollaro, tassi",oro e materie prime,-0.189218
+si_28,"borse, oro, dollaro, tassi",oro e materie prime,0.065261
+si_91,"borse, oro, dollaro, tassi",oro e materie prime,-0.394923
+si_anno,"borse, oro, dollaro, tassi",oro e materie prime,-0.45508
+hg_28,"borse, oro, dollaro, tassi",oro e materie prime,0.03338
+hg_91,"borse, oro, dollaro, tassi",oro e materie prime,-0.197665
+hg_anno,"borse, oro, dollaro, tassi",oro e materie prime,-0.101009
+pl_28,"borse, oro, dollaro, tassi",oro e materie prime,0.104684
+pl_91,"borse, oro, dollaro, tassi",oro e materie prime,-0.238178
+pl_anno,"borse, oro, dollaro, tassi",oro e materie prime,-0.286165
+pa_28,"borse, oro, dollaro, tassi",oro e materie prime,0.112004
+pa_91,"borse, oro, dollaro, tassi",oro e materie prime,-0.312175
+pa_anno,"borse, oro, dollaro, tassi",oro e materie prime,-0.385233
+cl_28,"borse, oro, dollaro, tassi",oro e materie prime,-0.033415
+cl_91,"borse, oro, dollaro, tassi",oro e materie prime,-0.156179
+cl_anno,"borse, oro, dollaro, tassi",oro e materie prime,-0.041127
+bz_28,"borse, oro, dollaro, tassi",oro e materie prime,-0.069929
+bz_91,"borse, oro, dollaro, tassi",oro e materie prime,-0.18925
+bz_anno,"borse, oro, dollaro, tassi",oro e materie prime,-0.026492
+ng_28,"borse, oro, dollaro, tassi",oro e materie prime,-0.04505
+ng_91,"borse, oro, dollaro, tassi",oro e materie prime,-0.053579
+ng_anno,"borse, oro, dollaro, tassi",oro e materie prime,-0.009517
+ho_28,"borse, oro, dollaro, tassi",oro e materie prime,-0.155024
+ho_91,"borse, oro, dollaro, tassi",oro e materie prime,-0.400005
+ho_anno,"borse, oro, dollaro, tassi",oro e materie prime,-0.164475
+rb_28,"borse, oro, dollaro, tassi",oro e materie prime,-0.008223
+rb_91,"borse, oro, dollaro, tassi",oro e materie prime,-0.386334
+rb_anno,"borse, oro, dollaro, tassi",oro e materie prime,-0.169683
+zc_28,"borse, oro, dollaro, tassi",oro e materie prime,0.013552
+zc_91,"borse, oro, dollaro, tassi",oro e materie prime,-0.168391
+zc_anno,"borse, oro, dollaro, tassi",oro e materie prime,-0.016219
+zs_28,"borse, oro, dollaro, tassi",oro e materie prime,0.02579
+zs_91,"borse, oro, dollaro, tassi",oro e materie prime,-0.031614
+zs_anno,"borse, oro, dollaro, tassi",oro e materie prime,0.072951
+zw_28,"borse, oro, dollaro, tassi",oro e materie prime,-0.027338
+zw_91,"borse, oro, dollaro, tassi",oro e materie prime,-0.250658
+zw_anno,"borse, oro, dollaro, tassi",oro e materie prime,-0.101621
+dbc_28,"borse, oro, dollaro, tassi",oro e materie prime,-0.033701
+dbc_91,"borse, oro, dollaro, tassi",oro e materie prime,-0.159086
+dbc_anno,"borse, oro, dollaro, tassi",oro e materie prime,-0.020854
+ura_28,"borse, oro, dollaro, tassi",oro e materie prime,0.102795
+ura_91,"borse, oro, dollaro, tassi",oro e materie prime,-0.285563
+ura_anno,"borse, oro, dollaro, tassi",oro e materie prime,-0.373717
+gdx_28,"borse, oro, dollaro, tassi",oro e materie prime,0.050535
+gdx_91,"borse, oro, dollaro, tassi",oro e materie prime,-0.172473
+gdx_anno,"borse, oro, dollaro, tassi",oro e materie prime,-0.134264
+vix_28,aspettative,volatilità attesa,-0.592424
+vix_91,aspettative,volatilità attesa,-0.05577
+vix_anno,aspettative,volatilità attesa,-0.233799
+vix,aspettative,volatilità attesa,2.695978
+vix3m_28,aspettative,volatilità attesa,-0.340131
+vix3m_91,aspettative,volatilità attesa,0.015078
+vix3m_anno,aspettative,volatilità attesa,-0.104878
+vix3m,aspettative,volatilità attesa,2.929058
+vvix_28,aspettative,volatilità attesa,-0.377265
+vvix_91,aspettative,volatilità attesa,-0.135157
+vvix_anno,aspettative,volatilità attesa,-0.229599
+vvix,aspettative,volatilità attesa,4.370966
+skew_28,aspettative,volatilità attesa,0.070062
+skew_91,aspettative,volatilità attesa,0.042431
+skew_anno,aspettative,volatilità attesa,0.047297
+skew,aspettative,volatilità attesa,5.026312
+move_28,aspettative,volatilità attesa,-0.16468
+move_91,aspettative,volatilità attesa,-0.23437
+move_anno,aspettative,volatilità attesa,0.04617
+move,aspettative,volatilità attesa,4.415582
+gvz_28,aspettative,volatilità attesa,-0.221362
+gvz_91,aspettative,volatilità attesa,0.16891
+gvz_anno,aspettative,volatilità attesa,-0.040916
+gvz,aspettative,volatilità attesa,3.294354
+ovx_28,aspettative,volatilità attesa,-0.26111
+ovx_91,aspettative,volatilità attesa,-0.336172
+ovx_anno,aspettative,volatilità attesa,-0.421161
+ovx,aspettative,volatilità attesa,3.638638
+dx-ynyb_28,"borse, oro, dollaro, tassi",dollaro e cambi,0.022792
+dx-ynyb_91,"borse, oro, dollaro, tassi",dollaro e cambi,0.046017
+dx-ynyb_anno,"borse, oro, dollaro, tassi",dollaro e cambi,0.056466
+eurusd_28,"borse, oro, dollaro, tassi",dollaro e cambi,-0.027301
+eurusd_91,"borse, oro, dollaro, tassi",dollaro e cambi,-0.064151
+eurusd_anno,"borse, oro, dollaro, tassi",dollaro e cambi,-0.073011
+gbpusd_28,"borse, oro, dollaro, tassi",dollaro e cambi,-0.028058
+gbpusd_91,"borse, oro, dollaro, tassi",dollaro e cambi,-0.037809
+gbpusd_anno,"borse, oro, dollaro, tassi",dollaro e cambi,-0.048344
+jpy_28,"borse, oro, dollaro, tassi",dollaro e cambi,0.016161
+jpy_91,"borse, oro, dollaro, tassi",dollaro e cambi,0.022146
+jpy_anno,"borse, oro, dollaro, tassi",dollaro e cambi,0.019832
+chf_28,"borse, oro, dollaro, tassi",dollaro e cambi,0.040332
+chf_91,"borse, oro, dollaro, tassi",dollaro e cambi,0.047783
+chf_anno,"borse, oro, dollaro, tassi",dollaro e cambi,0.072128
+cny_28,"borse, oro, dollaro, tassi",dollaro e cambi,0.006163
+cny_91,"borse, oro, dollaro, tassi",dollaro e cambi,-0.00088
+cny_anno,"borse, oro, dollaro, tassi",dollaro e cambi,-0.013207
+audusd_28,"borse, oro, dollaro, tassi",dollaro e cambi,-0.019003
+audusd_91,"borse, oro, dollaro, tassi",dollaro e cambi,-0.078483
+audusd_anno,"borse, oro, dollaro, tassi",dollaro e cambi,-0.069312
+brl_28,"borse, oro, dollaro, tassi",dollaro e cambi,-0.030821
+brl_91,"borse, oro, dollaro, tassi",dollaro e cambi,0.089036
+brl_anno,"borse, oro, dollaro, tassi",dollaro e cambi,0.07534
+inr_28,"borse, oro, dollaro, tassi",dollaro e cambi,0.006607
+inr_91,"borse, oro, dollaro, tassi",dollaro e cambi,-0.030674
+inr_anno,"borse, oro, dollaro, tassi",dollaro e cambi,-0.010865
+krw_28,"borse, oro, dollaro, tassi",dollaro e cambi,-0.005016
+krw_91,"borse, oro, dollaro, tassi",dollaro e cambi,-0.019454
+krw_anno,"borse, oro, dollaro, tassi",dollaro e cambi,-0.068753
+try_28,"borse, oro, dollaro, tassi",dollaro e cambi,0.018393
+try_91,"borse, oro, dollaro, tassi",dollaro e cambi,0.055074
+try_anno,"borse, oro, dollaro, tassi",dollaro e cambi,0.09986
+zar_28,"borse, oro, dollaro, tassi",dollaro e cambi,0.013311
+zar_91,"borse, oro, dollaro, tassi",dollaro e cambi,0.082735
+zar_anno,"borse, oro, dollaro, tassi",dollaro e cambi,0.073786
+ars_28,"borse, oro, dollaro, tassi",dollaro e cambi,0.017011
+ars_91,"borse, oro, dollaro, tassi",dollaro e cambi,0.072833
+ars_anno,"borse, oro, dollaro, tassi",dollaro e cambi,0.103292
+ngn_28,"borse, oro, dollaro, tassi",dollaro e cambi,0.029405
+ngn_91,"borse, oro, dollaro, tassi",dollaro e cambi,0.05366
+ngn_anno,"borse, oro, dollaro, tassi",dollaro e cambi,0.023928
+rub_28,"borse, oro, dollaro, tassi",dollaro e cambi,0.004248
+rub_91,"borse, oro, dollaro, tassi",dollaro e cambi,-0.022681
+rub_anno,"borse, oro, dollaro, tassi",dollaro e cambi,0.044561
+usd_fed_28,"borse, oro, dollaro, tassi",dollaro e cambi,0.02073
+usd_fed_91,"borse, oro, dollaro, tassi",dollaro e cambi,0.051826
+usd_fed_anno,"borse, oro, dollaro, tassi",dollaro e cambi,0.05463
+usd_emergenti_28,"borse, oro, dollaro, tassi",dollaro e cambi,0.015933
+usd_emergenti_91,"borse, oro, dollaro, tassi",dollaro e cambi,0.051972
+usd_emergenti_anno,"borse, oro, dollaro, tassi",dollaro e cambi,0.038635
+tlt_28,"borse, oro, dollaro, tassi",obbligazioni,-0.031749
+tlt_91,"borse, oro, dollaro, tassi",obbligazioni,0.003143
+tlt_anno,"borse, oro, dollaro, tassi",obbligazioni,-0.056483
+ief_28,"borse, oro, dollaro, tassi",obbligazioni,-0.014552
+ief_91,"borse, oro, dollaro, tassi",obbligazioni,0.011529
+ief_anno,"borse, oro, dollaro, tassi",obbligazioni,-0.031591
+shy_28,"borse, oro, dollaro, tassi",obbligazioni,-0.006267
+shy_91,"borse, oro, dollaro, tassi",obbligazioni,0.000493
+shy_anno,"borse, oro, dollaro, tassi",obbligazioni,-0.011317
+hyg_28,"borse, oro, dollaro, tassi",obbligazioni,-0.001962
+hyg_91,"borse, oro, dollaro, tassi",obbligazioni,-0.019708
+hyg_anno,"borse, oro, dollaro, tassi",obbligazioni,-0.036015
+lqd_28,"borse, oro, dollaro, tassi",obbligazioni,-0.012058
+lqd_91,"borse, oro, dollaro, tassi",obbligazioni,-0.001067
+lqd_anno,"borse, oro, dollaro, tassi",obbligazioni,-0.040285
+tip_28,"borse, oro, dollaro, tassi",obbligazioni,-0.016384
+tip_91,"borse, oro, dollaro, tassi",obbligazioni,-0.001727
+tip_anno,"borse, oro, dollaro, tassi",obbligazioni,-0.040276
+emb_28,"borse, oro, dollaro, tassi",obbligazioni,-0.008523
+emb_91,"borse, oro, dollaro, tassi",obbligazioni,-0.024378
+emb_anno,"borse, oro, dollaro, tassi",obbligazioni,-0.048393
+usam3,"borse, oro, dollaro, tassi",tassi,4.45
+usam3_28,"borse, oro, dollaro, tassi",tassi,0.09
+usam3_91,"borse, oro, dollaro, tassi",tassi,0.29
+usam3_anno,"borse, oro, dollaro, tassi",tassi,0.552055
+usay2,"borse, oro, dollaro, tassi",tassi,4.85
+usay2_28,"borse, oro, dollaro, tassi",tassi,0.22
+usay2_91,"borse, oro, dollaro, tassi",tassi,0.14
+usay2_anno,"borse, oro, dollaro, tassi",tassi,0.721041
+usay5,"borse, oro, dollaro, tassi",tassi,4.86
+usay5_28,"borse, oro, dollaro, tassi",tassi,0.17
+usay5_91,"borse, oro, dollaro, tassi",tassi,0.03
+usay5_anno,"borse, oro, dollaro, tassi",tassi,0.585288
+usay10,"borse, oro, dollaro, tassi",tassi,5.02
+usay10_28,"borse, oro, dollaro, tassi",tassi,0.11
+usay10_91,"borse, oro, dollaro, tassi",tassi,0.06
+usay10_anno,"borse, oro, dollaro, tassi",tassi,0.441342
+usay30,"borse, oro, dollaro, tassi",tassi,5.41
+usay30_28,"borse, oro, dollaro, tassi",tassi,0.11
+usay30_91,"borse, oro, dollaro, tassi",tassi,0.12
+usay30_anno,"borse, oro, dollaro, tassi",tassi,0.326712
+reale5,"borse, oro, dollaro, tassi",tassi,2.7
+reale5_28,"borse, oro, dollaro, tassi",tassi,0.12
+reale5_91,"borse, oro, dollaro, tassi",tassi,0.19
+reale5_anno,"borse, oro, dollaro, tassi",tassi,0.812192
+reale10,"borse, oro, dollaro, tassi",tassi,2.86
+reale10_28,"borse, oro, dollaro, tassi",tassi,0.07
+reale10_91,"borse, oro, dollaro, tassi",tassi,0.23
+reale10_anno,"borse, oro, dollaro, tassi",tassi,0.583945
+curva2_10,"borse, oro, dollaro, tassi",tassi,0.17
+curva2_10_28,"borse, oro, dollaro, tassi",tassi,-0.11
+curva2_10_91,"borse, oro, dollaro, tassi",tassi,-0.08
+curva2_10_anno,"borse, oro, dollaro, tassi",tassi,-0.279699
+curva3m_10,"borse, oro, dollaro, tassi",tassi,0.57
+curva3m_10_28,"borse, oro, dollaro, tassi",tassi,0.02
+curva3m_10_91,"borse, oro, dollaro, tassi",tassi,-0.23
+curva3m_10_anno,"borse, oro, dollaro, tassi",tassi,-0.110712
+curva5_30,"borse, oro, dollaro, tassi",tassi,0.55
+curva5_30_28,"borse, oro, dollaro, tassi",tassi,-0.06
+curva5_30_91,"borse, oro, dollaro, tassi",tassi,0.09
+curva5_30_anno,"borse, oro, dollaro, tassi",tassi,-0.258575
+effr,"borse, oro, dollaro, tassi",tassi,4.14
+effr_28,"borse, oro, dollaro, tassi",tassi,0.26
+effr_91,"borse, oro, dollaro, tassi",tassi,0.26
+effr_anno,"borse, oro, dollaro, tassi",tassi,0.431233
+bund10,"borse, oro, dollaro, tassi",tassi,3.32
+bund10_28,"borse, oro, dollaro, tassi",tassi,-0.01
+bund10_91,"borse, oro, dollaro, tassi",tassi,-0.2
+bund10_anno,"borse, oro, dollaro, tassi",tassi,0.149096
+euro2,"borse, oro, dollaro, tassi",tassi,3.026665
+euro2_28,"borse, oro, dollaro, tassi",tassi,0.009887
+euro2_91,"borse, oro, dollaro, tassi",tassi,-0.191652
+euro2_anno,"borse, oro, dollaro, tassi",tassi,0.401898
+bce,"borse, oro, dollaro, tassi",tassi,2.5
+bce_28,"borse, oro, dollaro, tassi",tassi,0.0
+bce_91,"borse, oro, dollaro, tassi",tassi,0.0
+bce_anno,"borse, oro, dollaro, tassi",tassi,0.303425
+jgb2,"borse, oro, dollaro, tassi",tassi,1.883
+jgb2_28,"borse, oro, dollaro, tassi",tassi,0.1
+jgb2_91,"borse, oro, dollaro, tassi",tassi,0.034
+jgb2_anno,"borse, oro, dollaro, tassi",tassi,0.354649
+jgb10,"borse, oro, dollaro, tassi",tassi,2.774
+jgb10_28,"borse, oro, dollaro, tassi",tassi,-0.007
+jgb10_91,"borse, oro, dollaro, tassi",tassi,-0.207
+jgb10_anno,"borse, oro, dollaro, tassi",tassi,0.166751
+jgb30,"borse, oro, dollaro, tassi",tassi,4.014
+jgb30_28,"borse, oro, dollaro, tassi",tassi,0.024
+jgb30_91,"borse, oro, dollaro, tassi",tassi,-0.03
+jgb30_anno,"borse, oro, dollaro, tassi",tassi,0.223981
+mutui,"borse, oro, dollaro, tassi",tassi,7.21
+mutui_28,"borse, oro, dollaro, tassi",tassi,0.0
+mutui_91,"borse, oro, dollaro, tassi",tassi,0.18
+mutui_anno,"borse, oro, dollaro, tassi",tassi,0.603699
+premio_termine,"borse, oro, dollaro, tassi",tassi,0.660863
+premio_termine_28,"borse, oro, dollaro, tassi",tassi,0.011005
+premio_termine_91,"borse, oro, dollaro, tassi",tassi,0.088772
+premio_termine_anno,"borse, oro, dollaro, tassi",tassi,-0.0305
+infl_att5,aspettative,aspettative,2.16
+infl_att5_28,aspettative,aspettative,0.05
+infl_att5_91,aspettative,aspettative,-0.16
+infl_att5_anno,aspettative,aspettative,-0.226904
+infl_att10,aspettative,aspettative,2.16
+infl_att10_28,aspettative,aspettative,0.04
+infl_att10_91,aspettative,aspettative,-0.17
+infl_att10_anno,aspettative,aspettative,-0.142603
+infl_att5_5,aspettative,aspettative,2.16
+infl_att5_5_28,aspettative,aspettative,0.03
+infl_att5_5_91,aspettative,aspettative,-0.18
+infl_att5_5_anno,aspettative,aspettative,-0.058301
+tasso_atteso2,aspettative,aspettative,4.64231
+tasso_atteso2_28,aspettative,aspettative,0.15898
+tasso_atteso2_91,aspettative,aspettative,0.22972
+tasso_atteso2_anno,aspettative,aspettative,0.708008
+sce_infl1,aspettative,aspettative,3.489587
+sce_infl1_28,aspettative,aspettative,-0.424824
+sce_infl1_91,aspettative,aspettative,-0.08985
+sce_infl1_anno,aspettative,aspettative,-0.014001
+sce_infl3,aspettative,aspettative,3.187809
+sce_infl3_28,aspettative,aspettative,-0.100198
+sce_infl3_91,aspettative,aspettative,0.0
+sce_infl3_anno,aspettative,aspettative,0.043227
+sce_borsa,aspettative,aspettative,38.390392
+sce_borsa_28,aspettative,aspettative,-1.614006
+sce_borsa_91,aspettative,aspettative,-2.46154
+sce_borsa_anno,aspettative,aspettative,-0.714045
+sce_disocc,aspettative,aspettative,41.843029
+sce_disocc_28,aspettative,aspettative,-3.471909
+sce_disocc_91,aspettative,aspettative,-2.580166
+sce_disocc_anno,aspettative,aspettative,-1.001397
+sce_tassi,aspettative,aspettative,29.475531
+sce_tassi_28,aspettative,aspettative,-2.151974
+sce_tassi_91,aspettative,aspettative,0.627567
+sce_tassi_anno,aspettative,aspettative,2.668003
+sce_debito,aspettative,aspettative,9.609062
+sce_debito_28,aspettative,aspettative,-0.101833
+sce_debito_91,aspettative,aspettative,-0.122012
+sce_debito_anno,aspettative,aspettative,0.083635
+sce_case,aspettative,aspettative,3.0
+sce_case_28,aspettative,aspettative,-0.033395
+sce_case_91,aspettative,aspettative,-0.023833
+sce_case_anno,aspettative,aspettative,-0.095113
+michigan,aspettative,aspettative,51.5
+michigan_28,aspettative,aspettative,3.5
+michigan_91,aspettative,aspettative,-0.2
+michigan_anno,aspettative,aspettative,-1.005753
+michigan_infl,aspettative,aspettative,3.7
+michigan_infl_28,aspettative,aspettative,-1.0
+michigan_infl_91,aspettative,aspettative,-0.3
+michigan_infl_anno,aspettative,aspettative,-0.816438
+cleveland1,aspettative,aspettative,3.314642
+cleveland1_28,aspettative,aspettative,0.27055
+cleveland1_91,aspettative,aspettative,0.654766
+cleveland1_anno,aspettative,aspettative,0.440361
+cleveland10,aspettative,aspettative,2.704364
+cleveland10_28,aspettative,aspettative,0.040154
+cleveland10_91,aspettative,aspettative,0.122268
+cleveland10_anno,aspettative,aspettative,0.244221
+recessione,aspettative,aspettative,0.18
+recessione_28,aspettative,aspettative,0.04
+recessione_91,aspettative,aspettative,0.1
+recessione_anno,aspettative,aspettative,0.048329
+fed_total_assets_28,economia e liquidità,liquidità,0.00122
+fed_total_assets_91,economia e liquidità,liquidità,0.000464
+fed_total_assets_anno,economia e liquidità,liquidità,0.007354
+fed_reserves_28,economia e liquidità,liquidità,-0.027806
+fed_reserves_91,economia e liquidità,liquidità,-0.000706
+fed_reserves_anno,economia e liquidità,liquidità,-0.025423
+fed_net_liquidity_28,economia e liquidità,liquidità,-0.005727
+fed_net_liquidity_91,economia e liquidità,liquidità,0.011404
+fed_net_liquidity_anno,economia e liquidità,liquidità,0.00042
+fed_tga_28,economia e liquidità,liquidità,0.03533
+fed_tga_91,economia e liquidità,liquidità,-0.070285
+fed_tga_anno,economia e liquidità,liquidità,0.045622
+fed_rrp_28,economia e liquidità,liquidità,3.395238
+fed_rrp_91,economia e liquidità,liquidità,0.607843
+fed_rrp_anno,economia e liquidità,liquidità,0.881865
+fed_rrp,economia e liquidità,liquidità,9.197356
+fed_prestiti_28,economia e liquidità,liquidità,-0.014435
+fed_prestiti_91,economia e liquidità,liquidità,0.251906
+fed_prestiti_anno,economia e liquidità,liquidità,0.288651
+fed_prestiti,economia e liquidità,liquidità,9.098403
+eurosistema_28,economia e liquidità,liquidità,-0.002898
+eurosistema_91,economia e liquidità,liquidità,0.001261
+eurosistema_anno,economia e liquidità,liquidità,-0.028399
+banca_giappone_28,economia e liquidità,liquidità,0.002034
+banca_giappone_91,economia e liquidità,liquidità,-0.027041
+banca_giappone_anno,economia e liquidità,liquidità,-0.064151
+m2_euro_28,economia e liquidità,liquidità,0.002128
+m2_euro_91,economia e liquidità,liquidità,0.005969
+m2_euro_anno,economia e liquidità,liquidità,0.015162
+debito_usa_28,economia e liquidità,liquidità,0.000995
+debito_usa_91,economia e liquidità,liquidità,0.018797
+debito_usa_anno,economia e liquidità,liquidità,0.032698
+stablecoin_28,economia e liquidità,liquidità,-0.011003
+stablecoin_91,economia e liquidità,liquidità,-0.078762
+stablecoin_anno,economia e liquidità,liquidità,-0.07448
+usdt_28,economia e liquidità,liquidità,-0.026052
+usdt_91,economia e liquidità,liquidità,-0.077743
+usdt_anno,economia e liquidità,liquidità,-0.078072
+nfci,economia e liquidità,liquidità,-0.438
+nfci_28,economia e liquidità,liquidità,-0.011
+nfci_91,economia e liquidità,liquidità,0.082
+nfci_anno,economia e liquidità,liquidità,0.064326
+stress_stl,economia e liquidità,liquidità,-0.2358
+stress_stl_28,economia e liquidità,liquidità,-0.1666
+stress_stl_91,economia e liquidità,liquidità,0.4652
+stress_stl_anno,economia e liquidità,liquidità,0.379829
+prestiti_28,economia e liquidità,liquidità,0.004642
+prestiti_91,economia e liquidità,liquidità,0.017453
+prestiti_anno,economia e liquidità,liquidità,0.036563
+epu,politica e notizie,politica e notizie,6.108254
+epu_7_90,politica e notizie,politica e notizie,0.3705
+epu_30_365,politica e notizie,politica e notizie,0.268561
+epu_borsa,politica e notizie,politica e notizie,6.172551
+epu_borsa_7_90,politica e notizie,politica e notizie,0.612766
+epu_borsa_30_365,politica e notizie,politica e notizie,0.710927
+gpr,politica e notizie,politica e notizie,5.009745
+gpr_7_90,politica e notizie,politica e notizie,0.039033
+gpr_30_365,politica e notizie,politica e notizie,-0.172273
+gpr_atti,politica e notizie,politica e notizie,4.935655
+gpr_atti_7_90,politica e notizie,politica e notizie,0.129363
+gpr_atti_30_365,politica e notizie,politica e notizie,-0.295169
+gpr_minacce,politica e notizie,politica e notizie,5.094173
+gpr_minacce_7_90,politica e notizie,politica e notizie,-0.053781
+gpr_minacce_30_365,politica e notizie,politica e notizie,-0.200049
+epu_mondo_28,politica e notizie,politica e notizie,0.072367
+epu_mondo_91,politica e notizie,politica e notizie,0.163926
+epu_mondo_anno,politica e notizie,politica e notizie,-0.029835
+epu_mondo,politica e notizie,politica e notizie,5.73057
+epu_europa_28,politica e notizie,politica e notizie,-0.078971
+epu_europa_91,politica e notizie,politica e notizie,0.145851
+epu_europa_anno,politica e notizie,politica e notizie,-0.025844
+epu_europa,politica e notizie,politica e notizie,6.01137
+wiki_recession,politica e notizie,politica e notizie,5.906088
+wiki_recession_7_90,politica e notizie,politica e notizie,-0.23748
+wiki_recession_30_365,politica e notizie,politica e notizie,0.095604
+wiki_inflation,politica e notizie,politica e notizie,6.312702
+wiki_inflation_7_90,politica e notizie,politica e notizie,-0.222778
+wiki_inflation_30_365,politica e notizie,politica e notizie,-0.240579
+wiki_federal_reserve,politica e notizie,politica e notizie,6.929615
+wiki_federal_reserve_7_90,politica e notizie,politica e notizie,-0.158685
+wiki_federal_reserve_30_365,politica e notizie,politica e notizie,-0.297978
+wiki_gold,politica e notizie,politica e notizie,7.561451
+wiki_gold_7_90,politica e notizie,politica e notizie,-0.14947
+wiki_gold_30_365,politica e notizie,politica e notizie,-0.181663
+wiki_tether,politica e notizie,politica e notizie,6.325493
+wiki_tether_7_90,politica e notizie,politica e notizie,0.017669
+wiki_tether_30_365,politica e notizie,politica e notizie,-0.216718
+wiki_ethereum,politica e notizie,politica e notizie,6.52747
+wiki_ethereum_7_90,politica e notizie,politica e notizie,-0.155695
+wiki_ethereum_30_365,politica e notizie,politica e notizie,-0.024865
+paura,sentiment e attenzione,sentiment e attenzione,10.0
+paura_28,sentiment e attenzione,sentiment e attenzione,-3.0
+paura_91,sentiment e attenzione,sentiment e attenzione,-61.0
+paura_anno,sentiment e attenzione,sentiment e attenzione,-19.912329
+wiki_btc,sentiment e attenzione,sentiment e attenzione,7.529281
+wiki_btc_7_90,sentiment e attenzione,sentiment e attenzione,-0.046484
+wiki_btc_30_365,sentiment e attenzione,sentiment e attenzione,-0.008018
+wiki_btc_en,sentiment e attenzione,sentiment e attenzione,8.223234
+wiki_btc_en_7_90,sentiment e attenzione,sentiment e attenzione,-0.257814
+wiki_btc_en_30_365,sentiment e attenzione,sentiment e attenzione,0.023398
+wiki_cripto,sentiment e attenzione,sentiment e attenzione,7.136324
+wiki_cripto_7_90,sentiment e attenzione,sentiment e attenzione,-0.254648
+wiki_cripto_30_365,sentiment e attenzione,sentiment e attenzione,-0.169963
+adractcnt_28,on-chain e altre cripto,on-chain,-0.082678
+adractcnt_91,on-chain e altre cripto,on-chain,0.080827
+adractcnt_anno,on-chain e altre cripto,on-chain,-0.013113
+txcnt_28,on-chain e altre cripto,on-chain,-0.190139
+txcnt_91,on-chain e altre cripto,on-chain,-0.280817
+txcnt_anno,on-chain e altre cripto,on-chain,-0.128174
+txtfrcnt_28,on-chain e altre cripto,on-chain,-0.154551
+txtfrcnt_91,on-chain e altre cripto,on-chain,-0.136974
+txtfrcnt_anno,on-chain e altre cripto,on-chain,-0.110653
+adrbalcnt_28,on-chain e altre cripto,on-chain,-0.001317
+adrbalcnt_91,on-chain e altre cripto,on-chain,0.006138
+adrbalcnt_anno,on-chain e altre cripto,on-chain,0.011841
+feetotntv_28,on-chain e altre cripto,on-chain,-0.094652
+feetotntv_91,on-chain e altre cripto,on-chain,0.188704
+feetotntv_anno,on-chain e altre cripto,on-chain,-0.038108
+hashrate_28,on-chain e altre cripto,on-chain,-0.21491
+hashrate_91,on-chain e altre cripto,on-chain,0.004908
+hashrate_anno,on-chain e altre cripto,on-chain,-0.13157
+volume_reported_spot_usd_1d_28,on-chain e altre cripto,on-chain,-0.550863
+volume_reported_spot_usd_1d_91,on-chain e altre cripto,on-chain,0.221181
+volume_reported_spot_usd_1d_anno,on-chain e altre cripto,on-chain,-0.071348
+mvrv_cm_28,on-chain e altre cripto,on-chain,-0.178314
+mvrv_cm_91,on-chain e altre cripto,on-chain,-0.507251
+mvrv_cm_anno,on-chain e altre cripto,on-chain,-0.341021
+mvrv_cm,on-chain e altre cripto,on-chain,-0.050715
+eth_28,on-chain e altre cripto,altre cripto,-0.101979
+eth_91,on-chain e altre cripto,altre cripto,-0.567125
+ltc_28,on-chain e altre cripto,altre cripto,-0.036303
+ltc_91,on-chain e altre cripto,altre cripto,-0.531579
+xrp_28,on-chain e altre cripto,altre cripto,-0.196653
+xrp_91,on-chain e altre cripto,altre cripto,-0.682742
+doge_28,on-chain e altre cripto,altre cripto,-0.125414
+doge_91,on-chain e altre cripto,altre cripto,-0.654951
+mstr_28,on-chain e altre cripto,altre cripto,-0.193388
+mstr_91,on-chain e altre cripto,altre cripto,-0.897048
+gbtc_28,on-chain e altre cripto,altre cripto,-0.194679
+gbtc_91,on-chain e altre cripto,altre cripto,-0.535237
+mara_28,on-chain e altre cripto,altre cripto,-0.100861
+mara_91,on-chain e altre cripto,altre cripto,-0.969541
+riot_28,on-chain e altre cripto,altre cripto,0.057192
+riot_91,on-chain e altre cripto,altre cripto,-0.286547
+btc_28,on-chain e altre cripto,altre cripto,-0.18929
+btc_91,on-chain e altre cripto,altre cripto,-0.526878
+dom_btc,on-chain e altre cripto,altre cripto,54.767252
+dom_btc_28,on-chain e altre cripto,altre cripto,-3.897705
+dom_btc_91,on-chain e altre cripto,altre cripto,-4.404725
+dom_eth,on-chain e altre cripto,altre cripto,11.053722
+dom_eth_28,on-chain e altre cripto,altre cripto,1.104024
+dom_eth_91,on-chain e altre cripto,altre cripto,-0.406391
+dom_stable,on-chain e altre cripto,altre cripto,16.108234
+dom_stable_28,on-chain e altre cripto,altre cripto,2.52283
+dom_stable_91,on-chain e altre cripto,altre cripto,5.596968
+mcap_alt_28,on-chain e altre cripto,altre cripto,-0.091261
+mcap_alt_91,on-chain e altre cripto,altre cripto,-0.403336
+sole,controllo,controllo,48.0
+sole_28,controllo,controllo,17.0
+sole_91,controllo,controllo,-73.0
+sole_anno,controllo,controllo,-31.424658
+luna,controllo,controllo,0.5267
+caldo_texas,controllo,controllo,6.87
+caldo_texas_28,controllo,controllo,-5.29
+caldo_texas_91,controllo,controllo,-24.9
+caldo_texas_anno,controllo,controllo,-15.264822
+cot_cme_bitcoin,posizioni long/short,posizioni COT,-0.299042
+cot_cme_bitcoin_28,posizioni long/short,posizioni COT,-0.236155
+cot_cme_bitcoin_anno,posizioni long/short,posizioni COT,0.052839
+cot_cme_bitcoin_gestori,posizioni long/short,posizioni COT,0.106959
+cot_cme_bitcoin_gestori_28,posizioni long/short,posizioni COT,-0.0117
+cot_cme_bitcoin_gestori_anno,posizioni long/short,posizioni COT,-0.08226
+cot_nasdaq_mini,posizioni long/short,posizioni COT,-0.038395
+cot_nasdaq_mini_28,posizioni long/short,posizioni COT,-0.001529
+cot_nasdaq_mini_anno,posizioni long/short,posizioni COT,0.069979
+cot_nasdaq_mini_gestori,posizioni long/short,posizioni COT,0.280727
+cot_nasdaq_mini_gestori_28,posizioni long/short,posizioni COT,0.001059
+cot_nasdaq_mini_gestori_anno,posizioni long/short,posizioni COT,0.018982
+cot_sp500_emini,posizioni long/short,posizioni COT,-0.200776
+cot_sp500_emini_28,posizioni long/short,posizioni COT,-0.08872
+cot_sp500_emini_anno,posizioni long/short,posizioni COT,-0.018199
+cot_sp500_emini_gestori,posizioni long/short,posizioni COT,0.48018
+cot_sp500_emini_gestori_28,posizioni long/short,posizioni COT,0.053348
+cot_sp500_emini_gestori_anno,posizioni long/short,posizioni COT,0.013011
+cot_russell_mini,posizioni long/short,posizioni COT,-0.066977
+cot_russell_mini_28,posizioni long/short,posizioni COT,0.025149
+cot_russell_mini_anno,posizioni long/short,posizioni COT,0.075584
+cot_vix,posizioni long/short,posizioni COT,-0.052191
+cot_vix_28,posizioni long/short,posizioni COT,0.131235
+cot_vix_anno,posizioni long/short,posizioni COT,0.023635
+cot_vix_gestori,posizioni long/short,posizioni COT,0.065558
+cot_vix_gestori_28,posizioni long/short,posizioni COT,0.037748
+cot_vix_gestori_anno,posizioni long/short,posizioni COT,0.115848
+cot_dxy,posizioni long/short,posizioni COT,0.117057
+cot_dxy_28,posizioni long/short,posizioni COT,0.139486
+cot_dxy_anno,posizioni long/short,posizioni COT,0.173657
+cot_eur,posizioni long/short,posizioni COT,-0.094281
+cot_eur_28,posizioni long/short,posizioni COT,-0.005847
+cot_eur_anno,posizioni long/short,posizioni COT,-0.072635
+cot_eur_gestori,posizioni long/short,posizioni COT,0.290784
+cot_eur_gestori_28,posizioni long/short,posizioni COT,0.120774
+cot_eur_gestori_anno,posizioni long/short,posizioni COT,-0.031713
+cot_cme_jpy,posizioni long/short,posizioni COT,-0.049027
+cot_cme_jpy_28,posizioni long/short,posizioni COT,0.011917
+cot_cme_jpy_anno,posizioni long/short,posizioni COT,0.095703
+cot_gbp,posizioni long/short,posizioni COT,-0.00657
+cot_gbp_28,posizioni long/short,posizioni COT,-0.129868
+cot_gbp_anno,posizioni long/short,posizioni COT,-0.111688
+cot_chf,posizioni long/short,posizioni COT,-0.130442
+cot_chf_28,posizioni long/short,posizioni COT,0.025899
+cot_chf_anno,posizioni long/short,posizioni COT,-0.068902
+cot_fed_funds,posizioni long/short,posizioni COT,-0.006299
+cot_fed_funds_28,posizioni long/short,posizioni COT,-0.12178
+cot_fed_funds_anno,posizioni long/short,posizioni COT,-0.037373
+cot_sofr_3m,posizioni long/short,posizioni COT,-0.153626
+cot_sofr_3m_28,posizioni long/short,posizioni COT,0.041102
+cot_sofr_3m_anno,posizioni long/short,posizioni COT,-0.012466
+cot_ust_2y,posizioni long/short,posizioni COT,-0.29575
+cot_ust_2y_28,posizioni long/short,posizioni COT,-0.007266
+cot_ust_2y_anno,posizioni long/short,posizioni COT,0.082075
+cot_ust_5y,posizioni long/short,posizioni COT,-0.369161
+cot_ust_5y_28,posizioni long/short,posizioni COT,-0.038386
+cot_ust_5y_anno,posizioni long/short,posizioni COT,0.002267
+cot_ust_10y,posizioni long/short,posizioni COT,-0.4138
+cot_ust_10y_28,posizioni long/short,posizioni COT,-0.016446
+cot_ust_10y_anno,posizioni long/short,posizioni COT,-0.035539
+cot_ust_10y_gestori,posizioni long/short,posizioni COT,0.514668
+cot_ust_10y_gestori_28,posizioni long/short,posizioni COT,-0.008881
+cot_ust_10y_gestori_anno,posizioni long/short,posizioni COT,0.072893
+cot_ust_bond,posizioni long/short,posizioni COT,-0.072267
+cot_ust_bond_28,posizioni long/short,posizioni COT,0.001528
+cot_ust_bond_anno,posizioni long/short,posizioni COT,0.076969
+cot_gold,posizioni long/short,posizioni COT,0.28499
+cot_gold_28,posizioni long/short,posizioni COT,0.032579
+cot_gold_anno,posizioni long/short,posizioni COT,0.004014
+cot_silver,posizioni long/short,posizioni COT,-0.027368
+cot_silver_28,posizioni long/short,posizioni COT,-0.037779
+cot_silver_anno,posizioni long/short,posizioni COT,-0.110632
+cot_copper,posizioni long/short,posizioni COT,0.081377
+cot_copper_28,posizioni long/short,posizioni COT,-0.009712
+cot_copper_anno,posizioni long/short,posizioni COT,-0.129423
+cot_platinum,posizioni long/short,posizioni COT,-0.094593
+cot_platinum_28,posizioni long/short,posizioni COT,-0.083453
+cot_platinum_anno,posizioni long/short,posizioni COT,-0.210275
+cot_wti,posizioni long/short,posizioni COT,0.005298
+cot_wti_28,posizioni long/short,posizioni COT,-0.003159
+cot_wti_anno,posizioni long/short,posizioni COT,-0.028042
+cot_natgas,posizioni long/short,posizioni COT,-0.141633
+cot_natgas_28,posizioni long/short,posizioni COT,-0.011868
+cot_natgas_anno,posizioni long/short,posizioni COT,-0.074568
+cot_corn,posizioni long/short,posizioni COT,-0.110302
+cot_corn_28,posizioni long/short,posizioni COT,-0.092974
+cot_corn_anno,posizioni long/short,posizioni COT,-0.168663
+cot_soybeans,posizioni long/short,posizioni COT,0.141124
+cot_soybeans_28,posizioni long/short,posizioni COT,0.02726
+cot_soybeans_anno,posizioni long/short,posizioni COT,-0.004126
+cot_wheat,posizioni long/short,posizioni COT,-0.141967
+cot_wheat_28,posizioni long/short,posizioni COT,0.009956
+cot_wheat_anno,posizioni long/short,posizioni COT,-0.050613
+m2sl_breve,economia e liquidità,economia,0.055
+m2sl_anno,economia e liquidità,economia,0.059752
+m2sl_accelera,economia e liquidità,economia,-0.004752
+cpiaucsl_breve,economia e liquidità,economia,0.036525
+cpiaucsl_anno,economia e liquidità,economia,0.036645
+cpiaucsl_accelera,economia e liquidità,economia,-0.00012
+cpilfesl_breve,economia e liquidità,economia,0.034983
+cpilfesl_anno,economia e liquidità,economia,0.028848
+cpilfesl_accelera,economia e liquidità,economia,0.006135
+pcepilfe_breve,economia e liquidità,economia,0.036427
+pcepilfe_anno,economia e liquidità,economia,0.033561
+pcepilfe_accelera,economia e liquidità,economia,0.002866
+indpro_breve,economia e liquidità,economia,0.00212
+indpro_anno,economia e liquidità,economia,0.018242
+indpro_accelera,economia e liquidità,economia,-0.016122
+rsafs_breve,economia e liquidità,economia,0.044243
+rsafs_anno,economia e liquidità,economia,0.060608
+rsafs_accelera,economia e liquidità,economia,-0.016365
+payems_breve,economia e liquidità,economia,0.003544
+payems_anno,economia e liquidità,economia,0.004785
+payems_accelera,economia e liquidità,economia,-0.001241
+unrate_breve,economia e liquidità,economia,-0.1
+unrate_anno,economia e liquidità,economia,-0.5
+unrate_accelera,economia e liquidità,economia,0.4
+icsa_breve,economia e liquidità,economia,-0.039126
+icsa_anno,economia e liquidità,economia,-0.177184
+icsa_accelera,economia e liquidità,economia,0.138058
+gdpc1_breve,economia e liquidità,economia,0.041629
+gdpc1_anno,economia e liquidità,economia,0.022569
+gdpc1_accelera,economia e liquidità,economia,0.01906
+hyg_ief_28,"borse, oro, dollaro, tassi",obbligazioni,0.01259
+hyg_ief_91,"borse, oro, dollaro, tassi",obbligazioni,-0.031236
+hyg_ief_anno,"borse, oro, dollaro, tassi",obbligazioni,-0.0046
+lqd_ief_28,"borse, oro, dollaro, tassi",obbligazioni,0.002494
+lqd_ief_91,"borse, oro, dollaro, tassi",obbligazioni,-0.012596
+lqd_ief_anno,"borse, oro, dollaro, tassi",obbligazioni,-0.008644
+rame_oro_28,"borse, oro, dollaro, tassi",oro e materie prime,0.002496
+rame_oro_91,"borse, oro, dollaro, tassi",oro e materie prime,-0.033338
+rame_oro_anno,"borse, oro, dollaro, tassi",oro e materie prime,0.079539
+oro_argento_28,"borse, oro, dollaro, tassi",oro e materie prime,-0.034378
+oro_argento_91,"borse, oro, dollaro, tassi",oro e materie prime,0.230596
+oro_argento_anno,"borse, oro, dollaro, tassi",oro e materie prime,0.239949
+borsa_oro_28,"borse, oro, dollaro, tassi",azioni USA,0.003082
+borsa_oro_91,"borse, oro, dollaro, tassi",azioni USA,0.128222
+borsa_oro_anno,"borse, oro, dollaro, tassi",azioni USA,0.198513
+ndx_spx_28,"borse, oro, dollaro, tassi",azioni USA,0.038467
+ndx_spx_91,"borse, oro, dollaro, tassi",azioni USA,-0.048598
+ndx_spx_anno,"borse, oro, dollaro, tassi",azioni USA,-0.005824
+rut_spx_28,"borse, oro, dollaro, tassi",azioni USA,-0.03495
+rut_spx_91,"borse, oro, dollaro, tassi",azioni USA,-0.012369
+rut_spx_anno,"borse, oro, dollaro, tassi",azioni USA,-0.048286
+emergenti_spx_28,"borse, oro, dollaro, tassi",azioni mondo,-0.021455
+emergenti_spx_91,"borse, oro, dollaro, tassi",azioni mondo,-0.127332
+emergenti_spx_anno,"borse, oro, dollaro, tassi",azioni mondo,-0.111653
+vix_curva,aspettative,volatilità attesa,-0.23308
+vix_curva_28,aspettative,volatilità attesa,-0.252294
+vix_curva_91,aspettative,volatilità attesa,-0.070849
+vix_curva_anno,aspettative,volatilità attesa,-0.116305
+eth_btc_28,on-chain e altre cripto,altre cripto,0.104916
+eth_btc_91,on-chain e altre cripto,altre cripto,-0.027381
+mstr_btc_28,on-chain e altre cripto,altre cripto,0.013507
+mstr_btc_91,on-chain e altre cripto,altre cripto,-0.357303
+gbtc_btc_28,on-chain e altre cripto,altre cripto,0.012216
+gbtc_btc_91,on-chain e altre cripto,altre cripto,0.004507
+oro_btc_28,"borse, oro, dollaro, tassi",oro e materie prime,-0.237778
+oro_btc_91,"borse, oro, dollaro, tassi",oro e materie prime,-0.375417
+fed_attesa1,aspettative,aspettative,0.6
+fed_attesa1_28,aspettative,aspettative,-0.11
+fed_attesa1_91,aspettative,aspettative,0.05
+fed_attesa1_anno,aspettative,aspettative,0.323014
+fed_attesa2,aspettative,aspettative,0.71
+fed_attesa2_28,aspettative,aspettative,-0.04
+fed_attesa2_91,aspettative,aspettative,-0.12
+fed_attesa2_anno,aspettative,aspettative,0.289808
+usa_giappone,"borse, oro, dollaro, tassi",tassi,2.246
+usa_giappone_28,"borse, oro, dollaro, tassi",tassi,0.117
+usa_giappone_91,"borse, oro, dollaro, tassi",tassi,0.267
+usa_giappone_anno,"borse, oro, dollaro, tassi",tassi,0.274592
+usa_germania,"borse, oro, dollaro, tassi",tassi,1.7
+usa_germania_28,"borse, oro, dollaro, tassi",tassi,0.12
+usa_germania_91,"borse, oro, dollaro, tassi",tassi,0.26
+usa_germania_anno,"borse, oro, dollaro, tassi",tassi,0.292247
+sofr_effr,economia e liquidità,liquidità,0.03
+sofr_effr_28,economia e liquidità,liquidità,-0.03
+sofr_effr_91,economia e liquidità,liquidità,0.04
+sofr_effr_anno,economia e liquidità,liquidità,0.01926
+fallimenti_banche,politica e notizie,politica e notizie,1.098612
+mandato_sen,politica e notizie,politica e notizie,0.11372
+mandato_cos,politica e notizie,politica e notizie,-0.993513
+anno_elezioni,politica e notizie,politica e notizie,0.0
+presidente_repubblicano,politica e notizie,politica e notizie,1.0
+stagione_sen,stagione,stagione e calendario,-0.124395
+stagione_cos,stagione,stagione e calendario,0.992233
+novembre_aprile,stagione,stagione e calendario,1.0
+fine_mese,stagione,stagione e calendario,7.0
+giorni_da_fomc,stagione,stagione e calendario,15.208333
+giorni_a_fomc,stagione,stagione e calendario,33.791667
+hash_ribbon,ciclo e modelli di prezzo,modelli di prezzo,-0.03627
+scambi_su_valore,ciclo e modelli di prezzo,modelli di prezzo,-4.466707
+funding7,posizioni long/short,derivati,0.001197
+funding30,posizioni long/short,derivati,0.004877
+funding90,posizioni long/short,derivati,0.013252
+oi_7,posizioni long/short,derivati,0.035004
+oi_28,posizioni long/short,derivati,0.162704
+oi_anno,posizioni long/short,derivati,0.160487
+conti_ls,posizioni long/short,derivati,0.85066
+conti_ls_90,posizioni long/short,derivati,0.085509
+grandi_conti_ls,posizioni long/short,derivati,0.99487
+grandi_conti_ls_90,posizioni long/short,derivati,0.126091
+grandi_posizioni_ls,posizioni long/short,derivati,0.75938
+grandi_posizioni_ls_90,posizioni long/short,derivati,0.143993
+taker,posizioni long/short,derivati,0.081032
+taker_90,posizioni long/short,derivati,-0.069808
+base_cme,posizioni long/short,derivati,0.008598
+corr_spx,"borse, oro, dollaro, tassi",legami con altri mercati,0.223128
+corr_ndx,"borse, oro, dollaro, tassi",legami con altri mercati,0.161897
+corr_oro,"borse, oro, dollaro, tassi",legami con altri mercati,0.251296
+corr_dxy,"borse, oro, dollaro, tassi",legami con altri mercati,-0.342308
+corr_tlt,"borse, oro, dollaro, tassi",legami con altri mercati,0.035308
+corr_vix,"borse, oro, dollaro, tassi",legami con altri mercati,-0.148567
+power_law,ciclo e modelli di prezzo,modelli di prezzo,-1.184825
+stock_to_flow,ciclo e modelli di prezzo,modelli di prezzo,-1.570794
+difficolta,ciclo e modelli di prezzo,modelli di prezzo,0.123387
+metcalfe,ciclo e modelli di prezzo,modelli di prezzo,1.657738
+rainbow,ciclo e modelli di prezzo,modelli di prezzo,-1.820297

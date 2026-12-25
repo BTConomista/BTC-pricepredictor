@@ -232,7 +232,7 @@ def alberi(out: Path, mondi: int = 40, processi: int = 4) -> None:
             G = M.ristime(n, pista, inizio)
             base = np.concatenate([np.repeat(Y[da:i - h + 1].mean(0)[None, :], b - i, 0) for i, b in zip(G, np.append(G[1:], n))])
             s = slice(inizio - G[0], n - h - G[0])
-            y, x, base = Y[inizio:n - h, :mondi], x[s], base[s]
+            y, x, base = Y[inizio:n - h, :mondi], x[s], base[s, :mondi]
             P = Z.punti(x, base, y)
             tab.append({"tipo": tipo, "bersaglio": nome(c).split(", ")[1], "arena": arena, "giorni": len(y), "indipendenti": len(y) // peso, "modello": "alberi: tutto", "p": (P >= P[0] - 1e-9).mean(), "mercati": mondi, **misura(base[:, 0] + x[:, 0], base[:, 0], y[:, 0], t[inizio:n - h], tipo)})
             print(tab[-1], flush=True)

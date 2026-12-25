@@ -537,6 +537,12 @@ Osservazione importante: gli indicatori tecnici sono trasformazioni del prezzo e
 - **Multi-timeframe**: gli stessi strumenti su 1h, 4h, 1d, 1w, 1M. Un livello visibile sul settimanale dovrebbe pesare più di uno sull'orario.
 - **Esclusi per ora**: onde di Elliott e Wyckoff, perché troppo soggettivi per essere tradotti in regole automatiche senza enormi margini di interpretazione.
 
+**Stato al 25/12/2026.** L'elenco è stato provato quasi tutto. Mancano il CVD, le estensioni di Fibonacci come obiettivi e i timeframe orario e mensile.
+
+- **V1** ([`analysis/backtest.md`](analysis/backtest.md)): medie, MACD, RSI, stocastico, Supertrend, ADX, Ichimoku, Bollinger, OBV, 14 tipi di supporto e resistenza contro livelli finti.
+- **V6** ([`analysis/backtest-v6/`](analysis/backtest-v6/README.md)): quasi tutte le funzioni di TA-Lib, candele, figure, armonici, divergenze, Fibonacci, trendline, volume profile, VWAP, confluenze, più timeframe (4 ore, giorno, settimana), da soli e combinati con gli altri dati.
+- **Risultato:** nessuno strumento supera il confronto con la fortuna.
+
 ### 9.2 Come testarli in modo oggettivo
 
 1. **Tradurre ogni strumento in una regola automatica.** Esempio: uno swing high è un massimo più alto degli N massimi precedenti e successivi, oppure un punto di inversione dello *ZigZag* con soglia X%. Un pattern armonico è valido se ogni rapporto tra le gambe cade entro una tolleranza fissata dei valori teorici.
@@ -573,6 +579,15 @@ Stesso schema dello studio sulle medie, esteso ai livelli orizzontali:
 6. Ciò che supera i test diventa feature: distanza dal supporto e dalla resistenza più vicini, loro forza, confluenza.
 
 ### 9.5 Primi backtest
+
+**Backtest V6** (25/12/2026, quale livello arriva prima, con tutti i dati, l'analisi tecnica e tutte le combinazioni; esplorativo fino al 07/12/2025): [`analysis/backtest-v6/`](analysis/backtest-v6/README.md).
+
+- **3,2 miliardi di prove su circa 1.350 indicatori, nessuna supera la soglia fissata prima.** Aggiungere indicatori alza anche la fortuna da battere.
+- **45.000 o 55.000 $ dal 24/12/2026:** 55.000 prima, ma 51 a 49. Il metodo ha indovinato il 56% dei giorni dal 2014, contro il 50% di una scelta fissa. Nei giorni con una lettura come questa, 53%.
+- **Chi vince prima non vince dopo:** gli indicatori migliori fino a una certa data, dopo hanno fatto peggio della media in 26 confronti su 27.
+- **Sentiment, politica, aspettative, economia:** tolgono al massimo l'1% dell'errore sui livelli vicini, fino al 2,7% su quelli lontani. Politica e aspettative hanno cambiato segno dal 2023.
+- **Analisi tecnica:** 114 segnali, nessuno regge.
+- **Due indizi da confermare su dati nuovi:** la curva dei tassi USA tra 5 e 30 anni, e la distanza dalla Power Law.
 
 **Backtest V5** (25/12/2026, due o tre indicatori insieme e con altri mercati; esplorativo fino al 07/12/2025): [`analysis/backtest-v5/`](analysis/backtest-v5/README.md).
 

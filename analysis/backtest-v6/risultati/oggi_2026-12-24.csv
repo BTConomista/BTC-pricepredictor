@@ -1,0 +1,946 @@
+tipo,bersaglio,arena,indicatori,modello,p
+gara,45k o 55k,dal 2014,1050,lineare: analisi tecnica,0.53
+gara,45k o 55k,dal 2014,1050,simili: analisi tecnica,0.5282
+gara,45k o 55k,dal 2014,1050,lineare: zone di prezzo,0.4675
+gara,45k o 55k,dal 2014,1050,simili: zone di prezzo,0.5068
+gara,45k o 55k,dal 2014,1050,lineare: ciclo e modelli di prezzo,0.5833
+gara,45k o 55k,dal 2014,1050,simili: ciclo e modelli di prezzo,0.5589
+gara,45k o 55k,dal 2014,1050,lineare: sentiment e attenzione,0.5799
+gara,45k o 55k,dal 2014,1050,simili: sentiment e attenzione,0.5423
+gara,45k o 55k,dal 2014,1050,lineare: politica e notizie,0.5139
+gara,45k o 55k,dal 2014,1050,simili: politica e notizie,0.5212
+gara,45k o 55k,dal 2014,1050,lineare: aspettative,0.5107
+gara,45k o 55k,dal 2014,1050,simili: aspettative,0.5251
+gara,45k o 55k,dal 2014,1050,lineare: posizioni long/short,0.5183
+gara,45k o 55k,dal 2014,1050,simili: posizioni long/short,0.5237
+gara,45k o 55k,dal 2014,1050,"lineare: borse, oro, dollaro, tassi",0.5072
+gara,45k o 55k,dal 2014,1050,"simili: borse, oro, dollaro, tassi",0.518
+gara,45k o 55k,dal 2014,1050,lineare: economia e liquidità,0.5084
+gara,45k o 55k,dal 2014,1050,simili: economia e liquidità,0.5145
+gara,45k o 55k,dal 2014,1050,lineare: on-chain e altre cripto,0.5105
+gara,45k o 55k,dal 2014,1050,simili: on-chain e altre cripto,0.5219
+gara,45k o 55k,dal 2014,1050,lineare: stagione,0.5458
+gara,45k o 55k,dal 2014,1050,simili: stagione,0.538
+gara,45k o 55k,dal 2014,1050,lineare: controllo,0.5644
+gara,45k o 55k,dal 2014,1050,simili: controllo,0.5403
+gara,45k o 55k,dal 2014,1050,lineare: tutto,0.5168
+gara,45k o 55k,dal 2014,1050,simili: tutto,0.5283
+gara,45k o 55k,dal 2014,1050,lineare: solo dati di allora,0.5166
+gara,45k o 55k,dal 2014,1050,simili: solo dati di allora,0.5233
+gara,45k o 55k,dal 2014,1050,episodi: tutto,0.5258
+gara,45k o 55k,dal 2014,1050,episodi: solo dati di allora,0.5104
+gara,45k o 55k,dal 2014,1050,frequenza: ultimi 2 anni,0.5562
+gara,45k o 55k,dal 2014,1050,frequenza: ultimi 4 anni,0.463
+gara,45k o 55k,dal 2014,1050,media: tutto,0.5236
+gara,45k o 55k,dal 2014,1050,"le 25 migliori, media di tutti i gruppi",0.4934
+gara,45k o 55k,dal 2014,1050,frequenza passata,0.5235
+gara,45k o 55k,dal 2017,1080,lineare: analisi tecnica,0.5299
+gara,45k o 55k,dal 2017,1080,simili: analisi tecnica,0.5282
+gara,45k o 55k,dal 2017,1080,lineare: zone di prezzo,0.4675
+gara,45k o 55k,dal 2017,1080,simili: zone di prezzo,0.5068
+gara,45k o 55k,dal 2017,1080,lineare: ciclo e modelli di prezzo,0.5833
+gara,45k o 55k,dal 2017,1080,simili: ciclo e modelli di prezzo,0.5589
+gara,45k o 55k,dal 2017,1080,lineare: sentiment e attenzione,0.547
+gara,45k o 55k,dal 2017,1080,simili: sentiment e attenzione,0.5358
+gara,45k o 55k,dal 2017,1080,lineare: politica e notizie,0.5158
+gara,45k o 55k,dal 2017,1080,simili: politica e notizie,0.5228
+gara,45k o 55k,dal 2017,1080,lineare: aspettative,0.5107
+gara,45k o 55k,dal 2017,1080,simili: aspettative,0.525
+gara,45k o 55k,dal 2017,1080,lineare: posizioni long/short,0.5187
+gara,45k o 55k,dal 2017,1080,simili: posizioni long/short,0.525
+gara,45k o 55k,dal 2017,1080,"lineare: borse, oro, dollaro, tassi",0.5092
+gara,45k o 55k,dal 2017,1080,"simili: borse, oro, dollaro, tassi",0.5187
+gara,45k o 55k,dal 2017,1080,lineare: economia e liquidità,0.5118
+gara,45k o 55k,dal 2017,1080,simili: economia e liquidità,0.5176
+gara,45k o 55k,dal 2017,1080,lineare: on-chain e altre cripto,0.5171
+gara,45k o 55k,dal 2017,1080,simili: on-chain e altre cripto,0.5273
+gara,45k o 55k,dal 2017,1080,lineare: stagione,0.5458
+gara,45k o 55k,dal 2017,1080,simili: stagione,0.538
+gara,45k o 55k,dal 2017,1080,lineare: controllo,0.5644
+gara,45k o 55k,dal 2017,1080,simili: controllo,0.5403
+gara,45k o 55k,dal 2017,1080,lineare: tutto,0.518
+gara,45k o 55k,dal 2017,1080,simili: tutto,0.528
+gara,45k o 55k,dal 2017,1080,lineare: solo dati di allora,0.5175
+gara,45k o 55k,dal 2017,1080,simili: solo dati di allora,0.5229
+gara,45k o 55k,dal 2017,1080,episodi: tutto,0.5258
+gara,45k o 55k,dal 2017,1080,episodi: solo dati di allora,0.5258
+gara,45k o 55k,dal 2017,1080,frequenza: ultimi 2 anni,0.5562
+gara,45k o 55k,dal 2017,1080,frequenza: ultimi 4 anni,0.463
+gara,45k o 55k,dal 2017,1080,media: tutto,0.5239
+gara,45k o 55k,dal 2017,1080,"le 25 migliori, media di tutti i gruppi",0.5228
+gara,45k o 55k,dal 2017,1080,frequenza passata,0.5235
+gara,45k o 55k,dal 2021,1087,lineare: analisi tecnica,0.5295
+gara,45k o 55k,dal 2021,1087,simili: analisi tecnica,0.5281
+gara,45k o 55k,dal 2021,1087,lineare: zone di prezzo,0.4675
+gara,45k o 55k,dal 2021,1087,simili: zone di prezzo,0.5068
+gara,45k o 55k,dal 2021,1087,lineare: ciclo e modelli di prezzo,0.5862
+gara,45k o 55k,dal 2021,1087,simili: ciclo e modelli di prezzo,0.5574
+gara,45k o 55k,dal 2021,1087,lineare: sentiment e attenzione,0.5459
+gara,45k o 55k,dal 2021,1087,simili: sentiment e attenzione,0.5354
+gara,45k o 55k,dal 2021,1087,lineare: politica e notizie,0.5163
+gara,45k o 55k,dal 2021,1087,simili: politica e notizie,0.5232
+gara,45k o 55k,dal 2021,1087,lineare: aspettative,0.5118
+gara,45k o 55k,dal 2021,1087,simili: aspettative,0.5252
+gara,45k o 55k,dal 2021,1087,lineare: posizioni long/short,0.5149
+gara,45k o 55k,dal 2021,1087,simili: posizioni long/short,0.5235
+gara,45k o 55k,dal 2021,1087,"lineare: borse, oro, dollaro, tassi",0.5077
+gara,45k o 55k,dal 2021,1087,"simili: borse, oro, dollaro, tassi",0.5178
+gara,45k o 55k,dal 2021,1087,lineare: economia e liquidità,0.5094
+gara,45k o 55k,dal 2021,1087,simili: economia e liquidità,0.5164
+gara,45k o 55k,dal 2021,1087,lineare: on-chain e altre cripto,0.5147
+gara,45k o 55k,dal 2021,1087,simili: on-chain e altre cripto,0.5259
+gara,45k o 55k,dal 2021,1087,lineare: stagione,0.5458
+gara,45k o 55k,dal 2021,1087,simili: stagione,0.5372
+gara,45k o 55k,dal 2021,1087,lineare: controllo,0.5644
+gara,45k o 55k,dal 2021,1087,simili: controllo,0.5403
+gara,45k o 55k,dal 2021,1087,lineare: tutto,0.5167
+gara,45k o 55k,dal 2021,1087,simili: tutto,0.5279
+gara,45k o 55k,dal 2021,1087,lineare: solo dati di allora,0.5161
+gara,45k o 55k,dal 2021,1087,simili: solo dati di allora,0.5227
+gara,45k o 55k,dal 2021,1087,episodi: tutto,0.5258
+gara,45k o 55k,dal 2021,1087,episodi: solo dati di allora,0.5104
+gara,45k o 55k,dal 2021,1087,frequenza: ultimi 2 anni,0.5562
+gara,45k o 55k,dal 2021,1087,frequenza: ultimi 4 anni,0.463
+gara,45k o 55k,dal 2021,1087,media: tutto,0.5235
+gara,45k o 55k,dal 2021,1087,"le 25 migliori, media di tutti i gruppi",0.5265
+gara,45k o 55k,dal 2021,1087,frequenza passata,0.5235
+gara,40k o 55k,dal 2014,1050,lineare: analisi tecnica,0.692
+gara,40k o 55k,dal 2014,1050,simili: analisi tecnica,0.6856
+gara,40k o 55k,dal 2014,1050,lineare: zone di prezzo,0.6434
+gara,40k o 55k,dal 2014,1050,simili: zone di prezzo,0.6769
+gara,40k o 55k,dal 2014,1050,lineare: ciclo e modelli di prezzo,0.7759
+gara,40k o 55k,dal 2014,1050,simili: ciclo e modelli di prezzo,0.7324
+gara,40k o 55k,dal 2014,1050,lineare: sentiment e attenzione,0.7603
+gara,40k o 55k,dal 2014,1050,simili: sentiment e attenzione,0.7086
+gara,40k o 55k,dal 2014,1050,lineare: politica e notizie,0.7159
+gara,40k o 55k,dal 2014,1050,simili: politica e notizie,0.693
+gara,40k o 55k,dal 2014,1050,lineare: aspettative,0.6654
+gara,40k o 55k,dal 2014,1050,simili: aspettative,0.6751
+gara,40k o 55k,dal 2014,1050,lineare: posizioni long/short,0.6942
+gara,40k o 55k,dal 2014,1050,simili: posizioni long/short,0.6892
+gara,40k o 55k,dal 2014,1050,"lineare: borse, oro, dollaro, tassi",0.6535
+gara,40k o 55k,dal 2014,1050,"simili: borse, oro, dollaro, tassi",0.6692
+gara,40k o 55k,dal 2014,1050,lineare: economia e liquidità,0.6759
+gara,40k o 55k,dal 2014,1050,simili: economia e liquidità,0.6722
+gara,40k o 55k,dal 2014,1050,lineare: on-chain e altre cripto,0.6827
+gara,40k o 55k,dal 2014,1050,simili: on-chain e altre cripto,0.6855
+gara,40k o 55k,dal 2014,1050,lineare: stagione,0.7048
+gara,40k o 55k,dal 2014,1050,simili: stagione,0.6961
+gara,40k o 55k,dal 2014,1050,lineare: controllo,0.7015
+gara,40k o 55k,dal 2014,1050,simili: controllo,0.6882
+gara,40k o 55k,dal 2014,1050,lineare: tutto,0.6764
+gara,40k o 55k,dal 2014,1050,simili: tutto,0.6887
+gara,40k o 55k,dal 2014,1050,lineare: solo dati di allora,0.6741
+gara,40k o 55k,dal 2014,1050,simili: solo dati di allora,0.6831
+gara,40k o 55k,dal 2014,1050,episodi: tutto,0.679
+gara,40k o 55k,dal 2014,1050,episodi: solo dati di allora,0.6636
+gara,40k o 55k,dal 2014,1050,frequenza: ultimi 2 anni,0.7548
+gara,40k o 55k,dal 2014,1050,frequenza: ultimi 4 anni,0.6733
+gara,40k o 55k,dal 2014,1050,media: tutto,0.6814
+gara,40k o 55k,dal 2014,1050,"le 25 migliori, media di tutti i gruppi",0.6687
+gara,40k o 55k,dal 2014,1050,frequenza passata,0.6827
+gara,40k o 55k,dal 2017,1080,lineare: analisi tecnica,0.6919
+gara,40k o 55k,dal 2017,1080,simili: analisi tecnica,0.6856
+gara,40k o 55k,dal 2017,1080,lineare: zone di prezzo,0.6434
+gara,40k o 55k,dal 2017,1080,simili: zone di prezzo,0.6769
+gara,40k o 55k,dal 2017,1080,lineare: ciclo e modelli di prezzo,0.7759
+gara,40k o 55k,dal 2017,1080,simili: ciclo e modelli di prezzo,0.7324
+gara,40k o 55k,dal 2017,1080,lineare: sentiment e attenzione,0.7214
+gara,40k o 55k,dal 2017,1080,simili: sentiment e attenzione,0.6993
+gara,40k o 55k,dal 2017,1080,lineare: politica e notizie,0.7122
+gara,40k o 55k,dal 2017,1080,simili: politica e notizie,0.6927
+gara,40k o 55k,dal 2017,1080,lineare: aspettative,0.665
+gara,40k o 55k,dal 2017,1080,simili: aspettative,0.6749
+gara,40k o 55k,dal 2017,1080,lineare: posizioni long/short,0.6935
+gara,40k o 55k,dal 2017,1080,simili: posizioni long/short,0.69
+gara,40k o 55k,dal 2017,1080,"lineare: borse, oro, dollaro, tassi",0.6552
+gara,40k o 55k,dal 2017,1080,"simili: borse, oro, dollaro, tassi",0.6697
+gara,40k o 55k,dal 2017,1080,lineare: economia e liquidità,0.6781
+gara,40k o 55k,dal 2017,1080,simili: economia e liquidità,0.6744
+gara,40k o 55k,dal 2017,1080,lineare: on-chain e altre cripto,0.6886
+gara,40k o 55k,dal 2017,1080,simili: on-chain e altre cripto,0.6902
+gara,40k o 55k,dal 2017,1080,lineare: stagione,0.7048
+gara,40k o 55k,dal 2017,1080,simili: stagione,0.6961
+gara,40k o 55k,dal 2017,1080,lineare: controllo,0.7015
+gara,40k o 55k,dal 2017,1080,simili: controllo,0.6882
+gara,40k o 55k,dal 2017,1080,lineare: tutto,0.6776
+gara,40k o 55k,dal 2017,1080,simili: tutto,0.6874
+gara,40k o 55k,dal 2017,1080,lineare: solo dati di allora,0.6749
+gara,40k o 55k,dal 2017,1080,simili: solo dati di allora,0.6819
+gara,40k o 55k,dal 2017,1080,episodi: tutto,0.679
+gara,40k o 55k,dal 2017,1080,episodi: solo dati di allora,0.679
+gara,40k o 55k,dal 2017,1080,frequenza: ultimi 2 anni,0.7548
+gara,40k o 55k,dal 2017,1080,frequenza: ultimi 4 anni,0.6733
+gara,40k o 55k,dal 2017,1080,media: tutto,0.6813
+gara,40k o 55k,dal 2017,1080,"le 25 migliori, media di tutti i gruppi",0.6678
+gara,40k o 55k,dal 2017,1080,frequenza passata,0.6827
+gara,40k o 55k,dal 2021,1087,lineare: analisi tecnica,0.6917
+gara,40k o 55k,dal 2021,1087,simili: analisi tecnica,0.6855
+gara,40k o 55k,dal 2021,1087,lineare: zone di prezzo,0.6434
+gara,40k o 55k,dal 2021,1087,simili: zone di prezzo,0.6769
+gara,40k o 55k,dal 2021,1087,lineare: ciclo e modelli di prezzo,0.7817
+gara,40k o 55k,dal 2021,1087,simili: ciclo e modelli di prezzo,0.7314
+gara,40k o 55k,dal 2021,1087,lineare: sentiment e attenzione,0.7229
+gara,40k o 55k,dal 2021,1087,simili: sentiment e attenzione,0.6996
+gara,40k o 55k,dal 2021,1087,lineare: politica e notizie,0.7121
+gara,40k o 55k,dal 2021,1087,simili: politica e notizie,0.6929
+gara,40k o 55k,dal 2021,1087,lineare: aspettative,0.6664
+gara,40k o 55k,dal 2021,1087,simili: aspettative,0.6752
+gara,40k o 55k,dal 2021,1087,lineare: posizioni long/short,0.6866
+gara,40k o 55k,dal 2021,1087,simili: posizioni long/short,0.6873
+gara,40k o 55k,dal 2021,1087,"lineare: borse, oro, dollaro, tassi",0.6526
+gara,40k o 55k,dal 2021,1087,"simili: borse, oro, dollaro, tassi",0.6685
+gara,40k o 55k,dal 2021,1087,lineare: economia e liquidità,0.6763
+gara,40k o 55k,dal 2021,1087,simili: economia e liquidità,0.6742
+gara,40k o 55k,dal 2021,1087,lineare: on-chain e altre cripto,0.6864
+gara,40k o 55k,dal 2021,1087,simili: on-chain e altre cripto,0.6893
+gara,40k o 55k,dal 2021,1087,lineare: stagione,0.7054
+gara,40k o 55k,dal 2021,1087,simili: stagione,0.6951
+gara,40k o 55k,dal 2021,1087,lineare: controllo,0.7015
+gara,40k o 55k,dal 2021,1087,simili: controllo,0.6882
+gara,40k o 55k,dal 2021,1087,lineare: tutto,0.6759
+gara,40k o 55k,dal 2021,1087,simili: tutto,0.6875
+gara,40k o 55k,dal 2021,1087,lineare: solo dati di allora,0.6732
+gara,40k o 55k,dal 2021,1087,simili: solo dati di allora,0.6817
+gara,40k o 55k,dal 2021,1087,episodi: tutto,0.679
+gara,40k o 55k,dal 2021,1087,episodi: solo dati di allora,0.679
+gara,40k o 55k,dal 2021,1087,frequenza: ultimi 2 anni,0.7548
+gara,40k o 55k,dal 2021,1087,frequenza: ultimi 4 anni,0.6733
+gara,40k o 55k,dal 2021,1087,media: tutto,0.6808
+gara,40k o 55k,dal 2021,1087,"le 25 migliori, media di tutti i gruppi",0.6551
+gara,40k o 55k,dal 2021,1087,frequenza passata,0.6827
+gara,45k o 60k,dal 2014,1050,lineare: analisi tecnica,0.4383
+gara,45k o 60k,dal 2014,1050,simili: analisi tecnica,0.4335
+gara,45k o 60k,dal 2014,1050,lineare: zone di prezzo,0.3802
+gara,45k o 60k,dal 2014,1050,simili: zone di prezzo,0.4058
+gara,45k o 60k,dal 2014,1050,lineare: ciclo e modelli di prezzo,0.4977
+gara,45k o 60k,dal 2014,1050,simili: ciclo e modelli di prezzo,0.4662
+gara,45k o 60k,dal 2014,1050,lineare: sentiment e attenzione,0.5098
+gara,45k o 60k,dal 2014,1050,simili: sentiment e attenzione,0.4446
+gara,45k o 60k,dal 2014,1050,lineare: politica e notizie,0.3957
+gara,45k o 60k,dal 2014,1050,simili: politica e notizie,0.4173
+gara,45k o 60k,dal 2014,1050,lineare: aspettative,0.4015
+gara,45k o 60k,dal 2014,1050,simili: aspettative,0.4242
+gara,45k o 60k,dal 2014,1050,lineare: posizioni long/short,0.4143
+gara,45k o 60k,dal 2014,1050,simili: posizioni long/short,0.42
+gara,45k o 60k,dal 2014,1050,"lineare: borse, oro, dollaro, tassi",0.404
+gara,45k o 60k,dal 2014,1050,"simili: borse, oro, dollaro, tassi",0.4191
+gara,45k o 60k,dal 2014,1050,lineare: economia e liquidità,0.4029
+gara,45k o 60k,dal 2014,1050,simili: economia e liquidità,0.4092
+gara,45k o 60k,dal 2014,1050,lineare: on-chain e altre cripto,0.419
+gara,45k o 60k,dal 2014,1050,simili: on-chain e altre cripto,0.4231
+gara,45k o 60k,dal 2014,1050,lineare: stagione,0.4454
+gara,45k o 60k,dal 2014,1050,simili: stagione,0.439
+gara,45k o 60k,dal 2014,1050,lineare: controllo,0.4692
+gara,45k o 60k,dal 2014,1050,simili: controllo,0.4436
+gara,45k o 60k,dal 2014,1050,lineare: tutto,0.4165
+gara,45k o 60k,dal 2014,1050,simili: tutto,0.4304
+gara,45k o 60k,dal 2014,1050,lineare: solo dati di allora,0.4173
+gara,45k o 60k,dal 2014,1050,simili: solo dati di allora,0.4268
+gara,45k o 60k,dal 2014,1050,episodi: tutto,0.4207
+gara,45k o 60k,dal 2014,1050,episodi: solo dati di allora,0.4053
+gara,45k o 60k,dal 2014,1050,frequenza: ultimi 2 anni,0.3973
+gara,45k o 60k,dal 2014,1050,frequenza: ultimi 4 anni,0.3164
+gara,45k o 60k,dal 2014,1050,media: tutto,0.4226
+gara,45k o 60k,dal 2014,1050,"le 25 migliori, media di tutti i gruppi",0.3614
+gara,45k o 60k,dal 2014,1050,frequenza passata,0.4269
+gara,45k o 60k,dal 2017,1080,lineare: analisi tecnica,0.438
+gara,45k o 60k,dal 2017,1080,simili: analisi tecnica,0.4335
+gara,45k o 60k,dal 2017,1080,lineare: zone di prezzo,0.3802
+gara,45k o 60k,dal 2017,1080,simili: zone di prezzo,0.4058
+gara,45k o 60k,dal 2017,1080,lineare: ciclo e modelli di prezzo,0.4977
+gara,45k o 60k,dal 2017,1080,simili: ciclo e modelli di prezzo,0.4662
+gara,45k o 60k,dal 2017,1080,lineare: sentiment e attenzione,0.4757
+gara,45k o 60k,dal 2017,1080,simili: sentiment e attenzione,0.4437
+gara,45k o 60k,dal 2017,1080,lineare: politica e notizie,0.4001
+gara,45k o 60k,dal 2017,1080,simili: politica e notizie,0.4188
+gara,45k o 60k,dal 2017,1080,lineare: aspettative,0.4011
+gara,45k o 60k,dal 2017,1080,simili: aspettative,0.424
+gara,45k o 60k,dal 2017,1080,lineare: posizioni long/short,0.4149
+gara,45k o 60k,dal 2017,1080,simili: posizioni long/short,0.4219
+gara,45k o 60k,dal 2017,1080,"lineare: borse, oro, dollaro, tassi",0.4074
+gara,45k o 60k,dal 2017,1080,"simili: borse, oro, dollaro, tassi",0.4202
+gara,45k o 60k,dal 2017,1080,lineare: economia e liquidità,0.4071
+gara,45k o 60k,dal 2017,1080,simili: economia e liquidità,0.413
+gara,45k o 60k,dal 2017,1080,lineare: on-chain e altre cripto,0.4309
+gara,45k o 60k,dal 2017,1080,simili: on-chain e altre cripto,0.4303
+gara,45k o 60k,dal 2017,1080,lineare: stagione,0.4454
+gara,45k o 60k,dal 2017,1080,simili: stagione,0.439
+gara,45k o 60k,dal 2017,1080,lineare: controllo,0.4692
+gara,45k o 60k,dal 2017,1080,simili: controllo,0.4436
+gara,45k o 60k,dal 2017,1080,lineare: tutto,0.4188
+gara,45k o 60k,dal 2017,1080,simili: tutto,0.4306
+gara,45k o 60k,dal 2017,1080,lineare: solo dati di allora,0.4192
+gara,45k o 60k,dal 2017,1080,simili: solo dati di allora,0.427
+gara,45k o 60k,dal 2017,1080,episodi: tutto,0.4361
+gara,45k o 60k,dal 2017,1080,episodi: solo dati di allora,0.4361
+gara,45k o 60k,dal 2017,1080,frequenza: ultimi 2 anni,0.3973
+gara,45k o 60k,dal 2017,1080,frequenza: ultimi 4 anni,0.3164
+gara,45k o 60k,dal 2017,1080,media: tutto,0.4285
+gara,45k o 60k,dal 2017,1080,"le 25 migliori, media di tutti i gruppi",0.3952
+gara,45k o 60k,dal 2017,1080,frequenza passata,0.4269
+gara,45k o 60k,dal 2021,1087,lineare: analisi tecnica,0.4377
+gara,45k o 60k,dal 2021,1087,simili: analisi tecnica,0.4335
+gara,45k o 60k,dal 2021,1087,lineare: zone di prezzo,0.3802
+gara,45k o 60k,dal 2021,1087,simili: zone di prezzo,0.4058
+gara,45k o 60k,dal 2021,1087,lineare: ciclo e modelli di prezzo,0.5001
+gara,45k o 60k,dal 2021,1087,simili: ciclo e modelli di prezzo,0.4642
+gara,45k o 60k,dal 2021,1087,lineare: sentiment e attenzione,0.4741
+gara,45k o 60k,dal 2021,1087,simili: sentiment e attenzione,0.4424
+gara,45k o 60k,dal 2021,1087,lineare: politica e notizie,0.4007
+gara,45k o 60k,dal 2021,1087,simili: politica e notizie,0.4192
+gara,45k o 60k,dal 2021,1087,lineare: aspettative,0.4024
+gara,45k o 60k,dal 2021,1087,simili: aspettative,0.4241
+gara,45k o 60k,dal 2021,1087,lineare: posizioni long/short,0.408
+gara,45k o 60k,dal 2021,1087,simili: posizioni long/short,0.42
+gara,45k o 60k,dal 2021,1087,"lineare: borse, oro, dollaro, tassi",0.4059
+gara,45k o 60k,dal 2021,1087,"simili: borse, oro, dollaro, tassi",0.4193
+gara,45k o 60k,dal 2021,1087,lineare: economia e liquidità,0.4038
+gara,45k o 60k,dal 2021,1087,simili: economia e liquidità,0.4111
+gara,45k o 60k,dal 2021,1087,lineare: on-chain e altre cripto,0.4269
+gara,45k o 60k,dal 2021,1087,simili: on-chain e altre cripto,0.4291
+gara,45k o 60k,dal 2021,1087,lineare: stagione,0.4465
+gara,45k o 60k,dal 2021,1087,simili: stagione,0.4379
+gara,45k o 60k,dal 2021,1087,lineare: controllo,0.4692
+gara,45k o 60k,dal 2021,1087,simili: controllo,0.4436
+gara,45k o 60k,dal 2021,1087,lineare: tutto,0.417
+gara,45k o 60k,dal 2021,1087,simili: tutto,0.4305
+gara,45k o 60k,dal 2021,1087,lineare: solo dati di allora,0.4173
+gara,45k o 60k,dal 2021,1087,simili: solo dati di allora,0.4268
+gara,45k o 60k,dal 2021,1087,episodi: tutto,0.4361
+gara,45k o 60k,dal 2021,1087,episodi: solo dati di allora,0.4207
+gara,45k o 60k,dal 2021,1087,frequenza: ultimi 2 anni,0.3973
+gara,45k o 60k,dal 2021,1087,frequenza: ultimi 4 anni,0.3164
+gara,45k o 60k,dal 2021,1087,media: tutto,0.4278
+gara,45k o 60k,dal 2021,1087,"le 25 migliori, media di tutti i gruppi",0.3931
+gara,45k o 60k,dal 2021,1087,frequenza passata,0.4269
+gara,40k o 60k,dal 2014,1050,lineare: analisi tecnica,0.6009
+gara,40k o 60k,dal 2014,1050,simili: analisi tecnica,0.5915
+gara,40k o 60k,dal 2014,1050,lineare: zone di prezzo,0.555
+gara,40k o 60k,dal 2014,1050,simili: zone di prezzo,0.5792
+gara,40k o 60k,dal 2014,1050,lineare: ciclo e modelli di prezzo,0.6978
+gara,40k o 60k,dal 2014,1050,simili: ciclo e modelli di prezzo,0.6468
+gara,40k o 60k,dal 2014,1050,lineare: sentiment e attenzione,0.7058
+gara,40k o 60k,dal 2014,1050,simili: sentiment e attenzione,0.6195
+gara,40k o 60k,dal 2014,1050,lineare: politica e notizie,0.6107
+gara,40k o 60k,dal 2014,1050,simili: politica e notizie,0.5938
+gara,40k o 60k,dal 2014,1050,lineare: aspettative,0.5593
+gara,40k o 60k,dal 2014,1050,simili: aspettative,0.5773
+gara,40k o 60k,dal 2014,1050,lineare: posizioni long/short,0.5951
+gara,40k o 60k,dal 2014,1050,simili: posizioni long/short,0.5911
+gara,40k o 60k,dal 2014,1050,"lineare: borse, oro, dollaro, tassi",0.549
+gara,40k o 60k,dal 2014,1050,"simili: borse, oro, dollaro, tassi",0.5723
+gara,40k o 60k,dal 2014,1050,lineare: economia e liquidità,0.5737
+gara,40k o 60k,dal 2014,1050,simili: economia e liquidità,0.57
+gara,40k o 60k,dal 2014,1050,lineare: on-chain e altre cripto,0.5876
+gara,40k o 60k,dal 2014,1050,simili: on-chain e altre cripto,0.5894
+gara,40k o 60k,dal 2014,1050,lineare: stagione,0.6101
+gara,40k o 60k,dal 2014,1050,simili: stagione,0.6
+gara,40k o 60k,dal 2014,1050,lineare: controllo,0.6154
+gara,40k o 60k,dal 2014,1050,simili: controllo,0.5955
+gara,40k o 60k,dal 2014,1050,lineare: tutto,0.5772
+gara,40k o 60k,dal 2014,1050,simili: tutto,0.5948
+gara,40k o 60k,dal 2014,1050,lineare: solo dati di allora,0.5754
+gara,40k o 60k,dal 2014,1050,simili: solo dati di allora,0.5895
+gara,40k o 60k,dal 2014,1050,episodi: tutto,0.5907
+gara,40k o 60k,dal 2014,1050,episodi: solo dati di allora,0.5753
+gara,40k o 60k,dal 2014,1050,frequenza: ultimi 2 anni,0.6397
+gara,40k o 60k,dal 2014,1050,frequenza: ultimi 4 anni,0.5397
+gara,40k o 60k,dal 2014,1050,media: tutto,0.5875
+gara,40k o 60k,dal 2014,1050,"le 25 migliori, media di tutti i gruppi",0.5904
+gara,40k o 60k,dal 2014,1050,frequenza passata,0.5879
+gara,40k o 60k,dal 2017,1080,lineare: analisi tecnica,0.6007
+gara,40k o 60k,dal 2017,1080,simili: analisi tecnica,0.5915
+gara,40k o 60k,dal 2017,1080,lineare: zone di prezzo,0.555
+gara,40k o 60k,dal 2017,1080,simili: zone di prezzo,0.5792
+gara,40k o 60k,dal 2017,1080,lineare: ciclo e modelli di prezzo,0.6978
+gara,40k o 60k,dal 2017,1080,simili: ciclo e modelli di prezzo,0.6468
+gara,40k o 60k,dal 2017,1080,lineare: sentiment e attenzione,0.6488
+gara,40k o 60k,dal 2017,1080,simili: sentiment e attenzione,0.6078
+gara,40k o 60k,dal 2017,1080,lineare: politica e notizie,0.6083
+gara,40k o 60k,dal 2017,1080,simili: politica e notizie,0.5938
+gara,40k o 60k,dal 2017,1080,lineare: aspettative,0.5585
+gara,40k o 60k,dal 2017,1080,simili: aspettative,0.577
+gara,40k o 60k,dal 2017,1080,lineare: posizioni long/short,0.5943
+gara,40k o 60k,dal 2017,1080,simili: posizioni long/short,0.5918
+gara,40k o 60k,dal 2017,1080,"lineare: borse, oro, dollaro, tassi",0.5521
+gara,40k o 60k,dal 2017,1080,"simili: borse, oro, dollaro, tassi",0.5732
+gara,40k o 60k,dal 2017,1080,lineare: economia e liquidità,0.5768
+gara,40k o 60k,dal 2017,1080,simili: economia e liquidità,0.5727
+gara,40k o 60k,dal 2017,1080,lineare: on-chain e altre cripto,0.596
+gara,40k o 60k,dal 2017,1080,simili: on-chain e altre cripto,0.595
+gara,40k o 60k,dal 2017,1080,lineare: stagione,0.6101
+gara,40k o 60k,dal 2017,1080,simili: stagione,0.6
+gara,40k o 60k,dal 2017,1080,lineare: controllo,0.6154
+gara,40k o 60k,dal 2017,1080,simili: controllo,0.5955
+gara,40k o 60k,dal 2017,1080,lineare: tutto,0.5791
+gara,40k o 60k,dal 2017,1080,simili: tutto,0.593
+gara,40k o 60k,dal 2017,1080,lineare: solo dati di allora,0.5771
+gara,40k o 60k,dal 2017,1080,simili: solo dati di allora,0.5882
+gara,40k o 60k,dal 2017,1080,episodi: tutto,0.6061
+gara,40k o 60k,dal 2017,1080,episodi: solo dati di allora,0.6061
+gara,40k o 60k,dal 2017,1080,frequenza: ultimi 2 anni,0.6397
+gara,40k o 60k,dal 2017,1080,frequenza: ultimi 4 anni,0.5397
+gara,40k o 60k,dal 2017,1080,media: tutto,0.5927
+gara,40k o 60k,dal 2017,1080,"le 25 migliori, media di tutti i gruppi",0.5962
+gara,40k o 60k,dal 2017,1080,frequenza passata,0.5879
+gara,40k o 60k,dal 2021,1087,lineare: analisi tecnica,0.6004
+gara,40k o 60k,dal 2021,1087,simili: analisi tecnica,0.5913
+gara,40k o 60k,dal 2021,1087,lineare: zone di prezzo,0.555
+gara,40k o 60k,dal 2021,1087,simili: zone di prezzo,0.5792
+gara,40k o 60k,dal 2021,1087,lineare: ciclo e modelli di prezzo,0.7038
+gara,40k o 60k,dal 2021,1087,simili: ciclo e modelli di prezzo,0.6455
+gara,40k o 60k,dal 2021,1087,lineare: sentiment e attenzione,0.6516
+gara,40k o 60k,dal 2021,1087,simili: sentiment e attenzione,0.6079
+gara,40k o 60k,dal 2021,1087,lineare: politica e notizie,0.6081
+gara,40k o 60k,dal 2021,1087,simili: politica e notizie,0.5941
+gara,40k o 60k,dal 2021,1087,lineare: aspettative,0.5603
+gara,40k o 60k,dal 2021,1087,simili: aspettative,0.5772
+gara,40k o 60k,dal 2021,1087,lineare: posizioni long/short,0.5837
+gara,40k o 60k,dal 2021,1087,simili: posizioni long/short,0.588
+gara,40k o 60k,dal 2021,1087,"lineare: borse, oro, dollaro, tassi",0.5491
+gara,40k o 60k,dal 2021,1087,"simili: borse, oro, dollaro, tassi",0.5716
+gara,40k o 60k,dal 2021,1087,lineare: economia e liquidità,0.5746
+gara,40k o 60k,dal 2021,1087,simili: economia e liquidità,0.5724
+gara,40k o 60k,dal 2021,1087,lineare: on-chain e altre cripto,0.5941
+gara,40k o 60k,dal 2021,1087,simili: on-chain e altre cripto,0.5948
+gara,40k o 60k,dal 2021,1087,lineare: stagione,0.6102
+gara,40k o 60k,dal 2021,1087,simili: stagione,0.5976
+gara,40k o 60k,dal 2021,1087,lineare: controllo,0.6154
+gara,40k o 60k,dal 2021,1087,simili: controllo,0.5955
+gara,40k o 60k,dal 2021,1087,lineare: tutto,0.5769
+gara,40k o 60k,dal 2021,1087,simili: tutto,0.5931
+gara,40k o 60k,dal 2021,1087,lineare: solo dati di allora,0.5746
+gara,40k o 60k,dal 2021,1087,simili: solo dati di allora,0.5879
+gara,40k o 60k,dal 2021,1087,episodi: tutto,0.6061
+gara,40k o 60k,dal 2021,1087,episodi: solo dati di allora,0.6061
+gara,40k o 60k,dal 2021,1087,frequenza: ultimi 2 anni,0.6397
+gara,40k o 60k,dal 2021,1087,frequenza: ultimi 4 anni,0.5397
+gara,40k o 60k,dal 2021,1087,media: tutto,0.592
+gara,40k o 60k,dal 2021,1087,"le 25 migliori, media di tutti i gruppi",0.5632
+gara,40k o 60k,dal 2021,1087,frequenza passata,0.5879
+direzione,7 giorni,dal 2014,1050,lineare: analisi tecnica,0.5069
+direzione,7 giorni,dal 2014,1050,simili: analisi tecnica,0.5226
+direzione,7 giorni,dal 2014,1050,lineare: zone di prezzo,0.4967
+direzione,7 giorni,dal 2014,1050,simili: zone di prezzo,0.5356
+direzione,7 giorni,dal 2014,1050,lineare: ciclo e modelli di prezzo,0.5786
+direzione,7 giorni,dal 2014,1050,simili: ciclo e modelli di prezzo,0.5741
+direzione,7 giorni,dal 2014,1050,lineare: sentiment e attenzione,0.572
+direzione,7 giorni,dal 2014,1050,simili: sentiment e attenzione,0.5596
+direzione,7 giorni,dal 2014,1050,lineare: politica e notizie,0.5232
+direzione,7 giorni,dal 2014,1050,simili: politica e notizie,0.5358
+direzione,7 giorni,dal 2014,1050,lineare: aspettative,0.5462
+direzione,7 giorni,dal 2014,1050,simili: aspettative,0.563
+direzione,7 giorni,dal 2014,1050,lineare: posizioni long/short,0.5552
+direzione,7 giorni,dal 2014,1050,simili: posizioni long/short,0.5485
+direzione,7 giorni,dal 2014,1050,"lineare: borse, oro, dollaro, tassi",0.5492
+direzione,7 giorni,dal 2014,1050,"simili: borse, oro, dollaro, tassi",0.5473
+direzione,7 giorni,dal 2014,1050,lineare: economia e liquidità,0.5379
+direzione,7 giorni,dal 2014,1050,simili: economia e liquidità,0.531
+direzione,7 giorni,dal 2014,1050,lineare: on-chain e altre cripto,0.5068
+direzione,7 giorni,dal 2014,1050,simili: on-chain e altre cripto,0.5088
+direzione,7 giorni,dal 2014,1050,lineare: stagione,0.5762
+direzione,7 giorni,dal 2014,1050,simili: stagione,0.5718
+direzione,7 giorni,dal 2014,1050,lineare: controllo,0.5884
+direzione,7 giorni,dal 2014,1050,simili: controllo,0.5683
+direzione,7 giorni,dal 2014,1050,lineare: tutto,0.53
+direzione,7 giorni,dal 2014,1050,simili: tutto,0.5395
+direzione,7 giorni,dal 2014,1050,lineare: solo dati di allora,0.5287
+direzione,7 giorni,dal 2014,1050,simili: solo dati di allora,0.5348
+direzione,7 giorni,dal 2014,1050,episodi: tutto,0.5956
+direzione,7 giorni,dal 2014,1050,episodi: solo dati di allora,0.5802
+direzione,7 giorni,dal 2014,1050,frequenza: ultimi 2 anni,0.5411
+direzione,7 giorni,dal 2014,1050,frequenza: ultimi 4 anni,0.5158
+direzione,7 giorni,dal 2014,1050,media: tutto,0.555
+direzione,7 giorni,dal 2014,1050,"le 25 migliori, media di tutti i gruppi",0.5251
+direzione,7 giorni,dal 2014,1050,frequenza passata,0.5543
+direzione,7 giorni,dal 2017,1080,lineare: analisi tecnica,0.5068
+direzione,7 giorni,dal 2017,1080,simili: analisi tecnica,0.5227
+direzione,7 giorni,dal 2017,1080,lineare: zone di prezzo,0.4967
+direzione,7 giorni,dal 2017,1080,simili: zone di prezzo,0.5356
+direzione,7 giorni,dal 2017,1080,lineare: ciclo e modelli di prezzo,0.5786
+direzione,7 giorni,dal 2017,1080,simili: ciclo e modelli di prezzo,0.5741
+direzione,7 giorni,dal 2017,1080,lineare: sentiment e attenzione,0.5808
+direzione,7 giorni,dal 2017,1080,simili: sentiment e attenzione,0.5567
+direzione,7 giorni,dal 2017,1080,lineare: politica e notizie,0.5266
+direzione,7 giorni,dal 2017,1080,simili: politica e notizie,0.5387
+direzione,7 giorni,dal 2017,1080,lineare: aspettative,0.5476
+direzione,7 giorni,dal 2017,1080,simili: aspettative,0.5638
+direzione,7 giorni,dal 2017,1080,lineare: posizioni long/short,0.5556
+direzione,7 giorni,dal 2017,1080,simili: posizioni long/short,0.5511
+direzione,7 giorni,dal 2017,1080,"lineare: borse, oro, dollaro, tassi",0.5517
+direzione,7 giorni,dal 2017,1080,"simili: borse, oro, dollaro, tassi",0.5485
+direzione,7 giorni,dal 2017,1080,lineare: economia e liquidità,0.5437
+direzione,7 giorni,dal 2017,1080,simili: economia e liquidità,0.5371
+direzione,7 giorni,dal 2017,1080,lineare: on-chain e altre cripto,0.5133
+direzione,7 giorni,dal 2017,1080,simili: on-chain e altre cripto,0.5157
+direzione,7 giorni,dal 2017,1080,lineare: stagione,0.5762
+direzione,7 giorni,dal 2017,1080,simili: stagione,0.5718
+direzione,7 giorni,dal 2017,1080,lineare: controllo,0.5884
+direzione,7 giorni,dal 2017,1080,simili: controllo,0.5683
+direzione,7 giorni,dal 2017,1080,lineare: tutto,0.5325
+direzione,7 giorni,dal 2017,1080,simili: tutto,0.5397
+direzione,7 giorni,dal 2017,1080,lineare: solo dati di allora,0.5309
+direzione,7 giorni,dal 2017,1080,simili: solo dati di allora,0.5351
+direzione,7 giorni,dal 2017,1080,episodi: tutto,0.5648
+direzione,7 giorni,dal 2017,1080,episodi: solo dati di allora,0.5648
+direzione,7 giorni,dal 2017,1080,frequenza: ultimi 2 anni,0.5411
+direzione,7 giorni,dal 2017,1080,frequenza: ultimi 4 anni,0.5158
+direzione,7 giorni,dal 2017,1080,media: tutto,0.5457
+direzione,7 giorni,dal 2017,1080,"le 25 migliori, media di tutti i gruppi",0.5503
+direzione,7 giorni,dal 2017,1080,frequenza passata,0.5543
+direzione,7 giorni,dal 2021,1087,lineare: analisi tecnica,0.506
+direzione,7 giorni,dal 2021,1087,simili: analisi tecnica,0.5224
+direzione,7 giorni,dal 2021,1087,lineare: zone di prezzo,0.4967
+direzione,7 giorni,dal 2021,1087,simili: zone di prezzo,0.5356
+direzione,7 giorni,dal 2021,1087,lineare: ciclo e modelli di prezzo,0.5793
+direzione,7 giorni,dal 2021,1087,simili: ciclo e modelli di prezzo,0.5719
+direzione,7 giorni,dal 2021,1087,lineare: sentiment e attenzione,0.5773
+direzione,7 giorni,dal 2021,1087,simili: sentiment e attenzione,0.5544
+direzione,7 giorni,dal 2021,1087,lineare: politica e notizie,0.527
+direzione,7 giorni,dal 2021,1087,simili: politica e notizie,0.5388
+direzione,7 giorni,dal 2021,1087,lineare: aspettative,0.5492
+direzione,7 giorni,dal 2021,1087,simili: aspettative,0.565
+direzione,7 giorni,dal 2021,1087,lineare: posizioni long/short,0.5435
+direzione,7 giorni,dal 2021,1087,simili: posizioni long/short,0.5482
+direzione,7 giorni,dal 2021,1087,"lineare: borse, oro, dollaro, tassi",0.5498
+direzione,7 giorni,dal 2021,1087,"simili: borse, oro, dollaro, tassi",0.5473
+direzione,7 giorni,dal 2021,1087,lineare: economia e liquidità,0.5397
+direzione,7 giorni,dal 2021,1087,simili: economia e liquidità,0.534
+direzione,7 giorni,dal 2021,1087,lineare: on-chain e altre cripto,0.5094
+direzione,7 giorni,dal 2021,1087,simili: on-chain e altre cripto,0.5127
+direzione,7 giorni,dal 2021,1087,lineare: stagione,0.5766
+direzione,7 giorni,dal 2021,1087,simili: stagione,0.5716
+direzione,7 giorni,dal 2021,1087,lineare: controllo,0.5884
+direzione,7 giorni,dal 2021,1087,simili: controllo,0.5683
+direzione,7 giorni,dal 2021,1087,lineare: tutto,0.5302
+direzione,7 giorni,dal 2021,1087,simili: tutto,0.5391
+direzione,7 giorni,dal 2021,1087,lineare: solo dati di allora,0.5286
+direzione,7 giorni,dal 2021,1087,simili: solo dati di allora,0.5342
+direzione,7 giorni,dal 2021,1087,episodi: tutto,0.5648
+direzione,7 giorni,dal 2021,1087,episodi: solo dati di allora,0.5495
+direzione,7 giorni,dal 2021,1087,frequenza: ultimi 2 anni,0.5411
+direzione,7 giorni,dal 2021,1087,frequenza: ultimi 4 anni,0.5158
+direzione,7 giorni,dal 2021,1087,media: tutto,0.5447
+direzione,7 giorni,dal 2021,1087,"le 25 migliori, media di tutti i gruppi",0.5347
+direzione,7 giorni,dal 2021,1087,frequenza passata,0.5543
+direzione,14 giorni,dal 2014,1050,lineare: analisi tecnica,0.549
+direzione,14 giorni,dal 2014,1050,simili: analisi tecnica,0.5505
+direzione,14 giorni,dal 2014,1050,lineare: zone di prezzo,0.5156
+direzione,14 giorni,dal 2014,1050,simili: zone di prezzo,0.5447
+direzione,14 giorni,dal 2014,1050,lineare: ciclo e modelli di prezzo,0.612
+direzione,14 giorni,dal 2014,1050,simili: ciclo e modelli di prezzo,0.5859
+direzione,14 giorni,dal 2014,1050,lineare: sentiment e attenzione,0.6053
+direzione,14 giorni,dal 2014,1050,simili: sentiment e attenzione,0.5708
+direzione,14 giorni,dal 2014,1050,lineare: politica e notizie,0.5355
+direzione,14 giorni,dal 2014,1050,simili: politica e notizie,0.5488
+direzione,14 giorni,dal 2014,1050,lineare: aspettative,0.5466
+direzione,14 giorni,dal 2014,1050,simili: aspettative,0.5583
+direzione,14 giorni,dal 2014,1050,lineare: posizioni long/short,0.5547
+direzione,14 giorni,dal 2014,1050,simili: posizioni long/short,0.5558
+direzione,14 giorni,dal 2014,1050,"lineare: borse, oro, dollaro, tassi",0.5551
+direzione,14 giorni,dal 2014,1050,"simili: borse, oro, dollaro, tassi",0.5522
+direzione,14 giorni,dal 2014,1050,lineare: economia e liquidità,0.5467
+direzione,14 giorni,dal 2014,1050,simili: economia e liquidità,0.5385
+direzione,14 giorni,dal 2014,1050,lineare: on-chain e altre cripto,0.5323
+direzione,14 giorni,dal 2014,1050,simili: on-chain e altre cripto,0.5323
+direzione,14 giorni,dal 2014,1050,lineare: stagione,0.5864
+direzione,14 giorni,dal 2014,1050,simili: stagione,0.5776
+direzione,14 giorni,dal 2014,1050,lineare: controllo,0.586
+direzione,14 giorni,dal 2014,1050,simili: controllo,0.5693
+direzione,14 giorni,dal 2014,1050,lineare: tutto,0.5501
+direzione,14 giorni,dal 2014,1050,simili: tutto,0.5562
+direzione,14 giorni,dal 2014,1050,lineare: solo dati di allora,0.5494
+direzione,14 giorni,dal 2014,1050,simili: solo dati di allora,0.5498
+direzione,14 giorni,dal 2014,1050,episodi: tutto,0.5566
+direzione,14 giorni,dal 2014,1050,episodi: solo dati di allora,0.5258
+direzione,14 giorni,dal 2014,1050,frequenza: ultimi 2 anni,0.5521
+direzione,14 giorni,dal 2014,1050,frequenza: ultimi 4 anni,0.5281
+direzione,14 giorni,dal 2014,1050,media: tutto,0.5543
+direzione,14 giorni,dal 2014,1050,"le 25 migliori, media di tutti i gruppi",0.5562
+direzione,14 giorni,dal 2014,1050,frequenza passata,0.5635
+direzione,14 giorni,dal 2017,1080,lineare: analisi tecnica,0.549
+direzione,14 giorni,dal 2017,1080,simili: analisi tecnica,0.5506
+direzione,14 giorni,dal 2017,1080,lineare: zone di prezzo,0.5156
+direzione,14 giorni,dal 2017,1080,simili: zone di prezzo,0.5447
+direzione,14 giorni,dal 2017,1080,lineare: ciclo e modelli di prezzo,0.612
+direzione,14 giorni,dal 2017,1080,simili: ciclo e modelli di prezzo,0.5859
+direzione,14 giorni,dal 2017,1080,lineare: sentiment e attenzione,0.594
+direzione,14 giorni,dal 2017,1080,simili: sentiment e attenzione,0.5686
+direzione,14 giorni,dal 2017,1080,lineare: politica e notizie,0.5392
+direzione,14 giorni,dal 2017,1080,simili: politica e notizie,0.5502
+direzione,14 giorni,dal 2017,1080,lineare: aspettative,0.547
+direzione,14 giorni,dal 2017,1080,simili: aspettative,0.5585
+direzione,14 giorni,dal 2017,1080,lineare: posizioni long/short,0.5572
+direzione,14 giorni,dal 2017,1080,simili: posizioni long/short,0.5584
+direzione,14 giorni,dal 2017,1080,"lineare: borse, oro, dollaro, tassi",0.5563
+direzione,14 giorni,dal 2017,1080,"simili: borse, oro, dollaro, tassi",0.5526
+direzione,14 giorni,dal 2017,1080,lineare: economia e liquidità,0.5506
+direzione,14 giorni,dal 2017,1080,simili: economia e liquidità,0.5427
+direzione,14 giorni,dal 2017,1080,lineare: on-chain e altre cripto,0.5422
+direzione,14 giorni,dal 2017,1080,simili: on-chain e altre cripto,0.5418
+direzione,14 giorni,dal 2017,1080,lineare: stagione,0.5864
+direzione,14 giorni,dal 2017,1080,simili: stagione,0.5776
+direzione,14 giorni,dal 2017,1080,lineare: controllo,0.586
+direzione,14 giorni,dal 2017,1080,simili: controllo,0.5693
+direzione,14 giorni,dal 2017,1080,lineare: tutto,0.5514
+direzione,14 giorni,dal 2017,1080,simili: tutto,0.556
+direzione,14 giorni,dal 2017,1080,lineare: solo dati di allora,0.5504
+direzione,14 giorni,dal 2017,1080,simili: solo dati di allora,0.5501
+direzione,14 giorni,dal 2017,1080,episodi: tutto,0.5412
+direzione,14 giorni,dal 2017,1080,episodi: solo dati di allora,0.5412
+direzione,14 giorni,dal 2017,1080,frequenza: ultimi 2 anni,0.5521
+direzione,14 giorni,dal 2017,1080,frequenza: ultimi 4 anni,0.5281
+direzione,14 giorni,dal 2017,1080,media: tutto,0.5495
+direzione,14 giorni,dal 2017,1080,"le 25 migliori, media di tutti i gruppi",0.577
+direzione,14 giorni,dal 2017,1080,frequenza passata,0.5635
+direzione,14 giorni,dal 2021,1087,lineare: analisi tecnica,0.5481
+direzione,14 giorni,dal 2021,1087,simili: analisi tecnica,0.5504
+direzione,14 giorni,dal 2021,1087,lineare: zone di prezzo,0.5156
+direzione,14 giorni,dal 2021,1087,simili: zone di prezzo,0.5447
+direzione,14 giorni,dal 2021,1087,lineare: ciclo e modelli di prezzo,0.6136
+direzione,14 giorni,dal 2021,1087,simili: ciclo e modelli di prezzo,0.5836
+direzione,14 giorni,dal 2021,1087,lineare: sentiment e attenzione,0.5913
+direzione,14 giorni,dal 2021,1087,simili: sentiment e attenzione,0.5669
+direzione,14 giorni,dal 2021,1087,lineare: politica e notizie,0.5403
+direzione,14 giorni,dal 2021,1087,simili: politica e notizie,0.5506
+direzione,14 giorni,dal 2021,1087,lineare: aspettative,0.5485
+direzione,14 giorni,dal 2021,1087,simili: aspettative,0.5592
+direzione,14 giorni,dal 2021,1087,lineare: posizioni long/short,0.5485
+direzione,14 giorni,dal 2021,1087,simili: posizioni long/short,0.5561
+direzione,14 giorni,dal 2021,1087,"lineare: borse, oro, dollaro, tassi",0.5554
+direzione,14 giorni,dal 2021,1087,"simili: borse, oro, dollaro, tassi",0.5514
+direzione,14 giorni,dal 2021,1087,lineare: economia e liquidità,0.5477
+direzione,14 giorni,dal 2021,1087,simili: economia e liquidità,0.5416
+direzione,14 giorni,dal 2021,1087,lineare: on-chain e altre cripto,0.5378
+direzione,14 giorni,dal 2021,1087,simili: on-chain e altre cripto,0.5378
+direzione,14 giorni,dal 2021,1087,lineare: stagione,0.5867
+direzione,14 giorni,dal 2021,1087,simili: stagione,0.5721
+direzione,14 giorni,dal 2021,1087,lineare: controllo,0.586
+direzione,14 giorni,dal 2021,1087,simili: controllo,0.5693
+direzione,14 giorni,dal 2021,1087,lineare: tutto,0.5496
+direzione,14 giorni,dal 2021,1087,simili: tutto,0.5556
+direzione,14 giorni,dal 2021,1087,lineare: solo dati di allora,0.5487
+direzione,14 giorni,dal 2021,1087,simili: solo dati di allora,0.5495
+direzione,14 giorni,dal 2021,1087,episodi: tutto,0.5566
+direzione,14 giorni,dal 2021,1087,episodi: solo dati di allora,0.5104
+direzione,14 giorni,dal 2021,1087,frequenza: ultimi 2 anni,0.5521
+direzione,14 giorni,dal 2021,1087,frequenza: ultimi 4 anni,0.5281
+direzione,14 giorni,dal 2021,1087,media: tutto,0.5539
+direzione,14 giorni,dal 2021,1087,"le 25 migliori, media di tutti i gruppi",0.5906
+direzione,14 giorni,dal 2021,1087,frequenza passata,0.5635
+direzione,30 giorni,dal 2014,1050,lineare: analisi tecnica,0.5719
+direzione,30 giorni,dal 2014,1050,simili: analisi tecnica,0.5725
+direzione,30 giorni,dal 2014,1050,lineare: zone di prezzo,0.5407
+direzione,30 giorni,dal 2014,1050,simili: zone di prezzo,0.564
+direzione,30 giorni,dal 2014,1050,lineare: ciclo e modelli di prezzo,0.6342
+direzione,30 giorni,dal 2014,1050,simili: ciclo e modelli di prezzo,0.6018
+direzione,30 giorni,dal 2014,1050,lineare: sentiment e attenzione,0.6105
+direzione,30 giorni,dal 2014,1050,simili: sentiment e attenzione,0.5806
+direzione,30 giorni,dal 2014,1050,lineare: politica e notizie,0.554
+direzione,30 giorni,dal 2014,1050,simili: politica e notizie,0.5655
+direzione,30 giorni,dal 2014,1050,lineare: aspettative,0.5532
+direzione,30 giorni,dal 2014,1050,simili: aspettative,0.5671
+direzione,30 giorni,dal 2014,1050,lineare: posizioni long/short,0.5609
+direzione,30 giorni,dal 2014,1050,simili: posizioni long/short,0.5669
+direzione,30 giorni,dal 2014,1050,"lineare: borse, oro, dollaro, tassi",0.5587
+direzione,30 giorni,dal 2014,1050,"simili: borse, oro, dollaro, tassi",0.566
+direzione,30 giorni,dal 2014,1050,lineare: economia e liquidità,0.5587
+direzione,30 giorni,dal 2014,1050,simili: economia e liquidità,0.559
+direzione,30 giorni,dal 2014,1050,lineare: on-chain e altre cripto,0.5557
+direzione,30 giorni,dal 2014,1050,simili: on-chain e altre cripto,0.5635
+direzione,30 giorni,dal 2014,1050,lineare: stagione,0.5847
+direzione,30 giorni,dal 2014,1050,simili: stagione,0.583
+direzione,30 giorni,dal 2014,1050,lineare: controllo,0.5837
+direzione,30 giorni,dal 2014,1050,simili: controllo,0.5744
+direzione,30 giorni,dal 2014,1050,lineare: tutto,0.5623
+direzione,30 giorni,dal 2014,1050,simili: tutto,0.5719
+direzione,30 giorni,dal 2014,1050,lineare: solo dati di allora,0.5619
+direzione,30 giorni,dal 2014,1050,simili: solo dati di allora,0.5683
+direzione,30 giorni,dal 2014,1050,episodi: tutto,0.5643
+direzione,30 giorni,dal 2014,1050,episodi: solo dati di allora,0.5797
+direzione,30 giorni,dal 2014,1050,frequenza: ultimi 2 anni,0.5712
+direzione,30 giorni,dal 2014,1050,frequenza: ultimi 4 anni,0.5212
+direzione,30 giorni,dal 2014,1050,media: tutto,0.5662
+direzione,30 giorni,dal 2014,1050,"le 25 migliori, media di tutti i gruppi",0.5279
+direzione,30 giorni,dal 2014,1050,frequenza passata,0.5736
+direzione,30 giorni,dal 2017,1080,lineare: analisi tecnica,0.5719
+direzione,30 giorni,dal 2017,1080,simili: analisi tecnica,0.5726
+direzione,30 giorni,dal 2017,1080,lineare: zone di prezzo,0.5407
+direzione,30 giorni,dal 2017,1080,simili: zone di prezzo,0.564
+direzione,30 giorni,dal 2017,1080,lineare: ciclo e modelli di prezzo,0.6342
+direzione,30 giorni,dal 2017,1080,simili: ciclo e modelli di prezzo,0.6018
+direzione,30 giorni,dal 2017,1080,lineare: sentiment e attenzione,0.596
+direzione,30 giorni,dal 2017,1080,simili: sentiment e attenzione,0.5808
+direzione,30 giorni,dal 2017,1080,lineare: politica e notizie,0.5575
+direzione,30 giorni,dal 2017,1080,simili: politica e notizie,0.567
+direzione,30 giorni,dal 2017,1080,lineare: aspettative,0.553
+direzione,30 giorni,dal 2017,1080,simili: aspettative,0.567
+direzione,30 giorni,dal 2017,1080,lineare: posizioni long/short,0.5603
+direzione,30 giorni,dal 2017,1080,simili: posizioni long/short,0.5681
+direzione,30 giorni,dal 2017,1080,"lineare: borse, oro, dollaro, tassi",0.5599
+direzione,30 giorni,dal 2017,1080,"simili: borse, oro, dollaro, tassi",0.5663
+direzione,30 giorni,dal 2017,1080,lineare: economia e liquidità,0.5614
+direzione,30 giorni,dal 2017,1080,simili: economia e liquidità,0.5612
+direzione,30 giorni,dal 2017,1080,lineare: on-chain e altre cripto,0.5669
+direzione,30 giorni,dal 2017,1080,simili: on-chain e altre cripto,0.5714
+direzione,30 giorni,dal 2017,1080,lineare: stagione,0.5847
+direzione,30 giorni,dal 2017,1080,simili: stagione,0.583
+direzione,30 giorni,dal 2017,1080,lineare: controllo,0.5837
+direzione,30 giorni,dal 2017,1080,simili: controllo,0.5744
+direzione,30 giorni,dal 2017,1080,lineare: tutto,0.5636
+direzione,30 giorni,dal 2017,1080,simili: tutto,0.5723
+direzione,30 giorni,dal 2017,1080,lineare: solo dati di allora,0.5628
+direzione,30 giorni,dal 2017,1080,simili: solo dati di allora,0.5691
+direzione,30 giorni,dal 2017,1080,episodi: tutto,0.5489
+direzione,30 giorni,dal 2017,1080,episodi: solo dati di allora,0.5951
+direzione,30 giorni,dal 2017,1080,frequenza: ultimi 2 anni,0.5712
+direzione,30 giorni,dal 2017,1080,frequenza: ultimi 4 anni,0.5212
+direzione,30 giorni,dal 2017,1080,media: tutto,0.5616
+direzione,30 giorni,dal 2017,1080,"le 25 migliori, media di tutti i gruppi",0.5139
+direzione,30 giorni,dal 2017,1080,frequenza passata,0.5736
+direzione,30 giorni,dal 2021,1087,lineare: analisi tecnica,0.5715
+direzione,30 giorni,dal 2021,1087,simili: analisi tecnica,0.5725
+direzione,30 giorni,dal 2021,1087,lineare: zone di prezzo,0.5407
+direzione,30 giorni,dal 2021,1087,simili: zone di prezzo,0.564
+direzione,30 giorni,dal 2021,1087,lineare: ciclo e modelli di prezzo,0.6375
+direzione,30 giorni,dal 2021,1087,simili: ciclo e modelli di prezzo,0.6002
+direzione,30 giorni,dal 2021,1087,lineare: sentiment e attenzione,0.5956
+direzione,30 giorni,dal 2021,1087,simili: sentiment e attenzione,0.5801
+direzione,30 giorni,dal 2021,1087,lineare: politica e notizie,0.5576
+direzione,30 giorni,dal 2021,1087,simili: politica e notizie,0.5672
+direzione,30 giorni,dal 2021,1087,lineare: aspettative,0.5541
+direzione,30 giorni,dal 2021,1087,simili: aspettative,0.5673
+direzione,30 giorni,dal 2021,1087,lineare: posizioni long/short,0.558
+direzione,30 giorni,dal 2021,1087,simili: posizioni long/short,0.5677
+direzione,30 giorni,dal 2021,1087,"lineare: borse, oro, dollaro, tassi",0.5589
+direzione,30 giorni,dal 2021,1087,"simili: borse, oro, dollaro, tassi",0.5655
+direzione,30 giorni,dal 2021,1087,lineare: economia e liquidità,0.559
+direzione,30 giorni,dal 2021,1087,simili: economia e liquidità,0.5603
+direzione,30 giorni,dal 2021,1087,lineare: on-chain e altre cripto,0.5641
+direzione,30 giorni,dal 2021,1087,simili: on-chain e altre cripto,0.57
+direzione,30 giorni,dal 2021,1087,lineare: stagione,0.5861
+direzione,30 giorni,dal 2021,1087,simili: stagione,0.5811
+direzione,30 giorni,dal 2021,1087,lineare: controllo,0.5837
+direzione,30 giorni,dal 2021,1087,simili: controllo,0.5744
+direzione,30 giorni,dal 2021,1087,lineare: tutto,0.5625
+direzione,30 giorni,dal 2021,1087,simili: tutto,0.5723
+direzione,30 giorni,dal 2021,1087,lineare: solo dati di allora,0.5618
+direzione,30 giorni,dal 2021,1087,simili: solo dati di allora,0.5689
+direzione,30 giorni,dal 2021,1087,episodi: tutto,0.5489
+direzione,30 giorni,dal 2021,1087,episodi: solo dati di allora,0.5797
+direzione,30 giorni,dal 2021,1087,frequenza: ultimi 2 anni,0.5712
+direzione,30 giorni,dal 2021,1087,frequenza: ultimi 4 anni,0.5212
+direzione,30 giorni,dal 2021,1087,media: tutto,0.5612
+direzione,30 giorni,dal 2021,1087,"le 25 migliori, media di tutti i gruppi",0.5091
+direzione,30 giorni,dal 2021,1087,frequenza passata,0.5736
+direzione,60 giorni,dal 2014,1050,lineare: analisi tecnica,0.5845
+direzione,60 giorni,dal 2014,1050,simili: analisi tecnica,0.5877
+direzione,60 giorni,dal 2014,1050,lineare: zone di prezzo,0.5291
+direzione,60 giorni,dal 2014,1050,simili: zone di prezzo,0.5748
+direzione,60 giorni,dal 2014,1050,lineare: ciclo e modelli di prezzo,0.6468
+direzione,60 giorni,dal 2014,1050,simili: ciclo e modelli di prezzo,0.6152
+direzione,60 giorni,dal 2014,1050,lineare: sentiment e attenzione,0.6225
+direzione,60 giorni,dal 2014,1050,simili: sentiment e attenzione,0.5985
+direzione,60 giorni,dal 2014,1050,lineare: politica e notizie,0.5905
+direzione,60 giorni,dal 2014,1050,simili: politica e notizie,0.5891
+direzione,60 giorni,dal 2014,1050,lineare: aspettative,0.5786
+direzione,60 giorni,dal 2014,1050,simili: aspettative,0.5877
+direzione,60 giorni,dal 2014,1050,lineare: posizioni long/short,0.58
+direzione,60 giorni,dal 2014,1050,simili: posizioni long/short,0.5867
+direzione,60 giorni,dal 2014,1050,"lineare: borse, oro, dollaro, tassi",0.5685
+direzione,60 giorni,dal 2014,1050,"simili: borse, oro, dollaro, tassi",0.5826
+direzione,60 giorni,dal 2014,1050,lineare: economia e liquidità,0.5775
+direzione,60 giorni,dal 2014,1050,simili: economia e liquidità,0.5745
+direzione,60 giorni,dal 2014,1050,lineare: on-chain e altre cripto,0.5784
+direzione,60 giorni,dal 2014,1050,simili: on-chain e altre cripto,0.5838
+direzione,60 giorni,dal 2014,1050,lineare: stagione,0.5947
+direzione,60 giorni,dal 2014,1050,simili: stagione,0.5937
+direzione,60 giorni,dal 2014,1050,lineare: controllo,0.6035
+direzione,60 giorni,dal 2014,1050,simili: controllo,0.5943
+direzione,60 giorni,dal 2014,1050,lineare: tutto,0.5769
+direzione,60 giorni,dal 2014,1050,simili: tutto,0.5883
+direzione,60 giorni,dal 2014,1050,lineare: solo dati di allora,0.5761
+direzione,60 giorni,dal 2014,1050,simili: solo dati di allora,0.5856
+direzione,60 giorni,dal 2014,1050,episodi: tutto,0.5775
+direzione,60 giorni,dal 2014,1050,episodi: solo dati di allora,0.5621
+direzione,60 giorni,dal 2014,1050,frequenza: ultimi 2 anni,0.6123
+direzione,60 giorni,dal 2014,1050,frequenza: ultimi 4 anni,0.5151
+direzione,60 giorni,dal 2014,1050,media: tutto,0.5809
+direzione,60 giorni,dal 2014,1050,"le 25 migliori, media di tutti i gruppi",0.5405
+direzione,60 giorni,dal 2014,1050,frequenza passata,0.5907
+direzione,60 giorni,dal 2017,1080,lineare: analisi tecnica,0.5845
+direzione,60 giorni,dal 2017,1080,simili: analisi tecnica,0.5878
+direzione,60 giorni,dal 2017,1080,lineare: zone di prezzo,0.5291
+direzione,60 giorni,dal 2017,1080,simili: zone di prezzo,0.5748
+direzione,60 giorni,dal 2017,1080,lineare: ciclo e modelli di prezzo,0.6468
+direzione,60 giorni,dal 2017,1080,simili: ciclo e modelli di prezzo,0.6152
+direzione,60 giorni,dal 2017,1080,lineare: sentiment e attenzione,0.6035
+direzione,60 giorni,dal 2017,1080,simili: sentiment e attenzione,0.5956
+direzione,60 giorni,dal 2017,1080,lineare: politica e notizie,0.5911
+direzione,60 giorni,dal 2017,1080,simili: politica e notizie,0.5897
+direzione,60 giorni,dal 2017,1080,lineare: aspettative,0.5784
+direzione,60 giorni,dal 2017,1080,simili: aspettative,0.5877
+direzione,60 giorni,dal 2017,1080,lineare: posizioni long/short,0.5801
+direzione,60 giorni,dal 2017,1080,simili: posizioni long/short,0.5874
+direzione,60 giorni,dal 2017,1080,"lineare: borse, oro, dollaro, tassi",0.57
+direzione,60 giorni,dal 2017,1080,"simili: borse, oro, dollaro, tassi",0.5829
+direzione,60 giorni,dal 2017,1080,lineare: economia e liquidità,0.58
+direzione,60 giorni,dal 2017,1080,simili: economia e liquidità,0.5772
+direzione,60 giorni,dal 2017,1080,lineare: on-chain e altre cripto,0.5852
+direzione,60 giorni,dal 2017,1080,simili: on-chain e altre cripto,0.5892
+direzione,60 giorni,dal 2017,1080,lineare: stagione,0.5947
+direzione,60 giorni,dal 2017,1080,simili: stagione,0.5937
+direzione,60 giorni,dal 2017,1080,lineare: controllo,0.6035
+direzione,60 giorni,dal 2017,1080,simili: controllo,0.5943
+direzione,60 giorni,dal 2017,1080,lineare: tutto,0.5781
+direzione,60 giorni,dal 2017,1080,simili: tutto,0.5885
+direzione,60 giorni,dal 2017,1080,lineare: solo dati di allora,0.5771
+direzione,60 giorni,dal 2017,1080,simili: solo dati di allora,0.586
+direzione,60 giorni,dal 2017,1080,episodi: tutto,0.6083
+direzione,60 giorni,dal 2017,1080,episodi: solo dati di allora,0.5775
+direzione,60 giorni,dal 2017,1080,frequenza: ultimi 2 anni,0.6123
+direzione,60 giorni,dal 2017,1080,frequenza: ultimi 4 anni,0.5151
+direzione,60 giorni,dal 2017,1080,media: tutto,0.5916
+direzione,60 giorni,dal 2017,1080,"le 25 migliori, media di tutti i gruppi",0.5396
+direzione,60 giorni,dal 2017,1080,frequenza passata,0.5907
+direzione,60 giorni,dal 2021,1087,lineare: analisi tecnica,0.5842
+direzione,60 giorni,dal 2021,1087,simili: analisi tecnica,0.5878
+direzione,60 giorni,dal 2021,1087,lineare: zone di prezzo,0.5291
+direzione,60 giorni,dal 2021,1087,simili: zone di prezzo,0.5748
+direzione,60 giorni,dal 2021,1087,lineare: ciclo e modelli di prezzo,0.6513
+direzione,60 giorni,dal 2021,1087,simili: ciclo e modelli di prezzo,0.614
+direzione,60 giorni,dal 2021,1087,lineare: sentiment e attenzione,0.6041
+direzione,60 giorni,dal 2021,1087,simili: sentiment e attenzione,0.5946
+direzione,60 giorni,dal 2021,1087,lineare: politica e notizie,0.591
+direzione,60 giorni,dal 2021,1087,simili: politica e notizie,0.5898
+direzione,60 giorni,dal 2021,1087,lineare: aspettative,0.5793
+direzione,60 giorni,dal 2021,1087,simili: aspettative,0.5878
+direzione,60 giorni,dal 2021,1087,lineare: posizioni long/short,0.5798
+direzione,60 giorni,dal 2021,1087,simili: posizioni long/short,0.5872
+direzione,60 giorni,dal 2021,1087,"lineare: borse, oro, dollaro, tassi",0.5688
+direzione,60 giorni,dal 2021,1087,"simili: borse, oro, dollaro, tassi",0.5823
+direzione,60 giorni,dal 2021,1087,lineare: economia e liquidità,0.5786
+direzione,60 giorni,dal 2021,1087,simili: economia e liquidità,0.5772
+direzione,60 giorni,dal 2021,1087,lineare: on-chain e altre cripto,0.5821
+direzione,60 giorni,dal 2021,1087,simili: on-chain e altre cripto,0.5876
+direzione,60 giorni,dal 2021,1087,lineare: stagione,0.5951
+direzione,60 giorni,dal 2021,1087,simili: stagione,0.5922
+direzione,60 giorni,dal 2021,1087,lineare: controllo,0.6035
+direzione,60 giorni,dal 2021,1087,simili: controllo,0.5943
+direzione,60 giorni,dal 2021,1087,lineare: tutto,0.5774
+direzione,60 giorni,dal 2021,1087,simili: tutto,0.5884
+direzione,60 giorni,dal 2021,1087,lineare: solo dati di allora,0.5765
+direzione,60 giorni,dal 2021,1087,simili: solo dati di allora,0.5859
+direzione,60 giorni,dal 2021,1087,episodi: tutto,0.5929
+direzione,60 giorni,dal 2021,1087,episodi: solo dati di allora,0.5929
+direzione,60 giorni,dal 2021,1087,frequenza: ultimi 2 anni,0.6123
+direzione,60 giorni,dal 2021,1087,frequenza: ultimi 4 anni,0.5151
+direzione,60 giorni,dal 2021,1087,media: tutto,0.5862
+direzione,60 giorni,dal 2021,1087,"le 25 migliori, media di tutti i gruppi",0.5118
+direzione,60 giorni,dal 2021,1087,frequenza passata,0.5907
+direzione,90 giorni,dal 2014,1050,lineare: analisi tecnica,0.6129
+direzione,90 giorni,dal 2014,1050,simili: analisi tecnica,0.614
+direzione,90 giorni,dal 2014,1050,lineare: zone di prezzo,0.565
+direzione,90 giorni,dal 2014,1050,simili: zone di prezzo,0.6011
+direzione,90 giorni,dal 2014,1050,lineare: ciclo e modelli di prezzo,0.6714
+direzione,90 giorni,dal 2014,1050,simili: ciclo e modelli di prezzo,0.64
+direzione,90 giorni,dal 2014,1050,lineare: sentiment e attenzione,0.6624
+direzione,90 giorni,dal 2014,1050,simili: sentiment e attenzione,0.629
+direzione,90 giorni,dal 2014,1050,lineare: politica e notizie,0.6267
+direzione,90 giorni,dal 2014,1050,simili: politica e notizie,0.6181
+direzione,90 giorni,dal 2014,1050,lineare: aspettative,0.6058
+direzione,90 giorni,dal 2014,1050,simili: aspettative,0.6117
+direzione,90 giorni,dal 2014,1050,lineare: posizioni long/short,0.6115
+direzione,90 giorni,dal 2014,1050,simili: posizioni long/short,0.6144
+direzione,90 giorni,dal 2014,1050,"lineare: borse, oro, dollaro, tassi",0.5972
+direzione,90 giorni,dal 2014,1050,"simili: borse, oro, dollaro, tassi",0.6084
+direzione,90 giorni,dal 2014,1050,lineare: economia e liquidità,0.6062
+direzione,90 giorni,dal 2014,1050,simili: economia e liquidità,0.6017
+direzione,90 giorni,dal 2014,1050,lineare: on-chain e altre cripto,0.6076
+direzione,90 giorni,dal 2014,1050,simili: on-chain e altre cripto,0.6113
+direzione,90 giorni,dal 2014,1050,lineare: stagione,0.618
+direzione,90 giorni,dal 2014,1050,simili: stagione,0.6141
+direzione,90 giorni,dal 2014,1050,lineare: controllo,0.6176
+direzione,90 giorni,dal 2014,1050,simili: controllo,0.616
+direzione,90 giorni,dal 2014,1050,lineare: tutto,0.6062
+direzione,90 giorni,dal 2014,1050,simili: tutto,0.6152
+direzione,90 giorni,dal 2014,1050,lineare: solo dati di allora,0.6054
+direzione,90 giorni,dal 2014,1050,simili: solo dati di allora,0.6135
+direzione,90 giorni,dal 2014,1050,episodi: tutto,0.6127
+direzione,90 giorni,dal 2014,1050,episodi: solo dati di allora,0.5973
+direzione,90 giorni,dal 2014,1050,frequenza: ultimi 2 anni,0.7014
+direzione,90 giorni,dal 2014,1050,frequenza: ultimi 4 anni,0.5589
+direzione,90 giorni,dal 2014,1050,media: tutto,0.6113
+direzione,90 giorni,dal 2014,1050,"le 25 migliori, media di tutti i gruppi",0.566
+direzione,90 giorni,dal 2014,1050,frequenza passata,0.6165
+direzione,90 giorni,dal 2017,1080,lineare: analisi tecnica,0.613
+direzione,90 giorni,dal 2017,1080,simili: analisi tecnica,0.6141
+direzione,90 giorni,dal 2017,1080,lineare: zone di prezzo,0.565
+direzione,90 giorni,dal 2017,1080,simili: zone di prezzo,0.6011
+direzione,90 giorni,dal 2017,1080,lineare: ciclo e modelli di prezzo,0.6714
+direzione,90 giorni,dal 2017,1080,simili: ciclo e modelli di prezzo,0.64
+direzione,90 giorni,dal 2017,1080,lineare: sentiment e attenzione,0.6326
+direzione,90 giorni,dal 2017,1080,simili: sentiment e attenzione,0.6222
+direzione,90 giorni,dal 2017,1080,lineare: politica e notizie,0.6256
+direzione,90 giorni,dal 2017,1080,simili: politica e notizie,0.6185
+direzione,90 giorni,dal 2017,1080,lineare: aspettative,0.6055
+direzione,90 giorni,dal 2017,1080,simili: aspettative,0.6116
+direzione,90 giorni,dal 2017,1080,lineare: posizioni long/short,0.6118
+direzione,90 giorni,dal 2017,1080,simili: posizioni long/short,0.615
+direzione,90 giorni,dal 2017,1080,"lineare: borse, oro, dollaro, tassi",0.5984
+direzione,90 giorni,dal 2017,1080,"simili: borse, oro, dollaro, tassi",0.6087
+direzione,90 giorni,dal 2017,1080,lineare: economia e liquidità,0.6081
+direzione,90 giorni,dal 2017,1080,simili: economia e liquidità,0.6039
+direzione,90 giorni,dal 2017,1080,lineare: on-chain e altre cripto,0.6097
+direzione,90 giorni,dal 2017,1080,simili: on-chain e altre cripto,0.6141
+direzione,90 giorni,dal 2017,1080,lineare: stagione,0.618
+direzione,90 giorni,dal 2017,1080,simili: stagione,0.6141
+direzione,90 giorni,dal 2017,1080,lineare: controllo,0.6176
+direzione,90 giorni,dal 2017,1080,simili: controllo,0.616
+direzione,90 giorni,dal 2017,1080,lineare: tutto,0.607
+direzione,90 giorni,dal 2017,1080,simili: tutto,0.6147
+direzione,90 giorni,dal 2017,1080,lineare: solo dati di allora,0.6061
+direzione,90 giorni,dal 2017,1080,simili: solo dati di allora,0.6132
+direzione,90 giorni,dal 2017,1080,episodi: tutto,0.6434
+direzione,90 giorni,dal 2017,1080,episodi: solo dati di allora,0.6127
+direzione,90 giorni,dal 2017,1080,frequenza: ultimi 2 anni,0.7014
+direzione,90 giorni,dal 2017,1080,frequenza: ultimi 4 anni,0.5589
+direzione,90 giorni,dal 2017,1080,media: tutto,0.6217
+direzione,90 giorni,dal 2017,1080,"le 25 migliori, media di tutti i gruppi",0.579
+direzione,90 giorni,dal 2017,1080,frequenza passata,0.6165
+direzione,90 giorni,dal 2021,1087,lineare: analisi tecnica,0.6127
+direzione,90 giorni,dal 2021,1087,simili: analisi tecnica,0.6141
+direzione,90 giorni,dal 2021,1087,lineare: zone di prezzo,0.565
+direzione,90 giorni,dal 2021,1087,simili: zone di prezzo,0.6011
+direzione,90 giorni,dal 2021,1087,lineare: ciclo e modelli di prezzo,0.6764
+direzione,90 giorni,dal 2021,1087,simili: ciclo e modelli di prezzo,0.6389
+direzione,90 giorni,dal 2021,1087,lineare: sentiment e attenzione,0.6348
+direzione,90 giorni,dal 2021,1087,simili: sentiment e attenzione,0.6218
+direzione,90 giorni,dal 2021,1087,lineare: politica e notizie,0.6253
+direzione,90 giorni,dal 2021,1087,simili: politica e notizie,0.6185
+direzione,90 giorni,dal 2021,1087,lineare: aspettative,0.6063
+direzione,90 giorni,dal 2021,1087,simili: aspettative,0.6117
+direzione,90 giorni,dal 2021,1087,lineare: posizioni long/short,0.611
+direzione,90 giorni,dal 2021,1087,simili: posizioni long/short,0.6146
+direzione,90 giorni,dal 2021,1087,"lineare: borse, oro, dollaro, tassi",0.5967
+direzione,90 giorni,dal 2021,1087,"simili: borse, oro, dollaro, tassi",0.608
+direzione,90 giorni,dal 2021,1087,lineare: economia e liquidità,0.6075
+direzione,90 giorni,dal 2021,1087,simili: economia e liquidità,0.6041
+direzione,90 giorni,dal 2021,1087,lineare: on-chain e altre cripto,0.6083
+direzione,90 giorni,dal 2021,1087,simili: on-chain e altre cripto,0.6132
+direzione,90 giorni,dal 2021,1087,lineare: stagione,0.6168
+direzione,90 giorni,dal 2021,1087,simili: stagione,0.6128
+direzione,90 giorni,dal 2021,1087,lineare: controllo,0.6176
+direzione,90 giorni,dal 2021,1087,simili: controllo,0.616
+direzione,90 giorni,dal 2021,1087,lineare: tutto,0.6063
+direzione,90 giorni,dal 2021,1087,simili: tutto,0.6147
+direzione,90 giorni,dal 2021,1087,lineare: solo dati di allora,0.6054
+direzione,90 giorni,dal 2021,1087,simili: solo dati di allora,0.6131
+direzione,90 giorni,dal 2021,1087,episodi: tutto,0.6434
+direzione,90 giorni,dal 2021,1087,episodi: solo dati di allora,0.6127
+direzione,90 giorni,dal 2021,1087,frequenza: ultimi 2 anni,0.7014
+direzione,90 giorni,dal 2021,1087,frequenza: ultimi 4 anni,0.5589
+direzione,90 giorni,dal 2021,1087,media: tutto,0.6215
+direzione,90 giorni,dal 2021,1087,"le 25 migliori, media di tutti i gruppi",0.5611
+direzione,90 giorni,dal 2021,1087,frequenza passata,0.6165

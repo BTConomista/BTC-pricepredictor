@@ -1,0 +1,121 @@
+tipo,bersaglio,si_parte_da,insieme,spostamento,fuori
+gara,45k o 55k,solo distanze,solo prezzo e calendario,0.08539,
+gara,45k o 55k,solo distanze,fase del ciclo,0.01931,
+gara,45k o 55k,solo distanze,tempo e distanza dal massimo storico,0.01315,
+gara,45k o 55k,solo distanze,Power Law e Rainbow,0.11961,
+gara,45k o 55k,solo distanze,"Stock-to-Flow, difficoltà, Metcalfe",0.0546,
+gara,45k o 55k,solo distanze,tutto il gruppo,0.07668,
+gara,45k o 55k,tendenza di 4 anni,solo prezzo e calendario,0.05909,
+gara,45k o 55k,tendenza di 4 anni,fase del ciclo,0.01897,
+gara,45k o 55k,tendenza di 4 anni,tempo e distanza dal massimo storico,0.00835,
+gara,45k o 55k,tendenza di 4 anni,Power Law e Rainbow,0.07608,
+gara,45k o 55k,tendenza di 4 anni,"Stock-to-Flow, difficoltà, Metcalfe",0.05253,
+gara,45k o 55k,tendenza di 4 anni,tutto il gruppo,0.06373,
+gara,40k o 55k,solo distanze,solo prezzo e calendario,0.10357,
+gara,40k o 55k,solo distanze,fase del ciclo,0.03577,
+gara,40k o 55k,solo distanze,tempo e distanza dal massimo storico,0.0153,
+gara,40k o 55k,solo distanze,Power Law e Rainbow,0.13368,
+gara,40k o 55k,solo distanze,"Stock-to-Flow, difficoltà, Metcalfe",0.0842,
+gara,40k o 55k,solo distanze,tutto il gruppo,0.10975,
+gara,40k o 55k,tendenza di 4 anni,solo prezzo e calendario,0.07704,
+gara,40k o 55k,tendenza di 4 anni,fase del ciclo,0.0339,
+gara,40k o 55k,tendenza di 4 anni,tempo e distanza dal massimo storico,0.01117,
+gara,40k o 55k,tendenza di 4 anni,Power Law e Rainbow,0.09134,
+gara,40k o 55k,tendenza di 4 anni,"Stock-to-Flow, difficoltà, Metcalfe",0.08129,
+gara,40k o 55k,tendenza di 4 anni,tutto il gruppo,0.09604,
+gara,45k o 60k,solo distanze,solo prezzo e calendario,0.12019,
+gara,45k o 60k,solo distanze,fase del ciclo,0.02531,
+gara,45k o 60k,solo distanze,tempo e distanza dal massimo storico,0.02491,
+gara,45k o 60k,solo distanze,Power Law e Rainbow,0.16749,
+gara,45k o 60k,solo distanze,"Stock-to-Flow, difficoltà, Metcalfe",0.05525,
+gara,45k o 60k,solo distanze,tutto il gruppo,0.09461,
+gara,45k o 60k,tendenza di 4 anni,solo prezzo e calendario,0.08541,
+gara,45k o 60k,tendenza di 4 anni,fase del ciclo,0.02491,
+gara,45k o 60k,tendenza di 4 anni,tempo e distanza dal massimo storico,0.01855,
+gara,45k o 60k,tendenza di 4 anni,Power Law e Rainbow,0.11,
+gara,45k o 60k,tendenza di 4 anni,"Stock-to-Flow, difficoltà, Metcalfe",0.05251,
+gara,45k o 60k,tendenza di 4 anni,tutto il gruppo,0.07749,
+gara,40k o 60k,solo distanze,solo prezzo e calendario,0.13567,
+gara,40k o 60k,solo distanze,fase del ciclo,0.04286,
+gara,40k o 60k,solo distanze,tempo e distanza dal massimo storico,0.02526,
+gara,40k o 60k,solo distanze,Power Law e Rainbow,0.17818,
+gara,40k o 60k,solo distanze,"Stock-to-Flow, difficoltà, Metcalfe",0.09508,
+gara,40k o 60k,solo distanze,tutto il gruppo,0.13291,
+gara,40k o 60k,tendenza di 4 anni,solo prezzo e calendario,0.09724,
+gara,40k o 60k,tendenza di 4 anni,fase del ciclo,0.04007,
+gara,40k o 60k,tendenza di 4 anni,tempo e distanza dal massimo storico,0.0193,
+gara,40k o 60k,tendenza di 4 anni,Power Law e Rainbow,0.117,
+gara,40k o 60k,tendenza di 4 anni,"Stock-to-Flow, difficoltà, Metcalfe",0.09081,
+gara,40k o 60k,tendenza di 4 anni,tutto il gruppo,0.11299,
+tocco,-10% entro 7 giorni,probabilità ufficiale,solo prezzo e calendario,-0.11831,power_law rainbow
+tocco,-10% entro 7 giorni,probabilità ufficiale,fase del ciclo,-0.00532,
+tocco,-10% entro 7 giorni,probabilità ufficiale,tempo e distanza dal massimo storico,-0.0247,
+tocco,-10% entro 7 giorni,probabilità ufficiale,Power Law e Rainbow,-0.13977,power_law rainbow
+tocco,-10% entro 7 giorni,probabilità ufficiale,"Stock-to-Flow, difficoltà, Metcalfe",-0.07917,
+tocco,-10% entro 7 giorni,probabilità ufficiale,tutto il gruppo,-0.11593,power_law rainbow
+tocco,+10% entro 7 giorni,probabilità ufficiale,solo prezzo e calendario,-0.01258,power_law rainbow
+tocco,+10% entro 7 giorni,probabilità ufficiale,fase del ciclo,0.00457,
+tocco,+10% entro 7 giorni,probabilità ufficiale,tempo e distanza dal massimo storico,-0.02596,
+tocco,+10% entro 7 giorni,probabilità ufficiale,Power Law e Rainbow,-0.00442,power_law rainbow
+tocco,+10% entro 7 giorni,probabilità ufficiale,"Stock-to-Flow, difficoltà, Metcalfe",-0.02848,
+tocco,+10% entro 7 giorni,probabilità ufficiale,tutto il gruppo,-0.03921,power_law rainbow
+tocco,-20% entro 7 giorni,probabilità ufficiale,solo prezzo e calendario,-0.05169,power_law rainbow
+tocco,-20% entro 7 giorni,probabilità ufficiale,fase del ciclo,-0.00718,
+tocco,-20% entro 7 giorni,probabilità ufficiale,tempo e distanza dal massimo storico,-0.00909,
+tocco,-20% entro 7 giorni,probabilità ufficiale,Power Law e Rainbow,-0.05211,power_law rainbow
+tocco,-20% entro 7 giorni,probabilità ufficiale,"Stock-to-Flow, difficoltà, Metcalfe",-0.04084,
+tocco,-20% entro 7 giorni,probabilità ufficiale,tutto il gruppo,-0.05623,power_law rainbow
+tocco,+20% entro 7 giorni,probabilità ufficiale,solo prezzo e calendario,0.01417,power_law rainbow
+tocco,+20% entro 7 giorni,probabilità ufficiale,fase del ciclo,0.00495,
+tocco,+20% entro 7 giorni,probabilità ufficiale,tempo e distanza dal massimo storico,-0.0099,
+tocco,+20% entro 7 giorni,probabilità ufficiale,Power Law e Rainbow,0.00577,power_law rainbow
+tocco,+20% entro 7 giorni,probabilità ufficiale,"Stock-to-Flow, difficoltà, Metcalfe",-0.00588,
+tocco,+20% entro 7 giorni,probabilità ufficiale,tutto il gruppo,-0.00442,power_law rainbow
+tocco,-10% entro 30 giorni,probabilità ufficiale,solo prezzo e calendario,-0.17088,power_law rainbow
+tocco,-10% entro 30 giorni,probabilità ufficiale,fase del ciclo,-0.02419,
+tocco,-10% entro 30 giorni,probabilità ufficiale,tempo e distanza dal massimo storico,-0.03156,
+tocco,-10% entro 30 giorni,probabilità ufficiale,Power Law e Rainbow,-0.24765,power_law rainbow
+tocco,-10% entro 30 giorni,probabilità ufficiale,"Stock-to-Flow, difficoltà, Metcalfe",-0.09179,
+tocco,-10% entro 30 giorni,probabilità ufficiale,tutto il gruppo,-0.14454,power_law rainbow
+tocco,+10% entro 30 giorni,probabilità ufficiale,solo prezzo e calendario,0.04655,power_law rainbow
+tocco,+10% entro 30 giorni,probabilità ufficiale,fase del ciclo,0.01357,
+tocco,+10% entro 30 giorni,probabilità ufficiale,tempo e distanza dal massimo storico,-0.0026,
+tocco,+10% entro 30 giorni,probabilità ufficiale,Power Law e Rainbow,0.07635,power_law rainbow
+tocco,+10% entro 30 giorni,probabilità ufficiale,"Stock-to-Flow, difficoltà, Metcalfe",0.00257,
+tocco,+10% entro 30 giorni,probabilità ufficiale,tutto il gruppo,0.02367,power_law rainbow
+tocco,-20% entro 30 giorni,probabilità ufficiale,solo prezzo e calendario,-0.14863,power_law rainbow
+tocco,-20% entro 30 giorni,probabilità ufficiale,fase del ciclo,-0.02995,
+tocco,-20% entro 30 giorni,probabilità ufficiale,tempo e distanza dal massimo storico,-0.02096,
+tocco,-20% entro 30 giorni,probabilità ufficiale,Power Law e Rainbow,-0.20605,power_law rainbow
+tocco,-20% entro 30 giorni,probabilità ufficiale,"Stock-to-Flow, difficoltà, Metcalfe",-0.09444,
+tocco,-20% entro 30 giorni,probabilità ufficiale,tutto il gruppo,-0.13617,power_law rainbow
+tocco,+20% entro 30 giorni,probabilità ufficiale,solo prezzo e calendario,0.02737,power_law rainbow
+tocco,+20% entro 30 giorni,probabilità ufficiale,fase del ciclo,0.00906,
+tocco,+20% entro 30 giorni,probabilità ufficiale,tempo e distanza dal massimo storico,-0.00408,
+tocco,+20% entro 30 giorni,probabilità ufficiale,Power Law e Rainbow,0.05519,power_law rainbow
+tocco,+20% entro 30 giorni,probabilità ufficiale,"Stock-to-Flow, difficoltà, Metcalfe",-0.00863,
+tocco,+20% entro 30 giorni,probabilità ufficiale,tutto il gruppo,0.00437,power_law rainbow
+tocco,-10% entro 90 giorni,probabilità ufficiale,solo prezzo e calendario,-0.11343,power_law rainbow
+tocco,-10% entro 90 giorni,probabilità ufficiale,fase del ciclo,-0.02853,
+tocco,-10% entro 90 giorni,probabilità ufficiale,tempo e distanza dal massimo storico,-0.01727,
+tocco,-10% entro 90 giorni,probabilità ufficiale,Power Law e Rainbow,-0.19731,power_law rainbow
+tocco,-10% entro 90 giorni,probabilità ufficiale,"Stock-to-Flow, difficoltà, Metcalfe",-0.06912,
+tocco,-10% entro 90 giorni,probabilità ufficiale,tutto il gruppo,-0.09724,power_law rainbow
+tocco,+10% entro 90 giorni,probabilità ufficiale,solo prezzo e calendario,0.04676,power_law rainbow
+tocco,+10% entro 90 giorni,probabilità ufficiale,fase del ciclo,0.02708,
+tocco,+10% entro 90 giorni,probabilità ufficiale,tempo e distanza dal massimo storico,0.00531,
+tocco,+10% entro 90 giorni,probabilità ufficiale,Power Law e Rainbow,0.07529,power_law rainbow
+tocco,+10% entro 90 giorni,probabilità ufficiale,"Stock-to-Flow, difficoltà, Metcalfe",0.02119,
+tocco,+10% entro 90 giorni,probabilità ufficiale,tutto il gruppo,0.03631,power_law rainbow
+tocco,-20% entro 90 giorni,probabilità ufficiale,solo prezzo e calendario,-0.13397,power_law rainbow
+tocco,-20% entro 90 giorni,probabilità ufficiale,fase del ciclo,-0.03832,
+tocco,-20% entro 90 giorni,probabilità ufficiale,tempo e distanza dal massimo storico,-0.02,
+tocco,-20% entro 90 giorni,probabilità ufficiale,Power Law e Rainbow,-0.2288,power_law rainbow
+tocco,-20% entro 90 giorni,probabilità ufficiale,"Stock-to-Flow, difficoltà, Metcalfe",-0.08024,
+tocco,-20% entro 90 giorni,probabilità ufficiale,tutto il gruppo,-0.11553,power_law rainbow
+tocco,+20% entro 90 giorni,probabilità ufficiale,solo prezzo e calendario,0.07057,power_law rainbow
+tocco,+20% entro 90 giorni,probabilità ufficiale,fase del ciclo,0.03757,
+tocco,+20% entro 90 giorni,probabilità ufficiale,tempo e distanza dal massimo storico,0.01093,
+tocco,+20% entro 90 giorni,probabilità ufficiale,Power Law e Rainbow,0.11569,power_law rainbow
+tocco,+20% entro 90 giorni,probabilità ufficiale,"Stock-to-Flow, difficoltà, Metcalfe",0.02898,
+tocco,+20% entro 90 giorni,probabilità ufficiale,tutto il gruppo,0.0532,power_law rainbow

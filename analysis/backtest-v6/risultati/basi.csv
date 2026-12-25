@@ -1,0 +1,61 @@
+bersaglio,arena,metodo,errore,detto,successo
+45k o 55k,dal 2014,"solo distanze, nessuna tendenza",0.25351,0.44324,0.50258
+45k o 55k,dal 2014,tendenza di 4 anni e volatilità di 90 giorni,0.24609,0.54443,0.50258
+45k o 55k,dal 2014,frequenza di tutta la storia,0.25681,0.54931,0.50258
+45k o 55k,dal 2014,frequenza degli ultimi 4 anni,0.25714,0.52617,0.50258
+45k o 55k,dal 2014,frequenza degli ultimi 2 anni,0.27183,0.51361,0.50258
+45k o 55k,dal 2017,"solo distanze, nessuna tendenza",0.25197,0.44324,0.48897
+45k o 55k,dal 2017,tendenza di 4 anni e volatilità di 90 giorni,0.25019,0.51675,0.48897
+45k o 55k,dal 2017,frequenza di tutta la storia,0.25519,0.54776,0.48897
+45k o 55k,dal 2017,frequenza degli ultimi 4 anni,0.25479,0.51748,0.48897
+45k o 55k,dal 2017,frequenza degli ultimi 2 anni,0.2692,0.52063,0.48897
+45k o 55k,dal 2021,"solo distanze, nessuna tendenza",0.24809,0.44324,0.45476
+45k o 55k,dal 2021,tendenza di 4 anni e volatilità di 90 giorni,0.24864,0.51127,0.45476
+45k o 55k,dal 2021,frequenza di tutta la storia,0.25672,0.53325,0.45476
+45k o 55k,dal 2021,frequenza degli ultimi 4 anni,0.25565,0.47971,0.45476
+45k o 55k,dal 2021,frequenza degli ultimi 2 anni,0.26499,0.4807,0.45476
+40k o 55k,dal 2014,"solo distanze, nessuna tendenza",0.22124,0.64923,0.67096
+40k o 55k,dal 2014,tendenza di 4 anni e volatilità di 90 giorni,0.23245,0.77153,0.67096
+40k o 55k,dal 2014,frequenza di tutta la storia,0.22594,0.67108,0.67096
+40k o 55k,dal 2014,frequenza degli ultimi 4 anni,0.22568,0.67086,0.67096
+40k o 55k,dal 2014,frequenza degli ultimi 2 anni,0.24742,0.66994,0.67096
+40k o 55k,dal 2017,"solo distanze, nessuna tendenza",0.21735,0.64923,0.68399
+40k o 55k,dal 2017,tendenza di 4 anni e volatilità di 90 giorni,0.21933,0.74725,0.68399
+40k o 55k,dal 2017,frequenza di tutta la storia,0.21847,0.67613,0.68399
+40k o 55k,dal 2017,frequenza degli ultimi 4 anni,0.21744,0.67689,0.68399
+40k o 55k,dal 2017,frequenza degli ultimi 2 anni,0.24078,0.69602,0.68399
+40k o 55k,dal 2021,"solo distanze, nessuna tendenza",0.22305,0.64923,0.66492
+40k o 55k,dal 2021,tendenza di 4 anni e volatilità di 90 giorni,0.2248,0.74125,0.66492
+40k o 55k,dal 2021,frequenza di tutta la storia,0.225,0.67681,0.66492
+40k o 55k,dal 2021,frequenza degli ultimi 4 anni,0.22539,0.67535,0.66492
+40k o 55k,dal 2021,frequenza degli ultimi 2 anni,0.25252,0.69546,0.66492
+45k o 60k,dal 2014,"solo distanze, nessuna tendenza",0.24788,0.30922,0.39906
+45k o 60k,dal 2014,tendenza di 4 anni e volatilità di 90 giorni,0.2317,0.44067,0.39906
+45k o 60k,dal 2014,frequenza di tutta la storia,0.25017,0.47828,0.39906
+45k o 60k,dal 2014,frequenza degli ultimi 4 anni,0.24643,0.44119,0.39906
+45k o 60k,dal 2014,frequenza degli ultimi 2 anni,0.26738,0.42213,0.39906
+45k o 60k,dal 2017,"solo distanze, nessuna tendenza",0.23603,0.30922,0.36799
+45k o 60k,dal 2017,tendenza di 4 anni e volatilità di 90 giorni,0.2325,0.40424,0.36799
+45k o 60k,dal 2017,frequenza di tutta la storia,0.24517,0.47323,0.36799
+45k o 60k,dal 2017,frequenza degli ultimi 4 anni,0.23916,0.42419,0.36799
+45k o 60k,dal 2017,frequenza degli ultimi 2 anni,0.26079,0.41941,0.36799
+45k o 60k,dal 2021,"solo distanze, nessuna tendenza",0.21167,0.30922,0.30414
+45k o 60k,dal 2021,tendenza di 4 anni e volatilità di 90 giorni,0.21738,0.39689,0.30414
+45k o 60k,dal 2021,frequenza di tutta la storia,0.23704,0.45066,0.30414
+45k o 60k,dal 2021,frequenza degli ultimi 4 anni,0.22602,0.36677,0.30414
+45k o 60k,dal 2021,frequenza degli ultimi 2 anni,0.24178,0.36021,0.30414
+40k o 60k,dal 2014,"solo distanze, nessuna tendenza",0.24873,0.50998,0.56838
+40k o 60k,dal 2014,tendenza di 4 anni e volatilità di 90 giorni,0.25857,0.68615,0.56838
+40k o 60k,dal 2014,frequenza di tutta la storia,0.25381,0.59503,0.56838
+40k o 60k,dal 2014,frequenza degli ultimi 4 anni,0.25383,0.58285,0.56838
+40k o 60k,dal 2014,frequenza degli ultimi 2 anni,0.28732,0.5761,0.56838
+40k o 60k,dal 2017,"solo distanze, nessuna tendenza",0.2487,0.50998,0.57026
+40k o 60k,dal 2017,tendenza di 4 anni e volatilità di 90 giorni,0.2484,0.65139,0.57026
+40k o 60k,dal 2017,frequenza di tutta la storia,0.24963,0.59537,0.57026
+40k o 60k,dal 2017,frequenza degli ultimi 4 anni,0.24874,0.58025,0.57026
+40k o 60k,dal 2017,frequenza degli ultimi 2 anni,0.28608,0.59559,0.57026
+40k o 60k,dal 2021,"solo distanze, nessuna tendenza",0.24946,0.50998,0.53182
+40k o 60k,dal 2021,tendenza di 4 anni e volatilità di 90 giorni,0.25438,0.64258,0.53182
+40k o 60k,dal 2021,frequenza di tutta la storia,0.25699,0.5909,0.53182
+40k o 60k,dal 2021,frequenza degli ultimi 4 anni,0.2584,0.5698,0.53182
+40k o 60k,dal 2021,frequenza degli ultimi 2 anni,0.30523,0.58663,0.53182

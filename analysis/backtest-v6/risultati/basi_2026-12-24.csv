@@ -1,0 +1,21 @@
+bersaglio,metodo,p,tendenza_annua,volatilita_annua
+45k o 55k,"solo distanze, nessuna tendenza",0.44324,0.26814,0.60296
+45k o 55k,tendenza di 4 anni e volatilità di 90 giorni,0.4799,0.26814,0.60296
+45k o 55k,frequenza di tutta la storia,0.5235,0.26814,0.60296
+45k o 55k,frequenza degli ultimi 4 anni,0.46301,0.26814,0.60296
+45k o 55k,frequenza degli ultimi 2 anni,0.55616,0.26814,0.60296
+40k o 55k,"solo distanze, nessuna tendenza",0.64923,0.26814,0.60296
+40k o 55k,tendenza di 4 anni e volatilità di 90 giorni,0.70126,0.26814,0.60296
+40k o 55k,frequenza di tutta la storia,0.68266,0.26814,0.60296
+40k o 55k,frequenza degli ultimi 4 anni,0.67329,0.26814,0.60296
+40k o 55k,frequenza degli ultimi 2 anni,0.75479,0.26814,0.60296
+45k o 60k,"solo distanze, nessuna tendenza",0.30922,0.26814,0.60296
+45k o 60k,tendenza di 4 anni e volatilità di 90 giorni,0.35561,0.26814,0.60296
+45k o 60k,frequenza di tutta la storia,0.42691,0.26814,0.60296
+45k o 60k,frequenza degli ultimi 4 anni,0.31644,0.26814,0.60296
+45k o 60k,frequenza degli ultimi 2 anni,0.39726,0.26814,0.60296
+40k o 60k,"solo distanze, nessuna tendenza",0.50998,0.26814,0.60296
+40k o 60k,tendenza di 4 anni e volatilità di 90 giorni,0.58401,0.26814,0.60296
+40k o 60k,frequenza di tutta la storia,0.58788,0.26814,0.60296
+40k o 60k,frequenza degli ultimi 4 anni,0.53973,0.26814,0.60296
+40k o 60k,frequenza degli ultimi 2 anni,0.63973,0.26814,0.60296
