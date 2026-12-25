@@ -1,0 +1,412 @@
+{
+  "target_utc": "2026-12-23",
+  "entity_count": 424,
+  "path_count": 1285,
+  "evidence_lookback_utc": [
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22"
+  ],
+  "directly_checked_in_lookback": 155,
+  "never_directly_checked_in_lookback": 269,
+  "families": {
+    "alternative_me": 1,
+    "altri": 6,
+    "binance": 2,
+    "blockchain_com": 14,
+    "btc": 10,
+    "bundesbank": 1,
+    "cftc": 24,
+    "cmc_global": 1,
+    "coinmetrics": 17,
+    "defillama": 4,
+    "diagnostic": 2,
+    "ecb": 4,
+    "ecb_bsi": 1,
+    "eia_861m": 1,
+    "eventi": 4,
+    "fed_board": 32,
+    "macro": 133,
+    "market": 138,
+    "mcap": 10,
+    "mof_japan": 4,
+    "noaa": 1,
+    "nyfed_sce": 7,
+    "placebo": 2,
+    "tic": 3,
+    "treasury": 1,
+    "treasurydirect": 1
+  },
+  "core_targets": [
+    {
+      "entity": "data/external/alternative_me/fear_greed.csv",
+      "label": "fear_greed",
+      "paths": 3,
+      "family": "alternative_me",
+      "last_successful_direct_check": "2026-12-22",
+      "last_attempt_day": "2026-12-22",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "btc:bitstamp_btcusd",
+      "label": "bitstamp_btcusd_1M",
+      "paths": 5,
+      "family": "btc",
+      "last_successful_direct_check": "2026-12-22",
+      "last_attempt_day": "2026-12-22",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:_NDX",
+      "label": "^NDX",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-22",
+      "last_attempt_day": "2026-12-22",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "macro:NASDAQCOM",
+      "label": "NASDAQCOM",
+      "paths": 3,
+      "family": "macro",
+      "last_successful_direct_check": "2026-12-22",
+      "last_attempt_day": "2026-12-22",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:_GSPC",
+      "label": "^GSPC",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-22",
+      "last_attempt_day": "2026-12-22",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:NQ_F",
+      "label": "NQ=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-22",
+      "last_attempt_day": "2026-12-22",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:GC_F",
+      "label": "GC=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-22",
+      "last_attempt_day": "2026-12-22",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:SI_F",
+      "label": "SI=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-22",
+      "last_attempt_day": "2026-12-22",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:EURUSD_X",
+      "label": "EURUSD=X",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-22",
+      "last_attempt_day": "2026-12-22",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:JPY_X",
+      "label": "JPY=X",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-22",
+      "last_attempt_day": "2026-12-22",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:BZ_F",
+      "label": "BZ=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-22",
+      "last_attempt_day": "2026-12-22",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:CL_F",
+      "label": "CL=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-22",
+      "last_attempt_day": "2026-12-22",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:NG_F",
+      "label": "NG=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-22",
+      "last_attempt_day": "2026-12-22",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "macro:CPIAUCSL",
+      "label": "CPIAUCSL_first_release",
+      "paths": 3,
+      "family": "macro",
+      "last_successful_direct_check": "2026-12-22",
+      "last_attempt_day": "2026-12-22",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "macro:PAYEMS",
+      "label": "PAYEMS_first_release",
+      "paths": 3,
+      "family": "macro",
+      "last_successful_direct_check": "2026-12-22",
+      "last_attempt_day": "2026-12-22",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "macro:M2SL",
+      "label": "M2SL_first_release",
+      "paths": 3,
+      "family": "macro",
+      "last_successful_direct_check": "2026-12-22",
+      "last_attempt_day": "2026-12-22",
+      "last_attempt_state": "checked_with_signal"
+    }
+  ],
+  "rotation_research_targets": [
+    {
+      "entity": "data/external/blockchain_com/mempool-size.csv",
+      "label": "mempool-size",
+      "paths": 3,
+      "family": "blockchain_com",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "btc:coinmetrics_btc_priceusd",
+      "label": "coinmetrics_btc_priceusd_1d",
+      "paths": 1,
+      "family": "btc",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/coinmetrics/FlowOutExNtv.csv",
+      "label": "FlowOutExNtv",
+      "paths": 3,
+      "family": "coinmetrics",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "macro:BOGMBASE",
+      "label": "BOGMBASE",
+      "paths": 1,
+      "family": "macro",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "ticker_file:AMZN",
+      "label": "AMZN",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/mcap/ORCL.csv",
+      "label": "ORCL",
+      "paths": 3,
+      "family": "mcap",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/nyfed_sce/rates_higher_prob.csv",
+      "label": "rates_higher_prob",
+      "paths": 1,
+      "family": "nyfed_sce",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/placebo/sunspots_daily.csv",
+      "label": "sunspots_daily",
+      "paths": 1,
+      "family": "placebo",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/ecb/yc_aaa_10Y.csv",
+      "label": "yc_aaa_10Y",
+      "paths": 3,
+      "family": "ecb",
+      "last_successful_direct_check": null,
+      "last_attempt_day": "2026-12-17",
+      "last_attempt_state": "source_unavailable"
+    },
+    {
+      "entity": "data/external/defillama/stablecoins_total.csv",
+      "label": "stablecoins_total",
+      "paths": 3,
+      "family": "defillama",
+      "last_successful_direct_check": null,
+      "last_attempt_day": "2026-12-19",
+      "last_attempt_state": "source_unavailable"
+    },
+    {
+      "entity": "data/external/altri/lightning_network.csv",
+      "label": "lightning_network",
+      "paths": 3,
+      "family": "altri",
+      "last_successful_direct_check": null,
+      "last_attempt_day": "2026-12-21",
+      "last_attempt_state": "source_unavailable"
+    },
+    {
+      "entity": "data/external/binance/metrics_btcusdt_4h.csv",
+      "label": "metrics_btcusdt_4h",
+      "paths": 4,
+      "family": "binance",
+      "last_successful_direct_check": null,
+      "last_attempt_day": "2026-12-21",
+      "last_attempt_state": "source_unavailable"
+    },
+    {
+      "entity": "data/external/eventi/bea_release_times.csv",
+      "label": "bea_release_times",
+      "paths": 1,
+      "family": "eventi",
+      "last_successful_direct_check": "2026-12-16",
+      "last_attempt_day": "2026-12-16",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/fed_board/h10_JRXWTFB_N_M.csv",
+      "label": "h10_JRXWTFB_N_M",
+      "paths": 1,
+      "family": "fed_board",
+      "last_successful_direct_check": "2026-12-17",
+      "last_attempt_day": "2026-12-17",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/cftc/cot_cme_micro_bitcoin.csv",
+      "label": "cot_cme_micro_bitcoin",
+      "paths": 2,
+      "family": "cftc",
+      "last_successful_direct_check": "2026-12-18",
+      "last_attempt_day": "2026-12-18",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "data/external/mof_japan/jgb_5Y.csv",
+      "label": "jgb_5Y",
+      "paths": 3,
+      "family": "mof_japan",
+      "last_successful_direct_check": "2026-12-19",
+      "last_attempt_day": "2026-12-19",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/tic/slt_cina.csv",
+      "label": "slt_cina",
+      "paths": 1,
+      "family": "tic",
+      "last_successful_direct_check": "2026-12-19",
+      "last_attempt_day": "2026-12-19",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/ecb_bsi/m2_area_euro.csv",
+      "label": "m2_area_euro",
+      "paths": 1,
+      "family": "ecb_bsi",
+      "last_successful_direct_check": "2026-12-22",
+      "last_attempt_day": "2026-12-22",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/eia_861m/texas_electricity_price.csv",
+      "label": "texas_electricity_price",
+      "paths": 1,
+      "family": "eia_861m",
+      "last_successful_direct_check": "2026-12-22",
+      "last_attempt_day": "2026-12-22",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "data/external/noaa/texas_temperature.csv",
+      "label": "texas_temperature",
+      "paths": 1,
+      "family": "noaa",
+      "last_successful_direct_check": "2026-12-22",
+      "last_attempt_day": "2026-12-22",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "data/external/treasury/debt_to_penny.csv",
+      "label": "debt_to_penny",
+      "paths": 3,
+      "family": "treasury",
+      "last_successful_direct_check": "2026-12-22",
+      "last_attempt_day": "2026-12-22",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/blockchain_com/miners-revenue.csv",
+      "label": "miners-revenue",
+      "paths": 3,
+      "family": "blockchain_com",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "btc:okx_btcusdt",
+      "label": "okx_btcusdt_1M",
+      "paths": 5,
+      "family": "btc",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/coinmetrics/HashRate.csv",
+      "label": "HashRate",
+      "paths": 3,
+      "family": "coinmetrics",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    }
+  ],
+  "omitted_diagnostic_targets": 2,
+  "notice": "Research targets only. Selection does not constitute a source check; a shared theme does not count as direct evidence."
+}
