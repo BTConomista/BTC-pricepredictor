@@ -62,4 +62,5 @@ if __name__ == "__main__":
     print("Chiusura del", (rec.index[-1] - pd.Timedelta(days=1)).date(), "\n", x.round(3).to_string())
     print(r[r["insieme"].isin([" + ".join(s) for n in (1, 2, 3, 4) for s in itertools.combinations(I.QUATTRO, n)]) | r["insieme"].str.startswith("voto")].round(3).to_string())
     if z.out:
+        I.dati.fuori_repo(z.out).mkdir(parents=True, exist_ok=True)
         r.round(4).to_csv(I.dati.fuori_repo(z.out) / "oggi.csv", index=False)

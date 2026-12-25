@@ -96,7 +96,7 @@ def anno_per_anno(d: pd.DataFrame, tab: pd.DataFrame, arena: str = "dal 2017") -
         X, y, n = I.con_fase(tab, d, h), C.esiti(np.log(d["close"].to_numpy(float))[:, None], h), len(t) - h
         su = {k: C.cammina(X[v].to_numpy(float), y, [(k, np.arange(len(v))[None, :])], G[G >= i0], i0, h, C.tagli(t)[0], quante=0)["previsioni"][i0:n, 0] > 0.5 for k, v in fam.items()}
         q = pd.DataFrame({"sempre su": y[i0:n, 0] > 0.5} | {k: v == (y[i0:n, 0] > 0.5) for k, v in su.items()} | {f"quota_giu {k}": ~v for k, v in su.items()}).astype(float)
-        a = q.groupby((t[i0:n] - pd.Timedelta(days=1)).year).agg(["mean"]).droplevel(1, axis=1)
+        a = q.groupby(t[i0:n].year).agg(["mean"]).droplevel(1, axis=1)
         righe.append(pd.concat([a.rename_axis("anno").reset_index(), q.mean().to_frame().T.assign(anno="tutti")]).assign(h=h))
     return pd.concat(righe, ignore_index=True)[["h", "anno", *q.columns]]
 

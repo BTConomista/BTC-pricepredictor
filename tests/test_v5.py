@@ -314,7 +314,8 @@ def test_anno_per_anno_e_lettura_di_oggi():
     tab, h = tabella_finta(d), 30
     a = G.anno_per_anno(d, tab)
     anni = a[(a["h"] == h) & (a["anno"] != "tutti")]
-    n = pd.Series((d.index[C.riga(d.index, "2017-01-01"):len(d) - h] - pd.Timedelta(days=1)).year).value_counts()
+    n = pd.Series(d.index[C.riga(d.index, "2017-01-01"):len(d) - h].year).value_counts()
+    assert anni["anno"].iloc[0] == 2017
     for k in ("sempre su", "ciclo + dollaro", "quota_giu ciclo"):
         assert (anni[k].to_numpy() * n[anni["anno"].astype(int)].to_numpy()).sum() / n.sum() == pytest.approx(a[(a["h"] == h) & (a["anno"] == "tutti")][k].iloc[0])
     # la lettura di oggi con i dati di oggi uguali all'ultima riga = la previsione del motore, ristimato all'ultimo giorno

@@ -93,7 +93,7 @@ def mappa(titolo: str, sotto: str):
         a.spines[:].set_visible(False)
         a.axvline(0.5, color=INCHIOSTRO, lw=1)
     G2.titolo(fig, titolo, sotto)
-    fig.text(0.02, 0.032, SENTIMENT + " Dollaro, tassi e liquidità: Fed e Tesoro USA. Geopolitica: Caldara e Iacoviello, CC BY. Attenzione: Wikimedia.", fontsize=7.5, color=GRIGIO)
+    fig.text(0.02, 0.032, SENTIMENT + " Dollaro, tassi, liquidità: Fed e Tesoro USA. Geopolitica: Caldara e Iacoviello, CC BY.", fontsize=7.5, color=GRIGIO)
     fig.tight_layout(rect=(0, 0.05, 1, 0.925))
     fig.savefig(I.BASE / "mappa.png", dpi=160)
 
