@@ -1056,5 +1056,3 @@ open_time,field,kind,sources,max_dev_pct,median_price,n_sources
 2023-08-17 00:00:00+00:00,low,multi_source,"bitstamp_btcusd,okx_btcusdt",4.23,25200.38,6
 2023-10-23 00:00:00+00:00,high,single_source,okx_btcusdt,3.94,34556.17,6
 2025-10-10 00:00:00+00:00,low,single_source,bitstamp_btcusd,5.52,103946.2,6
-2026-11-13 00:00:00+00:00,close,single_source,coinbase_btcusd,6.06,68249.27,7
-2026-11-13 00:00:00+00:00,low,single_source,coinbase_btcusd,5.02,67505.2,6

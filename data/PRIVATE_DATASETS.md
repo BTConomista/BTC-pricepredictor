@@ -16,7 +16,7 @@ gli stessi script.
 Caricamento: `load_pit("private/<percorso>")` con lo stesso controllo fail-closed dei dati pubblici
 (stati: `ok` ammesso; `rivista_senza_vintage` e `ora_non_verificata` rifiutati per default).
 
-Aggiornato al 2026-12-25 03:56 UTC: 53 file.
+Aggiornato al 2026-12-25 04:32 UTC: 53 file.
 
 ## Senza storico alla fonte (11): non saltare un giorno
 
