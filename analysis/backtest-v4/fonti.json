@@ -1,0 +1,23 @@
+{
+ "nota": "Prezzo: registro V2 (analysis/backtest-v2/fonti.json), stessa esportazione. COT: registro V3 (analysis/backtest-v3/fonti.json).",
+ "calendari": {
+  "fomc": {
+   "file": "data/external/eventi/fomc_meetings.csv",
+   "sha256": "db432bf13c5754eb446cb0bf969efc3e69d0d9bb6229ff339df73508a328bdea",
+   "hash_di": "intestazione e righe con date <= 2025-12-07"
+  },
+  "calendario": {
+   "file": "data/external/eventi/calendario_btc.csv",
+   "sha256": "f6671b53e56014e819788a6ac60a9a4f910cec31e75c335bd207a30159e3ddb0",
+   "hash_di": "intestazione e righe con date <= 2025-12-07"
+  }
+ },
+ "sentiment": {
+  "file": "data/external/alternative_me/fear_greed.csv",
+  "sha256": "e20ea648a9bd88a2a993541a8016ce7aed05263b3805a86bc5b5332b554c7420",
+  "hash_di": "intestazione e righe con date <= 2025-12-07",
+  "fonte": "Alternative.me, Crypto Fear & Greed Index (https://alternative.me/crypto/fear-and-greed-index/)",
+  "diritti": "Uso consentito, anche commerciale, con attribuzione accanto ai dati (regole lette il 25/12/2026)",
+  "stato": "solo esplorativo: vintage non verificabile da qui"
+ }
+}
