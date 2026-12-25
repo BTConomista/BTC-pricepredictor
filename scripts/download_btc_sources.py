@@ -162,7 +162,7 @@ def save_set(name: str, d1: pd.DataFrame, h4: pd.DataFrame | None, h1: pd.DataFr
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="data/btc")
-    ap.add_argument("--only", default="cmc,bitfinex,coinbase,okx,yahoo,blockchain")
+    ap.add_argument("--only", default="cmc,bitfinex,coinbase,okx,yahoo")      # blockchain: in quarantena, si ferma con un errore
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
