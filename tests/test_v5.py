@@ -12,10 +12,12 @@ import pytest
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts" / "v5"))
 import combina as C  # noqa: E402, I001
+import aggiunte as G  # noqa: E402
 import controlli as K5  # noqa: E402
 import esegui_v5 as X5  # noqa: E402
 import finti as F  # noqa: E402
 import indicatori as I  # noqa: E402
+import oggi as O  # noqa: E402
 
 N = 1500
 T0 = pd.date_range("2018-01-01", periods=N, freq="D", tz="UTC")
@@ -274,3 +276,54 @@ def test_taratura_gira(monkeypatch):
     monkeypatch.setattr(I, "tabella", lambda f, _: I.Q.zone(f).join(I.Q.sentiment(f.index)).join(I.Q.posizioni(I.K.ufficiali(f.index)).drop(columns="cot_leva")).join(g).ffill())
     r = K5.taratura((d, {}, 3, 1, 7, "dal 2021", 20))
     assert set(r) == {"mercato", "arena", "h", "indicatori", "famiglie", "scelte", "singole_sotto_005"} and all(1 / 21 <= r[k] <= 1 for k in ("indicatori", "famiglie", "scelte"))
+
+
+def tabella_finta(d, seme=3):
+    """Tutte le colonne di V5, a caso ma lente come quelle vere."""
+    nomi = [c for c in sum((I.QUATTRO | I.ALTRE).values(), []) if c != "fase"]
+    return pd.DataFrame(np.random.default_rng(seme).normal(size=(len(d), len(nomi))), d.index, nomi).rolling(20, min_periods=1).mean()
+
+
+def test_valore_aggiunto_trova_solo_chi_aiuta():
+    d = I.dati.sintetiche(5226)
+    tab, h = tabella_finta(d), 14
+    y = C.esiti(np.log(d["close"].to_numpy())[:, None], h)[:, 0]
+    tab["usd90"] = y + np.random.default_rng(8).normal(size=len(d))              # l'unica famiglia che sa qualcosa
+    r = G.aggiunge(("dal 2021", h), d, tab, {k: I.ALTRE[k] for k in ("dollaro", "tassi", "posizioni oro")}, quanti=60)
+    q = r["aggiunge"].assign(p_corretto=lambda x: F.corretto(x["z"], r["z_max"]["aggiunge"]))
+    assert len(q) == 12 and (q.loc[q["con"] == "dollaro", "p_corretto"] < 0.05).all() and (q.loc[q["con"] == "dollaro", "aggiunti"] > 0.05).all()
+    assert (q.loc[q["con"] != "dollaro", "p_corretto"] > 0.05).all()
+    np.testing.assert_allclose(q["punti_insieme"] - q["punti_da_solo"], q["aggiunti"], atol=1e-6)
+    tab.loc[tab.index[3000], "usd90"] = np.nan
+    with pytest.raises(ValueError, match="esterna"):
+        G.aggiunge(("dal 2021", h), d, tab, {"dollaro": I.ALTRE["dollaro"]}, quanti=2)
+
+
+def test_economia_rifatta_uguale_a_v4_e_una_coda():
+    d = I.dati.sintetiche(5226)
+    s, v4 = G.resa(d), G.A4.economia(d).set_index(["regola", "costo_pct"])["sharpe"]
+    for (k, z), v in s.items():
+        assert v == pytest.approx(v4[k, 100 * z] - v4["comprare e tenere", 100 * z])
+    finte = [pd.Series(np.random.default_rng(j).normal(size=2), index=s.index[:2]) for j in range(99)]
+    r = G.economia([pd.Series([9.0, -9.0], index=s.index[:2]), *finte])
+    assert r["p"].tolist() == [0.01, 1.0] and r["p_corretto"].tolist() == [0.01, 1.0]
+
+
+def test_anno_per_anno_e_lettura_di_oggi():
+    d = I.dati.sintetiche(5226)
+    tab, h = tabella_finta(d), 30
+    a = G.anno_per_anno(d, tab)
+    anni = a[(a["h"] == h) & (a["anno"] != "tutti")]
+    n = pd.Series((d.index[C.riga(d.index, "2017-01-01"):len(d) - h] - pd.Timedelta(days=1)).year).value_counts()
+    for k in ("sempre su", "ciclo + dollaro", "quota_giu ciclo"):
+        assert (anni[k].to_numpy() * n[anni["anno"].astype(int)].to_numpy()).sum() / n.sum() == pytest.approx(a[(a["h"] == h) & (a["anno"] == "tutti")][k].iloc[0])
+    # la lettura di oggi con i dati di oggi uguali all'ultima riga = la previsione del motore, ristimato all'ultimo giorno
+    x, t = tab.iloc[-1], d.index
+    r = O.leggi(d, tab, x, t[-1], h, "dal 2021").set_index("insieme")["p_rialzo"]
+    X = I.con_fase(tab, d, h)
+    X.iloc[-1, X.columns.get_loc("fase")] = I.Q.fase_oggi(d, t[-1], h)
+    v = I.QUATTRO["ciclo"] + I.ALTRE["dollaro"]
+    p = C.cammina(X[v].to_numpy(float), C.esiti(np.log(d["close"].to_numpy())[:, None], h), [("x", np.arange(len(v))[None, :])], np.array([len(d) - 1]), len(d) - 1, h, C.tagli(t)[0], quante=0)["previsioni"][-1, 0]
+    assert r["ciclo + dollaro"] == pytest.approx(float(p), abs=1e-5)
+    with pytest.raises(ValueError, match="usd90"):
+        O.leggi(d, tab, x.where(x.index != "usd90"), t[-1], h, "dal 2021")

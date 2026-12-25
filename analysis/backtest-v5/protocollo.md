@@ -84,3 +84,15 @@ Con centinaia di migliaia di tentativi la migliore sembra sempre brava. Per ques
 
 - Tutto viene riportato, anche i fallimenti. Aggiunte successive saranno etichettate.
 - Ricerca, non un consiglio di investimento.
+
+## Aggiunta G, scritta dopo i risultati principali e prima di eseguirla
+
+Le ricerche da A a E sono finite: nessuna combinazione è promossa. La più vicina è ciclo + dollaro. Questa aggiunta serve a capire, **non può promuovere niente**.
+
+- **G1. Le prove di V4 rifatte da capo.** Le 78 letture singole, che qui usavano 200 mercati finti, e le tre regole economiche della sezione 5 di V4, anch'esse giudicate con lo spostamento nel tempo. Ora 1.000 mercati finti, con regole e indicatori ricalcolati sui loro prezzi. Per le regole economiche si guarda di quanto lo Sharpe supera quello di comprare e tenere nello stesso mercato, con costo dello 0,10% e dello 0,30%. Un solo p corretto per gruppo.
+- **G2. Che cosa aggiungono gli altri dati a ciascun ingrediente.** Punti di «ingrediente + altra famiglia» meno punti dell'ingrediente da solo.
+  - Otto famiglie che non dipendono dal prezzo di Bitcoin: geopolitica, dollaro, tassi, liquidità della Fed, posizioni su Nasdaq, S&P 500, oro e VIX.
+  - Confronto: prezzo e ingrediente restano quelli veri; le righe delle altre famiglie si rimescolano 1.000 volte a blocchi di circa 180 giorni.
+  - 240 caselle (quattro ingredienti dal 2021, due dal 2017, cinque orizzonti) e un solo p corretto per tutte.
+- **G3. Ciclo, dollaro e ciclo + dollaro anno per anno.** Solo descrizione: serve a vedere se il vantaggio viene da un unico episodio.
+- **Lettura di oggi** (`oggi.py`): che cosa dicono le combinazioni all'ultima chiusura, con pesi stimati solo fino al 07/12/2025. Descrittiva, nessuna specifica nuova.
