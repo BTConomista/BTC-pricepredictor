@@ -1,0 +1,15 @@
+{
+  "as_of_utc": "2026-12-25T19:41:17Z",
+  "by_source": {
+    "bea": 9,
+    "census": 3,
+    "census_hud": 4,
+    "eia": 6
+  },
+  "known_at_as_of": 22,
+  "latest_known_at_utc": "2026-12-25T19:41:16.303359Z",
+  "scope": "forward_observation_audit_only",
+  "series_unit_frequency_keys": 22,
+  "training_or_model_promotion": false,
+  "versions": 22
+}
