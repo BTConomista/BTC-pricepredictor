@@ -1,6 +1,6 @@
 # Stato delle previsioni
 
-Riscritto dal passo giornaliero il 25/12/2026 alle 02:39 UTC. Gli originali sono nei file `.jsonl` e non cambiano mai.
+Riscritto dal passo giornaliero il 25/12/2026 alle 09:46 UTC. Gli originali sono nei file `.jsonl` e non cambiano mai.
 
 ## Volatilità, intervalli e barriere (v2.0)
 
