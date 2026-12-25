@@ -13,6 +13,14 @@ La situazione del giorno, con la risposta sui 45.000 $, sta in [`lettura_2026-12
 - **Riunioni FOMC, scadenze di opzioni e futures, fine mese, borsa USA chiusa:** nessun effetto dimostrato.
 - **Le regole di V3 su ciclo e forza** avrebbero reso più di comprare e tenere a parità di rischio, anche con i costi. Ma sono state trovate su questi stessi anni.
 
+> **Correzione del 25/12/2026, dal [Backtest V5](../backtest-v5/README.md#7-le-prove-di-v4-rifatte).** Le letture singole della sezione 3 e il valore economico della sezione 5 erano giudicati spostando il segnale nel tempo. Su mercati inventati quel metodo, con indicatori di prezzo lenti, dà falsi allarmi circa nel 20% dei casi invece del 5%. Rifatti con 1.000 mercati finti:
+>
+> - il **tempo dal massimo storico** non supera più la correzione: p corretto 0,53 invece di 0,02;
+> - la **fase del ciclo a 90 giorni** la supera per poco: 0,04 invece di 1;
+> - **valore economico:** ciclo a 90 giorni 0,008, a 180 giorni 0,012, forza 0,054, invece di 0,02, 0,03 e 0,001.
+>
+> Il testo originale qui sotto resta com'era. Le altre sezioni usano altri metodi e non cambiano.
+
 ## 1. Toccare un livello
 
 ![Calibrazione](calibrazione.png)

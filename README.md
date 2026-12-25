@@ -574,6 +574,14 @@ Stesso schema dello studio sulle medie, esteso ai livelli orizzontali:
 
 ### 9.5 Primi backtest
 
+**Backtest V5** (25/12/2026, due o tre indicatori insieme e con altri mercati; esplorativo fino al 07/12/2025): [`analysis/backtest-v5/`](analysis/backtest-v5/README.md).
+
+- **Quasi 700.000 combinazioni, nessuna supera la soglia fissata prima.** Fino a un mese la migliore di migliaia non supera quella che si trova per fortuna in un mercato senza direzione.
+- **Indizio più forte: ciclo + dollaro.** A 90 giorni azzecca il 71% dal 2017 e il 75% dal 2021, contro il 60% e il 57% di «sempre su». p corretto 0,04 e 0,11, soglia 0,01.
+- **Il ciclo a 90 giorni batte «sempre su» grazie al 2018 e al 2022.** Negli altri sette anni 66,6% contro 71,5%.
+- **Posizioni degli speculatori su Nasdaq, S&P 500, oro e VIX:** aggiunte a zone di prezzo, sentiment, ciclo o posizioni su Bitcoin aiutano in 43 casi su 120, e nessun miglioramento regge. Il dollaro aiuta in 27 su 30.
+- **Correzione a V4:** il «tempo dal massimo storico» non supera più la correzione, la fase del ciclo a 90 giorni sì (p corretto 0,04).
+
 **Backtest V4** (25/12/2026, probabilità di toccare un livello, eventi noti, valore economico, quattro ingredienti; esplorativo fino al 07/12/2025): [`analysis/backtest-v4/`](analysis/backtest-v4/README.md).
 
 - **Probabilità di toccare un livello**: riuscita da 1 a 90 giorni, scarto medio tra 1 e 3 punti. Per 45.000 $ dal 24/12/2026: 34% entro 7 giorni, 54% entro 30, 66% entro 90 ([lettura del giorno](analysis/backtest-v4/lettura_2026-12-24.md)).

@@ -1,0 +1,451 @@
+arena,h,condizioni,regola,verso,giorni,azzeccate,base,z,p_corretto
+dal 2017,7,3,dd alto + spx_gestori alto + oro_fondi28 basso,su,270,0.77778,0.53761,4.54741,0.03483
+dal 2017,7,3,gpr30_365 alto + spx_gestori alto + oro_fondi28 basso,su,172,0.8314,0.53761,4.52411,0.04975
+dal 2017,7,3,affollamento alto + yen30 alto + liq28 basso,giù,295,0.68475,0.46239,4.18574,0.25871
+dal 2017,7,3,affollamento basso + g_ath alto + cot_leva basso,su,162,0.83333,0.53761,4.03073,0.46269
+dal 2017,7,3,usd30 alto + t10_90 alto + ndx_leva28 basso,giù,91,0.83516,0.46239,3.91785,0.65174
+dal 2017,7,3,affollamento alto + wiki7_90 basso + curva basso,giù,403,0.63524,0.46239,3.88579,0.70647
+dal 2017,7,3,gpr30 alto + t10_90 basso + oro_fondi28 basso,su,113,0.85841,0.53761,3.71257,0.87562
+dal 2017,7,3,affollamento basso + cot_leva basso + reale90 basso,su,133,0.79699,0.53761,3.67859,0.90547
+dal 2017,7,3,fase giù + usd30 alto + ndx_leva28 basso,giù,111,0.73874,0.46239,3.66341,0.91045
+dal 2017,7,3,gpr30 alto + spx_gestori alto + oro_fondi28 basso,su,235,0.7617,0.53761,3.63781,0.92537
+dal 2017,7,3,affollamento basso + cot_leva basso + ndx_leva basso,su,368,0.69837,0.53761,3.60338,0.9602
+dal 2017,7,3,affollamento alto + wiki7_90 basso + yen30 alto,giù,189,0.71429,0.46239,3.55381,0.9801
+dal 2017,7,3,affollamento alto + reale90 alto + liq28 basso,giù,207,0.68599,0.46239,3.54658,0.9801
+dal 2017,7,3,affollamento basso + cot_leva basso,su,440,0.675,0.53761,3.53876,0.98507
+dal 2017,7,3,affollamento basso + cot_leva basso,su,440,0.675,0.53761,3.53876,0.98507
+dal 2021,7,3,dd alto + spx_gestori alto + oro_fondi28 basso,su,249,0.76305,0.52004,4.26925,0.1791
+dal 2021,7,3,gpr30_365 alto + spx_gestori alto + oro_fondi28 basso,su,149,0.81208,0.52004,3.93896,0.59204
+dal 2021,7,3,dd alto + reale alto + oro_fondi28 basso,su,182,0.77473,0.52004,3.60718,0.95522
+dal 2021,7,3,fase su + spx_gestori alto + oro_fondi28 basso,su,219,0.71689,0.52004,3.57341,0.97512
+dal 2021,7,3,cot_leva basso + spx_gestori alto + oro_fondi28 basso,su,322,0.68634,0.52004,3.57267,0.97512
+dal 2021,7,3,affollamento alto + yen30 alto + liq28 basso,giù,232,0.6681,0.47996,3.48578,0.99005
+dal 2021,7,3,affollamento alto + liq28 basso + spx_leva alto,giù,73,0.83562,0.47996,3.42919,0.99502
+dal 2021,7,3,spx_gestori alto + oro_fondi28 basso,su,339,0.67847,0.52004,3.38701,0.99502
+dal 2021,7,3,spx_gestori alto + oro_fondi28 basso,su,339,0.67847,0.52004,3.38701,0.99502
+dal 2021,7,3,fase su + dd alto + oro_fondi28 basso,su,212,0.7217,0.52004,3.34314,1.0
+dal 2021,7,3,gpr30_365 alto + reale alto + oro_fondi28 basso,su,110,0.84545,0.52004,3.33902,1.0
+dal 2021,7,3,wiki30_365 basso + usd30 basso + liq28 basso,su,133,0.80451,0.52004,3.30469,1.0
+dal 2021,7,3,affollamento alto + reale90 alto + liq28 basso,giù,162,0.68519,0.47996,3.27606,1.0
+dal 2021,7,3,gpr30 alto + spx_gestori alto + oro_fondi28 basso,su,205,0.74146,0.52004,3.26966,1.0
+dal 2021,7,3,dd alto + cot_gestori28 basso + usd30 alto,su,118,0.78814,0.52004,3.26288,1.0
+dal 2017,14,3,affollamento alto + wiki7_90 basso + yen30 alto,giù,189,0.78836,0.44431,4.38873,0.10448
+dal 2017,14,3,dd alto + spx_gestori alto + oro_fondi28 basso,su,270,0.83704,0.55569,4.01628,0.46766
+dal 2017,14,3,wiki7_90 basso + ndx_leva28 basso + spx_leva28 basso,giù,234,0.76068,0.44431,3.9682,0.53234
+dal 2017,14,3,gpr30_365 alto + spx_gestori alto + oro_fondi28 basso,su,172,0.87209,0.55569,3.80492,0.8209
+dal 2017,14,3,wiki7_90 basso + t10_90 alto + spx_leva28 basso,giù,208,0.77885,0.44431,3.78675,0.83085
+dal 2017,14,3,wiki30_365 basso + t10_90 alto + ndx_leva28 basso,giù,180,0.79444,0.44431,3.5963,0.96517
+dal 2017,14,3,gpr30 alto + spx_gestori alto + oro_fondi28 basso,su,235,0.82128,0.55569,3.52695,0.99005
+dal 2017,14,3,curva basso + liq28 alto + ndx_gestori basso,su,394,0.79695,0.55569,3.50006,0.99005
+dal 2017,14,3,gpr30 alto + oro_fondi alto + oro_fondi28 basso,su,134,0.91791,0.55569,3.48279,0.99005
+dal 2017,14,3,affollamento basso + cot_leva basso + curva basso,su,288,0.78125,0.55569,3.47068,0.99502
+dal 2017,14,3,wiki7_90 basso + ndx_leva basso + spx_leva28 basso,giù,438,0.65753,0.44431,3.44041,0.99502
+dal 2017,14,3,reale90 alto + ndx_leva basso + spx_leva28 basso,giù,422,0.66588,0.44431,3.43951,0.99502
+dal 2017,14,3,t10_90 alto + liq91 basso + ndx_leva28 basso,giù,230,0.72609,0.44431,3.409,0.99502
+dal 2017,14,3,wiki7_90 basso + gpr30_365 alto + usd90 alto,giù,149,0.84564,0.44431,3.40796,0.99502
+dal 2017,14,3,mvrv alto + spx_gestori alto + oro_fondi28 basso,su,168,0.84524,0.55569,3.38719,0.99502
+dal 2021,14,3,dd alto + spx_gestori alto + oro_fondi28 basso,su,249,0.82731,0.52487,3.84128,0.77612
+dal 2021,14,3,fase giù + dd alto + reale basso,giù,154,0.85065,0.47513,3.63621,0.93035
+dal 2021,14,3,wiki7_90 basso + gpr30_365 alto + ndx_gestori basso,giù,187,0.80749,0.47513,3.5502,0.9801
+dal 2021,14,3,cot_leva basso + spx_gestori alto + oro_fondi28 basso,su,322,0.75776,0.52487,3.53793,0.98507
+dal 2021,14,3,gpr30_365 alto + spx_gestori alto + oro_fondi28 basso,su,149,0.86577,0.52487,3.48692,0.99005
+dal 2021,14,3,affollamento alto + cot_leva28 alto + yen30 alto,giù,137,0.82482,0.47513,3.40665,0.99502
+dal 2021,14,3,dgiu90 basso + dsu90 basso + ndx_gestori alto,giù,126,0.84127,0.47513,3.36503,0.99502
+dal 2021,14,3,spx_gestori alto + oro_fondi28 basso,su,339,0.74041,0.52487,3.34466,1.0
+dal 2021,14,3,spx_gestori alto + oro_fondi28 basso,su,339,0.74041,0.52487,3.34466,1.0
+dal 2021,14,3,fase giù + reale basso + ndx_leva basso,giù,160,0.78125,0.47513,3.33522,1.0
+dal 2021,14,3,gpr30 alto + spx_gestori alto + oro_fondi28 basso,su,205,0.80488,0.52487,3.18533,1.0
+dal 2021,14,3,cot_leva basso + reale alto + oro_fondi28 basso,su,245,0.77551,0.52487,3.18138,1.0
+dal 2021,14,3,dgiu90 basso + g_ath basso + ndx_leva basso,giù,245,0.73061,0.47513,3.17483,1.0
+dal 2021,14,3,dd alto + reale alto + oro_fondi28 basso,su,182,0.83516,0.52487,3.14127,1.0
+dal 2021,14,3,mvrv alto + spx_gestori alto + oro_fondi28 basso,su,147,0.82993,0.52487,3.14028,1.0
+dal 2017,30,3,ndx_leva basso + spx_leva28 basso,giù,1017,0.61455,0.44249,4.06141,0.44279
+dal 2017,30,3,ndx_leva basso + spx_leva28 basso,giù,1017,0.61455,0.44249,4.06141,0.44279
+dal 2017,30,3,reale90 alto + ndx_leva basso + spx_leva28 basso,giù,422,0.74645,0.44249,3.84104,0.77612
+dal 2017,30,3,curva basso + ndx_leva basso + spx_leva28 basso,giù,829,0.60796,0.44249,3.60896,0.95522
+dal 2017,30,3,wiki7_90 basso + ndx_leva basso + spx_leva28 basso,giù,438,0.70548,0.44249,3.57527,0.97512
+dal 2017,30,3,ndx_leva basso + ndx_leva28 basso + spx_leva28 basso,giù,540,0.65556,0.44249,3.519,0.99005
+dal 2017,30,3,affollamento alto + ndx_leva basso + spx_leva28 basso,giù,427,0.69789,0.44249,3.50133,0.99005
+dal 2017,30,3,curva basso + ndx_leva28 basso + spx_leva28 basso,giù,498,0.65663,0.44249,3.41326,0.99502
+dal 2017,30,3,curva basso + ndx_leva basso + ndx_leva28 basso,giù,891,0.58586,0.44249,3.39981,0.99502
+dal 2017,30,3,t10_90 alto + ndx_leva basso + spx_leva28 basso,giù,443,0.69526,0.44249,3.39696,0.99502
+dal 2017,30,3,ndx_leva basso + spx_leva28 basso + vix_leva28 alto,giù,347,0.73199,0.44249,3.25284,1.0
+dal 2017,30,3,ndx_leva basso + spx_leva basso + spx_leva28 basso,giù,516,0.66085,0.44249,3.23941,1.0
+dal 2017,30,3,ndx_leva28 basso + spx_leva28 basso,giù,564,0.62766,0.44249,3.18599,1.0
+dal 2017,30,3,ndx_leva28 basso + spx_leva28 basso,giù,564,0.62766,0.44249,3.18599,1.0
+dal 2017,30,3,spx_leva28 basso,giù,1181,0.55715,0.44249,3.1353,1.0
+dal 2021,30,3,ndx_leva basso + spx_leva28 basso,giù,597,0.62647,0.47321,2.88217,1.0
+dal 2021,30,3,ndx_leva basso + spx_leva28 basso,giù,597,0.62647,0.47321,2.88217,1.0
+dal 2021,30,3,wiki7_90 basso + ndx_leva basso + spx_leva28 basso,giù,269,0.78067,0.47321,2.76137,1.0
+dal 2021,30,3,reale90 alto + ndx_leva basso + spx_leva28 basso,giù,328,0.71341,0.47321,2.66775,1.0
+dal 2021,30,3,affollamento alto + gpr30 alto + usd90 basso,su,315,0.78413,0.52679,2.63501,1.0
+dal 2021,30,3,ndx_leva basso + spx_leva basso + spx_leva28 basso,giù,464,0.63793,0.47321,2.62572,1.0
+dal 2021,30,3,wiki7_90 basso + curva basso + ndx_leva basso,giù,362,0.69061,0.47321,2.55818,1.0
+dal 2021,30,3,cot_leva basso + spx_gestori alto + oro_fondi28 basso,su,322,0.77019,0.52679,2.53287,1.0
+dal 2021,30,3,gpr30 alto + ndx_leva basso + spx_leva28 basso,giù,490,0.62449,0.47321,2.52202,1.0
+dal 2021,30,3,usd30 alto + yen30 alto + reale alto,su,358,0.74581,0.52679,2.49486,1.0
+dal 2021,30,3,usd30 alto + reale alto + curva basso,su,359,0.76045,0.52679,2.47181,1.0
+dal 2021,30,3,gpr30 alto + usd90 basso + vix_leva alto,su,411,0.72993,0.52679,2.46251,1.0
+dal 2021,30,3,spx_gestori alto + oro_fondi28 basso,su,339,0.75221,0.52679,2.43352,1.0
+dal 2021,30,3,spx_gestori alto + oro_fondi28 basso,su,339,0.75221,0.52679,2.43352,1.0
+dal 2021,30,3,wiki7_90 basso + spx_leva28 basso,giù,306,0.70915,0.47321,2.41947,1.0
+dal 2017,60,3,wiki30_365 basso + t10_90 alto,giù,549,0.80146,0.4226,3.24066,1.0
+dal 2017,60,3,wiki30_365 basso + t10_90 alto,giù,549,0.80146,0.4226,3.24066,1.0
+dal 2017,60,3,fase giù + wiki30_365 basso,giù,621,0.79227,0.4226,3.20804,1.0
+dal 2017,60,3,fase giù + wiki30_365 basso,giù,621,0.79227,0.4226,3.20804,1.0
+dal 2017,60,3,fase su + usd90 basso,su,949,0.78504,0.5774,3.05864,1.0
+dal 2017,60,3,fase su + usd90 basso,su,949,0.78504,0.5774,3.05864,1.0
+dal 2017,60,3,usd90 basso,su,1357,0.74208,0.5774,3.04111,1.0
+dal 2017,60,3,fase giù + wiki30_365 basso + ndx_leva basso,giù,491,0.81263,0.4226,3.02003,1.0
+dal 2017,60,3,t10_90 alto + liq91 basso,giù,701,0.68902,0.4226,3.00484,1.0
+dal 2017,60,3,t10_90 alto + liq91 basso,giù,701,0.68902,0.4226,3.00484,1.0
+dal 2017,60,3,reale90 alto + liq91 basso,giù,733,0.68213,0.4226,2.95731,1.0
+dal 2017,60,3,reale90 alto + liq91 basso,giù,733,0.68213,0.4226,2.95731,1.0
+dal 2017,60,3,t10_90 alto + curva basso + liq91 basso,giù,685,0.68905,0.4226,2.94997,1.0
+dal 2017,60,3,reale90 alto + curva basso + liq91 basso,giù,720,0.68194,0.4226,2.91662,1.0
+dal 2017,60,3,t10_90 alto + reale90 alto + liq91 basso,giù,662,0.69637,0.4226,2.89867,1.0
+dal 2021,60,3,usd90 basso,su,690,0.75507,0.54274,2.41634,1.0
+dal 2021,60,3,usd90 basso + ndx_leva basso,su,560,0.7875,0.54274,2.27793,1.0
+dal 2021,60,3,usd90 basso + ndx_leva basso,su,560,0.7875,0.54274,2.27793,1.0
+dal 2021,60,3,fase giù + wiki30_365 basso,giù,378,0.81746,0.45726,2.14442,1.0
+dal 2021,60,3,fase giù + wiki30_365 basso,giù,378,0.81746,0.45726,2.14442,1.0
+dal 2021,60,3,fase su + usd90 basso,su,549,0.77049,0.54274,2.08505,1.0
+dal 2021,60,3,fase su + usd90 basso,su,549,0.77049,0.54274,2.08505,1.0
+dal 2021,60,3,gpr30 alto + usd90 basso + vix_leva alto,su,411,0.84672,0.54274,2.0572,1.0
+dal 2021,60,3,usd90 basso + vix_leva alto,su,462,0.80952,0.54274,2.0321,1.0
+dal 2021,60,3,usd90 basso + vix_leva alto,su,462,0.80952,0.54274,2.0321,1.0
+dal 2021,60,3,t10_90 alto,giù,896,0.5904,0.45726,2.02909,1.0
+dal 2021,60,3,fase su + usd90 basso + ndx_leva basso,su,445,0.81348,0.54274,2.02561,1.0
+dal 2021,60,3,fase giù + cot_gestori alto + wiki30_365 basso,giù,327,0.84709,0.45726,1.99648,1.0
+dal 2021,60,3,cot_leva basso + t10_90 alto,giù,723,0.61826,0.45726,1.97204,1.0
+dal 2021,60,3,cot_leva basso + t10_90 alto,giù,723,0.61826,0.45726,1.97204,1.0
+dal 2017,90,3,fase giù + wiki30_365 basso,giù,611,0.88052,0.39855,3.05938,1.0
+dal 2017,90,3,fase giù + wiki30_365 basso,giù,611,0.88052,0.39855,3.05938,1.0
+dal 2017,90,3,fase giù,giù,1100,0.64273,0.39855,2.95888,1.0
+dal 2017,90,3,fase su,su,2074,0.73095,0.60145,2.95888,1.0
+dal 2017,90,3,fase giù + wiki30_365 basso + curva basso,giù,535,0.8972,0.39855,2.80275,1.0
+dal 2017,90,3,wiki30_365 basso + t10_90 alto,giù,549,0.87614,0.39855,2.76937,1.0
+dal 2017,90,3,wiki30_365 basso + t10_90 alto,giù,549,0.87614,0.39855,2.76937,1.0
+dal 2017,90,3,fase giù + curva basso,giù,1014,0.63905,0.39855,2.73893,1.0
+dal 2017,90,3,fase giù + curva basso,giù,1014,0.63905,0.39855,2.73893,1.0
+dal 2017,90,3,fase giù + ndx_leva basso,giù,925,0.6573,0.39855,2.71052,1.0
+dal 2017,90,3,fase giù + ndx_leva basso,giù,925,0.6573,0.39855,2.71052,1.0
+dal 2017,90,3,fase giù + wiki30_365 basso + ndx_gestori basso,giù,514,0.89494,0.39855,2.69266,1.0
+dal 2017,90,3,fase su + curva basso,su,1587,0.76686,0.60145,2.63564,1.0
+dal 2017,90,3,fase su + curva basso,su,1587,0.76686,0.60145,2.63564,1.0
+dal 2017,90,3,t10_90 alto,giù,1410,0.56879,0.39855,2.59902,1.0
+dal 2021,90,3,cot_leva basso + t10_90 alto,giù,723,0.65422,0.42966,1.86146,1.0
+dal 2021,90,3,cot_leva basso + t10_90 alto,giù,723,0.65422,0.42966,1.86146,1.0
+dal 2021,90,3,cot_leva basso + t10_90 alto + reale90 alto,giù,604,0.6904,0.42966,1.80304,1.0
+dal 2021,90,3,t10_90 alto,giù,896,0.60268,0.42966,1.80264,1.0
+dal 2021,90,3,fase giù + cot_gestori alto + wiki30_365 basso,giù,343,0.9242,0.42966,1.80067,1.0
+dal 2021,90,3,reale alto + vix_leva alto,su,912,0.75548,0.57034,1.79858,1.0
+dal 2021,90,3,reale alto + vix_leva alto,su,912,0.75548,0.57034,1.79858,1.0
+dal 2021,90,3,fase giù + wiki30_365 basso,giù,360,0.89722,0.42966,1.78561,1.0
+dal 2021,90,3,fase giù + wiki30_365 basso,giù,360,0.89722,0.42966,1.78561,1.0
+dal 2021,90,3,usd90 basso,su,679,0.80118,0.57034,1.78102,1.0
+dal 2021,90,3,usd90 basso + ndx_leva basso,su,558,0.85125,0.57034,1.76914,1.0
+dal 2021,90,3,usd90 basso + ndx_leva basso,su,558,0.85125,0.57034,1.76914,1.0
+dal 2021,90,3,reale90 alto,giù,869,0.60644,0.42966,1.76309,1.0
+dal 2021,90,3,t10_90 alto + reale90 alto,giù,774,0.62532,0.42966,1.75976,1.0
+dal 2021,90,3,t10_90 alto + reale90 alto,giù,774,0.62532,0.42966,1.75976,1.0
+dal 2017,7,2,affollamento basso + cot_leva basso,su,440,0.675,0.53761,3.53876,0.98507
+dal 2017,7,2,usd30 alto + ndx_leva28 basso,giù,197,0.67005,0.46239,3.37536,0.99502
+dal 2017,7,2,fng30 basso + vix_leva28 alto,su,125,0.76,0.53761,3.10833,1.0
+dal 2017,7,2,reale90 alto + ndx_leva28 basso,giù,427,0.59719,0.46239,2.97958,1.0
+dal 2017,7,2,cot_gestori28 basso + mom90 alto,su,217,0.70507,0.53761,2.89041,1.0
+dal 2017,7,2,affollamento alto + reale90 alto,giù,472,0.58686,0.46239,2.84698,1.0
+dal 2017,7,2,affollamento alto + wiki7_90 basso,giù,564,0.5727,0.46239,2.82646,1.0
+dal 2017,7,2,yen30 alto + liq28 basso,giù,576,0.57465,0.46239,2.7978,1.0
+dal 2017,7,2,dgiu90 basso + mvrv alto,giù,112,0.73214,0.46239,2.79003,1.0
+dal 2017,7,2,dd alto + oro_fondi28 basso,su,488,0.66189,0.53761,2.78624,1.0
+dal 2017,7,2,yen30 basso + ndx_gestori basso,su,508,0.65945,0.53761,2.76868,1.0
+dal 2017,7,2,vol30 basso + ndx_leva28 alto,su,344,0.65407,0.53761,2.69308,1.0
+dal 2017,7,2,wiki7_90 basso + t10_90 alto,giù,467,0.58458,0.46239,2.66017,1.0
+dal 2017,7,2,spx_gestori alto + oro_fondi28 basso,su,434,0.64516,0.53761,2.64128,1.0
+dal 2017,7,2,liq28 alto + ndx_gestori basso,su,527,0.65465,0.53761,2.61195,1.0
+dal 2021,7,2,spx_gestori alto + oro_fondi28 basso,su,339,0.67847,0.52004,3.38701,0.99502
+dal 2021,7,2,dd alto + oro_fondi28 basso,su,308,0.69156,0.52004,3.1351,1.0
+dal 2021,7,2,reale90 alto + ndx_leva28 basso,giù,222,0.68468,0.47996,2.94257,1.0
+dal 2021,7,2,yen30 alto + liq28 basso,giù,406,0.60837,0.47996,2.93547,1.0
+dal 2021,7,2,t10_90 alto + ndx_leva28 basso,giù,217,0.67281,0.47996,2.8728,1.0
+dal 2021,7,2,dgiu90 basso + mvrv alto,giù,112,0.73214,0.47996,2.8354,1.0
+dal 2021,7,2,dgiu90 alto + vol30 basso,giù,50,0.86,0.47996,2.73728,1.0
+dal 2021,7,2,fase giù + ndx_leva28 basso,giù,251,0.60558,0.47996,2.71965,1.0
+dal 2021,7,2,wiki7_90 basso + reale90 alto,giù,349,0.61032,0.47996,2.66952,1.0
+dal 2021,7,2,fase su + oro_fondi28 basso,su,319,0.6395,0.52004,2.64368,1.0
+dal 2021,7,2,mvrv alto + oro_fondi28 basso,su,168,0.70833,0.52004,2.63628,1.0
+dal 2021,7,2,wiki7_90 basso + curva basso,giù,429,0.59674,0.47996,2.5685,1.0
+dal 2021,7,2,cot_gestori28 basso + yen30 alto,su,355,0.64225,0.52004,2.53283,1.0
+dal 2021,7,2,wiki30_365 alto + oro_fondi28 basso,su,120,0.725,0.52004,2.52076,1.0
+dal 2021,7,2,affollamento alto + mom30 basso,giù,301,0.59801,0.47996,2.51126,1.0
+dal 2017,14,2,liq28 alto + ndx_gestori basso,su,527,0.74004,0.55569,3.34312,1.0
+dal 2017,14,2,usd30 alto + ndx_leva28 basso,giù,197,0.6802,0.44431,3.15773,1.0
+dal 2017,14,2,ndx_leva basso + spx_leva28 basso,giù,1033,0.56244,0.44431,3.15555,1.0
+dal 2017,14,2,ndx_leva28 basso + spx_leva28 basso,giù,564,0.59752,0.44431,3.039,1.0
+dal 2017,14,2,liq91 basso + spx_leva28 basso,giù,523,0.62715,0.44431,2.94316,1.0
+dal 2017,14,2,affollamento basso + cot_leva basso,su,433,0.7067,0.55569,2.93151,1.0
+dal 2017,14,2,wiki7_90 alto + liq28 alto,su,332,0.77108,0.55569,2.91918,1.0
+dal 2017,14,2,wiki7_90 basso + spx_leva28 basso,giù,487,0.61396,0.44431,2.88771,1.0
+dal 2017,14,2,cot_leva basso + ndx_leva28 alto,su,505,0.67525,0.55569,2.88658,1.0
+dal 2017,14,2,curva basso + ndx_leva28 basso,giù,929,0.53283,0.44431,2.87566,1.0
+dal 2017,14,2,wiki7_90 basso + t10_90 alto,giù,467,0.62313,0.44431,2.82539,1.0
+dal 2017,14,2,mvrv alto + oro_fondi28 basso,su,272,0.76838,0.55569,2.8218,1.0
+dal 2017,14,2,fng30 alto + spx_leva28 alto,su,195,0.78462,0.55569,2.80305,1.0
+dal 2017,14,2,fng30 alto + vix_leva28 basso,su,244,0.7459,0.55569,2.76719,1.0
+dal 2017,14,2,g_ath basso + oro_fondi28 basso,su,311,0.74598,0.55569,2.76517,1.0
+dal 2021,14,2,spx_gestori alto + oro_fondi28 basso,su,339,0.74041,0.52487,3.34466,1.0
+dal 2021,14,2,wiki30_365 alto + oro_fondi28 basso,su,120,0.875,0.52487,2.98309,1.0
+dal 2021,14,2,cot_gestori28 basso + usd30 alto,su,264,0.75,0.52487,2.97418,1.0
+dal 2021,14,2,mvrv alto + oro_fondi28 basso,su,168,0.80357,0.52487,2.93319,1.0
+dal 2021,14,2,fase giù + cot_gestori28 alto,giù,202,0.67327,0.47513,2.81736,1.0
+dal 2021,14,2,fase giù + reale basso,giù,222,0.7027,0.47513,2.74157,1.0
+dal 2021,14,2,wiki7_90 basso + t10_90 alto,giù,287,0.65854,0.47513,2.68597,1.0
+dal 2021,14,2,wiki7_90 basso + curva basso,giù,429,0.6317,0.47513,2.66873,1.0
+dal 2021,14,2,dgiu90 basso + dsu90 basso,giù,154,0.72727,0.47513,2.66162,1.0
+dal 2021,14,2,ndx_leva28 alto + vix_leva28 basso,su,203,0.72414,0.52487,2.6541,1.0
+dal 2021,14,2,wiki7_90 basso + spx_leva alto,giù,169,0.73373,0.47513,2.65095,1.0
+dal 2021,14,2,dd alto + oro_fondi28 basso,su,308,0.72403,0.52487,2.63579,1.0
+dal 2021,14,2,fase su + oro_fondi28 basso,su,335,0.69254,0.52487,2.60901,1.0
+dal 2021,14,2,fng alto + oro_fondi28 basso,su,249,0.72289,0.52487,2.56515,1.0
+dal 2021,14,2,dgiu90 basso + mvrv alto,giù,112,0.79464,0.47513,2.558,1.0
+dal 2017,30,2,ndx_leva basso + spx_leva28 basso,giù,1017,0.61455,0.44249,4.06141,0.44279
+dal 2017,30,2,ndx_leva28 basso + spx_leva28 basso,giù,564,0.62766,0.44249,3.18599,1.0
+dal 2017,30,2,spx_leva28 basso,giù,1181,0.55715,0.44249,3.1353,1.0
+dal 2017,30,2,curva basso + ndx_leva28 basso,giù,929,0.56728,0.44249,3.13403,1.0
+dal 2017,30,2,affollamento alto + spx_leva28 basso,giù,490,0.64898,0.44249,3.10223,1.0
+dal 2017,30,2,reale90 alto + spx_leva28 basso,giù,499,0.65531,0.44249,3.00857,1.0
+dal 2017,30,2,ndx_leva basso + ndx_leva28 basso,giù,1072,0.55224,0.44249,2.99653,1.0
+dal 2017,30,2,wiki7_90 basso + spx_leva28 basso,giù,487,0.64887,0.44249,2.99179,1.0
+dal 2017,30,2,reale90 basso + ndx_leva28 alto,su,332,0.8494,0.55751,2.92233,1.0
+dal 2017,30,2,spx_leva28 basso + vix_leva28 alto,giù,395,0.66835,0.44249,2.90505,1.0
+dal 2017,30,2,spx_leva basso + spx_leva28 basso,giù,576,0.62847,0.44249,2.8343,1.0
+dal 2017,30,2,wiki7_90 alto + liq28 alto,su,332,0.83434,0.55751,2.829,1.0
+dal 2017,30,2,cot_leva basso + usd90 basso,su,794,0.71662,0.55751,2.81039,1.0
+dal 2017,30,2,reale90 basso + ndx_gestori basso,su,464,0.78017,0.55751,2.80773,1.0
+dal 2017,30,2,dsu90 basso + spx_leva28 basso,giù,475,0.62105,0.44249,2.75819,1.0
+dal 2021,30,2,ndx_leva basso + spx_leva28 basso,giù,597,0.62647,0.47321,2.88217,1.0
+dal 2021,30,2,spx_gestori alto + oro_fondi28 basso,su,339,0.75221,0.52679,2.43352,1.0
+dal 2021,30,2,wiki7_90 basso + spx_leva28 basso,giù,306,0.70915,0.47321,2.41947,1.0
+dal 2021,30,2,dgiu90 basso + dsu90 basso,giù,154,0.92208,0.47321,2.387,1.0
+dal 2021,30,2,spx_leva basso + spx_leva28 basso,giù,524,0.60496,0.47321,2.38629,1.0
+dal 2021,30,2,reale90 alto + spx_leva28 basso,giù,373,0.65952,0.47321,2.34451,1.0
+dal 2021,30,2,reale alto + oro_fondi28 basso,su,338,0.73669,0.52679,2.28804,1.0
+dal 2021,30,2,fase su + wiki7_90 alto,su,395,0.70633,0.52679,2.2672,1.0
+dal 2021,30,2,spx_leva28 basso,giù,709,0.57405,0.47321,2.26058,1.0
+dal 2021,30,2,affollamento alto + usd90 basso,su,359,0.72702,0.52679,2.18713,1.0
+dal 2021,30,2,gpr30 alto + usd90 basso,su,524,0.69466,0.52679,2.17152,1.0
+dal 2021,30,2,wiki7_90 basso + t10_90 alto,giù,287,0.70383,0.47321,2.15241,1.0
+dal 2021,30,2,reale alto + oro_fondi basso,su,313,0.75719,0.52679,2.13081,1.0
+dal 2021,30,2,ndx_leva basso + vix_leva28 alto,giù,401,0.63092,0.47321,2.13076,1.0
+dal 2021,30,2,wiki7_90 basso + ndx_leva basso,giù,596,0.5906,0.47321,2.12705,1.0
+dal 2017,60,2,wiki30_365 basso + t10_90 alto,giù,549,0.80146,0.4226,3.24066,1.0
+dal 2017,60,2,fase giù + wiki30_365 basso,giù,621,0.79227,0.4226,3.20804,1.0
+dal 2017,60,2,fase su + usd90 basso,su,949,0.78504,0.5774,3.05864,1.0
+dal 2017,60,2,usd90 basso,su,1357,0.74208,0.5774,3.04111,1.0
+dal 2017,60,2,t10_90 alto + liq91 basso,giù,701,0.68902,0.4226,3.00484,1.0
+dal 2017,60,2,reale90 alto + liq91 basso,giù,733,0.68213,0.4226,2.95731,1.0
+dal 2017,60,2,dd alto + usd90 basso,su,850,0.8,0.5774,2.84116,1.0
+dal 2017,60,2,wiki30_365 basso + liq91 basso,giù,797,0.67378,0.4226,2.79533,1.0
+dal 2017,60,2,usd90 basso + ndx_leva basso,su,1141,0.73707,0.5774,2.79156,1.0
+dal 2017,60,2,wiki30_365 basso + reale90 alto,giù,568,0.75352,0.4226,2.7898,1.0
+dal 2017,60,2,gpr30 alto + usd90 basso,su,796,0.79899,0.5774,2.78924,1.0
+dal 2017,60,2,fase giù + t10_90 alto,giù,639,0.69484,0.4226,2.77383,1.0
+dal 2017,60,2,cot_leva basso + usd90 basso,su,794,0.77834,0.5774,2.71764,1.0
+dal 2017,60,2,reale90 alto + ndx_leva basso,giù,1093,0.60384,0.4226,2.63258,1.0
+dal 2017,60,2,t10_90 alto + reale90 alto,giù,1123,0.59394,0.4226,2.56115,1.0
+dal 2021,60,2,usd90 basso,su,690,0.75507,0.54274,2.41634,1.0
+dal 2021,60,2,usd90 basso + ndx_leva basso,su,560,0.7875,0.54274,2.27793,1.0
+dal 2021,60,2,fase giù + wiki30_365 basso,giù,378,0.81746,0.45726,2.14442,1.0
+dal 2021,60,2,fase su + usd90 basso,su,549,0.77049,0.54274,2.08505,1.0
+dal 2021,60,2,usd90 basso + vix_leva alto,su,462,0.80952,0.54274,2.0321,1.0
+dal 2021,60,2,t10_90 alto,giù,896,0.5904,0.45726,2.02909,1.0
+dal 2021,60,2,cot_leva basso + t10_90 alto,giù,723,0.61826,0.45726,1.97204,1.0
+dal 2021,60,2,gpr30 alto + usd90 basso,su,524,0.76908,0.54274,1.95979,1.0
+dal 2021,60,2,t10_90 alto + reale90 alto,giù,774,0.60336,0.45726,1.92173,1.0
+dal 2021,60,2,reale90 alto,giù,869,0.58803,0.45726,1.91775,1.0
+dal 2021,60,2,reale90 alto + ndx_leva basso,giù,737,0.60651,0.45726,1.90507,1.0
+dal 2021,60,2,wiki30_365 basso + t10_90 alto,giù,358,0.78771,0.45726,1.87943,1.0
+dal 2021,60,2,usd90 basso + reale alto,su,570,0.74211,0.54274,1.87827,1.0
+dal 2021,60,2,reale90 basso + ndx_leva basso,su,409,0.81418,0.54274,1.87297,1.0
+dal 2021,60,2,t10_90 alto + ndx_leva basso,giù,766,0.5953,0.45726,1.84783,1.0
+dal 2017,90,2,fase giù + wiki30_365 basso,giù,611,0.88052,0.39855,3.05938,1.0
+dal 2017,90,2,fase giù,giù,1100,0.64273,0.39855,2.95888,1.0
+dal 2017,90,2,fase su,su,2074,0.73095,0.60145,2.95888,1.0
+dal 2017,90,2,wiki30_365 basso + t10_90 alto,giù,549,0.87614,0.39855,2.76937,1.0
+dal 2017,90,2,fase giù + curva basso,giù,1014,0.63905,0.39855,2.73893,1.0
+dal 2017,90,2,fase giù + ndx_leva basso,giù,925,0.6573,0.39855,2.71052,1.0
+dal 2017,90,2,fase su + curva basso,su,1587,0.76686,0.60145,2.63564,1.0
+dal 2017,90,2,t10_90 alto,giù,1410,0.56879,0.39855,2.59902,1.0
+dal 2017,90,2,fase su + usd90 basso,su,980,0.82959,0.60145,2.57489,1.0
+dal 2017,90,2,fase giù + t10_90 alto,giù,591,0.79357,0.39855,2.51677,1.0
+dal 2017,90,2,t10_90 alto + reale90 alto,giù,1123,0.6073,0.39855,2.50451,1.0
+dal 2017,90,2,wiki30_365 basso + spx_leva alto,giù,649,0.75809,0.39855,2.49066,1.0
+dal 2017,90,2,fase su + ndx_leva basso,su,1827,0.72578,0.60145,2.47586,1.0
+dal 2017,90,2,t10_90 alto + ndx_leva basso,giù,1246,0.57384,0.39855,2.42253,1.0
+dal 2017,90,2,wiki7_90 basso + t10_90 alto,giù,467,0.86296,0.39855,2.38387,1.0
+dal 2021,90,2,cot_leva basso + t10_90 alto,giù,723,0.65422,0.42966,1.86146,1.0
+dal 2021,90,2,t10_90 alto,giù,896,0.60268,0.42966,1.80264,1.0
+dal 2021,90,2,reale alto + vix_leva alto,su,912,0.75548,0.57034,1.79858,1.0
+dal 2021,90,2,fase giù + wiki30_365 basso,giù,360,0.89722,0.42966,1.78561,1.0
+dal 2021,90,2,usd90 basso,su,679,0.80118,0.57034,1.78102,1.0
+dal 2021,90,2,usd90 basso + ndx_leva basso,su,558,0.85125,0.57034,1.76914,1.0
+dal 2021,90,2,reale90 alto,giù,869,0.60644,0.42966,1.76309,1.0
+dal 2021,90,2,t10_90 alto + reale90 alto,giù,774,0.62532,0.42966,1.75976,1.0
+dal 2021,90,2,fase su + vix_leva alto,su,755,0.78411,0.57034,1.73882,1.0
+dal 2021,90,2,fase giù + cot_gestori alto,giù,502,0.751,0.42966,1.73228,1.0
+dal 2021,90,2,cot_leva basso + reale90 alto,giù,641,0.66459,0.42966,1.72038,1.0
+dal 2021,90,2,fase su + ndx_leva basso,su,1060,0.7217,0.57034,1.70253,1.0
+dal 2021,90,2,reale90 basso + ndx_leva basso,su,393,0.95165,0.57034,1.69735,1.0
+dal 2021,90,2,usd90 basso + vix_leva alto,su,462,0.89177,0.57034,1.68385,1.0
+dal 2021,90,2,fase giù,giù,529,0.7259,0.42966,1.68222,1.0
+dal 2017,7,1,affollamento basso,su,922,0.61388,0.53761,2.4889,1.0
+dal 2017,7,1,z50 alto,su,1083,0.59372,0.53761,2.19902,1.0
+dal 2017,7,1,usd90 basso,su,1357,0.59027,0.53761,2.06683,1.0
+dal 2017,7,1,affollamento alto,giù,1311,0.5164,0.46239,2.03583,1.0
+dal 2017,7,1,mom30 alto,su,994,0.59859,0.53761,2.02458,1.0
+dal 2017,7,1,liq28 alto,su,876,0.60388,0.53761,1.97153,1.0
+dal 2017,7,1,liq91 basso,giù,1416,0.50282,0.46239,1.7582,1.0
+dal 2017,7,1,spx_gestori basso,giù,693,0.52381,0.46239,1.71393,1.0
+dal 2017,7,1,wiki7_90 basso,giù,1196,0.50753,0.46239,1.69684,1.0
+dal 2017,7,1,reale90 alto,giù,1290,0.50698,0.46239,1.58992,1.0
+dal 2017,7,1,ndx_leva28 basso,giù,1120,0.49643,0.46239,1.58246,1.0
+dal 2017,7,1,yen30 basso,su,944,0.58475,0.53761,1.54384,1.0
+dal 2017,7,1,ndx_leva basso,giù,2822,0.47271,0.46239,1.53636,1.0
+dal 2017,7,1,dgiu90 basso,giù,1452,0.50138,0.46239,1.50628,1.0
+dal 2017,7,1,cot_gestori28 basso,su,817,0.57038,0.53761,1.39141,1.0
+dal 2021,7,1,ndx_leva28 basso,giù,536,0.54291,0.47996,1.81689,1.0
+dal 2021,7,1,affollamento alto,giù,861,0.52265,0.47996,1.75615,1.0
+dal 2021,7,1,cot_gestori28 basso,su,576,0.57639,0.52004,1.70805,1.0
+dal 2021,7,1,oro_fondi28 basso,su,531,0.57627,0.52004,1.62362,1.0
+dal 2021,7,1,fase su,su,1090,0.54495,0.52004,1.54908,1.0
+dal 2021,7,1,fase giù,giù,706,0.51841,0.47996,1.54908,1.0
+dal 2021,7,1,liq28 basso,giù,693,0.52237,0.47996,1.48615,1.0
+dal 2021,7,1,wiki7_90 basso,giù,713,0.52454,0.47996,1.43208,1.0
+dal 2021,7,1,gpr30 basso,su,225,0.60444,0.52004,1.37716,1.0
+dal 2021,7,1,usd90 basso,su,690,0.56812,0.52004,1.37463,1.0
+dal 2021,7,1,liq28 alto,su,422,0.58294,0.52004,1.37145,1.0
+dal 2021,7,1,ndx_leva basso,giù,1510,0.49272,0.47996,1.35643,1.0
+dal 2021,7,1,reale90 basso,su,511,0.56947,0.52004,1.32481,1.0
+dal 2021,7,1,spx_leva alto,giù,386,0.54663,0.47996,1.32223,1.0
+dal 2021,7,1,mom30 basso,giù,652,0.5184,0.47996,1.3115,1.0
+dal 2017,14,1,affollamento basso,su,915,0.66011,0.55569,2.462,1.0
+dal 2017,14,1,ndx_leva28 basso,giù,1120,0.51071,0.44431,2.40768,1.0
+dal 2017,14,1,spx_leva28 basso,giù,1197,0.52715,0.44431,2.40298,1.0
+dal 2017,14,1,ndx_leva28 alto,su,897,0.6466,0.55569,2.37339,1.0
+dal 2017,14,1,ndx_leva basso,giù,2815,0.46536,0.44431,2.27278,1.0
+dal 2017,14,1,liq28 alto,su,875,0.64571,0.55569,2.04818,1.0
+dal 2017,14,1,liq91 basso,giù,1409,0.50532,0.44431,1.94564,1.0
+dal 2017,14,1,z50 alto,su,1083,0.62696,0.55569,1.87993,1.0
+dal 2017,14,1,usd90 basso,su,1357,0.61975,0.55569,1.8655,1.0
+dal 2017,14,1,fng30 alto,su,785,0.62548,0.55569,1.76552,1.0
+dal 2017,14,1,mom30 alto,su,994,0.63481,0.55569,1.76148,1.0
+dal 2017,14,1,wiki7_90 basso,giù,1196,0.49833,0.44431,1.4573,1.0
+dal 2017,14,1,wiki30_365 basso,giù,1262,0.50713,0.44431,1.41855,1.0
+dal 2017,14,1,dgiu90 basso,giù,1445,0.49689,0.44431,1.41788,1.0
+dal 2017,14,1,ndx_gestori basso,su,1748,0.59668,0.55569,1.40732,1.0
+dal 2021,14,1,oro_fondi28 basso,su,531,0.63653,0.52487,2.27948,1.0
+dal 2021,14,1,ndx_leva28 alto,su,437,0.61785,0.52487,2.1228,1.0
+dal 2021,14,1,fase su,su,1100,0.57,0.52487,1.80366,1.0
+dal 2021,14,1,fase giù,giù,689,0.54717,0.47513,1.80366,1.0
+dal 2021,14,1,g_ath basso,giù,800,0.5525,0.47513,1.76309,1.0
+dal 2021,14,1,affollamento basso,su,381,0.62467,0.52487,1.72311,1.0
+dal 2021,14,1,usd30 alto,su,628,0.59554,0.52487,1.71954,1.0
+dal 2021,14,1,wiki7_90 basso,giù,713,0.54558,0.47513,1.6414,1.0
+dal 2021,14,1,g_ath alto,su,412,0.6335,0.52487,1.59614,1.0
+dal 2021,14,1,ndx_leva basso,giù,1503,0.49701,0.47513,1.59332,1.0
+dal 2021,14,1,fng30 alto,su,517,0.59961,0.52487,1.55068,1.0
+dal 2021,14,1,spx_leva alto,giù,386,0.58031,0.47513,1.53629,1.0
+dal 2021,14,1,reale alto,su,1227,0.56398,0.52487,1.53492,1.0
+dal 2021,14,1,cot_gestori28 basso,su,576,0.59549,0.52487,1.5223,1.0
+dal 2021,14,1,spx_leva28 basso,giù,725,0.53655,0.47513,1.47825,1.0
+dal 2017,30,1,spx_leva28 basso,giù,1181,0.55715,0.44249,3.1353,1.0
+dal 2017,30,1,ndx_leva28 basso,giù,1120,0.53571,0.44249,2.72829,1.0
+dal 2017,30,1,usd90 basso,su,1357,0.66618,0.55751,2.45126,1.0
+dal 2017,30,1,ndx_leva28 alto,su,897,0.6544,0.55751,2.02699,1.0
+dal 2017,30,1,liq28 alto,su,875,0.65943,0.55751,1.97199,1.0
+dal 2017,30,1,wiki7_90 alto,su,1091,0.64803,0.55751,1.93882,1.0
+dal 2017,30,1,affollamento basso,su,905,0.6663,0.55751,1.8792,1.0
+dal 2017,30,1,spx_leva28 alto,su,1071,0.63492,0.55751,1.77551,1.0
+dal 2017,30,1,ndx_leva basso,giù,2799,0.46302,0.44249,1.58313,1.0
+dal 2017,30,1,wiki30_365 basso,giù,1259,0.53296,0.44249,1.58221,1.0
+dal 2017,30,1,vix_leva28 alto,giù,1054,0.48861,0.44249,1.5377,1.0
+dal 2017,30,1,reale90 basso,su,1107,0.63957,0.55751,1.48575,1.0
+dal 2017,30,1,vix_leva basso,su,433,0.7067,0.55751,1.4444,1.0
+dal 2017,30,1,fase giù,giù,1254,0.49123,0.44249,1.38156,1.0
+dal 2017,30,1,fase su,su,1980,0.58838,0.55751,1.38156,1.0
+dal 2021,30,1,spx_leva28 basso,giù,709,0.57405,0.47321,2.26058,1.0
+dal 2021,30,1,usd90 basso,su,690,0.64928,0.52679,2.09983,1.0
+dal 2021,30,1,oro_fondi28 basso,su,531,0.63465,0.52679,1.89457,1.0
+dal 2021,30,1,vix_leva28 alto,giù,453,0.59603,0.47321,1.88349,1.0
+dal 2021,30,1,vix_leva28 basso,su,651,0.59293,0.52679,1.6041,1.0
+dal 2021,30,1,affollamento basso,su,371,0.65499,0.52679,1.54203,1.0
+dal 2021,30,1,cot_gestori28 alto,giù,504,0.56349,0.47321,1.53149,1.0
+dal 2021,30,1,reale alto,su,1211,0.58464,0.52679,1.48691,1.0
+dal 2021,30,1,wiki7_90 basso,giù,713,0.55259,0.47321,1.47923,1.0
+dal 2021,30,1,fase giù,giù,617,0.55916,0.47321,1.47152,1.0
+dal 2021,30,1,fase su,su,1156,0.57266,0.52679,1.47152,1.0
+dal 2021,30,1,g_ath basso,giù,784,0.55867,0.47321,1.3713,1.0
+dal 2021,30,1,usd90 alto,giù,527,0.56926,0.47321,1.35284,1.0
+dal 2021,30,1,reale90 basso,su,511,0.62622,0.52679,1.34329,1.0
+dal 2021,30,1,g_ath alto,su,412,0.66019,0.52679,1.3298,1.0
+dal 2017,60,1,usd90 basso,su,1357,0.74208,0.5774,3.04111,1.0
+dal 2017,60,1,fase su,su,2028,0.66075,0.5774,2.32479,1.0
+dal 2017,60,1,fase giù,giù,1176,0.56633,0.4226,2.32479,1.0
+dal 2017,60,1,reale90 alto,giù,1290,0.56124,0.4226,2.22441,1.0
+dal 2017,60,1,spx_leva28 basso,giù,1151,0.54387,0.4226,2.20769,1.0
+dal 2017,60,1,liq91 basso,giù,1363,0.53852,0.4226,2.19584,1.0
+dal 2017,60,1,t10_90 alto,giù,1410,0.54681,0.4226,2.12387,1.0
+dal 2017,60,1,wiki30_365 basso,giù,1245,0.57751,0.4226,2.08325,1.0
+dal 2017,60,1,pos90 alto,su,1239,0.68604,0.5774,2.06987,1.0
+dal 2017,60,1,liq28 alto,su,875,0.72571,0.5774,2.01595,1.0
+dal 2017,60,1,wiki7_90 alto,su,1069,0.69504,0.5774,1.97101,1.0
+dal 2017,60,1,reale90 basso,su,1083,0.70083,0.5774,1.7587,1.0
+dal 2017,60,1,liq28 basso,giù,1236,0.50809,0.4226,1.71686,1.0
+dal 2017,60,1,liq91 alto,su,875,0.72229,0.5774,1.64012,1.0
+dal 2017,60,1,dsu90 basso,su,1281,0.64871,0.5774,1.49112,1.0
+dal 2021,60,1,usd90 basso,su,690,0.75507,0.54274,2.41634,1.0
+dal 2021,60,1,t10_90 alto,giù,896,0.5904,0.45726,2.02909,1.0
+dal 2021,60,1,reale90 alto,giù,869,0.58803,0.45726,1.91775,1.0
+dal 2021,60,1,fase su,su,1182,0.63706,0.54274,1.76696,1.0
+dal 2021,60,1,fase giù,giù,561,0.65597,0.45726,1.76696,1.0
+dal 2021,60,1,reale90 basso,su,487,0.75359,0.54274,1.73078,1.0
+dal 2021,60,1,t10_90 basso,su,473,0.75899,0.54274,1.71389,1.0
+dal 2021,60,1,spx_leva28 basso,giù,679,0.59794,0.45726,1.58145,1.0
+dal 2021,60,1,g_ath alto,su,412,0.75485,0.54274,1.41999,1.0
+dal 2021,60,1,liq91 basso,giù,679,0.56996,0.45726,1.29512,1.0
+dal 2021,60,1,usd90 alto,giù,527,0.60721,0.45726,1.27878,1.0
+dal 2021,60,1,wiki30_365 basso,giù,834,0.55755,0.45726,1.25379,1.0
+dal 2021,60,1,g_ath basso,giù,754,0.55968,0.45726,1.23737,1.0
+dal 2021,60,1,spx_gestori basso,giù,240,0.775,0.45726,1.2361,1.0
+dal 2021,60,1,mvrv alto,giù,639,0.56495,0.45726,1.19114,1.0
+dal 2017,90,1,fase giù,giù,1100,0.64273,0.39855,2.95888,1.0
+dal 2017,90,1,fase su,su,2074,0.73095,0.60145,2.95888,1.0
+dal 2017,90,1,t10_90 alto,giù,1410,0.56879,0.39855,2.59902,1.0
+dal 2017,90,1,usd90 basso,su,1346,0.76226,0.60145,2.3298,1.0
+dal 2017,90,1,reale90 alto,giù,1290,0.56589,0.39855,2.27185,1.0
+dal 2017,90,1,usd30 basso,su,1154,0.76776,0.60145,2.08568,1.0
+dal 2017,90,1,wiki30_365 basso,giù,1215,0.58436,0.39855,2.08418,1.0
+dal 2017,90,1,reale90 basso,su,1054,0.78748,0.60145,2.02036,1.0
+dal 2017,90,1,t10_90 basso,su,982,0.7668,0.60145,1.72219,1.0
+dal 2017,90,1,g_ath alto,su,1238,0.7496,0.60145,1.59873,1.0
+dal 2017,90,1,dsu90 basso,su,1258,0.71304,0.60145,1.55955,1.0
+dal 2017,90,1,pos90 alto,su,1233,0.71452,0.60145,1.5031,1.0
+dal 2017,90,1,liq91 basso,giù,1333,0.49362,0.39855,1.46202,1.0
+dal 2017,90,1,wiki7_90 alto,su,1068,0.73034,0.60145,1.42041,1.0
+dal 2017,90,1,yen30 basso,su,938,0.73348,0.60145,1.34007,1.0
+dal 2021,90,1,t10_90 alto,giù,896,0.60268,0.42966,1.80264,1.0
+dal 2021,90,1,usd90 basso,su,679,0.80118,0.57034,1.78102,1.0
+dal 2021,90,1,reale90 alto,giù,869,0.60644,0.42966,1.76309,1.0
+dal 2021,90,1,fase giù,giù,529,0.7259,0.42966,1.68222,1.0
+dal 2021,90,1,fase su,su,1184,0.7027,0.57034,1.68222,1.0
+dal 2021,90,1,reale90 basso,su,458,0.86681,0.57034,1.55426,1.0
+dal 2021,90,1,usd30 basso,su,623,0.7801,0.57034,1.42482,1.0
+dal 2021,90,1,t10_90 basso,su,449,0.84187,0.57034,1.40844,1.0
+dal 2021,90,1,vix_leva alto,su,1045,0.69091,0.57034,1.34631,1.0
+dal 2021,90,1,reale alto,su,1151,0.67593,0.57034,1.29248,1.0
+dal 2021,90,1,usd90 alto,giù,527,0.63947,0.42966,1.2543,1.0
+dal 2021,90,1,g_ath alto,su,412,0.8301,0.57034,1.1725,1.0
+dal 2021,90,1,mvrv alto,giù,622,0.57395,0.42966,1.05169,1.0
+dal 2021,90,1,spx_gestori alto,su,1171,0.6567,0.57034,1.05092,1.0
+dal 2021,90,1,yen30 basso,su,483,0.75776,0.57034,1.03019,1.0
