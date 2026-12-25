@@ -41,7 +41,7 @@ def domanda():
 
 def calibrazione():
     c, t = pd.read_csv(R / "tocchi_calibrazione.csv").set_index(["h", "metodo"]), T.ufficiale(pd.read_csv(R / "tocchi.csv"))
-    fig, ax = plt.subplots(1, 3, figsize=(9, 4.7), sharey=True)
+    fig, ax = plt.subplots(1, 3, figsize=(9, 4.2), sharey=True)
     for a, h in zip(ax, (7, 30, 90)):
         r = c.loc[(h, t[h])]
         a.plot([0, 100], [0, 100], color=GRIGIO, lw=1)
@@ -51,9 +51,10 @@ def calibrazione():
         a.set(xlim=(0, 100), ylim=(0, 100), aspect="equal", xlabel="Probabilità dichiarata, %")
         a.set_title(f"{h} giorni", loc="left", fontsize=10.5, color=INCHIOSTRO)
     ax[0].set_ylabel("Quante volte è successo, %")
-    fig.legend(*ax[0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.01, 0.92), ncol=2, frameon=False, fontsize=9)
+    fig.legend(*ax[0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.01, 0.89), ncol=2, frameon=False, fontsize=9)
     G2.titolo(fig, "Le probabilità dichiarate assomigliano a quelle vere", "Sulla linea grigia dichiarato e successo coincidono. Livelli a 2, 5, 10, 15, 20 e 30% dal prezzo, ogni giorno dal 2017 al 2025")
-    fig.tight_layout(rect=(0, 0.03, 1, 0.88))
+    fig.texts[1].set_y(0.925)   # figura bassa: il sottotitolo scende per non toccare il titolo
+    fig.tight_layout(rect=(0, 0.03, 1, 0.86))
     fig.savefig(BASE / "calibrazione.png", dpi=160)
 
 

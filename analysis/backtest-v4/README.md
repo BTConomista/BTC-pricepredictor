@@ -105,7 +105,16 @@ Costo dello 0,10% a ogni entrata o uscita, contanti a rendimento zero, 2017-2025
 - Funding, open interest, liquidazioni e long/short degli exchange non entrano qui: i diritti di ripubblicazione non sono verificati.
 - Ricerca, non un consiglio di investimento.
 
-## 8. File
+## 8. Che cosa manca
+
+- **La prova sui prezzi dall'8 dicembre 2025 a oggi.** Le regole congelate di V2, V3 e V4 non ci sono mai passate. Si può fare una volta sola, quindi serve una decisione esplicita.
+- **Storico delle liquidazioni.** Le fonti gratuite conservano da pochi giorni a pochi mesi: per averlo bisogna registrarle ogni giorno da adesso.
+- **Dati degli exchange nel backtest pubblico** (funding, open interest, conti long e short, candele orarie): fermi finché i diritti di ripubblicazione non sono verificati.
+- **Flussi degli ETF:** esistono da gennaio 2024, troppo pochi per una prova seria.
+- **Data di confine mobile in tre script vecchi** (`explore_correlations.py`, `study_moving_averages.py`, `study_dominance_expectations.py`): si fermano a «oggi meno 12 mesi», quindi rieseguiti adesso leggerebbero prezzi successivi al 7 dicembre 2025. Va fissata prima di usarli di nuovo.
+- **Chiave gratuita di Explore21:** dal 1° gennaio 2027 serve per lo storico completo.
+
+## 9. File
 
 - [`risultati/`](risultati/): tutti i numeri di questa pagina. `dopo_*.csv` contiene i controlli aggiunti dopo.
 - Codice: [`scripts/v4/`](../../scripts/v4/). Per rieseguire: `python scripts/v2/esperimenti.py` per scaricare i prezzi, poi `python scripts/v4/esegui.py`.
