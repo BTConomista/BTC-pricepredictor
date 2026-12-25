@@ -14,7 +14,7 @@ import esegui_v6 as V  # noqa: I001  (imposta i percorsi)
 import pandas as pd
 import tutti as A
 
-INTERI = ("riassunto", "scelte", "insieme", "regole", "segnali", "alberi", "taratura", "blocchi", "classi", "soldi", "basi", "dopo_tocco", "dopo_propri", "dopo_fasce", "dopo_anni", "dopo_gare", "dopo_classi", "dopo_quattro", "dopo_celle", "dopo_senno", "dopo_quaterne")
+INTERI = ("riassunto", "scelte", "insieme", "regole", "segnali", "alberi", "taratura", "blocchi", "classi", "soldi", "basi", "dopo_tocco", "dopo_propri", "dopo_fasce", "dopo_anni", "dopo_gare", "dopo_classi", "dopo_quattro", "dopo_celle", "dopo_senno", "dopo_quaterne", "dopo_taratura")
 OGGI = ("indicatori", "simili", "cammini", "basi", "oggi", "dopo_oggi", "dopo_gare", "dopo_vicino", "dopo_dati")
 
 

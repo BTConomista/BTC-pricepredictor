@@ -534,3 +534,28 @@ def test_senno_di_poi():
     assert abs(r.loc["2016", "dopo_i_primi_1"] + 0.01) < 1e-9 and r.loc["2016", "prima_e_dopo"] < 0
     a, b = (t >= "2021-01-01") & (t < "2023-01-01"), (t >= "2023-01-01") & (t < t[len(t) - B.TEMPO])
     assert abs(r.loc["2020", "dopo_i_primi_1"] - 0.02 * a.sum() / (a.sum() + b.sum())) < 1e-9
+
+
+def test_falsi_allarmi():
+    d = finto(5211, 5)
+    g, r = B.tagli(d.index), np.log(d["close"]).diff().to_numpy()[1:]
+    pd.testing.assert_frame_equal(G.inventato(d, 2, B.F.BLOCCO), V.finto(d, 2, B.F.SEME + 1))
+    dove = pd.Series(np.arange(len(d)), d["volume"].to_numpy())                # il volume, tutto diverso, dice da quale giorno viene ogni riga
+    for media, di_fila in ((B.F.BLOCCO, 1 - 1 / B.F.BLOCCO), (1, 0)):
+        a = G.inventato(d, 2, media)
+        s, k = np.log(a["close"]).diff().to_numpy()[1:], dove[a["volume"].to_numpy()].to_numpy()[1:]
+        for x, y in itertools.pairwise(g):
+            assert abs(s[x:y].sum() - r[x:y].sum()) < 1e-9 and k[x:y].min() > x and k[x:y].max() <= y      # stessa salita, giorni dello stesso tratto
+            assert abs((np.diff(k[x:y]) == 1).mean() - di_fila) < 0.03
+    t = G.falsi_allarmi(d, 4, 19, 2)
+    assert t["prove"].tolist() == [4, 8] * 4 and t["giorni_per_pezzo"].tolist() == [B.F.BLOCCO] * 4 + [1] * 4
+    p = []                                                                     # una riga rifatta a mano
+    for k in range(4):
+        E, esiti = G._inventati((d, k, 1, 19))
+        Y, h, peso = esiti[1]
+        u = R.dopo_i_segnali(E.iloc[B.riga(d.index, "2017-01-01"):len(d) - h], Y[B.riga(d.index, "2017-01-01"):len(d) - h], peso)
+        z = u.attrs["massimi"]
+        assert abs(u["z"].abs().max() - z[0]) < 1e-9
+        p.append((z >= z[0] - 1e-9).mean())
+    v = t[(t["giorni_per_pezzo"] == 1) & (t["bersaglio"] == "30 giorni") & (t["segnali"] == "propri")].iloc[0]
+    assert abs(v["p_medio"] - np.mean(p)) < 1e-12 and v["sotto_5"] == np.mean(np.array(p) <= 0.05)

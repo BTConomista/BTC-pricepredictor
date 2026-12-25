@@ -1,0 +1,9 @@
+giorni_per_pezzo,bersaglio,segnali,prove,sotto_5,sotto_1,p_medio
+30,45k o 55k,propri,40,0.35,0.15,0.22325
+30,45k o 55k,di un altro mercato,80,0.075,0.0,0.49575
+30,30 giorni,propri,40,0.125,0.1,0.424
+30,30 giorni,di un altro mercato,80,0.0875,0.0,0.47612
+1,45k o 55k,propri,40,0.1,0.075,0.5
+1,45k o 55k,di un altro mercato,80,0.05,0.025,0.46662
+1,30 giorni,propri,40,0.075,0.0,0.49275
+1,30 giorni,di un altro mercato,80,0.025,0.0,0.49512

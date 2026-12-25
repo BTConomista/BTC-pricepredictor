@@ -111,7 +111,21 @@ Di quanto è cambiata in tre mesi la differenza tra il tasso a 30 anni e quello 
 
 ## 7. Il metodo è tarato?
 
-In corso: la stessa procedura gira su 40 mercati inventati senza direzione, trattati come veri. I risultati si aggiungono qui appena finisce.
+La stessa procedura su 40 mercati inventati senza direzione, trattati come veri, per due domande dal 2017. Quante volte grida al risultato:
+
+| Soglia | Attesi | Combinazioni | Scelte sul passato | Modelli su tutto | Regole | Segnali tecnici |
+|---|---|---|---|---|---|---|
+| 5%, 45k o 55k | 5% | 7,5% | 7,5% | 5% | 7,5% | 35% |
+| 5%, a 30 giorni | 5% | 5% | 10% | 10% | 12,5% | 12,5% |
+| 1%, 45k o 55k | 1% | 2,5% | 5% | 2,5% | 0% | 15% |
+| 1%, a 30 giorni | 1% | 0% | 0% | 0% | 7,5% | 10% |
+
+- **Combinazioni, scelte e modelli** sono vicini al giusto: 5, 7 e 6 volte su 80 sotto il 5%, ne aspettavamo 4.
+- **Le regole** gridano un po' troppo: 8 volte su 80.
+- **I segnali tecnici** gridano molto più del dovuto: 19 volte su 80. I mercati inventati sono fatti di pezzi di circa 30 giorni di storia vera, quindi gli stessi segnali tornano con gli stessi esiti in tutti i mercati. Se quegli esiti siano un effetto vero o fortuna, da qui non si vede.
+- **La controprova**, aggiunta dopo ([`dopo_taratura.csv`](risultati/dopo_taratura.csv)): con i segnali di un altro mercato succede 13 volte su 160, rimescolando i giorni uno alla volta 7 su 80.
+- **Tutte e cinque le ricerche insieme,** con la soglia dell'1%: almeno una grida nel 19% dei casi, invece del 5% previsto dal protocollo. Senza i segnali tecnici, nel 6%.
+- **Che cosa cambia: niente.** Regole e segnali sono le due ricerche in cui sembrare un risultato è più facile, e sul mercato vero i loro p corretti più bassi sono 0,14 e 0,53. Se un giorno un segnale tecnico superasse la soglia, andrebbe ricontrollato su mercati con i giorni rimescolati uno alla volta.
 
 ## 8. Aggiunta dopo i risultati: la distanza dalla Power Law
 

@@ -10,6 +10,7 @@ Scrive in C:
 - dopo_gare.csv: quale livello arriva prima secondo i due metodi semplici, gli stessi due corretti con la distanza dalla Power Law, e la media dei quattro: errore per periodo, e quante volte succede quello che dicono;
 - dopo_celle.csv: in quante celle la migliore combinazione batte il 95% dei mercati finti, e quanto spesso succede per fortuna in tutte le celle insieme;
 - dopo_senno.csv: gli indicatori migliori guardando solo il passato restano i migliori dopo?
+- dopo_taratura.csv: perché nella taratura i segnali tecnici sembrano funzionare troppo spesso. Stessa prova con i segnali di un altro mercato, e su mercati con i giorni rimescolati uno alla volta;
 - dopo_quattro.csv: la media dei quattro contro la fortuna. In ogni mercato finto i quattro metodi si rifanno da capo sul suo prezzo: giorni indovinati, e che cosa succede quando dice più o meno di 50%;
 - con --oggi, dopo_oggi_<data>.csv: gli spostamenti all'ultima chiusura, pesi fermi al 07/12/2025, dopo_gare_<data>.csv: le probabilità dei cinque metodi; dopo_vicino_<data>.csv: che cosa è successo nei giorni passati in cui la media dei quattro diceva quasi lo stesso (entro 2 punti);
 dopo_dati_<data>.csv: se gli altri dati migliorano la media dei quattro, scelti guardando solo il passato oppure col senno di poi, e che cosa direbbero oggi.
@@ -29,6 +30,7 @@ import leggi_v6 as L
 import motore as M
 import numpy as np
 import pandas as pd
+import regole as R
 import tutti as A
 
 import cicli as CI
@@ -352,7 +354,46 @@ def senno(singoli: pd.DataFrame, t: pd.DatetimeIndex, chi: str = "curva5_30_91")
     return pd.DataFrame(tab)
 
 
-# ---------------------------------------------------------------- 5. oggi
+# ---------------------------------------------------------------- 5. falsi allarmi dei segnali tecnici
+TARATE = (("gara", "45k o 55k", "dal 2017"), ("direzione", 30, "dal 2017"))    # le due domande della taratura
+
+
+def inventato(d: pd.DataFrame, quale: int, media: int) -> pd.DataFrame:
+    """Il mercato senza direzione della taratura (V.finto), fatto con pezzi di storia vera lunghi in media `media` giorni. Con 1 ogni giorno è pescato da solo: dai giorni prima non si può capire niente."""
+    seme = B.F.SEME + 1
+    K, m = B.F.indici(len(d), B.tagli(d.index), quale + 1, seme, media)[:, quale], B.mondi(d, quale + 1, seme, media)
+    return pd.DataFrame({k: np.exp(m[k][:, quale + 1]) for k in ("open", "high", "low", "close")} | {"volume": np.r_[d["volume"].iloc[0], d["volume"].to_numpy()[1:][K]]}, d.index)
+
+
+def _inventati(arg) -> tuple[pd.DataFrame, list]:
+    """I segnali di un mercato inventato, e per ogni domanda gli esiti: i suoi e quelli dei suoi mercati finti."""
+    d, quale, media, mondi = arg
+    f = inventato(d, quale, media)
+    m = B.mondi(f, mondi, B.F.SEME + 2)
+    return pd.concat(list(A.T.segnali(f).values()), axis=1), [V.bersaglio(m, None, *c[:2])[:3] for c in TARATE]
+
+
+def falsi_allarmi(d: pd.DataFrame, quanti: int = 40, mondi: int = 99, processi: int = 4) -> pd.DataFrame:
+    """Quante volte il migliore dei segnali tecnici sembra funzionare in mercati dove non dovrebbe: con i segnali del mercato stesso e con quelli di un altro (il primo e il settimo dopo)."""
+    t, tab = d.index, []
+    for media in (B.F.BLOCCO, 1):
+        with ProcessPoolExecutor(processi) as e:
+            L_ = list(e.map(_inventati, [(d, k, media, mondi) for k in range(quanti)]))
+        for i, c in enumerate(TARATE):
+            inizio = B.riga(t, B.ARENE[c[2]][0])
+            for di_chi, passi in (("propri", (0,)), ("di un altro mercato", (1, 7))):
+                p = []
+                for passo in passi:
+                    for k in range(quanti):
+                        Y, h, peso = L_[k][1][i]
+                        z = R.dopo_i_segnali(L_[(k + passo) % quanti][0].iloc[inizio:len(t) - h], Y[inizio:len(t) - h], peso).attrs["massimi"]
+                        p.append((z >= z[0] - 1e-9).mean())
+                p = np.array(p)
+                tab.append({"giorni_per_pezzo": media, "bersaglio": V.nome(c).split(", ")[1], "segnali": di_chi, "prove": len(p), "sotto_5": (p <= 0.05).mean(), "sotto_1": (p <= 0.01).mean(), "p_medio": p.mean()})
+    return pd.DataFrame(tab)
+
+
+# ---------------------------------------------------------------- 6. oggi
 def oggi(dati: dict, valori: pd.Series, quando: pd.Timestamp) -> pd.DataFrame:
     """Spostamento all'ultima chiusura, sul mercato vero e con i pesi stimati fino al 07/12/2025; `fuori`: gli indicatori oltre i valori da cui si è imparato."""
     d, t, m, tab, nomi = dati["d"], dati["d"].index, {k: v[:, :1] for k, v in dati["m"].items()}, [], PREZZO + MODELLI
@@ -407,6 +448,7 @@ def main(out: Path, letti: Path | None, giorno: str | None) -> None:
     c = pd.read_csv(out / "combinazioni.csv")
     senno(c[(c["quante_insieme"] == 1) & (c["tipo"] != "tocco")], d.index).round(5).to_csv(out / "dopo_senno.csv", index=False)
     celle(out).round(5).to_csv(out / "dopo_celle.csv", index=False)
+    falsi_allarmi(d).round(5).to_csv(out / "dopo_taratura.csv", index=False)
     quattro(dati).round(5).to_csv(out / "dopo_quattro.csv", index=False)
     fasce(dati).round(5).to_csv(out / "dopo_fasce.csv", index=False)
     anni(dati).round(5).to_csv(out / "dopo_anni.csv", index=False)
