@@ -13,6 +13,11 @@ Passi predefiniti (nell'ordine):
                 BCE, gas EIA, Wikimedia (pubblici: download_official_sources.py)
   external      gruppi di download_external.py con riuso verificato (cftc, sce, fomc, fdic, GPR in CC BY) e la
                 fase lunare calcolata; blockchain.com resta fuori finché il registro non ne verifica i diritti
+  markets       FRED, Yahoo, Coin Metrics, DefiLlama, BCE e Bundesbank, dominance, capitalizzazioni
+  alfred        versioni storiche ALFRED: solo quelle uscite dopo l'ultima salvata
+  btc           candele BTC dalle piattaforme
+  binance       funding e open interest pubblici dall'archivio Binance
+  intraday      candele orarie Yahoo
   binance_extra perpetuo e spot 1h, book depth, BVOL, funding e open interest (archivio Binance, PRIVATO)
   deribit       DVOL, funding, istantanea di opzioni e futures (PRIVATO)
   crypto_markets Bitfinex margin, OKX, Upbit, Coinbase, mempool.space (PRIVATO)
@@ -30,20 +35,14 @@ I dati PRIVATI vanno in data/private/ (o in BTC_PRIVATE_DIR): esclusi da git, no
 Le istantanee senza storico alla fonte (catena opzioni e futures Deribit, finestre brevi OKX, dettaglio
 orario Polymarket) esistono solo se il giro gira OGNI GIORNO: un giorno saltato è perso per sempre.
 
-Passi SOSPESI dalla policy del repository (registro reports/data-publications/*-coverage.csv,
-sentiment/README.md): non girano se non con --include-paused, che resta una scelta esplicita.
-  btc         candele BTC dalle piattaforme (diritti di ripubblicazione non verificati)
-  external_all tutti i gruppi di download_external.py (anche FRED, Yahoo, Coin Metrics, DefiLlama, CMC e i
-              file che il processo di pubblicazione aggiorna a mano: Fear & Greed, Wikipedia, MoF, debito USA)
-  alfred      versioni storiche ALFRED (condizioni FRED)
-  binance     funding e open interest pubblici dall'archivio Binance (sostituiti dalla copia privata)
-  intraday    candele orarie Yahoo (download automatico Yahoo non autorizzato)
+Dal 25/12/2026 markets, alfred, btc, binance e intraday girano di norma, per decisione del proprietario del
+repository (prima erano sospesi). Restano fuori: Blockchain.com, ferma alla fonte, e i file che il processo di
+pubblicazione aggiorna a parte (Fear & Greed, Wikipedia, MoF, debito USA).
 
 L'archivio delle risposte grezze (collect_btc_priority.py) è separato: si aggiunge con
 --archive-out <cartella privata>.
 
-Uso:  python scripts/daily_update.py [--only polymarket,features,...] [--skip deribit] [--include-paused]
-                                     [--archive-out DIR]
+Uso:  python scripts/daily_update.py [--only polymarket,features,...] [--skip deribit] [--archive-out DIR]
 """
 
 from __future__ import annotations
@@ -68,6 +67,11 @@ STEPS = {
     "public_macro": [["download_public_macro.py"]],
     "official": [["download_official_sources.py"]],
     "external": [["download_external.py", "--only", "cftc,sce,fomc,gpr,fdic,moon"]],
+    "markets": [["download_external.py", "--only", "fred,yahoo,coinmetrics,llama,ecb,dominance,mcap"]],
+    "alfred": [["download_alfred.py"]],
+    "btc": [["download_btc_history.py"], ["download_btc_sources.py"]],
+    "binance": [["download_binance.py"]],
+    "intraday": [["download_intraday.py"]],
     "binance_extra": [["download_binance_extra.py"]],
     "deribit": [["download_deribit.py"]],
     "crypto_markets": [["download_crypto_markets.py"]],
@@ -80,13 +84,6 @@ STEPS = {
     "inventory": [["point_in_time.py"], ["make_inventory.py"], ["make_private_inventory.py"]],
     "freshness": [["check_freshness.py"], ["check_data_quality.py"]],
     "checks": [["check_point_in_time.py"], ["-m", "pytest", "-q", str(REPO / "tests")]],
-}
-PAUSED = {   # motivo dal registro di copertura; girano solo con --include-paused
-    "btc": ([["download_btc_history.py"], ["download_btc_sources.py"]], "not_acquired_or_published_rights"),
-    "external_all": ([["download_external.py"]], "paused_collection_yahoo / paused_fred_alfred / diritti"),
-    "alfred": ([["download_alfred.py"]], "paused_fred_alfred"),
-    "binance": ([["download_binance.py"]], "not_acquired_or_published_rights"),
-    "intraday": ([["download_intraday.py"]], "paused_collection_yahoo"),
 }
 
 
@@ -123,19 +120,12 @@ def main() -> None:
     ap.add_argument("--only", default=",".join(STEPS))
     ap.add_argument("--skip", default="")
     ap.add_argument("--archive-out", type=Path)
-    ap.add_argument("--include-paused", action="store_true",
-                    help="esegue anche i passi sospesi dalla policy (Yahoo, FRED/ALFRED, diritti non verificati)")
+    ap.add_argument("--include-paused", action="store_true", help="non serve più: nessun passo è sospeso")
     a = ap.parse_args()
     steps = [s for s in a.only.split(",") if s and s not in a.skip.split(",")]
-    unknown = set(steps) - set(STEPS) - set(PAUSED)
+    unknown = set(steps) - set(STEPS)
     if unknown:
         sys.exit(f"passi sconosciuti: {sorted(unknown)}")
-    if a.include_paused:
-        STEPS.update({k: v[0] for k, v in PAUSED.items()})
-        steps = [k for k in PAUSED if k not in a.skip.split(",") and k not in steps] + steps
-    for s in [s for s in steps if s in PAUSED and s not in STEPS]:
-        print(f"[SALTATO] {s}: sospeso dalla policy ({PAUSED[s][1]}); usare --include-paused per eseguirlo")
-    steps = [s for s in steps if s in STEPS]
     before = snapshot()
     results = []
     hourly = []

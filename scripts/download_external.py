@@ -7,7 +7,7 @@ lunghe e z-score già nel 2010.
 Output: data/external/<fonte>/<serie>.csv e data/external/catalog.csv
 (una riga per serie: fonte, categoria, descrizione, frequenza, prima e ultima data).
 
-Uso:  python scripts/download_external.py [--only fred,yahoo,blockchain,coinmetrics,llama,fng,cftc,alt,rates,treasury,mcap]
+Uso:  python scripts/download_external.py [--only fred,yahoo,blockchain,coinmetrics,llama,fng,cftc,alt,rates,ecb,treasury,mcap]
 """
 
 from __future__ import annotations
@@ -66,7 +66,7 @@ def infer_freq(dates: pd.Series) -> str:
 
 
 def store(source: str, key: str, df: pd.DataFrame, cat: str, desc: str) -> None:
-    df = df.dropna(how="all", subset=df.columns[1:]).sort_values("date")
+    df = df.dropna(how="all", subset=df.columns[1:]).sort_values("date", kind="stable")
     df = df[df["date"] >= pd.Timestamp(START, tz="UTC")]
     if df.empty:
         print(f"  ! {source}/{key}: nessun dato dopo {START}")
@@ -233,6 +233,11 @@ def cftc() -> None:
 
 def rates() -> None:
     """Rendimenti dei titoli di Stato esteri, giornalieri."""
+    ecb_bundesbank()
+    mof()
+
+
+def ecb_bundesbank() -> None:
     for tenor, sr in ECB_YC.items():
         r = get(f"https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.{sr}",
                 {"format": "csvdata", "startPeriod": START})
@@ -245,6 +250,9 @@ def rates() -> None:
                     usecols=[0, 1], names=["date", "value"], na_values=["."])
     b["date"] = pd.to_datetime(b["date"], utc=True, errors="coerce")
     store("bundesbank", "bund_10y", b.dropna(), "tassi_esteri", "Germania: Bund 10 anni (Bundesbank, Svensson)")
+
+
+def mof() -> None:
     base = "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/"
     parts = []
     for url in [base + "historical/jgbcme_all.csv", base + "jgbcme.csv"]:
@@ -561,6 +569,8 @@ def main() -> None:
         print("Dati alternativi"); safe(alt_data)
     if "rates" in only:
         print("Rendimenti esteri"); safe(rates)
+    elif "ecb" in only:                    # senza il Giappone, aggiornato a parte dal processo di pubblicazione
+        print("BCE e Bundesbank"); safe(ecb_bundesbank)
     if "treasury" in only:
         print("Tesoro USA"); safe(treasury)
     if "sce" in only:

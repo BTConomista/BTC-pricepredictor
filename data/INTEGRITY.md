@@ -52,9 +52,9 @@ si può fornire un calendario giornaliero con elenco esplicito delle festività.
 si impone il calendario federale USA a tutte le borse. Per default gli aggregati
 non completi o senza verifica di copertura sono esclusi dai join; i vecchi aggregati
 senza campo di copertura sono rifiutati finché non vengono verificati. La
-rigenerazione non legge le famiglie sospese (FRED/ALFRED, Yahoo, Blockchain.com,
-Binance, Coin Metrics, DefiLlama, CMC e capitalizzazioni da input non verificati);
-mantiene le loro voci precedenti. Questo non cancella i vecchi file e non certifica
+rigenerazione non legge Blockchain.com e mantiene le sue voci precedenti; dal
+25/12/2026 rigenera di nuovo gli aggregati di FRED, Yahoo, Binance, Coin Metrics,
+DefiLlama, CMC e capitalizzazioni, con lo stato di copertura di ogni periodo. Questo non cancella i vecchi file e non certifica
 retroattivamente alcun dato. Serviranno calendari ufficiali per ciascuna serie e
 una verifica separata dei diritti prima di una rigenerazione completa.
 

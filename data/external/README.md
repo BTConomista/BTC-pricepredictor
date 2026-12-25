@@ -114,7 +114,7 @@ Il controllo quotidiano è pianificato **fuori da GitHub**: niente GitHub Action
 
 **Installazione**: `pip install -r requirements.txt`.
 
-**Un solo comando per tutti gli script**: `python scripts/daily_update.py` (opzioni `--only`, `--skip`, `--include-paused`, `--archive-out <cartella privata>` per l'archivio grezzo).
+**Un solo comando per tutti gli script**: `python scripts/daily_update.py` (opzioni `--only`, `--skip`, `--archive-out <cartella privata>` per l'archivio grezzo).
 
 **Da eseguire OGNI GIORNO** (dal 15/12/2026). Diverse fonti nuove non conservano lo storico: catena opzioni e futures Deribit, finestre di 1-6 mesi di OKX, dettaglio orario di Polymarket (circa un mese). Un giorno saltato è perso. Passi predefiniti, in ordine:
 - `public_macro`: aste del Tesoro, TIC, Fed H.10/H.6, M2 BCE, NOAA, EIA-861M, orari BEA, calendario BTC (pubblici, in questo repository);
@@ -126,7 +126,7 @@ Il controllo quotidiano è pianificato **fuori da GitHub**: niente GitHub Action
 - `freshness`: [controllo di aggiornamento](../../reports/data-freshness/) di tutti i file, pubblici e privati;
 - `checks`: controlli point-in-time e test.
 
-**Passi sospesi dalla policy del repository** (registro `reports/data-publications/*-coverage.csv`, `sentiment/README.md`): `btc` (candele delle piattaforme), `external_all` (FRED, Yahoo, Coin Metrics, DefiLlama, CoinMarketCap e i file aggiornati dal processo di pubblicazione: Fear & Greed, Wikipedia, MoF, debito USA), `alfred`, `binance` (copia pubblica), `intraday` (Yahoo orario). Girano solo con `--include-paused`, scelta esplicita; senza, il runner li salta e lo dice.
+**Dal 25/12/2026 girano di norma anche**, per decisione del proprietario del repository: `markets` (FRED, Yahoo, Coin Metrics, DefiLlama, CoinMarketCap, BCE e Bundesbank, capitalizzazioni), `alfred` (solo le versioni uscite dopo l'ultima salvata), `btc` (candele delle piattaforme), `binance` (copia pubblica), `intraday` (Yahoo orario). Restano fuori Blockchain.com, ferma alla fonte, e i file aggiornati a parte dal processo di pubblicazione (Fear & Greed, Wikipedia, MoF, debito USA).
 
 Ogni passo gira da solo: se uno fallisce, gli altri proseguono. Il download orario conserva il file precedente se il ticker fallisce. Il riepilogo separa gli orari Yahoo verificati senza dati nuovi da quelli non verificati; per le altre serie indica se il file è cambiato, perché un file invariato non dimostra che la fonte sia stata interrogata. Elenca anche le serie giornaliere ferme da più di 7 giorni.
 

@@ -21,7 +21,8 @@ Output:
   (stato pit: "ok", utilizzabile con load_pit() e asof()).
 
 Nessuna chiave API: si usa l'export CSV pubblico di ALFRED.
-Uso:  python scripts/download_alfred.py [CPIAUCSL,PAYEMS,...]
+Le versioni già salvate non cambiano più: di norma si scaricano solo quelle uscite dopo l'ultima.
+Uso:  python scripts/download_alfred.py [CPIAUCSL,PAYEMS,...] [--tutto]     # --tutto: rifà lo storico (ore)
 """
 
 from __future__ import annotations
@@ -113,14 +114,43 @@ def to_long(wide: pd.DataFrame, sid: str, hhmm: str) -> pd.DataFrame:
     return long[["date", "value", "available_at", "release_time_verified", "first_release", "vintage"]]
 
 
-def main(only: list[str] | None = None) -> None:
+def nuove(sid: str, hhmm: str) -> pd.DataFrame:
+    """Le versioni salvate più quelle uscite dopo. L'ultima salvata si riscarica e deve coincidere."""
+    old = pd.read_csv(ROOT / "alfred" / f"{sid}_vintages.csv")
+    prime = pd.read_csv(ROOT / "alfred" / f"{sid}_first_release.csv")
+    chiave = lambda d: d["date"].astype(str).str[:10] + d["vintage"].astype(str).str[:10]  # noqa: E731
+    old["first_release"] = chiave(old).isin(chiave(prime))
+    last = old["vintage"].max()
+    vs = [v for v in vintage_dates(sid) if v >= last]
+    if vs[:1] != [last]:
+        raise RuntimeError(f"{sid}: la versione {last} non è più su ALFRED, serve --tutto")
+    print(f"{sid}: {len(vs) - 1} versioni nuove dopo il {last}")
+    for c in ("date", "available_at", "vintage"):
+        old[c] = pd.to_datetime(old[c], utc=c != "vintage")
+    if len(vs) == 1:
+        return old
+    wide = fetch(sid, vs)
+    nota = old.sort_values("vintage").drop_duplicates("date", keep="last").set_index("date")["value"].sort_index()
+    base = wide.iloc[:, 0].dropna()
+    base.index = base.index.tz_localize("UTC")
+    base = base[base.index >= nota.index[0]]
+    if not base.index.equals(nota.index) or (base - nota).abs().max() > 1e-6 * nota.abs().max():
+        raise RuntimeError(f"{sid}: la versione {last} salvata non coincide con ALFRED, serve --tutto")
+    long = to_long(wide, sid, hhmm)
+    return pd.concat([old, long[long["vintage"] > pd.Timestamp(last)]], ignore_index=True)
+
+
+def main(only: list[str] | None = None, tutto: bool = False) -> None:
     for sid, desc in SERIES.items():
         if only and sid not in only:
             continue
         hhmm = ALFRED_RELEASE_TIME[sid]
-        vs = vintage_dates(sid)
-        print(f"{sid}: {len(vs)} versioni dal {vs[0]} al {vs[-1]}")
-        long = to_long(fetch(sid, vs), sid, hhmm)
+        if tutto or not (ROOT / "alfred" / f"{sid}_vintages.csv").exists():
+            vs = vintage_dates(sid)
+            print(f"{sid}: {len(vs)} versioni dal {vs[0]} al {vs[-1]}")
+            long = to_long(fetch(sid, vs), sid, hhmm)
+        else:
+            long = nuove(sid, hhmm)
         # le osservazioni già presenti nella prima versione scaricata restano nella tabella delle
         # versioni (note almeno da quella data, prudente) ma non hanno una "prima uscita"
         store("alfred", f"{sid}_vintages", long.drop(columns="first_release"), "vintage",
@@ -138,4 +168,5 @@ def main(only: list[str] | None = None) -> None:
 
 if __name__ == "__main__":
     import sys
-    main(sys.argv[1].split(",") if len(sys.argv) > 1 else None)
+    nomi = [a for a in sys.argv[1:] if a != "--tutto"]
+    main(nomi[0].split(",") if nomi else None, tutto="--tutto" in sys.argv)

@@ -11,8 +11,8 @@ Per ogni file:
 - prossima uscita attesa = ultima data + passo + ritardo tipico;
 - in ritardo se adesso supera la prossima uscita attesa di più della tolleranza (1 giorno, o un quarto del passo
   se più lungo: il giro quotidiano gira una volta al giorno).
-I file in ritardo sono classificati per motivo: sospesi dalla policy del repository (Yahoo, FRED/ALFRED, diritti
-non verificati: dal registro di copertura), derivati da ingressi sospesi, probabilmente cessati (ultimo dato
+I file in ritardo sono classificati per motivo: fuori dal processo di pubblicazione (Yahoo, FRED/ALFRED, diritti
+non verificati: dal registro di copertura; si aggiornano con scripts/daily_update.py), derivati da questi, probabilmente cessati (ultimo dato
 oltre un anno fa), oppure da aggiornare (nessun motivo noto: vanno sistemati).
 
 Uscite: reports/data-freshness/<data>.md e <data>.csv. Codice di uscita 0 anche con file in ritardo
@@ -36,20 +36,17 @@ from data_store import PRIVATE_PREFIX, PUBLIC, now_utc  # noqa: E402
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "reports" / "data-freshness"
 POLICY = {
-    "paused_collection_yahoo": "sospeso dalla policy: download automatico Yahoo non autorizzato",
-    "paused_fred_alfred": "sospeso dalla policy: export FRED/ALFRED non usati (condizioni FRED)",
-    "not_acquired_or_published_rights": "sospeso dalla policy: diritti di acquisizione/ripubblicazione non verificati",
-    "rights_not_verified": "sospeso dalla policy: diritti di riuso non verificati",
+    "paused_collection_yahoo": "fuori dal processo di pubblicazione (Yahoo): si aggiorna con scripts/daily_update.py",
+    "paused_fred_alfred": "fuori dal processo di pubblicazione (FRED/ALFRED): si aggiorna con scripts/daily_update.py",
+    "not_acquired_or_published_rights": "fuori dal processo di pubblicazione (diritti non verificati): si aggiorna con scripts/daily_update.py",
+    "rights_not_verified": "diritti di riuso non verificati",
     "legacy_not_updated_primary_available_separately": "legacy FRED non aggiornato: fonte primaria scaricata a parte",
-    "derived_blocked_input": "derivato da un ingresso sospeso",
+    "derived_blocked_input": "derivato da un ingresso fuori dal processo di pubblicazione",
     "derived_not_regenerated": "derivato non rigenerato",
 }
 CALENDARS = ("eventi/fomc_meetings.csv", "eventi/calendario_btc.csv", "eventi/bea_release_times.csv")
 # vincoli noti per fonte, oltre al registro di copertura (vedi reports/data-publications e sentiment/README.md)
 SOURCE_NOTES = {
-    "ecb": "in attesa di verifica di formato e metadati (policy BCE/Bundesbank)",
-    "bundesbank": "in attesa di verifica di formato e metadati (policy BCE/Bundesbank)",
-    "mcap": "usa prezzi Yahoo, sospesi dalla policy",
     "blockchain_com": "fonte ferma al 9/12/2026 (verifica 22/12/2026)",
     "ercot": "fonte storica annuale aggiornata a intervalli di alcuni giorni; il report giornaliero ERCOT non è integrato",
 }
@@ -58,7 +55,7 @@ FILE_NOTES = {
     "data/external/altri/lightning_network.csv": "mempool.space non restituisce dati recenti: vuoti gli ultimi 3 mesi (verifica 22/12/2026)",
     "data/external/placebo/sunspots_daily.csv": "fonte pubblicata una volta al mese: già all'ultimo dato (verifica 22/12/2026)",
     "data/btc/blockchaincom_btc_priceavg_1d.csv": "fonte ferma al 9/12/2026 (verifica 22/12/2026)",
-    "data/btc/quality/anomalies_1d.csv": "elenco di anomalie delle candele BTC, sospese dalla policy",
+    "data/btc/quality/anomalies_1d.csv": "elenco di anomalie delle candele BTC: si riscrive solo quando cambia",
 }
 
 
