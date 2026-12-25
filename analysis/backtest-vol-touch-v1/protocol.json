@@ -1,0 +1,21 @@
+{
+  "status": "predeclared_reconstructed_history_exploratory_only",
+  "training_sha256": "4b7841fdb89eacc9700e9f2ca2ed6f35c7a068f0151347de2e1ffb7a8c677b47",
+  "pinned_code_sha256": "17b5c7bb8e86f7e464024ebb591b28e45ed4dd71712deaa7ab2ba54e1775d2e7",
+  "pinned_spec_sha256": "1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5",
+  "methods": ["FREQ", "VOL30", "EWMA30", "RANGE30"],
+  "method_definitions": {
+    "FREQ": "pinned empirical excursion frequency, Jeffreys smoothing",
+    "VOL30": "pinned 30-close-return RMS standardized historical excursions",
+    "EWMA30": "same scaling, weighted squared close returns over prior 30 complete returns, weights proportional to 0.94^age; no fitted decay",
+    "RANGE30": "same scaling, Parkinson range variance mean on 30 complete candles ending at reference close, log(high/low)^2/(4 log(2))"
+  },
+  "fixed_design": "identical pinned origins, gap 1 UTC day, seven horizons and 10 distances each side; complete max horizon training paths; train only matured at reference close; 91-day purge; validation from 2019; no holdout or post-cutoff inputs",
+  "screen": "compare same samples; disjoint Brier relative gain >2%, pooled disjoint log loss lower, supported cells >=70 of 140, no candidate loses support or increases all/disjoint Brier >0.01 in any FREQ-supported cell, plus positive lower simultaneous block-bootstrap bound on overall daily mean Brier gain; no automatic promotion",
+  "bootstrap": {
+    "family": "3 nonbaseline methods x 8 metrics (7 horizon macro-cell means plus overall mean), fixed 140 cells; paired daily differences",
+    "block_days": 180, "replicates": 1999, "seed": 20261225,
+    "method": "circular block bootstrap; centered family maximum absolute deviation, common 95% bound; descriptive sensitivity only, dependent/regime changing historical prices and reused development years"
+  },
+  "notes": "No tuning, claims of independent test, current prices, absolute-dollar historical forecast or live specification changes. Relative grid includes exact threshold values; arbitrary live USD levels need separate per-bracket eligibility. Historical windows overlap; report disjoint counts and calibration, not independent trial claims."
+}
