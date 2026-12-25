@@ -43,6 +43,12 @@ La situazione del giorno, con la risposta sui 45.000 $, sta in [`lettura_2026-12
 | 60 giorni | 61%, 62% (50) | 61%, 61% (18) |
 | 90 giorni | 66%, 67% (31) | 66%, 70% (14) |
 
+**Aggiunta F, volatilità letta da massimi e minimi** (regole scritte nel [protocollo](protocollo.md) prima di eseguirla):
+
+- A 1 giorno la probabilità migliora: errore da 0,0630 a 0,0618, in ogni triennio, p corretto 0,001. Qui la volatilità viene dalla candela intera, non dalla sola chiusura.
+- A 3, 7 e 14 giorni il miglioramento c'è ma non supera la correzione (p corretto 0,11, 0,11 e 0,06). A 30, 60 e 90 giorni niente di dimostrato.
+- Il metodo congelato v4.0 resta com'è.
+
 ## 2. Un livello già toccato
 
 - **Venti prove, nessuna passa.** La differenza più grande è di 10 punti (livello 15% sotto, 60 giorni; p 0,05, corretto 0,94).
