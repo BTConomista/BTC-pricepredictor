@@ -6,7 +6,8 @@ di exchange, derivati, vendor e quelli con licenza "solo uso personale" si salva
 `data/private/` (esclusa da git) o nella cartella indicata da BTC_PRIVATE_DIR.
 
 Formato comune: `date` (inizio del periodo, UTC) e `available_at` (UTC, quando il valore
-era noto). Le righe già salvate non vengono riscritte: si aggiungono solo i periodi nuovi.
+era noto). Le revisioni osservate sono registrate separatamente; il file dei valori può contenere la versione corrente.
+Il registro di rilevazione non è una ricostruzione delle versioni storiche.
 """
 
 from __future__ import annotations
@@ -14,6 +15,7 @@ from __future__ import annotations
 import os
 import threading
 from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 import numpy as np
@@ -99,12 +101,12 @@ def _check(df: pd.DataFrame, name: str, known_in_advance: bool = False) -> None:
     """available_at >= date, salvo i calendari di eventi fissati da regole note in anticipo."""
     if not {"date", "available_at"} <= set(df.columns):
         raise ValueError(f"{name}: servono le colonne date e available_at")
-    if df["available_at"].isna().any():
-        raise ValueError(f"{name}: available_at mancante")
-    if known_in_advance:
-        return
     d = pd.to_datetime(df["date"], utc=True)
     a = pd.to_datetime(df["available_at"], utc=True)
+    if d.isna().any() or a.isna().any():
+        raise ValueError(f"{name}: date o available_at mancante")
+    if known_in_advance:
+        return
     if (a < d).any():
         raise ValueError(f"{name}: available_at precede la data di riferimento")
 
@@ -146,17 +148,41 @@ _LOCK = threading.Lock()
 NOT_VALUES = {"available_at", "release_time_verified", "release_uncertain", "noto_dal"}
 
 
+def _same_value(a, b) -> bool:
+    """Compare represented values without a relative tolerance or float coercion.
+
+    Decimal strings that differ only in formatting describe the same value.
+    A change after parsing cannot restore source precision already lost.
+    """
+    if pd.isna(a) or pd.isna(b):
+        return bool(pd.isna(a) and pd.isna(b))
+    if isinstance(a, (bool, np.bool_)) or isinstance(b, (bool, np.bool_)):
+        return isinstance(a, (bool, np.bool_)) and isinstance(b, (bool, np.bool_)) and bool(a == b)
+    try:
+        x, y = Decimal(str(a)), Decimal(str(b))
+        if x.is_finite() and y.is_finite():
+            return x == y
+    except (InvalidOperation, ValueError):
+        pass
+    return str(a) == str(b)
+
+
 def keep_history(file: str, old: pd.DataFrame | None, new: pd.DataFrame, keys: list[str],
                  log_revisions: bool = True) -> pd.DataFrame:
     """Unisce la nuova versione a quella salvata senza perdere nulla:
     - le righe che la fonte non restituisce più restano (una risposta troncata non cancella lo storico);
     - i valori cambiati vengono aggiornati, e quello precedente va in data/external/revisioni.csv."""
-    if old is None or old.empty or not set(keys) <= set(old.columns):
+    def norm(x):
+        if not {"date", *keys} <= set(x.columns) or "date" not in keys:
+            raise ValueError(f"{file}: chiavi mancanti o senza date")
+        x = x.assign(date=pd.to_datetime(x["date"], utc=True))
+        if x[keys].isna().any().any() or x.duplicated(keys).any():
+            raise ValueError(f"{file}: chiavi {keys} mancanti o non univoche")
+        return x
+    new = norm(new)
+    if old is None or old.empty:
         return new
-    if old.duplicated(keys).any() or new.duplicated(keys).any():
-        raise ValueError(f"{file}: chiavi {keys} non univoche")
-    norm = lambda x: x.assign(**{k: pd.to_datetime(x[k], utc=True) for k in keys if k == "date"})   # noqa: E731
-    o, n = norm(old).set_index(keys), norm(new).set_index(keys)
+    o, n = norm(old).set_index(keys), new.set_index(keys)
     # Treat a blank/NA as missing, not as a withdrawal. Preserve columns absent
     # from a partial response, too. Explicit withdrawals require a separate
     # source-specific event; inferring one here would destroy the last value.
@@ -166,21 +192,17 @@ def keep_history(file: str, old: pd.DataFrame | None, new: pd.DataFrame, keys: l
             table[c] = table[c].mask(blank)
     both = o.index.intersection(n.index)
     common_values = [c for c in o.columns if c in n.columns and c not in NOT_VALUES]
-    retained = pd.Series(False, index=both)
     changed = pd.Series(False, index=both)
     rows = []
     for c in common_values:
         a, b = o.loc[both, c], n.loc[both, c]
-        keep = a.notna() & b.isna()
-        retained |= keep
         # combine_first also handles a text column returned entirely as NA
         # (which pandas otherwise infers as float64).
         n[c] = n[c].combine_first(o[c].reindex(n.index))
         b = n.loc[both, c]
-        na, nb = pd.to_numeric(a, errors="coerce"), pd.to_numeric(b, errors="coerce")
-        numeric = na.notna() & nb.notna()
-        same = (a.isna() & b.isna()) | (a.notna() & b.notna() & a.eq(b))
-        same = same | (numeric & np.isclose(na.astype(float), nb.astype(float), rtol=1e-9, atol=0))
+        # A relative tolerance of 1e-9 hides meaningful small revisions on
+        # large series (e.g. tens of thousands of USD on national debt).
+        same = pd.Series((_same_value(x, y) for x, y in zip(a, b)), index=both, dtype=bool)
         revised = ~same
         changed |= revised
         if log_revisions:
@@ -209,18 +231,20 @@ def keep_history(file: str, old: pd.DataFrame | None, new: pd.DataFrame, keys: l
     for c in o.columns:
         if c not in n:
             n[c] = o[c].reindex(n.index)
-            if c not in NOT_VALUES:
-                retained |= o.loc[both, c].notna()
         elif c in NOT_VALUES:
             n.loc[both, c] = n.loc[both, c].where(n.loc[both, c].notna(), o.loc[both, c])
-    if retained.any():
-        k = both[retained & ~changed]
-        for c in (set(o.columns) & set(n.columns) & NOT_VALUES):
-            n.loc[k, c] = o.loc[k, c]
+    # Re-observing identical values does not justify rewriting the old
+    # availability metadata (either earlier or later). Corrections to the
+    # release clock require an independently evidenced migration.
+    unchanged = both[~changed]
+    for c in (set(o.columns) & set(n.columns) & NOT_VALUES):
+        n.loc[unchanged, c] = o.loc[unchanged, c].combine_first(n.loc[unchanged, c])
+    if changed.any() and not log_revisions:
+        raise ValueError(f"{file}: revisione non registrabile; rifiutata")
     # Leave provider-reported release times untouched in the value table; the
     # revision log records detection time, and such sources still need vintages.
     if rows:
-        log = pd.DataFrame(rows).assign(detected_at_utc=now_utc().strftime(ISO))
+        log = pd.DataFrame(rows).assign(detected_at_utc=now_utc().isoformat())
         path = PUBLIC / REVISIONS
         with _LOCK:
             log.to_csv(path, mode="a", header=not path.exists(), index=False)

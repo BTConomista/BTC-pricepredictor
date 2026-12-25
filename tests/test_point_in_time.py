@@ -222,7 +222,7 @@ def test_timeframe_never_available_before_period_end():
 
 def test_legacy_timeframe_and_funding_are_safe_by_default(tmp_path, monkeypatch):
     import point_in_time as pit
-    path = "timeframes/binance/funding_btcusdt_1d.csv"
+    path = "timeframes/synthetic/funding_btcusdt_1d.csv"
     (tmp_path / path).parent.mkdir(parents=True)
     (tmp_path / path).write_text(
         "date,available_at,funding_rate_sum,is_estimate,coverage_status\n"

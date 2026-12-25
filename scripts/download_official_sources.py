@@ -267,9 +267,9 @@ def nyfed_mod() -> list[dict]:
     g = g.dropna()
     g["date"] = month_start(g["date"])
     # modelli ristimati a ogni aggiornamento: tutto lo storico cambia, quindi niente registro delle revisioni
-    return [write_public("nyfed_modelli", "acm_term_premium", finish(acm, next_bd(acm["date"], "17:00")), category="tassi", log_revisions=False,
+    return [write_public("nyfed_modelli", "acm_term_premium", finish(acm, next_bd(acm["date"], "17:00")), category="tassi",
                          description="Term premium e tasso atteso medio (modello ACM, %), 2, 5 e 10 anni; ristimato a ogni aggiornamento. Fonte: NY Fed"),
-            write_public("nyfed_modelli", "gscpi", finish(g, month_end_plus(g["date"], 1, 10, "17:00")), category="crescita", log_revisions=False,
+            write_public("nyfed_modelli", "gscpi", finish(g, month_end_plus(g["date"], 1, 10, "17:00")), category="crescita",
                          description="Global Supply Chain Pressure Index (deviazioni standard dalla media); ristimato ogni mese. Fonte: NY Fed")]
 
 

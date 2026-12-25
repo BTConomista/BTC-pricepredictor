@@ -398,8 +398,15 @@ _CATALOG_CACHE: dict[str, str] | None = None
 def _status_of(file: str) -> str:
     # Il catalogo storico può ancora dire "ok": questi file non sono
     # utilizzabili neppure con uno sblocco esplorativo della temporalità.
-    if file.startswith(("blockchain_com/", "timeframes/blockchain_com/")):
-        raise PointInTimeError(f"{file}: quarantena Blockchain.com (diritti e vintage non verificati)")
+    # The catalog's PIT status is not permission to use a provider in
+    # software/model development. Do this before opening any series.
+    from source_policy_audit import provider_for, QUARANTINED
+    try:
+        provider = provider_for(file)
+    except ValueError as exc:
+        raise PointInTimeError(f"{file}: percorso non valido") from exc
+    if provider in QUARANTINED:
+        raise PointInTimeError(f"{file}: quarantena fonte (diritti e vintage non verificati)")
     if file in {"private/polymarket/markets.csv", "private/polymarket/markets_legacy_unverified.csv"}:
         raise PointInTimeError(f"{file}: inventario NON point-in-time; usare solo istantanee con data di acquisizione verificata")
     global _CATALOG_CACHE
@@ -422,20 +429,38 @@ def _status_of(file: str) -> str:
     # catalog says "ok", a replaced value may carry its original release
     # timestamp. Block this path (and its derived timeframes) until a
     # genuine vintage reconstruction is implemented.
+    bases = {file}
+    if file.startswith("timeframes/"):
+        tc = ROOT / "timeframes" / "catalog.csv"
+        if tc.exists():
+            tf = pd.read_csv(tc, usecols=["file", "base_file"])
+            if tf["file"].duplicated().any():
+                raise PointInTimeError("catalogo timeframe con chiavi duplicate")
+            parent = dict(zip(tf["file"], tf["base_file"]))
+            node = file
+            while node in parent:
+                node = parent[node]
+                if pd.isna(node) or node in bases:
+                    raise PointInTimeError(f"{file}: dipendenza timeframe mancante o ciclica")
+                try:
+                    if provider_for(node) in QUARANTINED:
+                        raise PointInTimeError(f"{file}: quarantena fonte padre {node}")
+                except ValueError as exc:
+                    raise PointInTimeError(f"{file}: dipendenza non ammessa: {node}") from exc
+                bases.add(node)
     if status == "ok":
         from data_store import REVISIONS
         log = ROOT / REVISIONS
         if log.exists():
-            bases = {file}
-            if file.startswith("timeframes/"):
-                tc = ROOT / "timeframes" / "catalog.csv"
-                if tc.exists():
-                    tf = pd.read_csv(tc, usecols=["file", "base_file"])
-                    bases.update(tf.loc[tf["file"].eq(file), "base_file"].dropna())
             revised = set(pd.read_csv(log, usecols=["file"])["file"])
             if bases & revised:
                 status = "rivista_senza_vintage"
     return status
+
+
+def _verified_flag(series: pd.Series) -> pd.Series:
+    # bool("False") and bool(float("nan")) are True; only explicit true is verified.
+    return series.astype("string").str.strip().str.lower().eq("true").fillna(False).astype(bool)
 
 
 def _end_of_et_day(avail: pd.Series, mask: pd.Series) -> pd.Series:
@@ -522,7 +547,7 @@ def load_pit(file: str, allow: frozenset[str] | set[str] = BACKTEST_STATUSES,
     if unverified_time not in ("assigned", "end_of_day"):
         raise ValueError("unverified_time: 'assigned' oppure 'end_of_day'")
     if unverified_time == "end_of_day" and "release_time_verified" in df:
-        df["available_at"] = _end_of_et_day(df["available_at"], ~df["release_time_verified"].astype(bool))
+        df["available_at"] = _end_of_et_day(df["available_at"], ~_verified_flag(df["release_time_verified"]))
     if "adj_close" in df and not keep_adjusted:
         df = df.drop(columns="adj_close")
     df = df.sort_values("available_at").reset_index(drop=True)
@@ -549,6 +574,9 @@ def asof(df: pd.DataFrame, decision_times, cols: list[str],
     t = t.sort_values("decision_time")
     right = df[["available_at"] + cols].dropna(subset=["available_at"])
     right = right.assign(available_at=right["available_at"].astype("datetime64[ns, UTC]"))
+    right = right.drop_duplicates().sort_values("available_at")
+    if right["available_at"].duplicated().any():
+        raise PointInTimeError("più valori confliggenti allo stesso istante: usare serie e periodi espliciti")
     out = pd.merge_asof(t, right, left_on="decision_time", right_on="available_at",
                         direction="backward", allow_exact_matches=True)
     return out.set_index("decision_time")
@@ -573,7 +601,7 @@ def as_known_at(file: str, decision_times, lags: tuple[int, ...] = (0, 12),
     if unverified_time not in ("assigned", "end_of_day"):
         raise ValueError("unverified_time: 'assigned' oppure 'end_of_day'")
     if unverified_time == "end_of_day" and "release_time_verified" in v:
-        v["available_at"] = _end_of_et_day(v["available_at"], ~v["release_time_verified"].astype(bool))
+        v["available_at"] = _end_of_et_day(v["available_at"], ~_verified_flag(v["release_time_verified"]))
     gap = pd.Series(v["date"].unique()).sort_values().diff().dt.days.median()
     step = pd.DateOffset(weeks=1) if gap <= 8 else pd.DateOffset(months=3 if gap > 45 else 1)
     v = v.sort_values("available_at")

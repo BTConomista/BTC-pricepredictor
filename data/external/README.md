@@ -1,5 +1,7 @@
 # Variabili esterne
 
+> **Correzione del 25/12/2026 — branch dei backtest.** Le istruzioni storiche di download e gli stati `ok` sotto non autorizzano l'uso dei dati nei modelli. Il caricatore blocca ora esplicitamente le fonti in quarantena e le dipendenze, indipendentemente dallo stato PIT. Le serie ufficiali sono candidate, non approvate automaticamente: servono diritti, export fisicamente pre-cutoff, hash, disponibilità e versioni verificati. Non eseguire i vecchi runner o i downloader non validati. Vedi [audit fonti e revisioni](../../analysis/source-vintage-audit/README.md) e [inventario dei soli metadati](../../analysis/source-vintage-audit/catalog-metadata.json). Le routine quotidiane separate e touch-v1.0 non sono cambiate.
+
 Generato da `scripts/download_external.py` (elenco delle serie in `scripts/external_catalog.py`).
 Rilanciare lo script per aggiornare; `--only fred,yahoo,...` per scaricare solo alcune fonti.
 

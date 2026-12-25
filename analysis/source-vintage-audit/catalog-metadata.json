@@ -1,0 +1,103 @@
+{
+  "catalog": {
+    "approved_for_model_by_this_audit": 0,
+    "by_legacy_pit_status": {
+      "ok": 327,
+      "rischio_hindsight": 19,
+      "rivista_senza_vintage": 40,
+      "serve_vintage": 70,
+      "vintage": 11
+    },
+    "by_provider": {
+      "alfred": 22,
+      "alternative_me": 1,
+      "altri": 6,
+      "bea_nipa": 2,
+      "binance": 2,
+      "blockchain_com": 15,
+      "bundesbank": 1,
+      "census": 2,
+      "cftc": 31,
+      "cmc_global": 1,
+      "coinmetrics": 17,
+      "defillama": 4,
+      "ecb": 4,
+      "ecb_bsi": 1,
+      "ecb_politica": 3,
+      "eia_861m": 1,
+      "eia_gas": 1,
+      "eventi": 4,
+      "fed_board": 34,
+      "fred": 133,
+      "mcap": 10,
+      "mof_japan": 4,
+      "noaa": 1,
+      "nyfed_mercati": 5,
+      "nyfed_modelli": 2,
+      "nyfed_sce": 7,
+      "placebo": 2,
+      "tic": 3,
+      "treasury": 1,
+      "treasury_curve": 3,
+      "treasury_fiscale": 3,
+      "treasurydirect": 1,
+      "wikimedia": 2,
+      "yahoo": 138
+    },
+    "by_source_policy": {
+      "primary_candidate_requires_exact_evidence": 102,
+      "quarantined": 332,
+      "unverified_or_mixed": 33
+    },
+    "entries": 467,
+    "git_blob_sha1": "e9725391f2325326b78cd46f23f83e6ef0e678de",
+    "legacy_ok_but_quarantined": 214,
+    "sha256": "b2562eb2c1e7c177b2ae39679282415e20dfea3760d717cd1ba6a67feca1689f"
+  },
+  "ref": "e1563309c11d6363bd20406bd8828059875af3b7",
+  "scope": "metadata_only_no_permission_granted",
+  "timeframes": {
+    "approved_for_model_by_this_audit": 0,
+    "by_legacy_pit_status": {
+      "ok": 835,
+      "rischio_hindsight": 8,
+      "rivista_senza_vintage": 45,
+      "serve_vintage": 11
+    },
+    "by_provider": {
+      "alternative_me": 2,
+      "altri": 10,
+      "binance": 6,
+      "blockchain_com": 28,
+      "bundesbank": 2,
+      "cftc": 31,
+      "cmc_global": 2,
+      "coinmetrics": 34,
+      "defillama": 8,
+      "ecb": 8,
+      "ecb_politica": 3,
+      "eia_gas": 1,
+      "fed_board": 53,
+      "fred": 104,
+      "mcap": 20,
+      "mof_japan": 8,
+      "noaa": 2,
+      "nyfed_mercati": 9,
+      "nyfed_modelli": 2,
+      "treasury": 2,
+      "treasury_curve": 6,
+      "treasury_fiscale": 2,
+      "wikimedia": 4,
+      "yahoo": 552
+    },
+    "by_source_policy": {
+      "primary_candidate_requires_exact_evidence": 128,
+      "quarantined": 734,
+      "unverified_or_mixed": 37
+    },
+    "entries": 899,
+    "git_blob_sha1": "68f2169457d5ae781e2a93375ac5e3356c39234c",
+    "legacy_ok_but_quarantined": 679,
+    "sha256": "f398ce2db0907198f898f2db087057d400ec90a99004f7f4ebb6f299c0ba2ec8"
+  }
+}
