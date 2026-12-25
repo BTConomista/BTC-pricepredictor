@@ -98,7 +98,31 @@ def mappa(titolo: str, sotto: str):
     fig.savefig(I.BASE / "mappa.png", dpi=160)
 
 
+def per_anno(titolo: str, sotto: str):
+    """Regola pura del ciclo (V3) e ciclo + dollaro a 90 giorni: punti sopra «sempre su», anno per anno."""
+    c, d = pd.read_csv(R / "dopo_regola_ciclo.csv"), pd.read_csv(R / "dopo_ciclo_dollaro.csv")
+    c = c[(c["h"] == 90) & c["anni"].str.isdigit()].set_index("anni")
+    d = d[(d["h"] == 90) & (d["anno"].astype(str) != "tutti")].set_index("anno")
+    x = np.arange(len(c))
+    fig, ax = plt.subplots(figsize=(9, 5))
+    for dx, v, col, nome in ((-0.2, 100 * (c["regola"] - c["sempre_su"]).to_numpy(), BLU, "regola del ciclo, quella emessa ogni giorno"), (0.2, 100 * (d["ciclo + dollaro"] - d["sempre su"]).to_numpy(), ARANCIO, "ciclo + dollaro")):
+        ax.bar(x + dx, v, width=0.36, color=col, label=nome)
+        for a, b in zip(x + dx, v):
+            ax.annotate(segno(b), (a, b), (0, 4 if b >= 0 else -4), textcoords="offset points", ha="center", va="bottom" if b >= 0 else "top", fontsize=9, color=INCHIOSTRO)
+    ax.axhline(0, color=GRIGIO, lw=1.2)
+    ax.set_xticks(x, c.index)
+    ax.set(ylim=(-42, 70), ylabel="Punti sopra o sotto «sempre su»")
+    ax.grid(axis="x", visible=False)
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.01, 0.91), ncol=2, frameon=False, fontsize=9)
+    G2.titolo(fig, titolo, sotto)
+    fig.texts[1].set_y(0.935)
+    fig.texts[2].set_text(G2.FONTE.replace(" Elaborazione", " Dollaro: Fed. Elaborazione"))
+    fig.tight_layout(rect=(0, 0.03, 1, 0.87))
+    fig.savefig(I.BASE / "per_anno.png", dpi=160)
+
+
 if __name__ == "__main__":
     insiemi("Tra i quattro ingredienti aiuta solo il ciclo, e solo da due mesi in su", "Direzioni giuste in più o in meno di «sempre su», previste ogni giorno dal 2021 al 2025")
     caso("Fino a un mese la migliore terna vale quanto una terna fortunata", "Punti in più di «sempre su» della migliore tra migliaia. A 2 e 3 mesi la vera è appena sopra la fascia del caso")
     mappa("Il compagno migliore del ciclo è il dollaro", "Direzioni giuste in più (blu) o in meno (arancio) di «sempre su», in punti percentuali. Ogni giorno dal 2021 al 2025")
+    per_anno("Il ciclo batte «sempre su» grazie a due anni di ribasso, 2018 e 2022", "Direzioni giuste a 90 giorni in più o in meno di «sempre su», per anno di partenza. Il 2025 è parziale")

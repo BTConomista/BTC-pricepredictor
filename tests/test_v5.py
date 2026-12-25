@@ -328,3 +328,13 @@ def test_anno_per_anno_e_lettura_di_oggi():
     assert r["ciclo + dollaro"] == pytest.approx(float(p), abs=1e-5)
     with pytest.raises(ValueError, match="usd90"):
         O.leggi(d, tab, x.where(x.index != "usd90"), t[-1], h, "dal 2021")
+
+
+def test_regola_del_ciclo_per_anno():
+    d = I.dati.sintetiche(5226)
+    r = G.regola_del_ciclo(d)
+    q = r[r["h"] == 90].set_index("anni")
+    anni = q.loc["2017":"2025"]
+    for k in ("sempre_su", "regola", "quota_giu"):
+        assert np.average(anni[k], weights=anni["giorni"]) == pytest.approx(q.loc["tutti", k])
+    assert q.loc["senza 2018 e 2022", "giorni"] == anni.drop(["2018", "2022"])["giorni"].sum() and anni.index[0] == "2017"

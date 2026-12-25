@@ -1,10 +1,10 @@
 """Backtest V5, aggiunta G: decisa dopo i risultati principali, regole scritte nel protocollo prima di eseguirla. Non promuove niente, serve a capire.
 
-  python scripts/v5/aggiunte.py --dati D --out C     # C: cartella nuova fuori dal repository. Con OMP_NUM_THREADS=1
+  python scripts/v5/aggiunte.py --dati D --out C [--solo-anni]     # C: cartella nuova fuori dal repository. Con OMP_NUM_THREADS=1
 
 G1: le letture singole e le tre regole economiche di V4 rifatte da capo su 1.000 mercati finti.
 G2: quanto aggiunge ogni altra famiglia a ciascun ingrediente, contro la stessa famiglia con le date rimescolate.
-G3: ciclo, dollaro e ciclo + dollaro anno per anno.
+G3: ciclo, dollaro e ciclo + dollaro anno per anno. Aggiunto dopo i risultati: la regola pura del ciclo (V3), con e senza gli anni di ribasso.
 """
 
 from __future__ import annotations
@@ -24,6 +24,7 @@ import numpy as np
 import pandas as pd
 
 import altri as A4
+import cicli as CI
 import tocchi as T
 
 ESTERNE = ("geopolitica", "dollaro", "tassi", "liquidità Fed", "posizioni Nasdaq", "posizioni S&P 500", "posizioni oro", "posizioni VIX")      # le famiglie che non dipendono dal prezzo di BTC
@@ -101,16 +102,33 @@ def anno_per_anno(d: pd.DataFrame, tab: pd.DataFrame, arena: str = "dal 2017") -
     return pd.concat(righe, ignore_index=True)[["h", "anno", *q.columns]]
 
 
+def regola_del_ciclo(d: pd.DataFrame) -> pd.DataFrame:
+    """La regola congelata in v3.0 (segno medio dei cicli passati alla stessa distanza dall'halving) anno per anno, e senza gli anni di ribasso."""
+    t, lc, i0, righe = d.index, np.log(d["close"].to_numpy()), C.riga(d.index, "2017-01-01"), []
+    for h in (90, 180, 365):
+        n = len(t) - h
+        su, p, a = lc[h:] > lc[:-h], CI.analogo(lc, t, h)[:n] >= 0, t[:n].year
+        q = np.arange(n) >= i0
+        for nome, m in [(str(x), a == x) for x in sorted(set(a[q]))] + [("tutti", q), ("senza 2022", a != 2022), ("senza 2018 e 2022", ~np.isin(a, (2018, 2022)))]:
+            m = m & q
+            righe.append({"h": h, "anni": nome, "giorni": int(m.sum()), "sempre_su": su[m].mean(), "regola": (p == su)[m].mean(), "quota_giu": 1 - p[m].mean()})
+    return pd.DataFrame(righe)
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--dati", type=Path, required=True)
     a.add_argument("--out", type=Path, required=True)
+    a.add_argument("--solo-anni", action="store_true")
     x = a.parse_args()
-    d, out = I.dati.carica(x.dati), I.dati.fuori_repo(x.out)
+    d, out, nome = I.dati.carica(x.dati), I.dati.fuori_repo(x.out), "anni" if x.solo_anni else "aggiunte"
     out.mkdir(parents=True, exist_ok=True)
-    if (out / "meta_aggiunte.json").exists():
+    if (out / f"meta_{nome}.json").exists():
         raise SystemExit("Risultati già presenti: usare una cartella nuova.")
-    tab, metodo = I.tabella(d, I.grezzi(x.dati)), T.ufficiale(pd.read_csv(X5.V4 / "tocchi.csv"))
+    tab = I.tabella(d, I.grezzi(x.dati))
+    if x.solo_anni:
+        return X5.scrivi({"dopo_ciclo_dollaro": anno_per_anno(d, tab), "dopo_regola_ciclo": regola_del_ciclo(d)}, out, nome)
+    metodo = T.ufficiale(pd.read_csv(X5.V4 / "tocchi.csv"))
     o = {"dopo_aggiunge": valore_aggiunto(d, tab, {k: I.ALTRE[k] for k in ESTERNE}), "dopo_ciclo_dollaro": anno_per_anno(d, tab)}
     with ProcessPoolExecutor(4) as e:
         m = list(e.map(partial(rifai, d=d, quanti=QUANTI, metodo=metodo), (None, *range(QUANTI)), chunksize=8))
