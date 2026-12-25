@@ -193,7 +193,7 @@ Fonti incrociate per scovare gli errori di una sola piattaforma (`data/btc/`).
 - `fred/GGGDTAJPA188N.csv`: Debito pubblico/PIL Giappone (FMI, annuale) (annuale, 2005-01-01 → 2023-01-01; serve vintage)
 - `fred/GGGDTAUSA188N.csv`: Debito pubblico/PIL USA (FMI, annuale) (annuale, 2005-01-01 → 2024-01-01; serve vintage)
 - `fred/MTSDS133FMS.csv`: Deficit/surplus federale mensile (mensile, 2005-01-01 → 2026-10-01; serve vintage)
-- `treasury/debt_to_penny.csv`: Debito federale USA giornaliero: totale, detenuto dal pubblico, intragovernativo (USD) (giornaliera, 2005-01-03 → 2026-12-22; ok)
+- `treasury/debt_to_penny.csv`: Debito federale USA giornaliero: totale, detenuto dal pubblico, intragovernativo (USD) (giornaliera, 2005-01-03 → 2026-12-23; ok)
 - `treasury_fiscale/deficit_mensile.csv`: Entrate, uscite e deficit federale mensile in USD (positivo = deficit; Monthly Treasury Statement) (mensile, 2015-03-01 → 2026-11-01; rivista)
 
 ## Politica monetaria e liquidità
