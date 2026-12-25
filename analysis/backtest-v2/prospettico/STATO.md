@@ -1,46 +1,46 @@
 # Stato delle previsioni
 
-Riscritto dal passo giornaliero il 24/12/2026 alle 09:46 UTC. Gli originali sono nei file `.jsonl` e non cambiano mai.
+Riscritto dal passo giornaliero il 25/12/2026 alle 02:25 UTC. Gli originali sono nei file `.jsonl` e non cambiano mai.
 
 ## Volatilità, intervalli e barriere (v2.0)
 
-Ultima chiusura usata: 23/12/2026, 47.013 $. Intervalli e volatilità con GARCH.
+Ultima chiusura usata: 24/12/2026, 49.187 $. Intervalli e volatilità con GARCH.
 
-- **1 giorno** (chiusura del 24/12/2026): 50% tra 46.272 e 47.850 $; 90% tra 44.400 e 49.794 $; volatilità annua 72%.
-- **7 giorni** (chiusura del 30/12/2026): 50% tra 44.804 e 49.704 $; 90% tra 40.101 e 55.876 $; volatilità annua 72%.
-- **30 giorni** (chiusura del 22/01/2027): 50% tra 42.114 e 53.601 $; 90% tra 34.373 e 68.197 $; volatilità annua 71%.
+- **1 giorno** (chiusura del 25/12/2026): 50% tra 48.395 e 50.080 $; 90% tra 46.399 e 52.157 $; volatilità annua 74%.
+- **7 giorni** (chiusura del 31/12/2026): 50% tra 46.834 e 52.055 $; 90% tra 41.831 e 58.647 $; volatilità annua 73%.
+- **30 giorni** (chiusura del 23/01/2027): 50% tra 43.996 e 56.179 $; 90% tra 35.810 e 71.710 $; volatilità annua 72%.
 
-Giorni emessi: 2. Errore medio finora, modello GARCH contro il suo benchmark (più basso è meglio):
+Giorni emessi: 3. Errore medio finora, modello GARCH contro il suo benchmark (più basso è meglio):
 
-- 1g, volatilità, QLIKE: -0.312 contro -0.061 (1 esiti)
-- 1g, intervalli, pinball %: 0.561 contro 0.579 (1 esiti)
+- 1g, volatilità, QLIKE: 0.234 contro 0.323 (2 esiti)
+- 1g, intervalli, pinball %: 0.937 contro 0.958 (2 esiti)
 
 ## Direzione dalla fase del ciclo (v3.0)
 
-Prezzo di partenza: 47.013 $. Giorni dall'halving: 977.
+Prezzo di partenza: 49.187 $. Giorni dall'halving: 978.
 
-- **90 giorni** (chiusura del 23/03/2027): **più alto** di oggi. Cicli passati concordi: 3 su 3. Regola giusta nel 70% dei giorni 2017-25, contro 60% di «sempre su».
-- **180 giorni** (chiusura del 21/06/2027): **più alto** di oggi. Cicli passati concordi: 3 su 3. Regola giusta nel 78% dei giorni 2017-25, contro 65% di «sempre su».
-- **365 giorni** (chiusura del 23/12/2027): **più alto** di oggi. Cicli passati concordi: 3 su 3. Regola giusta nel 86% dei giorni 2017-25, contro 74% di «sempre su».
+- **90 giorni** (chiusura del 24/03/2027): **più alto** di oggi. Cicli passati concordi: 3 su 3. Regola giusta nel 70% dei giorni 2017-25, contro 60% di «sempre su».
+- **180 giorni** (chiusura del 22/06/2027): **più alto** di oggi. Cicli passati concordi: 3 su 3. Regola giusta nel 78% dei giorni 2017-25, contro 65% di «sempre su».
+- **365 giorni** (chiusura del 24/12/2027): **più alto** di oggi. Cicli passati concordi: 3 su 3. Regola giusta nel 86% dei giorni 2017-25, contro 74% di «sempre su».
 
 ## Fasce al 70% (v3.0)
 
 Ogni affermazione è costruita per essere vera circa 7 volte su 10. Non dicono la direzione.
 
-- **1 giorno** (24/12/2026): chiude tra 45.526 e 48.770 $; non tocca 45.366 $; non tocca 48.619 $.
-- **7 giorni** (30/12/2026): chiude tra 42.950 e 53.064 $; non tocca 42.571 $; non tocca 52.152 $.
-- **14 giorni** (06/01/2027): chiude tra 40.824 e 56.486 $; non tocca 40.502 $; non tocca 54.762 $.
-- **30 giorni** (22/01/2027): chiude tra 38.267 e 64.864 $; non tocca 37.649 $; non tocca 60.569 $.
-- **60 giorni** (21/02/2027): chiude tra 35.171 e 83.485 $; non tocca 34.177 $; non tocca 70.313 $.
-- **90 giorni** (23/03/2027): chiude tra 34.206 e 102.897 $; non tocca 31.858 $; non tocca 80.818 $.
+- **1 giorno** (25/12/2026): chiude tra 47.621 e 51.037 $; non tocca 47.452 $; non tocca 50.878 $.
+- **7 giorni** (31/12/2026): chiude tra 44.908 e 55.562 $; non tocca 44.510 $; non tocca 54.601 $.
+- **14 giorni** (07/01/2027): chiude tra 42.671 e 59.170 $; non tocca 42.332 $; non tocca 57.352 $.
+- **30 giorni** (23/01/2027): chiude tra 39.980 e 68.009 $; non tocca 39.331 $; non tocca 63.477 $.
+- **60 giorni** (22/02/2027): chiude tra 36.725 e 87.681 $; non tocca 35.680 $; non tocca 73.762 $.
+- **90 giorni** (24/03/2027): chiude tra 35.711 e 108.221 $; non tocca 33.243 $; non tocca 84.862 $.
 
 Esiti finora:
 
-- fascia a 1 giorni: 1 giuste su 1
+- fascia a 1 giorni: 1 giuste su 2
 
 ## Segnale di forza (v3.1)
 
-Si accende quando il prezzo è oltre 2 deviazioni standard sopra la media a 50 giorni. Oggi: -0,98. **Spento: nessuna previsione.**
+Si accende quando il prezzo è oltre 2 deviazioni standard sopra la media a 50 giorni. Oggi: -0,75. **Spento: nessuna previsione.**
 
 - 7 giorni: nel 2012-25 giusto nel 71% dei giorni accesi, contro 55% di «sempre su». Esiti veri finora: 0 giusti su 0.
 - 14 giorni: nel 2012-25 giusto nel 72% dei giorni accesi, contro 56% di «sempre su». Esiti veri finora: 0 giusti su 0.
