@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 import sys
+from datetime import timedelta
 from pathlib import Path
 
 import numpy as np
@@ -13,6 +15,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts" / "v4"))
 import tocchi as T  # noqa: E402, I001
 import altri as A  # noqa: E402
+import prospettico_v4 as P4  # noqa: E402
 import quattro as Q  # noqa: E402
 import ritocco as R  # noqa: E402
 import dati  # noqa: E402
@@ -155,3 +158,53 @@ def test_logistica_nessuno_sguardo_al_futuro_e_trova_il_segnale():
     v = np.isfinite(p)
     assert ((p[v] > 0.5) == (y[v] > 0.5)).mean() > 0.7
     assert np.nanmax(np.abs(Q.frequenza(y, 7)[100] - y[:94].mean())) < 1e-12
+
+
+# ---------------------------------------------------------------- specifica v4.0
+@pytest.fixture(scope="module")
+def spec():
+    cal = pd.DataFrame([{"h": h, "metodo": m, "scarto": 0.02} for h in P4.ORIZZONTI for m in T.METODI])
+    return P4.congela(D, {h: "EWMA" if h < 30 else "MEDIA" if h == 30 else "FREQ" for h in P4.ORIZZONTI}, cal)
+
+
+def test_v40_uguale_allo_studio(spec):
+    """All'ultima chiusura la specifica congelata ridà le probabilità dello studio."""
+    p0, x = float(D["close"].iloc[-1]), P4.scale_oggi(D.iloc[-230:], spec)
+    for h in (1, 7, 30, 90):
+        _, q = T.probabilita(D, h, S)
+        for j, dist in enumerate(T.DISTANZE):
+            r = P4.probabilita(p0, p0 * (1 + dist), h, spec, x)
+            for m in T.METODI:
+                assert r[m] == pytest.approx(q[m][-1, j], abs=0.015), (h, dist, m)
+        assert r["p"] == r[spec["metodo"][str(h)]]
+
+
+def test_v40_emissione_ed_esiti(spec):
+    d = D.iloc[-230:].copy()
+    d *= 49_187 / d["close"].iloc[-1]
+    t = d.index[-1].to_pydatetime()
+    ora = timedelta(hours=2)
+    r = P4.emetti(d, spec, t + ora, t + ora, "x", "y")
+    assert list(r[0]["forecast"]) == [str(k) for k in range(30_000, 70_000, 5_000)] and len(r) == len(P4.ORIZZONTI)
+    p = [r[3]["forecast"][k]["p"] for k in ("30000", "35000", "40000", "45000")]
+    assert p == sorted(p) and r[2]["forecast"]["45000"]["p"] <= r[4]["forecast"]["45000"]["p"]
+    assert all(v["min"] <= v["p"] <= v["max"] for x in r for v in x["forecast"].values())
+    for a, b in ((t + timedelta(days=1), t + ora), (t + ora, t - ora), (t + ora, t + 2 * ora)):
+        with pytest.raises(ValueError):
+            P4.emetti(d, spec, a, b, "x", "y")
+    f = pd.DataFrame({"open": 49e3, "high": [50e3, 51e3, 49e3], "low": [48e3, 44.9e3, 46e3], "close": 49e3}, index=pd.date_range(t, periods=4, freq="D")[1:])
+    e = P4.esiti(r, pd.concat([d, f]), t + timedelta(days=3))
+    assert [x["horizon_days"] for x in e] == [1, 3] and e[0]["outcome"]["toccati"] == ["50000"] and e[1]["outcome"]["toccati"] == ["45000", "50000"]
+    v = r[0]["forecast"]
+    assert e[0]["loss"]["brier"] == pytest.approx(np.mean([(v[k]["p"] - (k == "50000")) ** 2 for k in v]), abs=1e-5)
+
+
+def test_v40_passo_non_riscrive(spec, tmp_path, monkeypatch):
+    monkeypatch.setattr(P4, "SPEC", tmp_path / "s.json")
+    P4.SPEC.write_text(json.dumps(spec))
+    d, ora = D.iloc[-230:], D.index[-1].to_pydatetime() + timedelta(hours=3)
+    assert "emessa" in P4.passo(d, "x", ora, ora, "c", tmp_path)[0]
+    prima = next((tmp_path / "previsioni").glob("*.jsonl")).read_bytes()
+    assert "già presente" in P4.passo(d, "x", ora, ora, "c", tmp_path)[0] and next((tmp_path / "previsioni").glob("*.jsonl")).read_bytes() == prima
+    s = "\n".join(P4.stato(tmp_path))
+    assert "Probabilità di toccare un livello" in s and "nessun esito maturato" in s

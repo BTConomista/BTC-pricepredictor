@@ -15,13 +15,14 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent.parent / "v3")]
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent.parent / "v3"), str(Path(__file__).resolve().parent.parent / "v4")]
 import pandas as pd  # noqa: E402
 
 import esperimenti as X  # noqa: E402
 import prospettico as P  # noqa: E402
 import prospettico_v3 as P3  # noqa: E402
 import prospettico_v31 as P31  # noqa: E402
+import prospettico_v4 as P4  # noqa: E402
 import volatilita as V  # noqa: E402
 
 STATO = P.CARTELLA / "STATO.md"
@@ -83,13 +84,17 @@ def passo_v31(d, sha, preso, ora) -> list[str]:
     return P31.passo(d, sha, preso, ora, X.commit())
 
 
+def passo_v4(d, sha, preso, ora) -> list[str]:
+    return P4.passo(d, sha, preso, ora, X.commit())
+
+
 def stato_ciclo() -> list[str]:
     s = json.loads(P3.SPEC.read_text())
     return ["## Calendario del ciclo (v3.0, congelato)", "", "Date attese dagli intervalli dei tre crolli oltre il 75%. Tre casi soli: indicazione, non previsione affidabile.", "",
             *[f"- {x['evento']}: intorno al {x['data_attesa'][8:]}/{x['data_attesa'][5:7]}/{x['data_attesa'][:4]}" for x in s["calendario"]]]
 
 
-PASSI, STATI = [passo_v2, passo_v3, passo_v31], [stato_v2, P3.stato, P31.stato, stato_ciclo]
+PASSI, STATI = [passo_v2, passo_v3, passo_v31, passo_v4], [stato_v2, P4.stato, P3.stato, P31.stato, stato_ciclo]
 
 
 def main():

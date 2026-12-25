@@ -1,6 +1,6 @@
 # Stato delle previsioni
 
-Riscritto dal passo giornaliero il 25/12/2026 alle 02:25 UTC. Gli originali sono nei file `.jsonl` e non cambiano mai.
+Riscritto dal passo giornaliero il 25/12/2026 alle 02:39 UTC. Gli originali sono nei file `.jsonl` e non cambiano mai.
 
 ## Volatilità, intervalli e barriere (v2.0)
 
@@ -14,6 +14,23 @@ Giorni emessi: 3. Errore medio finora, modello GARCH contro il suo benchmark (pi
 
 - 1g, volatilità, QLIKE: 0.234 contro 0.323 (2 esiti)
 - 1g, intervalli, pinball %: 0.937 contro 0.958 (2 esiti)
+
+## Probabilità di toccare un livello (v4.0)
+
+Prezzo di partenza: 49.187 $. Conta anche un tocco di un istante. Tra parentesi il minimo e il massimo tra cinque metodi.
+
+- **30.000 $** (-39%): 1 giorno <1% (<1%-<1%); 7 giorni 1% (<1%-1%); 30 giorni 6% (3%-9%); 90 giorni 17% (11%-22%).
+- **35.000 $** (-29%): 1 giorno <1% (<1%-<1%); 7 giorni 3% (<1%-3%); 30 giorni 13% (10%-18%); 90 giorni 26% (21%-38%).
+- **40.000 $** (-19%): 1 giorno <1% (<1%-<1%); 7 giorni 10% (6%-10%); 30 giorni 28% (23%-36%); 90 giorni 44% (39%-60%).
+- **45.000 $** (-9%): 1 giorno 6% (3%-6%); 7 giorni 34% (26%-41%); 30 giorni 54% (50%-69%); 90 giorni 66% (63%-82%).
+- **50.000 $** (+2%): 1 giorno 57% (47%-69%); 7 giorni 84% (79%-88%); 30 giorni 92% (90%-94%); 90 giorni 94% (94%-97%).
+- **55.000 $** (+12%): 1 giorno 3% (<1%-3%); 7 giorni 27% (20%-30%); 30 giorni 55% (51%-62%); 90 giorni 72% (72%-77%).
+- **60.000 $** (+22%): 1 giorno <1% (<1%-<1%); 7 giorni 10% (6%-10%); 30 giorni 33% (30%-38%); 90 giorni 56% (56%-62%).
+- **65.000 $** (+32%): 1 giorno <1% (<1%-<1%); 7 giorni 5% (1%-5%); 30 giorni 22% (18%-27%); 90 giorni 45% (45%-52%).
+
+Esiti finora, errore di Brier contro la semplice frequenza storica (più basso è meglio):
+
+- nessun esito maturato
 
 ## Direzione dalla fase del ciclo (v3.0)
 
