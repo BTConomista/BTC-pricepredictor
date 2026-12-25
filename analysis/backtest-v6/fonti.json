@@ -1,0 +1,1067 @@
+{
+ "nota": "Impronta delle sole righe già uscite alla chiusura del 07/12/2025. Prezzo: registro V2. Indicatori di V5: registri V2-V5. Stato «ok»: il valore è quello che si leggeva allora; «vintage»: tutte le versioni con la loro data; gli altri stati sono versioni di oggi di serie riviste e valgono solo come esplorazione. Yahoo, FRED ed exchange: usati su richiesta del proprietario (25/12/2026); le loro condizioni non concedono la ripubblicazione dei dati.",
+ "file": {
+  "alfred/CPIAUCSL_vintages.csv": {
+   "stato": "vintage",
+   "righe": 1297,
+   "sha256": "380bf0a83cd204aa78423818f022a47cae09cea3d09f4db4b229c4aebabdd729"
+  },
+  "alfred/CPILFESL_vintages.csv": {
+   "stato": "vintage",
+   "righe": 1240,
+   "sha256": "a87e9236f3cce32b7a540aff3a538531bf16f1907151b0554b4f3082b62874cb"
+  },
+  "alfred/GDPC1_vintages.csv": {
+   "stato": "vintage",
+   "righe": 795,
+   "sha256": "9275d17b58cafc4b48eeb97a319e5f270edf91d97973c6acc4bae5c9ecc640a4"
+  },
+  "alfred/ICSA_vintages.csv": {
+   "stato": "vintage",
+   "righe": 5581,
+   "sha256": "1d65d77e800fe271a0e233ee2ea32944e6789fb90ef8ce69d670ca4904b37dbc"
+  },
+  "alfred/INDPRO_vintages.csv": {
+   "stato": "vintage",
+   "righe": 3806,
+   "sha256": "3f53f7570ea8df3cdad0e1a8ddbca9bf9a926613a97cc2ae000f488aaaa61232"
+  },
+  "alfred/M2SL_vintages.csv": {
+   "stato": "vintage",
+   "righe": 8444,
+   "sha256": "2b1c684850c40a0f9a4a3eaa1a5d6c04ec8ba7d9ed711d7acc9d7170e0b60923"
+  },
+  "alfred/PAYEMS_vintages.csv": {
+   "stato": "vintage",
+   "righe": 2771,
+   "sha256": "b1f760fc4520d85c5ded1a5eb48cd93fcc227b5c5f2b423c874a83dccc753c73"
+  },
+  "alfred/PCEPILFE_vintages.csv": {
+   "stato": "vintage",
+   "righe": 2459,
+   "sha256": "dd5540ea86d8af185283f9c01c0ec013917067789afef14514c057480452e8c2"
+  },
+  "alfred/RSAFS_vintages.csv": {
+   "stato": "vintage",
+   "righe": 3356,
+   "sha256": "5025734c01a1ae46a1796723265b0b05d8a3b4e2fe194d6edf93bb065ae5398e"
+  },
+  "alfred/UNRATE_vintages.csv": {
+   "stato": "vintage",
+   "righe": 469,
+   "sha256": "1685ef59be06d7e568ffb7f55f4a8c2e9520961f04d3287d297ee4935cbe3aaa"
+  },
+  "alternative_me/fear_greed.csv": {
+   "stato": "ok",
+   "righe": 2862,
+   "sha256": "bf79413fb3a88848949279938b948aa3f6ce99c40bd3ce3763cc65f0677d4c6e"
+  },
+  "altri/fdic_bank_failures.csv": {
+   "stato": "ok",
+   "righe": 548,
+   "sha256": "cb19599dbfa67b074843718986f783645951c068288463d36902f41b860d3eea"
+  },
+  "altri/geopolitical_risk_daily.csv": {
+   "stato": "rivista_senza_vintage",
+   "righe": 7639,
+   "sha256": "814a0bd6f9934bf273ca898dd9eca2f3d618ef9e9eabaf1b24589de867b597b1"
+  },
+  "altri/wikipedia_en_Bitcoin.csv": {
+   "stato": "ok",
+   "righe": 3811,
+   "sha256": "55f733b548071fc2d07da8fe90d360b7be3356bc4cbc79d2c06e1db2e15ffc18"
+  },
+  "altri/wikipedia_en_Cryptocurrency.csv": {
+   "stato": "ok",
+   "righe": 3811,
+   "sha256": "0d216e0044f432fcfac376a5274ff27cc4c053ee090185ed04f1b968c567b482"
+  },
+  "binance/funding_btcusdt.csv": {
+   "stato": "ok",
+   "righe": 6505,
+   "sha256": "2f04668f4aa55c0481a72bd77b4b89dd4a69e486a83372ff549632e8ac1a8079"
+  },
+  "binance/metrics_btcusdt_4h.csv": {
+   "stato": "ok",
+   "righe": 11542,
+   "sha256": "daba8d29042edd94cc693e0c8c39e216c382737db54848bed02ef4592f1821b0"
+  },
+  "bundesbank/bund_10y.csv": {
+   "stato": "ok",
+   "righe": 5319,
+   "sha256": "aa86dc9bdfd84e6a9ce2d93e6098c076f4d0beb4a28c84154f32050db92fdfc7"
+  },
+  "cftc/cot_chf.csv": {
+   "stato": "ok",
+   "righe": 1007,
+   "sha256": "187a6c558e8c8454304053b0afd737beeb777efeb4fbeb0f98f17720ffac45f0"
+  },
+  "cftc/cot_cme_bitcoin.csv": {
+   "stato": "ok",
+   "righe": 390,
+   "sha256": "e33ace6dad527cf7dbcf78ad70b3f5e67e9995d746a83a9853f16e5730f4de57"
+  },
+  "cftc/cot_cme_jpy.csv": {
+   "stato": "ok",
+   "righe": 1007,
+   "sha256": "d6ef10d858a00e53e65525d3a0ff4460f8480e625932c3aca70f327b708194c1"
+  },
+  "cftc/cot_copper.csv": {
+   "stato": "ok",
+   "righe": 1007,
+   "sha256": "316b085bbe829a6eab4174435a026c51319598df22c1f101698ef181e2e7483b"
+  },
+  "cftc/cot_corn.csv": {
+   "stato": "ok",
+   "righe": 1007,
+   "sha256": "709aa3d6faba7b26f7efffbe0b961acf5a36e28e188de9f424cdf8ebcc41faf7"
+  },
+  "cftc/cot_dxy.csv": {
+   "stato": "ok",
+   "righe": 1007,
+   "sha256": "710c539b391a5a8ace9841708dae5d50ea0e12d8a4dcc3fe0c035e3f69138cb0"
+  },
+  "cftc/cot_eur.csv": {
+   "stato": "ok",
+   "righe": 1007,
+   "sha256": "d35fc9bca8ecf6f89c48baac12ab2e595ec876dae5cab5b9f8e122ac9187e4bf"
+  },
+  "cftc/cot_fed_funds.csv": {
+   "stato": "ok",
+   "righe": 1007,
+   "sha256": "e41a70fc9e856dfc1341e8b99a6be067ed7f1d914c7693d4bc2806b0ad30a617"
+  },
+  "cftc/cot_gbp.csv": {
+   "stato": "ok",
+   "righe": 1007,
+   "sha256": "98f93c4fbab400d29a82dc4615972a44dadfbe42a64ba155798f12faf1793a58"
+  },
+  "cftc/cot_gold.csv": {
+   "stato": "ok",
+   "righe": 1007,
+   "sha256": "8853497fbc85a3557144a44a6f938f93585b745463cc17a96de1a1f0ffdc49bf"
+  },
+  "cftc/cot_nasdaq_mini.csv": {
+   "stato": "ok",
+   "righe": 1007,
+   "sha256": "a5f15cabcce773adcb6f9bae00cc2f26e6295f0078f49d4f7de12aaa70d5efe6"
+  },
+  "cftc/cot_natgas.csv": {
+   "stato": "ok",
+   "righe": 1007,
+   "sha256": "d4bbf3f71cffa79b242b8af6171167ab27ba00a91e35cb3b16ce157ed21fcefc"
+  },
+  "cftc/cot_platinum.csv": {
+   "stato": "ok",
+   "righe": 1007,
+   "sha256": "f19a986526e3b19143d4dd4dc8d32b28c5e218dc82845ffd997baff9a57c84a5"
+  },
+  "cftc/cot_russell_mini.csv": {
+   "stato": "ok",
+   "righe": 543,
+   "sha256": "b30beda1a35076dc91acb8117259b597499ebb30651b17e3e6ac4410304f67b2"
+  },
+  "cftc/cot_silver.csv": {
+   "stato": "ok",
+   "righe": 1007,
+   "sha256": "903e27d017eb71c41cd3f0d2103fa9fff47573d193bf7062f4f4d158fb9b2a20"
+  },
+  "cftc/cot_sofr_3m.csv": {
+   "stato": "ok",
+   "righe": 374,
+   "sha256": "603fcc58b1b3a8dc69f16f39e622e14bd6c60fe1e8b92b03e9dfc448fe3bbc96"
+  },
+  "cftc/cot_soybeans.csv": {
+   "stato": "ok",
+   "righe": 1007,
+   "sha256": "9d2a921fa34f7d3a5b596569879bac1e014453aad8d4a59c2620fcb4bc42e2e2"
+  },
+  "cftc/cot_sp500_emini.csv": {
+   "stato": "ok",
+   "righe": 1007,
+   "sha256": "d79108037541cfa0ca8731b3b21079dec7172d459f62c1d7a831bff6eba504c2"
+  },
+  "cftc/cot_ust_10y.csv": {
+   "stato": "ok",
+   "righe": 1007,
+   "sha256": "c18a93337d04edcd45cb5848553534501671b52072481919140947882e4b1178"
+  },
+  "cftc/cot_ust_2y.csv": {
+   "stato": "ok",
+   "righe": 1007,
+   "sha256": "f11399af9d033f6e1cc1dba8dc59dcdbe763b44967001c44a48e7e114fd1ce9c"
+  },
+  "cftc/cot_ust_5y.csv": {
+   "stato": "ok",
+   "righe": 1007,
+   "sha256": "82d69019aed76b122aaf32d94c4a30106e05f5725dd0ff2cf43f63f4659d9291"
+  },
+  "cftc/cot_ust_bond.csv": {
+   "stato": "ok",
+   "righe": 1007,
+   "sha256": "a93fa249ed54db9d0c10e0965c40a1795591928d7fa8f65281d399d5d83cd7f6"
+  },
+  "cftc/cot_vix.csv": {
+   "stato": "ok",
+   "righe": 966,
+   "sha256": "bad0b66363744e3c02ac4b16ba61142261cefbb8823ac0eb352f7dc20e76429d"
+  },
+  "cftc/cot_wheat.csv": {
+   "stato": "ok",
+   "righe": 1007,
+   "sha256": "06730959e54b04c332495fb20fdaf7f180b83731c74daf7e4b8ac9850572f599"
+  },
+  "cftc/cot_wti.csv": {
+   "stato": "ok",
+   "righe": 1007,
+   "sha256": "e50f5a1d78fbd0923e12917a97f1a750663b0bfad97018bf5856381c7d1287c5"
+  },
+  "cmc_global/dominance.csv": {
+   "stato": "rivista_senza_vintage",
+   "righe": 4604,
+   "sha256": "f706650de348597e22965eb915ae59fa6482f8cdde2cba7b4bfedfa3edf50a44"
+  },
+  "coinmetrics/AdrActCnt.csv": {
+   "stato": "rivista_senza_vintage",
+   "righe": 6182,
+   "sha256": "dd175f7c71d17be34fd4f0ad423211c8d6cc91f73e24d1403e00b0e33a21f539"
+  },
+  "coinmetrics/AdrBalCnt.csv": {
+   "stato": "rivista_senza_vintage",
+   "righe": 6182,
+   "sha256": "e26a01f7ddd0d9912ab382865b83349b9476ca64cba4a1adc16ec976a8eb0d42"
+  },
+  "coinmetrics/CapMVRVCur.csv": {
+   "stato": "rivista_senza_vintage",
+   "righe": 5621,
+   "sha256": "85d77bc9e03a3f1baaf06c0233b23ecaf8d95b66e4e4f0e0f3bdd4381b83942b"
+  },
+  "coinmetrics/FeeTotNtv.csv": {
+   "stato": "rivista_senza_vintage",
+   "righe": 6182,
+   "sha256": "55f134b1218eaf9fff077849b49134c40e8fe32feabb086c4f032aed61a7415b"
+  },
+  "coinmetrics/HashRate.csv": {
+   "stato": "rivista_senza_vintage",
+   "righe": 6176,
+   "sha256": "e8abd969f7b4f8a3131aa688a8f19f06544456bbfd86fbf8a5fc5e62f6f4adc2"
+  },
+  "coinmetrics/IssTotNtv.csv": {
+   "stato": "rivista_senza_vintage",
+   "righe": 6176,
+   "sha256": "05faf1f8cb4dfe307e1f5da16e99019576251243ef17d34870c450e7af5a5be4"
+  },
+  "coinmetrics/SplyCur.csv": {
+   "stato": "rivista_senza_vintage",
+   "righe": 6182,
+   "sha256": "e44dec630fc273d082dedfaec3b451045786d7aa37040133a4a69bb08c3e38cf"
+  },
+  "coinmetrics/TxCnt.csv": {
+   "stato": "rivista_senza_vintage",
+   "righe": 6182,
+   "sha256": "b323f08253c09248143330605abb057d05bd64d7c398199be3832b7bfac703ed"
+  },
+  "coinmetrics/TxTfrCnt.csv": {
+   "stato": "rivista_senza_vintage",
+   "righe": 6182,
+   "sha256": "738c812531646f7b82440ca9f5610dc48c46810f90a67f9a5928cd16795e51da"
+  },
+  "coinmetrics/volume_reported_spot_usd_1d.csv": {
+   "stato": "rivista_senza_vintage",
+   "righe": 5621,
+   "sha256": "e3f8dd776c846db15b98fa7a959488e58be7c8155f72c1e151441e36d7fad4cb"
+  },
+  "defillama/stablecoin_USDT.csv": {
+   "stato": "rivista_senza_vintage",
+   "righe": 2930,
+   "sha256": "bbe729e9444471c27ccd8dd8cedf11c65089c5dce94633dc6ef4fe64cee7791c"
+  },
+  "defillama/stablecoins_total.csv": {
+   "stato": "rivista_senza_vintage",
+   "righe": 2930,
+   "sha256": "420f9909ade573b6cf56b1c7d8f60586b3ec5ec45789a7f9e3ed67688336ba62"
+  },
+  "ecb/yc_aaa_2Y.csv": {
+   "stato": "ok",
+   "righe": 5349,
+   "sha256": "04c76dc69cd38b8a34d1798e8450b5d1b938a910b9f1260e3ba44e362e0d3132"
+  },
+  "ecb_bsi/m2_area_euro.csv": {
+   "stato": "rivista_senza_vintage",
+   "righe": 249,
+   "sha256": "6fb381f19aa567e0147fe9de2e517ef2b796706b421eaa4631ddf05d5708716c"
+  },
+  "ecb_politica/eurosistema_attivo.csv": {
+   "stato": "ok",
+   "righe": 1091,
+   "sha256": "816e59f26d0ee52c2988ab4556be4e3ca006f80511b2bd8e20e40f896d3e8605"
+  },
+  "ecb_politica/tassi_bce.csv": {
+   "stato": "ok",
+   "righe": 7643,
+   "sha256": "9ca8304c9b783789660b5afd0ee704d53995ad5f89c30e807cd6f6e8fd16ae3a"
+  },
+  "fed_board/h10_JRXWTFN_N_B.csv": {
+   "stato": "ok",
+   "righe": 4949,
+   "sha256": "edb196d923e90669bc80d64903fe6c4c91ce2e45fc8c7f0f53112b86dea291dd"
+  },
+  "fed_board/h10_JRXWTFO_N_B.csv": {
+   "stato": "ok",
+   "righe": 4949,
+   "sha256": "5bd9f1a1c6069a0a2f6d390f1687a7c5f376a84c20e88fb41cbfd66fc24245a5"
+  },
+  "fed_board/h41_liquidita.csv": {
+   "stato": "ok",
+   "righe": 1092,
+   "sha256": "e89d99d1b29646db97328c65d7fec32e2af670b7b7b8fcc755af3c9cdcdf125c"
+  },
+  "fred/EUEPUINDXM.csv": {
+   "stato": "serve_vintage",
+   "righe": 248,
+   "sha256": "df8cdb4e8ca8536267dbbe106a82eb0965b3cc9f5011ad90e07dd88b87651fdd"
+  },
+  "fred/EXPINF10YR.csv": {
+   "stato": "serve_vintage",
+   "righe": 249,
+   "sha256": "55dee1c04ef6af348c81fcf34c4f678ff9b87fef6229e66ba489f6ea121558e4"
+  },
+  "fred/EXPINF1YR.csv": {
+   "stato": "serve_vintage",
+   "righe": 249,
+   "sha256": "75121ee4a757c95da6296c71a7d11d03ab382c0b8fb8b671f42e4fb4dae61104"
+  },
+  "fred/GEPUCURRENT.csv": {
+   "stato": "serve_vintage",
+   "righe": 248,
+   "sha256": "bc0c02521bb610733eb71d65c56e04c0fa16cd9526c039fe259e82e873de099d"
+  },
+  "fred/GVZCLS.csv": {
+   "stato": "ok",
+   "righe": 4408,
+   "sha256": "87c9b02e55b48d2ab87fe2a009a273732124c795fe0b41c4492fffae29b214c4"
+  },
+  "fred/JPNASSETS.csv": {
+   "stato": "ok",
+   "righe": 248,
+   "sha256": "68f4dc80dff70129ced8261a09a27c34cda4b771e44565ebddcc3cbcfc6dee0b"
+  },
+  "fred/MICH.csv": {
+   "stato": "serve_vintage",
+   "righe": 248,
+   "sha256": "6aa498391d1b61fe8e2152fd43e24e88ad7f925758cc071c337776e197b7ba75"
+  },
+  "fred/MORTGAGE30US.csv": {
+   "stato": "ok",
+   "righe": 1082,
+   "sha256": "a4456151cb60afc93e6b7aeee663e741086355d178a04a2ddb6838deb46c1a7e"
+  },
+  "fred/NFCI.csv": {
+   "stato": "serve_vintage",
+   "righe": 1081,
+   "sha256": "bf03a28ab2562d3418fb7b4c88eedb2b0b1e9ccd8b0d9594a7d2551abfc4c659"
+  },
+  "fred/OVXCLS.csv": {
+   "stato": "ok",
+   "righe": 4676,
+   "sha256": "f542fc120048c54c0475acde8fe69a7207c34f25e20572a0ee5351073d36b8df"
+  },
+  "fred/RECPROUSM156N.csv": {
+   "stato": "serve_vintage",
+   "righe": 246,
+   "sha256": "567b0b11cff551bf00cafb11912defce2b993d8f3c64bb5ebb2ab5828c52556c"
+  },
+  "fred/STLFSI4.csv": {
+   "stato": "serve_vintage",
+   "righe": 1081,
+   "sha256": "0ed84452713ecb842e32c44d183ffa3d691a26f20ead912beaaba0318229189d"
+  },
+  "fred/TOTLL.csv": {
+   "stato": "serve_vintage",
+   "righe": 1081,
+   "sha256": "d2086974764bd17357397208f6bed11cbadeeccc1401840ab2f1d5cdee3cb47a"
+  },
+  "fred/UMCSENT.csv": {
+   "stato": "serve_vintage",
+   "righe": 248,
+   "sha256": "01d89544523895b0f13a42a94ac50e7f80bc2bcca67942bd6bc0d437093a97fd"
+  },
+  "fred/USEPUINDXD.csv": {
+   "stato": "serve_vintage",
+   "righe": 7643,
+   "sha256": "275f8561f35d15775c95285eebfd2f03fd08a3e406069953e8e4f35068a91605"
+  },
+  "fred/WLEMUINDXD.csv": {
+   "stato": "serve_vintage",
+   "righe": 7643,
+   "sha256": "d2d19ab9e308e98bc15f0e9b66b38ea918bac99f46ed4b943f57cbabcec643ad"
+  },
+  "mof_japan/jgb_10Y.csv": {
+   "stato": "ok",
+   "righe": 5123,
+   "sha256": "f8a49cf0f362be8481d2b753e148f24c0a8399ce2d23155ec9d4542ee074b0e5"
+  },
+  "mof_japan/jgb_2Y.csv": {
+   "stato": "ok",
+   "righe": 5123,
+   "sha256": "3d7a77468461a1c70fbd14143979a0c6b7d4a9cf9cddc018b4e905154ab3b966"
+  },
+  "mof_japan/jgb_30Y.csv": {
+   "stato": "ok",
+   "righe": 5123,
+   "sha256": "1bf3b49df84d82e4ad29494fd2c41d7aaa179acfa88e9bc98f4e9707356edcbf"
+  },
+  "noaa/texas_temperature.csv": {
+   "stato": "rivista_senza_vintage",
+   "righe": 7637,
+   "sha256": "9433e9746c05b8982c4300ef494e5407ce22f5b248513ffc6647352641d9760b"
+  },
+  "nyfed_mercati/effr.csv": {
+   "stato": "ok",
+   "righe": 5257,
+   "sha256": "34e23fdd5449702033324f2c2133db4b059efdbb760917ab20d192996f0c1005"
+  },
+  "nyfed_mercati/sofr.csv": {
+   "stato": "ok",
+   "righe": 1918,
+   "sha256": "4532f63555054d24594007d4513b1a80d779d3bdb0a5bf3093c628586ac6adc3"
+  },
+  "nyfed_modelli/acm_term_premium.csv": {
+   "stato": "rivista_senza_vintage",
+   "righe": 5236,
+   "sha256": "d1f8f9d3272f8d4f2e809170d74bd19a201c72d28d16a293c6effb075e9ae4a2"
+  },
+  "nyfed_sce/gov_debt_growth.csv": {
+   "stato": "ok",
+   "righe": 149,
+   "sha256": "c88ba91ab2a7e0fa5a357af8dc2f7faffec4c5108c482046866deba35984e4ce"
+  },
+  "nyfed_sce/home_price_1y.csv": {
+   "stato": "ok",
+   "righe": 149,
+   "sha256": "04e04eef9db389a7442f3b9a9ee4c0aaf227ccf3efe757d8f32edf631766c026"
+  },
+  "nyfed_sce/infl_1y.csv": {
+   "stato": "ok",
+   "righe": 149,
+   "sha256": "e001bd152e0048a8723efa874a0df71a91da30978ce38a12f905de3d43f02c81"
+  },
+  "nyfed_sce/infl_3y.csv": {
+   "stato": "ok",
+   "righe": 149,
+   "sha256": "689d60d116537f878e411ccc24520ba777b2c49a937b54848d144d36a1a31ce5"
+  },
+  "nyfed_sce/rates_higher_prob.csv": {
+   "stato": "ok",
+   "righe": 149,
+   "sha256": "93fc9d5aedba79303cca4135859adabbf5b29420c43c9fce494cd8aec0593972"
+  },
+  "nyfed_sce/stocks_higher_prob.csv": {
+   "stato": "ok",
+   "righe": 149,
+   "sha256": "2c143772f337c1c471654dcb55e89de191e7b102e04ae8ffd311c6fc6ad9fbb0"
+  },
+  "nyfed_sce/unemp_higher_prob.csv": {
+   "stato": "ok",
+   "righe": 149,
+   "sha256": "6b9ee3595f6d4edeff84c168c0b6fbe32a7acd0761575a8e3ae7c087d35a5b10"
+  },
+  "placebo/moon_phase.csv": {
+   "stato": "ok",
+   "righe": 7647,
+   "sha256": "dc8f96bee2e49ab481423939749a7eb018ee2cf62ad583101274ce854d22f6b2"
+  },
+  "placebo/sunspots_daily.csv": {
+   "stato": "rivista_senza_vintage",
+   "righe": 7645,
+   "sha256": "622fc05b25a5aba794c384452b9a0b32b5df923dad2cad16ceaa81e0469ffe79"
+  },
+  "treasury/debt_to_penny.csv": {
+   "stato": "ok",
+   "righe": 5255,
+   "sha256": "a6e2912dfad5984643ee3bc65369213f7c395f13fd5c9235444c5271bb3d085b"
+  },
+  "treasury_curve/nominale.csv": {
+   "stato": "ok",
+   "righe": 5236,
+   "sha256": "0322c8a387224e39ffcf5a23d256f77b3f7c46ea94dbd1e9dee3e6925ab0e33c"
+  },
+  "treasury_curve/reale.csv": {
+   "stato": "ok",
+   "righe": 5235,
+   "sha256": "a09a314c71b2a82677247e58b1ffc1a67888da73f1d04e6656896abb15534202"
+  },
+  "treasury_curve/spread.csv": {
+   "stato": "ok",
+   "righe": 5235,
+   "sha256": "95e67d1915de9611af485839d2fcaf7d4cf5f5af81c97e1aa76ff1b64008738d"
+  },
+  "wikimedia/bitcoin_10_lingue.csv": {
+   "stato": "ok",
+   "righe": 3811,
+   "sha256": "6a40fe2e078d22d7a2d5c6916162e641c7d37d718693adecbbeef5802965e634"
+  },
+  "wikimedia/temi_inglese.csv": {
+   "stato": "ok",
+   "righe": 3811,
+   "sha256": "d63eb03e3755dd79f7a0df877aefdd40223d9620dd577c857a941add396ba10f"
+  },
+  "yahoo/000001.SS.csv": {
+   "stato": "ok",
+   "righe": 5079,
+   "sha256": "7af2e5cd4ab7a37bafa97160240c3028738c667270f762e0ab9b1cb7c4e02279"
+  },
+  "yahoo/005930.KS.csv": {
+   "stato": "ok",
+   "righe": 5182,
+   "sha256": "33cd68a21972618bd90881e3fbddcc9d42cd32d1e48cf5cbceb34a40a6237619"
+  },
+  "yahoo/0700.HK.csv": {
+   "stato": "ok",
+   "righe": 5162,
+   "sha256": "f8dfa69be986d5d80bdefbef7783f917547c0658b0ccd4374b8efcc410d5f0e4"
+  },
+  "yahoo/9984.T.csv": {
+   "stato": "ok",
+   "righe": 5170,
+   "sha256": "f4afe6d24d656f9d9e366c9cb61f1dac656e65039b54612dca9fca7099ab4453"
+  },
+  "yahoo/AAPL.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "5091f3cc08cac0c08e0cbec1c4f635c67d011b39c827d66a08f232ab5da6867a"
+  },
+  "yahoo/ACWI.csv": {
+   "stato": "ok",
+   "righe": 4453,
+   "sha256": "51521593b51ee485552ca1642b4a3a373df934386bc08e2c43d90a11497eed26"
+  },
+  "yahoo/AMD.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "e6317541232335e154f81e49a4e1bcccb476f9756f061a65b2c140795d70f799"
+  },
+  "yahoo/AMZN.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "d0d5b5b14ea5c98a227599dd2a30734a358f975d0023e91e32eebaac491eea98"
+  },
+  "yahoo/ARKK.csv": {
+   "stato": "ok",
+   "righe": 2791,
+   "sha256": "296a82b25752bc5087c2b2e13bbac9bd9828298dbf94a2703aee0f2f8901d23d"
+  },
+  "yahoo/ARS_X.csv": {
+   "stato": "ok",
+   "righe": 5449,
+   "sha256": "8565852ab657776351a33e97992bb0b96fff7bca2eecbd5c6b9fe8bdc46184e9"
+  },
+  "yahoo/ASHR.csv": {
+   "stato": "ok",
+   "righe": 3039,
+   "sha256": "f68ccbcb0337f4d9039efb9c6ea52974641120f2d388d770d990986e17aff8b4"
+  },
+  "yahoo/ASML.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "f5e0e4645047f9a89e10dc085d0acdf5e46d79fda43c7d9ee48307b6460ef22b"
+  },
+  "yahoo/AUDUSD_X.csv": {
+   "stato": "ok",
+   "righe": 5089,
+   "sha256": "cc82234b2112035ec3a44d59ade629bbb268c2cca76236d7833c20aac9237662"
+  },
+  "yahoo/AVGO.csv": {
+   "stato": "ok",
+   "righe": 4110,
+   "sha256": "f6674489cc32761a98cb881419993e78c1db187b3b81db30ee40accae41a9ef3"
+  },
+  "yahoo/BABA.csv": {
+   "stato": "ok",
+   "righe": 2821,
+   "sha256": "0ae1f96dc6dbe48f41c00211c116b8e1945e397c202e6dd63cc6f6e41a0bc7d0"
+  },
+  "yahoo/BRL_X.csv": {
+   "stato": "ok",
+   "righe": 5101,
+   "sha256": "1c5cff09edf5b57ebf318bd9d61a4d98465522e820ab8f2d543bb239d853247a"
+  },
+  "yahoo/BTC_F.csv": {
+   "stato": "ok",
+   "righe": 2006,
+   "sha256": "f3577c6de8f2e742402b5eeb80c0e5c1f3dea5890ccd2701adf455102509f760"
+  },
+  "yahoo/BZ_F.csv": {
+   "stato": "ok",
+   "righe": 4568,
+   "sha256": "0276fbcb2566127df08d38562cc74bca274e409a8f03c47e624e88bc3ba72108"
+  },
+  "yahoo/CHF_X.csv": {
+   "stato": "ok",
+   "righe": 5442,
+   "sha256": "8da4084c2c589183f164abe8c90bb3fa458adab85250d62ff3cdb0511195fa81"
+  },
+  "yahoo/CL_F.csv": {
+   "stato": "ok",
+   "righe": 5265,
+   "sha256": "a806c9cde6eb97e3fff5bfe036c46f724163e3820add7caeb1e9e6ce07902194"
+  },
+  "yahoo/CNY_X.csv": {
+   "stato": "ok",
+   "righe": 5447,
+   "sha256": "583a30eb312265f3e0600af08120791837831b08476989cd5e7f4d99a2815b5d"
+  },
+  "yahoo/DBC.csv": {
+   "stato": "ok",
+   "righe": 4991,
+   "sha256": "f89cf7d7ad782ce1ecba77d9b92efb8fd3342d37258c2e9aff0f2ed186ace6a8"
+  },
+  "yahoo/DOGE-USD.csv": {
+   "stato": "ok",
+   "righe": 2951,
+   "sha256": "16f9663b96454212fc0831908de0bcfbe902f3667be756c5a568f83b401dadb5"
+  },
+  "yahoo/DX-Y.NYB.csv": {
+   "stato": "ok",
+   "righe": 5272,
+   "sha256": "46b5b464491a0e856943c3392e2c3032673ade5a918c1892ae169f44685e63a1"
+  },
+  "yahoo/EEM.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "d3dcb6efedde5c9f556d1b4a41062c75530e8c4cf14b4be55212249bf6f4e1d4"
+  },
+  "yahoo/EMB.csv": {
+   "stato": "ok",
+   "righe": 4520,
+   "sha256": "4afc7f196df5d56b0522391098fdc99a156948f0ccbd61dbbb7ffafcebf1098a"
+  },
+  "yahoo/ES_F.csv": {
+   "stato": "ok",
+   "righe": 5274,
+   "sha256": "b47ec90a6d7213f5569a4f42929370ba0229f2c318a8e08208096c0669ece1f2"
+  },
+  "yahoo/ETH-USD.csv": {
+   "stato": "ok",
+   "righe": 2951,
+   "sha256": "296aa5b5e1bea12bd73544d197b8777cb4c7c82b174b9f7b811129fe213869a8"
+  },
+  "yahoo/EURUSD_X.csv": {
+   "stato": "ok",
+   "righe": 5429,
+   "sha256": "c851b9a276530985dab88a4a970abff545032376a8a69e40c56043c263ea0144"
+  },
+  "yahoo/FTSEMIB.MI.csv": {
+   "stato": "ok",
+   "righe": 5321,
+   "sha256": "f8cd8cd7442e17a5af6c47b32a740b4eedd128c8dd880bb77c7a160734b6051e"
+  },
+  "yahoo/GBPUSD_X.csv": {
+   "stato": "ok",
+   "righe": 5441,
+   "sha256": "5c6f26bc1a3f59ef47ab8123424afba5026a5396ecc01bd9b40717c559fa4fda"
+  },
+  "yahoo/GBTC.csv": {
+   "stato": "ok",
+   "righe": 2661,
+   "sha256": "136b73cbddf9c68aa60e4ea834d3e5170b94cd1bc819ec7b7b5af0d6bc172d8a"
+  },
+  "yahoo/GC_F.csv": {
+   "stato": "ok",
+   "righe": 5262,
+   "sha256": "822e4e59136d3dc11981b649e48ad811455a14bab3215940b25fcddc9df47878"
+  },
+  "yahoo/GDX.csv": {
+   "stato": "ok",
+   "righe": 4918,
+   "sha256": "3699d46b288728e1ff68cc0f2386272592eae494a0e8e0712f8887f238f13067"
+  },
+  "yahoo/GOOGL.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "e601bb20a744275aba3836159effed4d29407ef9287550e4534004e2901b397f"
+  },
+  "yahoo/HG_F.csv": {
+   "stato": "ok",
+   "righe": 5265,
+   "sha256": "b089d6e69cf1a8dfde3f908ffe33131cd76b9857ad30bc84cc73edc930f9e0ef"
+  },
+  "yahoo/HO_F.csv": {
+   "stato": "ok",
+   "righe": 5265,
+   "sha256": "fbd40c590c0b66b85e736de45bbc82ea4eefb4460ba1d72eb4f4aee5d0ddf0a3"
+  },
+  "yahoo/HYG.csv": {
+   "stato": "ok",
+   "righe": 4696,
+   "sha256": "701b7af3df583a65257547846c1df4233d1c62587e29b44382504d033b37d2aa"
+  },
+  "yahoo/IEF.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "38259ebe605f397fb00df3fd93bbce55aeafd0d174b57e6cbca2c31e432ba102"
+  },
+  "yahoo/INR_X.csv": {
+   "stato": "ok",
+   "righe": 5427,
+   "sha256": "7206133b1ab8bf6fd6d35164087d0c0acc5838b1377de9c88d847e9bc748f7df"
+  },
+  "yahoo/INTC.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "e687fd5bbaf7490cfd66c1d23e10303ba550bb6953f93d08c173d6315193e3ad"
+  },
+  "yahoo/JPY_X.csv": {
+   "stato": "ok",
+   "righe": 5429,
+   "sha256": "66faf5c9575fe7274637377830e794f771c68712fb663eb202d7d919c1a6fdc7"
+  },
+  "yahoo/KRE.csv": {
+   "stato": "ok",
+   "righe": 4896,
+   "sha256": "015ca51a7851fad7fd9d1005b0011734f6920398828dee668ecdc275336e0f10"
+  },
+  "yahoo/KRW_X.csv": {
+   "stato": "ok",
+   "righe": 5427,
+   "sha256": "9d16d7502c76f668fbc39749cd6e334cdf55cb8e727d7a47348e460709252148"
+  },
+  "yahoo/LQD.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "0f0b8b4cd213062b88efdde565bfc35806ba2aa8ee93abd4015ece65c77b5268"
+  },
+  "yahoo/LTC-USD.csv": {
+   "stato": "ok",
+   "righe": 4100,
+   "sha256": "6e208578b1ec811b1c6db76ac628f29e85bd5cce1a05292ec30edd2d84f82a8b"
+  },
+  "yahoo/MARA.csv": {
+   "stato": "ok",
+   "righe": 3418,
+   "sha256": "aa0ba7f59a9895e3baf37c4ab66c60e29049890a97fc87e7fb1629447e48b3e7"
+  },
+  "yahoo/META.csv": {
+   "stato": "ok",
+   "righe": 3408,
+   "sha256": "7eefd08fcaaa295a379a79359e5ff7f5b5d8cf164c091a338d88357e623eebec"
+  },
+  "yahoo/MSFT.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "7defa6cc4f0e2cd62ca6e7548c6afc918144a270fd4cc823f8e26041c31a884c"
+  },
+  "yahoo/MSTR.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "fd54ffc2e61aa2dfe6d7280ce6996d9ab8fd967c4c994b678ad6f44ec4b819f0"
+  },
+  "yahoo/NFLX.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "d3421a6d35f111002582d62e54e9377048b1c0a53a35a70950ed0d42878c3ed3"
+  },
+  "yahoo/NGN_X.csv": {
+   "stato": "ok",
+   "righe": 5442,
+   "sha256": "e0fcf528f57a230caa58c0051981bcb3307447849856a104414ad150a2ec3aa5"
+  },
+  "yahoo/NG_F.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "7358e89533c0aa03fd70c4f549d1760d079ac858adf868644fa4b7a8d0d68b09"
+  },
+  "yahoo/NQ_F.csv": {
+   "stato": "ok",
+   "righe": 5274,
+   "sha256": "9d8fff65506d33a346791f67f569868c28e630a74bcd085a023f2582e805dc1f"
+  },
+  "yahoo/NVDA.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "5b715c4120baf533bc23411c85ba6d0a379234b811398b635307c216cea9c75e"
+  },
+  "yahoo/ORCL.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "c10044080a262fbe71c908e5e7bb50671ab836fe2b89377f238ad6c453b7ab03"
+  },
+  "yahoo/PA_F.csv": {
+   "stato": "ok",
+   "righe": 4819,
+   "sha256": "9513cc4c94a66b8e4e1441db97152d586e7f7a0d4e8fbd87237fb178fd862892"
+  },
+  "yahoo/PL_F.csv": {
+   "stato": "ok",
+   "righe": 4704,
+   "sha256": "0636a0528081d7dcc3fafa2ce217e62c87d151f764c7bf65a1af615bc6aa266b"
+  },
+  "yahoo/PYPL.csv": {
+   "stato": "ok",
+   "righe": 2623,
+   "sha256": "63b3ec5e351275a6d319894b4f9979b0b9e06ede234def1f6fc5618407952350"
+  },
+  "yahoo/RB_F.csv": {
+   "stato": "ok",
+   "righe": 5268,
+   "sha256": "48565a325ecec21138833203676a48cefdd5b7e24163b7a51b8fa1a74b658da4"
+  },
+  "yahoo/RIOT.csv": {
+   "stato": "ok",
+   "righe": 2437,
+   "sha256": "4018f66bbb1ac493451646fd4adb4149c7b9b908a2e88422e604ee97ce6d888d"
+  },
+  "yahoo/RTY_F.csv": {
+   "stato": "ok",
+   "righe": 2119,
+   "sha256": "bbea1bf4cd4d4778db17d2abc7f83161caf728d647ecef4a4aa6a1e0526e6aa6"
+  },
+  "yahoo/RUB_X.csv": {
+   "stato": "ok",
+   "righe": 5331,
+   "sha256": "63b51f2fe546b05bd25a896aa98a4623f74c85ed3f0eea670794b4ab2a6c0f8e"
+  },
+  "yahoo/SHY.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "42a9cb53c98edaa58ae55d549a61a1795c76601dfb8b20132a1744966e12c35c"
+  },
+  "yahoo/SI_F.csv": {
+   "stato": "ok",
+   "righe": 5262,
+   "sha256": "4d8da17d72be37c570b50ea20bf6015959018320cfaef5c26a9c204b5cafd3cb"
+  },
+  "yahoo/SMH.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "155dd64ecaaa980a657a2d6645e5523fa1b5e215b0efd8933ff066991601d1be"
+  },
+  "yahoo/TIP.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "ea322cd53006d3f8dd828c91da47e50d415aa21b7f5120d2a462f45f270e1ec5"
+  },
+  "yahoo/TLT.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "73b6cfa393603ae86ee303fbd8eb4c609701044f689d0f84adb241aa56f73968"
+  },
+  "yahoo/TRY_X.csv": {
+   "stato": "ok",
+   "righe": 5442,
+   "sha256": "1b843229d62b2acb5b68a8be272d4139ecf6ee795a11c8270804813f0b9584d8"
+  },
+  "yahoo/TSLA.csv": {
+   "stato": "ok",
+   "righe": 3885,
+   "sha256": "6bc0f4cb7c714e32aa8dee26778d323096f444cc743bd88e566d0b824d093551"
+  },
+  "yahoo/TSM.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "7bb2ec93fd812ec1a555fc4838757c5b3eeebe84a30d7e1b5c4cfce5d6692274"
+  },
+  "yahoo/URA.csv": {
+   "stato": "ok",
+   "righe": 3794,
+   "sha256": "9752bed339470d2c3f7d89c955403a7a06b97ba438c0be00684277ab5240fbd2"
+  },
+  "yahoo/VST.csv": {
+   "stato": "ok",
+   "righe": 2306,
+   "sha256": "8bc4b42f7ecd3e6b07c162fa762cb30711c31aed7fc21552838435d3be72e2c4"
+  },
+  "yahoo/XLE.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "67d5068070dcf457fc910fe9dae4f55fd13fe3a533faf4a584081fbf07a466d4"
+  },
+  "yahoo/XLF.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "a8e561d26f9b567069548d324e307f27cfc41665738cc1a2fd3b1f152130f18f"
+  },
+  "yahoo/XLK.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "3e49318611d25a07c2cb4c887ce43c815b8a413aa29f87229d25589944331cb4"
+  },
+  "yahoo/XLU.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "a41b2e33263a0314096d3768471cf2c3fccf50ad5798c942ef634258aa82db0f"
+  },
+  "yahoo/XRP-USD.csv": {
+   "stato": "ok",
+   "righe": 2951,
+   "sha256": "a4787cf2b872973e5f3679b68ec1369852fd95095d6c878e5690e01a62c9faa9"
+  },
+  "yahoo/XYZ.csv": {
+   "stato": "ok",
+   "righe": 2526,
+   "sha256": "9f6ef2ad13d0153858caca05dfafd5c9b5d51afb76b66339e4c34df371f146a1"
+  },
+  "yahoo/YM_F.csv": {
+   "stato": "ok",
+   "righe": 5267,
+   "sha256": "42ca60779ee11eea1a3d35871a37d8f153e820c4aec27a93fd1e30cec1c4eec0"
+  },
+  "yahoo/ZAR_X.csv": {
+   "stato": "ok",
+   "righe": 5443,
+   "sha256": "95f26df1cf55e95aa56f3ed04e08e8e0c8423da76edc016f0e5e97b432cea384"
+  },
+  "yahoo/ZC_F.csv": {
+   "stato": "ok",
+   "righe": 5265,
+   "sha256": "b49c47527e31d0af87d48c5ccebf89c950c55f3c31391603351b4f98432b369f"
+  },
+  "yahoo/ZS_F.csv": {
+   "stato": "ok",
+   "righe": 5267,
+   "sha256": "fec305c0bec564a27061988cc8f216ca1342f5fe20ea1ab55849ccc9e22e986f"
+  },
+  "yahoo/ZW_F.csv": {
+   "stato": "ok",
+   "righe": 5267,
+   "sha256": "25918d1ff1e7889c3240fe52e4652f8e7a1b5716c8927b5959221840f7786f2b"
+  },
+  "yahoo/_AXJO.csv": {
+   "stato": "ok",
+   "righe": 5285,
+   "sha256": "efa72780fe9606d30fb51f05da6877087241add9d0dedad4d8461c7aaf3d1cc6"
+  },
+  "yahoo/_BVSP.csv": {
+   "stato": "ok",
+   "righe": 5185,
+   "sha256": "b29a0834fd64aa161706f534648fcc36364792941d5f1fcc87010d848a7f4059"
+  },
+  "yahoo/_DJI.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "2b4e4a4260f7f36a0a0c48dd07c07a7be5ec6c7b94dda20b486198f13192e166"
+  },
+  "yahoo/_FCHI.csv": {
+   "stato": "ok",
+   "righe": 5354,
+   "sha256": "5af7414a1bb28de13ed86aac696dc460cac139a6183876024caa20061d2166d0"
+  },
+  "yahoo/_FTSE.csv": {
+   "stato": "ok",
+   "righe": 5287,
+   "sha256": "1c478e966f0da74b7623222c742125332526025dfc28d5350a89274af23e548b"
+  },
+  "yahoo/_GDAXI.csv": {
+   "stato": "ok",
+   "righe": 5317,
+   "sha256": "c35c99b9a2e7ac4a0e93af77f7103e5906630e4cf4224d368c1cb76e8bd134e0"
+  },
+  "yahoo/_GSPC.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "8016e7453f60de897cb860f80035ac45bafad88c715914f3281cd0412084cd82"
+  },
+  "yahoo/_GSPTSE.csv": {
+   "stato": "ok",
+   "righe": 5255,
+   "sha256": "3b06d36112e3fbb06fd9fd591f932a47ad9ea094edb961eaf088a951ea2936dd"
+  },
+  "yahoo/_HSI.csv": {
+   "stato": "ok",
+   "righe": 5156,
+   "sha256": "b8b32e61e76e2fc2a2445fa98114d1efe3062c52210dfdb3749d42067b330714"
+  },
+  "yahoo/_IBEX.csv": {
+   "stato": "ok",
+   "righe": 5347,
+   "sha256": "2fd0ecf9cd1851a5fcc58296fc30b8e010496d5b8dafede08be53dfda8363884"
+  },
+  "yahoo/_KS11.csv": {
+   "stato": "ok",
+   "righe": 5160,
+   "sha256": "ce565c2a648bb74bcedeb0ee5d14b3ec11c6aa532b7eb594d4cc3a88bd0ffaa0"
+  },
+  "yahoo/_MOVE.csv": {
+   "stato": "ok",
+   "righe": 5175,
+   "sha256": "7f9716d2314a3b7581122372e564f905d097abf5ccebea0e65810aa29a249ff2"
+  },
+  "yahoo/_MXX.csv": {
+   "stato": "ok",
+   "righe": 5253,
+   "sha256": "cc7a21a0f8afdd4fdf93deec4e1251d20d380d156c69036b1eb7c916b2e79a00"
+  },
+  "yahoo/_N225.csv": {
+   "stato": "ok",
+   "righe": 5121,
+   "sha256": "6709b7a0b403d0be093a0631318511d999b50b841c5297631998b7d4ae1c6800"
+  },
+  "yahoo/_NDX.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "35ad0e112c72398651b1dfd12c074c331089b7ee9bb24ccc48e695f436e0af07"
+  },
+  "yahoo/_NSEI.csv": {
+   "stato": "ok",
+   "righe": 4470,
+   "sha256": "42c74e14e5cde4a8dc31302164347c6061f7ec89cd490a4f3f1672c112dad5e4"
+  },
+  "yahoo/_RUT.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "afb1637809c2d6dcd664245123d87055dabcfa057ed7dedf985521eb8b1db389"
+  },
+  "yahoo/_SKEW.csv": {
+   "stato": "ok",
+   "righe": 5203,
+   "sha256": "2cf73a186f9951e713d03a28320a319e6c3891bb03046cd88c5eeee7db505c84"
+  },
+  "yahoo/_SOX.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "559a85d509d73b33d0aa772e3d80e7c6a4847570790705f5e0adf092e50320d7"
+  },
+  "yahoo/_SSMI.csv": {
+   "stato": "ok",
+   "righe": 5255,
+   "sha256": "665ab6478bba6186a94d0b88026dfcbea24364ec6b2d3c46eb679c9b5531a4ef"
+  },
+  "yahoo/_STOXX50E.csv": {
+   "stato": "ok",
+   "righe": 4687,
+   "sha256": "40a574550667c6c69220d50191bf950f64014bcf400e4240c99e6e09804bb92c"
+  },
+  "yahoo/_TWII.csv": {
+   "stato": "ok",
+   "righe": 5124,
+   "sha256": "07cfc71e68efe7353f5d7006e11873db18841955c15efa874cb38953871bc6bd"
+  },
+  "yahoo/_VIX.csv": {
+   "stato": "ok",
+   "righe": 5266,
+   "sha256": "21cc7964127767186e58ebd71d113098991ba3da82d9af5a7558e78e17134c25"
+  },
+  "yahoo/_VIX3M.csv": {
+   "stato": "ok",
+   "righe": 4880,
+   "sha256": "b0e81917b8a24a97f13de2a7e73510ae6a9e3a995288fb011be25274b4ce7638"
+  },
+  "yahoo/_VVIX.csv": {
+   "stato": "ok",
+   "righe": 4754,
+   "sha256": "f3bd7a6f5c0c3fdcbf12d364b5b2ef6685cf58d78fa42c3049054c465d094b7b"
+  },
+  "btc/bitstamp_btcusd_1d.csv, volumi": {
+   "righe": 5212,
+   "sha256": "b14a60d7b0b126436ebe03b8ad304a510a6364a704ed502df3c5a2817a13ed08"
+  },
+  "btc/bitstamp_btcusd_4h.csv": {
+   "righe": 31272,
+   "sha256": "475cf9b1964e20bd0c93866ea17c7f72b42247882a165cf06f71d82357ec2048"
+  },
+  "eventi/fomc_meetings.csv": {
+   "righe": 168,
+   "sha256": "1ba43ab8ea81f164d949de53e2528e4c6c8426fb08a024aa9d432170f10317d3"
+  }
+ }
+}
