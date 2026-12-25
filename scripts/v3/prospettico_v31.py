@@ -13,7 +13,11 @@ from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 import condizioni as K  # noqa: E402
-import pandas as pd  # noqa: E402
+import pandas as pd
+
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import forecast_integrity as FI  # noqa: E402
 
 import prospettico as P  # noqa: E402  (v2: salva)
 
@@ -40,8 +44,7 @@ def congela(d: pd.DataFrame, sha: str, storico: dict) -> dict:
 def emetti(d: pd.DataFrame, spec: dict, emesso: datetime, input_at: datetime, sha_input: str, commit: str) -> list[dict]:
     c = d["close"]
     t = c.index[-1]
-    if t > pd.Timestamp(input_at) or input_at > emesso or pd.Timestamp(emesso) >= t + pd.Timedelta(days=1):
-        raise ValueError("Ordine temporale non valido: chiusura <= input <= emissione < primo esito")
+    FI.require_full_window(t, input_at, emesso)
     z = float(zeta(c).iloc[-1])
     acceso, righe = z > spec["soglia"], []
     for h in spec["orizzonti"]:
@@ -57,6 +60,8 @@ def esiti(righe: list[dict], d: pd.DataFrame, valutato: datetime) -> list[dict]:
     """Si registra l'esito anche dei giorni muti: servono come confronto."""
     out = []
     for r in righe:
+        if not FI.comparable(r):
+            continue
         t1 = pd.Timestamp(r["target_at_utc"])
         if t1 not in d.index or t1 > pd.Timestamp(valutato):
             continue
@@ -90,6 +95,7 @@ def passo(d, sha, preso, ora, commit: str, cartella=CARTELLA) -> list[str]:
 def stato(cartella=CARTELLA) -> list[str]:
     leggi = lambda c: [json.loads(z) for f in sorted(Path(c).glob("*.jsonl")) for z in f.read_text().splitlines()]  # noqa: E731
     r, e, spec = leggi(cartella / "previsioni"), leggi(cartella / "esiti"), json.loads(SPEC.read_text())
+    e = FI.clean_outcomes(e, r)
     u = [x for x in r if x["origin_close_utc"] == max(z["origin_close_utc"] for z in r)]
     z, acceso = u[0]["forecast"]["z50"], u[0]["forecast"]["direzione"] == "su"
     v = lambda x, n=1: f"{x:.{n}f}".replace(".", ",")  # noqa: E731

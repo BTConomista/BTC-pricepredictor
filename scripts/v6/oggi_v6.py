@@ -147,7 +147,7 @@ def basi(d: pd.DataFrame, rec: pd.DataFrame) -> pd.DataFrame:
     mu, var = np.log(float(c.iloc[-1]) / prima) / (4 * 365), float(np.log(c).diff().iloc[-90:].var())
     m, tab = {k: np.log(d[[k]].to_numpy()) for k in ("open", "high", "low", "close")}, []
     for g, (a, b) in B.GARE.items():
-        y = B.gara(m, a, b)[0][B.riga(d.index, B.DA):len(d) - B.TEMPO, 0]
+        y = B.gara_proxy_legacy(m, a, b)[0][B.riga(d.index, B.DA):len(d) - B.TEMPO, 0]
         tab += [{"bersaglio": g, "metodo": k, "p": float(p)} for k, p in (("solo distanze, nessuna tendenza", L.con_tendenza(0.0, 1.0, a, b)), ("tendenza di 4 anni e volatilità di 90 giorni", L.con_tendenza(mu, var, a, b)),
                                                                        ("frequenza di tutta la storia", y.mean()), ("frequenza degli ultimi 4 anni", y[-4 * 365:].mean()), ("frequenza degli ultimi 2 anni", y[-2 * 365:].mean()))]
     return pd.DataFrame(tab).assign(tendenza_annua=365 * mu, volatilita_annua=(365 * var) ** 0.5)
@@ -182,11 +182,16 @@ def simili(d: pd.DataFrame, X: pd.DataFrame, S: pd.DataFrame, x: pd.Series, quan
     for h in (7, 30, 90):
         r[f"dopo_{h}"] = cammini[:, h]
     for k, (a, b) in B.GARE.items():
-        r[k] = B.gara(m, a, b)[0][pos, 0]
+        r[k] = B.gara_proxy_legacy(m, a, b)[0][pos, 0]
     return r, pd.DataFrame(cammini.T, pd.Index(range(avanti + 1), name="giorni_dopo"), [str(v) for v in r["giorno"]])
 
 
 if __name__ == "__main__":
+    import sys as _guard_sys
+    from pathlib import Path as _GuardPath
+    _guard_sys.path.insert(0, str(_GuardPath(__file__).resolve().parents[1]))
+    from forecast_integrity import block_legacy
+    block_legacy("oggi_v6.py")
     a = argparse.ArgumentParser()
     a.add_argument("--dati", type=Path, required=True)
     a.add_argument("--onchain", type=Path, required=True)

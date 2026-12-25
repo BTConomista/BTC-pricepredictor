@@ -14,6 +14,10 @@ import tocchi as T  # noqa: I001  (imposta i percorsi)
 import numpy as np
 import pandas as pd
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import forecast_integrity as FI
+
 import dati
 import prospettico as P  # v2: salva
 import volatilita as V
@@ -78,8 +82,7 @@ def livelli(p0: float, spec: dict) -> list[int]:
 
 def emetti(d: pd.DataFrame, spec: dict, emesso: datetime, input_at: datetime, sha_input: str, commit: str) -> list[dict]:
     t, p0 = d.index[-1], float(d["close"].iloc[-1])
-    if t > pd.Timestamp(input_at) or input_at > emesso or pd.Timestamp(emesso) >= t + pd.Timedelta(days=1):
-        raise ValueError("Ordine temporale non valido: chiusura <= input <= emissione < primo esito")
+    FI.require_full_window(t, input_at, emesso)
     S, righe = scale_oggi(d, spec), []
     for h in ORIZZONTI:
         p = {str(x): probabilita(p0, x, h, spec, S) for x in livelli(p0, spec)}
@@ -94,9 +97,11 @@ def esiti(righe: list[dict], d: pd.DataFrame, valutato: datetime) -> list[dict]:
     """Solo a finestra completa, anche se il livello è stato toccato prima."""
     out = []
     for r in righe:
+        if not FI.comparable(r):
+            continue
         t0, t1 = pd.Timestamp(r["origin_close_utc"]), pd.Timestamp(r["target_at_utc"])
         w = d.loc[t0:t1].iloc[1:]
-        if t0 not in d.index or t1 not in d.index or len(w) != r["horizon_days"] or t1 > pd.Timestamp(valutato):
+        if t0 not in d.index or t1 not in d.index or len(w) != r["horizon_days"] or t1 > pd.Timestamp(valutato) or not FI.contiguous_window(d, t0, t1):
             continue
         lo, hi = float(w["low"].min()), float(w["high"].max())
         tocco = {x: lo <= float(x) if float(x) < r["origin_price_usd"] else hi >= float(x) for x in r["forecast"]}
@@ -129,6 +134,7 @@ def passo(d, sha, preso, ora, commit: str, cartella=CARTELLA) -> list[str]:
 def stato(cartella=CARTELLA) -> list[str]:
     leggi = lambda c: [json.loads(z) for f in sorted(Path(c).glob("*.jsonl")) for z in f.read_text().splitlines()]  # noqa: E731
     r, e = leggi(cartella / "previsioni"), leggi(cartella / "esiti")
+    e = FI.clean_outcomes(e, r)
     u = {x["horizon_days"]: x for x in r if x["origin_close_utc"] == max(z["origin_close_utc"] for z in r)}
     p0 = u[7]["origin_price_usd"]
     k = lambda v: f"{v:,.0f}".replace(",", ".")  # noqa: E731

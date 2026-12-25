@@ -1,5 +1,7 @@
 # Stato delle previsioni
 
+> **ARCHIVIO LEGACY, NON USARE COME PREVISIONE PROSPETTICA.** Le finestre precedenti iniziavano prima dell’emissione. I record e gli esiti originali sono conservati, ma non comparabili su orizzonti interi. [Revisione e annotazioni](../../forecast-maintenance/README.md). [Nuovo protocollo](../../live-touch/README.md).
+
 Riscritto dal passo giornaliero il 25/12/2026 alle 09:46 UTC. Gli originali sono nei file `.jsonl` e non cambiano mai.
 
 ## Volatilità, intervalli e barriere (v2.0)

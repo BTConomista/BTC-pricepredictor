@@ -99,6 +99,11 @@ def main(out: Path) -> None:
 
 
 if __name__ == "__main__":
+    import sys as _guard_sys
+    from pathlib import Path as _GuardPath
+    _guard_sys.path.insert(0, str(_GuardPath(__file__).resolve().parents[1]))
+    from forecast_integrity import block_legacy
+    block_legacy("quaterne_v6.py")
     a = argparse.ArgumentParser()
     a.add_argument("--out", type=Path, required=True)
     main(A.I.dati.fuori_repo(a.parse_args().out))

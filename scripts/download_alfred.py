@@ -141,6 +141,7 @@ def nuove(sid: str, hhmm: str) -> pd.DataFrame:
 
 
 def main(only: list[str] | None = None, tutto: bool = False) -> None:
+    raise SystemExit("ALFRED sospeso: diritti software/ML non verificati")
     for sid, desc in SERIES.items():
         if only and sid not in only:
             continue

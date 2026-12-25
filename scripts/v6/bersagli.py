@@ -50,8 +50,8 @@ def mondi(d: pd.DataFrame, quanti: int = FINTI, seme: int = F.SEME, media: int =
     return out
 
 
-def gara(m: dict[str, np.ndarray], giu: float, su: float, giorni: int = TEMPO) -> tuple[np.ndarray, np.ndarray]:
-    """1 se il livello sopra arriva prima di quello sotto. Tutti e due nello stesso giorno: quello più vicino all'apertura. Nessuno dei due in tempo: il più vicino alla fine.
+def gara_proxy_legacy(m: dict[str, np.ndarray], giu: float, su: float, giorni: int = TEMPO) -> tuple[np.ndarray, np.ndarray]:
+    """PROXY STORICA NON VALIDA PER FIRST PASSAGE. 1 se il livello sopra arriva prima di quello sotto. Tutti e due nello stesso giorno: quello più vicino all'apertura. Nessuno dei due in tempo: il più vicino alla fine.
     Ritorna anche quanti giorni ci vogliono (0 = nessuno dei due). Le ultime `giorni` righe, senza esito, valgono 0."""
     c, n = m["close"], len(m["close"])
     a, b = np.log1p(giu), np.log1p(su)
@@ -97,3 +97,33 @@ def tocchi(m: dict[str, np.ndarray], indice: pd.DatetimeIndex, processi: int = 4
     with ProcessPoolExecutor(processi) as e:
         r = list(e.map(_errori, [(np.column_stack([m[k][:, w] for k in ("open", "high", "low", "close")]), indice, metodo) for w in range(W)], chunksize=2))
     return np.stack(r, 3)
+
+
+def gara(m: dict[str, np.ndarray], giu: float, su: float, giorni: int = TEMPO):
+    """Classi osservabili: 0=neither, 1=upper first, 2=lower first,
+    3=ambiguous same-day, -1=censored. Returns label and first event day.
+    Incomplete future windows are censored unless an event is known.
+    """
+    if not (-1 < giu < 0 < su) or giorni <= 0:
+        raise ValueError("Invalid barriers")
+    c = np.asarray(m["close"], float)
+    label = np.full(c.shape, -1, np.int8)
+    when = np.zeros(c.shape, np.int16)
+    a, b = np.log1p(giu), np.log1p(su)
+    for k in range(1, giorni + 1):
+        if k >= len(c):
+            break
+        n = len(c) - k
+        base = c[:n]
+        hi, lo = m["high"][k:], m["low"][k:]
+        valid = np.isfinite(base) & np.isfinite(hi) & np.isfinite(lo) & (hi >= lo)
+        free = (label[:n] == -1) & (when[:n] == 0)
+        broken = free & ~valid
+        when[:n][broken] = -1  # missing earlier day censors later ordering
+        up, dn = hi - base >= b - 1e-12, lo - base <= a + 1e-12
+        z = free & valid & (up | dn)
+        label[:n][z] = np.where(up[z] & dn[z], 3, np.where(up[z], 1, 2))
+        when[:n][z] = k
+        if k == giorni:
+            label[:n][free & valid & ~z] = 0
+    return label, when

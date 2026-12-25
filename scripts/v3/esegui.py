@@ -187,4 +187,9 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    import sys as _guard_sys
+    from pathlib import Path as _GuardPath
+    _guard_sys.path.insert(0, str(_GuardPath(__file__).resolve().parents[1]))
+    from forecast_integrity import block_legacy
+    block_legacy("esegui.py")
     main()

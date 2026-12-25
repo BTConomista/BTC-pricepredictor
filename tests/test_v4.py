@@ -186,7 +186,7 @@ def test_v40_emissione_ed_esiti(spec):
     d *= 49_187 / d["close"].iloc[-1]
     t = d.index[-1].to_pydatetime()
     ora = timedelta(hours=2)
-    r = P4.emetti(d, spec, t + ora, t + ora, "x", "y")
+    r = P4.emetti(d, spec, t, t, "x", "y")
     assert list(r[0]["forecast"]) == [str(k) for k in range(30_000, 70_000, 5_000)] and len(r) == len(P4.ORIZZONTI)
     p = [r[3]["forecast"][k]["p"] for k in ("30000", "35000", "40000", "45000")]
     assert p == sorted(p) and r[2]["forecast"]["45000"]["p"] <= r[4]["forecast"]["45000"]["p"]
@@ -204,7 +204,7 @@ def test_v40_emissione_ed_esiti(spec):
 def test_v40_passo_non_riscrive(spec, tmp_path, monkeypatch):
     monkeypatch.setattr(P4, "SPEC", tmp_path / "s.json")
     P4.SPEC.write_text(json.dumps(spec))
-    d, ora = D.iloc[-230:], D.index[-1].to_pydatetime() + timedelta(hours=3)
+    d, ora = D.iloc[-230:], D.index[-1].to_pydatetime()
     assert "emessa" in P4.passo(d, "x", ora, ora, "c", tmp_path)[0]
     prima = next((tmp_path / "previsioni").glob("*.jsonl")).read_bytes()
     assert "già presente" in P4.passo(d, "x", ora, ora, "c", tmp_path)[0] and next((tmp_path / "previsioni").glob("*.jsonl")).read_bytes() == prima

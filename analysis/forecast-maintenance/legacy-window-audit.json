@@ -1,0 +1,163 @@
+{
+  "audited_commit": "96a659af873258a84ea88ccf082ab4a0b268a872",
+  "audit_date": "2026-12-25",
+  "scope": "Timing metadata only; originals retained, outcomes excluded from full-horizon leaderboard, no re-estimation",
+  "total_forecasts": 232,
+  "total_outcomes": 44,
+  "records": [
+    {
+      "path": "analysis/backtest-v2/prospettico/esiti/2026-12-22_h01.jsonl",
+      "git_blob": "0564a896ce64ae06babf0fe229466a75cfdc7a63",
+      "kind": "outcome",
+      "rows": 21,
+      "time_metadata_counts": {
+        "2026-12-23T00:00:00+00:00 | 2026-12-24T00:00:00+00:00": 21
+      },
+      "status": "legacy_ineligible_full_horizon",
+      "reason": "linked_forecast_issued_after_original_window_start"
+    },
+    {
+      "path": "analysis/backtest-v2/prospettico/esiti/2026-12-23_h01.jsonl",
+      "git_blob": "9b12af0e46cb041733eba6f4ff7adfe39ba17236",
+      "kind": "outcome",
+      "rows": 21,
+      "time_metadata_counts": {
+        "2026-12-24T00:00:00+00:00 | 2026-12-25T00:00:00+00:00": 21
+      },
+      "status": "legacy_ineligible_full_horizon",
+      "reason": "linked_forecast_issued_after_original_window_start"
+    },
+    {
+      "path": "analysis/backtest-v2/prospettico/previsioni/2026-12-22.jsonl",
+      "git_blob": "e381b80c7e6b8594c89e025d3dd23f69dc5637d4",
+      "kind": "forecast",
+      "rows": 63,
+      "time_metadata_counts": {
+        "2026-12-23T00:00:00+00:00 | 2026-12-23T14:59:25.551364+00:00 | 2026-12-23T14:59:25.540941+00:00": 63
+      },
+      "status": "legacy_ineligible_full_horizon",
+      "reason": "issued_after_original_window_start"
+    },
+    {
+      "path": "analysis/backtest-v2/prospettico/previsioni/2026-12-23.jsonl",
+      "git_blob": "77c06db3b6f7a1f9b862f7b48160b5544318c51a",
+      "kind": "forecast",
+      "rows": 63,
+      "time_metadata_counts": {
+        "2026-12-24T00:00:00+00:00 | 2026-12-24T09:46:46.976668+00:00 | 2026-12-24T09:46:46.959516+00:00": 63
+      },
+      "status": "legacy_ineligible_full_horizon",
+      "reason": "issued_after_original_window_start"
+    },
+    {
+      "path": "analysis/backtest-v2/prospettico/previsioni/2026-12-24.jsonl",
+      "git_blob": "27d33a98d68e0bbad623547a5c7e105f61def434",
+      "kind": "forecast",
+      "rows": 63,
+      "time_metadata_counts": {
+        "2026-12-25T00:00:00+00:00 | 2026-12-25T02:25:51.519671+00:00 | 2026-12-25T02:25:51.509193+00:00": 63
+      },
+      "status": "legacy_ineligible_full_horizon",
+      "reason": "issued_after_original_window_start"
+    },
+    {
+      "path": "analysis/backtest-v3/prospettico/esiti/2026-12-22_h001.jsonl",
+      "git_blob": "7e934ecceb1b2c0e6bdc438a242a0c8bce125220",
+      "kind": "outcome",
+      "rows": 1,
+      "time_metadata_counts": {
+        "2026-12-23T00:00:00+00:00 | 2026-12-24T00:00:00+00:00": 1
+      },
+      "status": "legacy_ineligible_full_horizon",
+      "reason": "linked_forecast_issued_after_original_window_start"
+    },
+    {
+      "path": "analysis/backtest-v3/prospettico/esiti/2026-12-23_h001.jsonl",
+      "git_blob": "c5f837563fabf2eb0b0016f4f02002d12f935c94",
+      "kind": "outcome",
+      "rows": 1,
+      "time_metadata_counts": {
+        "2026-12-24T00:00:00+00:00 | 2026-12-25T00:00:00+00:00": 1
+      },
+      "status": "legacy_ineligible_full_horizon",
+      "reason": "linked_forecast_issued_after_original_window_start"
+    },
+    {
+      "path": "analysis/backtest-v3/prospettico/previsioni/2026-12-22.jsonl",
+      "git_blob": "09281842ad1725d21f8851df0532ec69cd1e68f4",
+      "kind": "forecast",
+      "rows": 9,
+      "time_metadata_counts": {
+        "2026-12-23T00:00:00+00:00 | 2026-12-23T19:02:54.420393+00:00 | 2026-12-23T19:02:54.388891+00:00": 9
+      },
+      "status": "legacy_ineligible_full_horizon",
+      "reason": "issued_after_original_window_start"
+    },
+    {
+      "path": "analysis/backtest-v3/prospettico/previsioni/2026-12-23.jsonl",
+      "git_blob": "04da5328d0d8230a9f035cca2763bf48320c9cb7",
+      "kind": "forecast",
+      "rows": 9,
+      "time_metadata_counts": {
+        "2026-12-24T00:00:00+00:00 | 2026-12-24T09:46:47.020543+00:00 | 2026-12-24T09:46:46.959516+00:00": 9
+      },
+      "status": "legacy_ineligible_full_horizon",
+      "reason": "issued_after_original_window_start"
+    },
+    {
+      "path": "analysis/backtest-v3/prospettico/previsioni/2026-12-24.jsonl",
+      "git_blob": "7ddbe5f691bd7036f6b949e75db28dcb8acbbf62",
+      "kind": "forecast",
+      "rows": 9,
+      "time_metadata_counts": {
+        "2026-12-25T00:00:00+00:00 | 2026-12-25T02:25:51.566468+00:00 | 2026-12-25T02:25:51.509193+00:00": 9
+      },
+      "status": "legacy_ineligible_full_horizon",
+      "reason": "issued_after_original_window_start"
+    },
+    {
+      "path": "analysis/backtest-v3/prospettico/v3.1/previsioni/2026-12-22.jsonl",
+      "git_blob": "50072ae6ebea559098d0b273ba3c1e0a2a453cb4",
+      "kind": "forecast",
+      "rows": 3,
+      "time_metadata_counts": {
+        "2026-12-23T00:00:00+00:00 | 2026-12-23T19:33:05.323667+00:00 | 2026-12-23T19:33:05.295797+00:00": 3
+      },
+      "status": "legacy_ineligible_full_horizon",
+      "reason": "issued_after_original_window_start"
+    },
+    {
+      "path": "analysis/backtest-v3/prospettico/v3.1/previsioni/2026-12-23.jsonl",
+      "git_blob": "8001f2306c5151abeecd10e410a5d57727c1519c",
+      "kind": "forecast",
+      "rows": 3,
+      "time_metadata_counts": {
+        "2026-12-24T00:00:00+00:00 | 2026-12-24T09:46:47.030029+00:00 | 2026-12-24T09:46:46.959516+00:00": 3
+      },
+      "status": "legacy_ineligible_full_horizon",
+      "reason": "issued_after_original_window_start"
+    },
+    {
+      "path": "analysis/backtest-v3/prospettico/v3.1/previsioni/2026-12-24.jsonl",
+      "git_blob": "e83a336bcaf142f208f0ea298ab781819f94d75b",
+      "kind": "forecast",
+      "rows": 3,
+      "time_metadata_counts": {
+        "2026-12-25T00:00:00+00:00 | 2026-12-25T02:25:51.578231+00:00 | 2026-12-25T02:25:51.509193+00:00": 3
+      },
+      "status": "legacy_ineligible_full_horizon",
+      "reason": "issued_after_original_window_start"
+    },
+    {
+      "path": "analysis/backtest-v4/prospettico/previsioni/2026-12-24.jsonl",
+      "git_blob": "3e914f4211bf794a8879fd636d9db2fe78d361cd",
+      "kind": "forecast",
+      "rows": 7,
+      "time_metadata_counts": {
+        "2026-12-25T00:00:00+00:00 | 2026-12-25T02:39:46.875117+00:00 | 2026-12-25T02:39:46.831690+00:00": 7
+      },
+      "status": "legacy_ineligible_full_horizon",
+      "reason": "issued_after_original_window_start"
+    }
+  ]
+}

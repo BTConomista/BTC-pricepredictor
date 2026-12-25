@@ -270,13 +270,15 @@ def guadagno(pred: np.ndarray, y: np.ndarray) -> float:
 def regole(d: pd.DataFrame, X: pd.DataFrame, h: int, ordine: int, in_piu: dict | None = None, mondi: int = POCHI, elenco: int = 15) -> dict:
     """Regole «A e B (e C)»: scelte ogni trimestre sul solo passato (procedura di V3); e le migliori col senno di poi. Contro gli stessi mercati finti."""
     t = d.index
-    C = condizioni(I.con_fase(X, d, h), sum((I.QUATTRO | I.ALTRE | (in_piu or {})).values(), []))
     Y = esiti(np.column_stack([np.log(d["close"].to_numpy(float)), F.mercati(d["close"].to_numpy(float), tagli(t), mondi)]), h)
-    y, n, conta = I.K.esito(d["close"].to_numpy(), h), len(t) - h, R.Conta(C.to_numpy(), ordine)
-    corse = [R.cammina(conta, Y[:, w], t, h, None) for w in range(mondi + 1)]
-    pred, prom, amm = corse[0]
+    y, n = I.K.esito(d["close"].to_numpy(), h), len(t) - h
     tab, liste, massimi = [], [], {"regole": np.full(mondi, -np.inf), "regole_migliori": np.full(mondi, -np.inf)}
     for arena, (da, _) in ARENE.items():
+        base_f, extra_f = colonne(arena, in_piu)
+        C = condizioni(I.con_fase(X, d, h), sum((base_f | extra_f).values(), []))
+        conta = R.Conta(C.to_numpy(), ordine)
+        corse = [R.cammina(conta, Y[:, w], t, h, None) for w in range(mondi + 1)]
+        pred, prom, amm = corse[0]
         i0 = riga(t, da)
         a, U = pred[i0:n], np.array([guadagno(p[i0:n], Y[i0:n, w]) for w, (p, *_) in enumerate(corse)])
         x = F.contro_il_caso(U[None, :], h)

@@ -30,7 +30,7 @@ REPO = Path(__file__).resolve().parent.parent
 IND = REPO / "data" / "btc" / "indicators"
 OUT = REPO / "analysis"
 TODAY = pd.Timestamp.now(tz="UTC").normalize()
-HOLDOUT_START = TODAY - pd.DateOffset(months=12)
+HOLDOUT_START = pd.Timestamp("2025-12-08", tz="UTC")
 RNG = np.random.default_rng(0)
 TESTS: list[str] = []  # registro di tutti i confronti fatti (per i test multipli)
 
@@ -259,4 +259,9 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    import sys as _guard_sys
+    from pathlib import Path as _GuardPath
+    _guard_sys.path.insert(0, str(_GuardPath(__file__).resolve().parents[0]))
+    from forecast_integrity import block_legacy
+    block_legacy("study_moving_averages.py")
     main()

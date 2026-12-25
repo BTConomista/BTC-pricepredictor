@@ -14,7 +14,11 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 import condizioni as K  # noqa: E402
 import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
+import pandas as pd
+
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import forecast_integrity as FI  # noqa: E402
 
 import fasce as F  # noqa: E402
 import prospettico as P  # noqa: E402  (v2: salva, FINESTRA)
@@ -52,8 +56,7 @@ def congela(d: pd.DataFrame, sha: str, storico: dict, calendario: list[dict]) ->
 def emetti(d: pd.DataFrame, spec: dict, emesso: datetime, input_at: datetime, sha_input: str, commit: str) -> list[dict]:
     c = d["close"]
     t = c.index[-1]
-    if t > pd.Timestamp(input_at) or input_at > emesso or pd.Timestamp(emesso) >= t + pd.Timedelta(days=1):
-        raise ValueError("Ordine temporale non valido: chiusura <= input <= emissione < primo esito")
+    FI.require_full_window(t, input_at, emesso)
     p0, g = float(c.iloc[-1]), int(K.fase(c.index[-1:])[0])
     com = lambda h: {"version": spec["versione"], "code_sha256": hash_codice(), "code_commit": commit, "input_sha256": sha_input, "issued_at_utc": emesso.isoformat(), "input_available_at_utc": input_at.isoformat(),  # noqa: E731
                      "origin_close_utc": t.isoformat(), "target_at_utc": (t + pd.Timedelta(days=h)).isoformat(), "horizon_days": h, "instrument": "BTC/USD Bitstamp (via Explore21)", "currency": "USD", "origin_price_usd": p0}
@@ -78,6 +81,8 @@ def esiti(righe: list[dict], d: pd.DataFrame, valutato: datetime) -> list[dict]:
     """Per la fase basta la chiusura alla scadenza: il prezzo di partenza è già nella previsione."""
     out = []
     for r in righe:
+        if not FI.comparable(r):
+            continue
         t0, t1, h, f = pd.Timestamp(r["origin_close_utc"]), pd.Timestamp(r["target_at_utc"]), r["horizon_days"], r["forecast"]
         if t1 not in d.index or t1 > pd.Timestamp(valutato):
             continue
@@ -88,7 +93,7 @@ def esiti(righe: list[dict], d: pd.DataFrame, valutato: datetime) -> list[dict]:
             o |= {"outcome": {"close_usd": c, "su": su}, "loss": {"giusta": (f["direzione"] == "su") == su, "giusta_benchmark": su, "brier": (f["p_su"] - su) ** 2, "brier_benchmark": (f["p_su_benchmark"] - su) ** 2}}
         else:
             w = d.loc[t0 + pd.Timedelta(days=1):t1]
-            if len(w) != h:
+            if len(w) != h or not w.index.equals(pd.date_range(t0 + pd.Timedelta(days=1), t1, freq="D")):
                 continue
             lo, hi = float(w["low"].min()), float(w["high"].max())
             o |= {"outcome": {"close_usd": c, "low_usd": lo, "high_usd": hi}, "loss": {"dentro_fascia": f["fascia_da_usd"] <= c <= f["fascia_a_usd"], "chiude_sopra": c >= f["chiude_sopra_usd"], "chiude_sotto": c <= f["chiude_sotto_usd"],
@@ -121,6 +126,7 @@ def passo(d, sha, preso, ora, commit: str, cartella=CARTELLA) -> list[str]:
 def stato(cartella=CARTELLA) -> list[str]:
     leggi = lambda c: [json.loads(z) for f in sorted(Path(c).glob("*.jsonl")) for z in f.read_text().splitlines()]  # noqa: E731
     r, e, spec = leggi(cartella / "previsioni"), leggi(cartella / "esiti"), json.loads(SPEC.read_text())
+    e = FI.clean_outcomes(e, r)
     u = [x for x in r if x["origin_close_utc"] == max(z["origin_close_utc"] for z in r)]
     k, g = lambda v: f"{v:,.0f}".replace(",", "."), lambda x: f"{pd.Timestamp(x['target_at_utc']) - pd.Timedelta(days=1):%d/%m/%Y}"  # noqa: E731
     out = ["## Direzione dalla fase del ciclo (v3.0)", "", f"Prezzo di partenza: {k(u[0]['origin_price_usd'])} $. Giorni dall'halving: {u[0]['forecast']['giorni_da_halving']}.", ""]

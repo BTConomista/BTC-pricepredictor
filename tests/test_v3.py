@@ -153,7 +153,7 @@ def test_specifica_v3_emette_una_volta_valuta_solo_il_maturato_e_copia_la_fase_s
     monkeypatch.setattr(P3, "SPEC", tmp_path / "s.json")
     P3.SPEC.write_text(json.dumps(s))
     a, b = D.iloc[-231:-1], D.iloc[-230:]
-    ora = lambda x: (x.index[-1] + pd.Timedelta(hours=10)).to_pydatetime()  # noqa: E731
+    ora = lambda x: x.index[-1].to_pydatetime()  # noqa: E731
     P3.passo(a, "x", ora(a), ora(a), "c", tmp_path)
     prima = {f: f.read_bytes() for f in tmp_path.rglob("*.jsonl")}
     assert len(prima) == 1 and "già presente" in P3.passo(a, "x", ora(a), ora(a), "c", tmp_path)[0] and "nessun esito maturato" in "\n".join(P3.stato(tmp_path))
@@ -187,7 +187,7 @@ def test_segnale_forza_v31_stessa_condizione_della_ricerca_e_giorni_muti(tmp_pat
     st = {str(h): {"azzeccate": 0.7, "sempre_su": 0.55} for h in P31.ORIZZONTI}
     monkeypatch.setattr(P31, "SPEC", tmp_path / "s.json")
     P31.SPEC.write_text(json.dumps(P31.congela(D, "x", st)))
-    ora = lambda x: (x.index[-1] + pd.Timedelta(hours=10)).to_pydatetime()  # noqa: E731
+    ora = lambda x: x.index[-1].to_pydatetime()  # noqa: E731
     i, j = np.flatnonzero(C[300:-10])[-1] + 300, np.flatnonzero(~C[300:-10])[-1] + 300
     for n, (k, acceso) in enumerate(((i, True), (j, False))):
         g, a, b = tmp_path / str(n), D.iloc[k - 229:k + 1], D.iloc[k - 221:k + 9]

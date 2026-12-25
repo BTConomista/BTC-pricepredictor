@@ -30,7 +30,7 @@ warnings.filterwarnings("ignore", category=RuntimeWarning)
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "analysis"
 TODAY = pd.Timestamp.now(tz="UTC").normalize()
-HOLDOUT_START = TODAY - pd.DateOffset(months=12)  # da qui in poi: dati intoccabili
+HOLDOUT_START = pd.Timestamp("2025-12-08", tz="UTC")  # da qui in poi: dati intoccabili
 ALL = {"ok", "serve_vintage", "rivista_senza_vintage", "rischio_hindsight"}
 PERIODS = {"2011-13": ("2011-01-01", "2013-12-31"), "2014-19": ("2014-01-01", "2019-12-31"),
            "2020-23": ("2020-01-01", "2023-12-31"), "2024-holdout": ("2024-01-01", None)}
@@ -397,4 +397,9 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    import sys as _guard_sys
+    from pathlib import Path as _GuardPath
+    _guard_sys.path.insert(0, str(_GuardPath(__file__).resolve().parents[0]))
+    from forecast_integrity import block_legacy
+    block_legacy("explore_correlations.py")
     main()

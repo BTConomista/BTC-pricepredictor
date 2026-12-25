@@ -59,7 +59,7 @@ REPUBBLICANI = {2017, 2025}
 # ---------------------------------------------------------------- lettura
 @lru_cache(maxsize=None)
 def _file(f: str) -> pd.DataFrame:
-    return pit.load_pit(f, allow=TUTTI, unverified_time="end_of_day")
+    raise ValueError(f"{f}: V6 sospeso, export fisicamente pre-cutoff e diritti non verificati")
 
 
 def stato(f: str) -> str:
@@ -86,7 +86,7 @@ def trasforma(k: str, x: pd.Series, tipo: str) -> dict[str, pd.Series]:
     """Le stesse per tutte le serie dello stesso tipo, fissate prima."""
     if tipo == "ciclico":
         return {k: x}
-    x = x.ffill()                                                              # un buco tiene l'ultimo valore noto
+    x = x.copy()  # as-of tolerance already applied; preserve stale values as missing
     m365 = x.rolling(365, min_periods=250).mean()
     if tipo == R:
         return {f"{k}": x, f"{k}_28": x.diff(28), f"{k}_91": x.diff(91), f"{k}_anno": x - m365}
@@ -247,4 +247,4 @@ def tabella(c: pd.Series) -> tuple[pd.DataFrame, pd.DataFrame]:
     metti("modelli di prezzo", modelli(c), "coinmetrics/*", False)
     metti("derivati", derivati(c), "binance/*", True)
     metti("legami con altri mercati", legami(c), "yahoo/*", True)
-    return pd.DataFrame(X, index=i).replace([np.inf, -np.inf], np.nan).ffill(), pd.DataFrame(S)
+    return pd.DataFrame(X, index=i).replace([np.inf, -np.inf], np.nan), pd.DataFrame(S)

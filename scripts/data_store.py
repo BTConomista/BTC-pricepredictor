@@ -88,7 +88,7 @@ def append_new(old: pd.DataFrame | None, new: pd.DataFrame, keys: list[str] | No
 def read(path: Path) -> pd.DataFrame | None:
     if not path.exists():
         return None
-    df = pd.read_csv(path)
+    df = pd.read_csv(path, float_precision="round_trip")
     for col in ("date", "available_at"):
         if col in df:
             df[col] = pd.to_datetime(df[col], utc=True)
@@ -122,7 +122,7 @@ def write_private(rel: str, df: pd.DataFrame, *, source: str, category: str, des
     path = PRIVATE / rel
     path.parent.mkdir(parents=True, exist_ok=True)
     df = df.sort_values([c for c in ("date", "available_at") if c in df]).reset_index(drop=True)
-    _fmt(df).to_csv(path, index=False, float_format="%.10g", compression="gzip" if compress else None)
+    _fmt(df).to_csv(path, index=False, compression="gzip" if compress else None)
     if (PRIVATE / ".gitignore").exists() is False:
         (PRIVATE / ".gitignore").write_text("*\n")   # protezione anche se BTC_PRIVATE_DIR è nel repo
     status = pit_status or ("rivista_senza_vintage" if revised else "ok")
@@ -223,7 +223,7 @@ def keep_history(file: str, old: pd.DataFrame | None, new: pd.DataFrame, keys: l
         log = pd.DataFrame(rows).assign(detected_at_utc=now_utc().strftime(ISO))
         path = PUBLIC / REVISIONS
         with _LOCK:
-            log.to_csv(path, mode="a", header=not path.exists(), index=False, float_format="%.10g")
+            log.to_csv(path, mode="a", header=not path.exists(), index=False)
         print(f"  ~ {file}: {len(rows)} valori rivisti, versione precedente in {REVISIONS}")
     gone = o.index.difference(n.index)
     if len(gone):
@@ -245,7 +245,7 @@ def write_public(source: str, key: str, df: pd.DataFrame, *, category: str, desc
         df = keep_history(f"{source}/{key}.csv", read(d / f"{key}.csv"), df, keys or ["date"], log_revisions)
         _check(df, f"{source}/{key}", known_in_advance)
     df = df.sort_values(keys or ["date"]).reset_index(drop=True)
-    _fmt(df).to_csv(d / f"{key}.csv", index=False, float_format="%.10g")
+    _fmt(df).to_csv(d / f"{key}.csv", index=False)
     dates = pd.to_datetime(df["date"], utc=True)
     freq = freq_label(dates)
     freq = {"1h": "oraria", "4h": "4 ore", "8h": "8 ore"}.get(freq, freq)

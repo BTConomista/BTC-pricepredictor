@@ -38,16 +38,7 @@ QUOTA = 0.70                                                                   #
 
 def candele(cartella: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Candele giornaliere e a 4 ore di Bitcoin fino alla fine del campione. Prezzi: Explore21 (Bitstamp). Volumi e 4 ore: Bitstamp."""
-    d = I.dati.carica(cartella)
-    leggi = lambda f: pd.read_csv(REPO / "data" / "btc" / f)  # noqa: E731
-    v = leggi("bitstamp_btcusd_1d.csv")
-    v = pd.Series(v["volume"].to_numpy(float), pd.to_datetime(v["open_time"], utc=True) + pd.Timedelta(days=1))
-    v.index = v.index.astype(d.index.dtype)
-    d = d.assign(volume=v.reindex(d.index)).dropna()
-    q = leggi("bitstamp_btcusd_4h.csv")
-    q.index = pd.DatetimeIndex(pd.to_datetime(q["open_time"], utc=True) + pd.Timedelta(hours=4)).astype(d.index.dtype)
-    q = q.loc[q.index <= d.index[-1], ["open", "high", "low", "close", "volume"]].astype(float)
-    return d, q
+    raise I.dati.E.InputNotCleared("V6: volumi e 4h Bitstamp senza export ammesso fisicamente pre-cutoff")
 
 
 def tabella(d: pd.DataFrame, quattro_ore: pd.DataFrame, cartella: Path | None, eventi: dict | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -67,7 +58,7 @@ def tabella(d: pd.DataFrame, quattro_ore: pd.DataFrame, cartella: Path | None, e
         visti |= set(nuovi.values())
         X.append(x.rename(columns=nuovi))
         S.append(s.assign(indicatore=s["indicatore"].map(nuovi)))
-    X, S = pd.concat(X, axis=1).ffill(), pd.concat(S, ignore_index=True)
+    X, S = pd.concat(X, axis=1), pd.concat(S, ignore_index=True)
     S["blocco"] = S["famiglia"].map(BLOCCO)
     if S["blocco"].isna().any() or list(S["indicatore"]) != list(X):
         raise ValueError("Famiglia senza blocco o scheda disallineata")
@@ -76,25 +67,12 @@ def tabella(d: pd.DataFrame, quattro_ore: pd.DataFrame, cartella: Path | None, e
 
 def scelti(X: pd.DataFrame, S: pd.DataFrame, arena: str, soglia: float) -> list[str]:
     """Indicatori che in quell'arena ci sono per almeno il 70% del tempo, senza doppioni. Guarda solo gli indicatori, mai l'esito."""
-    t, (da, _) = X.index, B.ARENE[arena]
-    i0, n = B.riga(t, da), len(t)
-    V = X.iloc[B.riga(t, B.DA):]
-    primo = V.notna().to_numpy().argmax(0) + B.riga(t, B.DA) + 365 + B.TEMPO
-    ok = V.notna().any().to_numpy() & (n - np.maximum(primo, i0) >= QUOTA * (n - i0)) & (V.iloc[i0 - B.riga(t, B.DA):].std().to_numpy() > 1e-9)
-    nomi = [c for c, k in zip(X, ok) if k]
+    from forecast_integrity import training_only_selection
+    da, _ = B.ARENE[arena]
     pulito = S.set_index("indicatore")["di_allora"]
-    nomi = sorted(nomi, key=lambda c: not pulito[c])                           # ordine stabile: prima i dati di allora
-    R = X[nomi].iloc[i0:].rank().to_numpy(np.float32)
-    c = np.isfinite(R)
-    m, s = np.nanmean(R, 0), np.nanstd(R, 0)
-    Z = np.where(c, (R - m) / np.where(s > 0, s, np.inf), 0).astype(np.float32)
-    q = np.sqrt((Z**2).sum(0))
-    C = np.abs(Z.T @ Z) / np.outer(q, q)
-    tieni: list[int] = []
-    for j in range(len(nomi)):
-        if (C[j, tieni] <= soglia).all():
-            tieni.append(j)
-    return [nomi[j] for j in tieni]
+    nomi = sorted(X.columns, key=lambda c: not pulito[c])
+    return training_only_selection(X[nomi].loc[X.index >= pd.Timestamp(B.DA, tz="UTC")],
+                                   pd.Timestamp(da, tz="UTC"), min_fraction=QUOTA, dedup=soglia)
 
 
 def con_fase(X: pd.DataFrame, d: pd.DataFrame, h: int) -> pd.DataFrame:

@@ -133,7 +133,7 @@ def test_mondi_uguali_alle_candele_di_v5():
 def test_gara_contro_il_conto_lento():
     d = finto(700, 4)
     m = {k: np.log(d[[k]].to_numpy()) for k in ("open", "high", "low", "close")}
-    y, q = B.gara(m, -0.05, 0.07, 40)
+    y, q = B.gara_proxy_legacy(m, -0.05, 0.07, 40)
     a, b = np.log(0.95), np.log(1.07)
     for t in range(660):
         r = (float(m["close"][t + 40, 0] - m["close"][t, 0] > (a + b) / 2), 0)
@@ -313,7 +313,7 @@ def test_guadagni_e_soldi():
     d = finto(400, 5)
     m = {k: np.log(d[[k]].to_numpy()) for k in ("open", "high", "low", "close")}
     a, b = -0.05, 0.08
-    g, (y, quando) = L.guadagni(m, a, b, 30), B.gara(m, a, b, 30)
+    g, (y, quando) = L.guadagni(m, a, b, 30), B.gara_proxy_legacy(m, a, b, 30)
     for i in range(0, 370, 7):
         atteso = d["close"].iloc[i + 30] / d["close"].iloc[i] - 1 if quando[i, 0] == 0 else b if y[i, 0] else a
         np.testing.assert_allclose(g[i, 0], atteso, atol=1e-9)
@@ -399,7 +399,7 @@ def test_fasce_contro_il_conto_lento():
     q = np.asarray((pl > -0.6) & (pl <= -0.3) & (t >= pd.Timestamp("2017-01-01", tz="UTC"))) & (np.arange(n) < n - 30)
     np.testing.assert_allclose(r.loc[("-20% entro 30 giorni", "(-0.6, -0.3]"), ["giorni", "successo", "detto"]].astype(float), [q.sum(), lento[q, 1, 2, 0].mean(), 0.3], atol=1e-5)
     q = np.asarray((pl > 0.4) & (t >= pd.Timestamp("2013-01-01", tz="UTC"))) & (np.arange(n) < n - B.TEMPO)
-    y = B.gara({k: v[:, :1] for k, v in m.items()}, *B.GARE["45k o 60k"])[0][:, 0]
+    y = B.gara_proxy_legacy({k: v[:, :1] for k, v in m.items()}, *B.GARE["45k o 60k"])[0][:, 0]
     np.testing.assert_allclose(r.loc[("45k o 60k", "(0.4, ]"), ["giorni", "successo"]].astype(float), [q.sum(), y[q].mean()], atol=1e-5)
 
 
@@ -487,7 +487,11 @@ def test_media_dei_quattro_su_tutti_i_mercati(monkeypatch):
     assert abs(q["giusti"] - ((P[:, 0] > 0.5) == (y[:, 0] > 0.5)).mean()) < 1e-9 and len(P) == q["giorni"] == len(d) - B.TEMPO - B.riga(t, "2014-01-01")
     v = G.vicino(dati_, pd.Series({"45k o 55k": 0.5})).set_index("periodo")
     k = np.abs(P[:, 0] - 0.5) <= 0.02
-    assert v.loc["tutti", "giorni"] == k.sum() == v.drop("tutti")["giorni"].sum() and abs(v.loc["tutti", "successo"] - y[k, 0].mean()) < 1e-9
+    assert v.loc["tutti", "giorni"] == k.sum() == v.drop("tutti")["giorni"].sum()
+    if k.any():
+        assert abs(v.loc["tutti", "successo"] - y[k, 0].mean()) < 1e-9
+    else:
+        assert np.isnan(v.loc["tutti", "successo"])
 
 
 def test_celle_buone_per_fortuna(tmp_path):
@@ -510,7 +514,7 @@ def test_con_i_dati(monkeypatch):
     monkeypatch.setattr(G, "spiega", lambda t: {k: np.log((t - pd.Timestamp("2009-01-03", tz="UTC")).days.to_numpy(float)) + (i > 0) * np.sin(np.arange(len(t)) / (50 * i + 40)) for i, k in enumerate(("power_law", *G.MODELLI))})
     monkeypatch.setattr(B, "ARENE", {"dal 2014": B.ARENE["dal 2014"]})
     monkeypatch.setattr(B, "GARE", {"45k o 55k": B.GARE["45k o 55k"]})
-    y = B.gara(m, *B.GARE["45k o 55k"])[0][:, 0]
+    y = B.gara_proxy_legacy(m, *B.GARE["45k o 55k"])[0][:, 0]
     X = pd.DataFrame({f"i{k}": g.normal(size=len(d)) for k in range(6)}, t).assign(spia=y + 0.7 * g.normal(size=len(d)))
     S = pd.DataFrame({"indicatore": list(X), "famiglia": "oscillatori", "file": "", "di_allora": True, "blocco": "analisi tecnica"})
     D = {"d": d, "m": m, "X": X, "S": S}

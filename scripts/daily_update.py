@@ -35,9 +35,7 @@ I dati PRIVATI vanno in data/private/ (o in BTC_PRIVATE_DIR): esclusi da git, no
 Le istantanee senza storico alla fonte (catena opzioni e futures Deribit, finestre brevi OKX, dettaglio
 orario Polymarket) esistono solo se il giro gira OGNI GIORNO: un giorno saltato è perso per sempre.
 
-Dal 25/12/2026 markets, alfred, btc, binance e intraday girano di norma, per decisione del proprietario del
-repository (prima erano sospesi). Restano fuori: Blockchain.com, ferma alla fonte, e i file che il processo di
-pubblicazione aggiorna a parte (Fear & Greed, Wikipedia, MoF, debito USA).
+Dal 25/12/2026 la raccolta massiva resta sospesa: usare soltanto le routine di pubblicazione singolarmente verificate. Il piano non scarica o legge dati.
 
 L'archivio delle risposte grezze (collect_btc_priority.py) è separato: si aggiunge con
 --archive-out <cartella privata>.
@@ -120,63 +118,17 @@ def main() -> None:
     ap.add_argument("--only", default=",".join(STEPS))
     ap.add_argument("--skip", default="")
     ap.add_argument("--archive-out", type=Path)
-    ap.add_argument("--include-paused", action="store_true", help="non serve più: nessun passo è sospeso")
+    ap.add_argument("--include-paused", action="store_true", help="Non autorizza fonti sospese")
+    ap.add_argument("--plan", action="store_true", help="Mostra i passi senza leggere o scaricare dati")
     a = ap.parse_args()
     steps = [s for s in a.only.split(",") if s and s not in a.skip.split(",")]
     unknown = set(steps) - set(STEPS)
     if unknown:
         sys.exit(f"passi sconosciuti: {sorted(unknown)}")
-    before = snapshot()
-    results = []
-    hourly = []
-    with tempfile.TemporaryDirectory() as scratch:
-        report = Path(scratch) / "intraday.json"
-        for s in steps:
-            for args in STEPS[s]:
-                call = [*args, "--report", str(report)] if s == "intraday" else args
-                ok, sec, tail = run(call)
-                if s == "intraday" and report.exists():
-                    hourly = json.loads(report.read_text(encoding="utf-8"))
-                results.append((s, " ".join(args), ok, sec, tail))
-                print(f"[{'OK' if ok else 'ERRORE'}] {s:13s} {' '.join(args):55s} {sec:6.0f} s", flush=True)
-                if not ok:
-                    print("    " + tail.replace("\n", "\n    "))
-    if a.archive_out:
-        ok, sec, tail = run(["collect_btc_priority.py", "--out", str(a.archive_out)])
-        results.append(("archivio", "collect_btc_priority.py", ok, sec, tail))
-        print(f"[{'OK' if ok else 'ERRORE'}] archivio    collect_btc_priority.py {sec:6.0f} s\n    {tail}")
-
-    after = snapshot()
-    m = after.merge(before, on="file", how="left", suffixes=("", "_prima"))
-    new_rows = (m["rows"] - m["rows_prima"].fillna(0)).clip(lower=0)
-    print("\nRiepilogo serie del catalogo:")
-    is_tf = m["frequency"].str.startswith("timeframe")
-    print(f"- {int((~is_tf).sum())} serie inventariate e {int(is_tf.sum())} file di altri timeframe "
-          f"({len(after) - len(before):+d} file rispetto a prima)")
-    changed = m["checksum"].notna() & m["checksum"].ne(m["checksum_prima"])
-    print(f"- serie base: {int((~is_tf & (new_rows > 0)).sum())} con più righe, "
-          f"{int((~is_tf & changed & (new_rows == 0)).sum())} con file cambiato senza crescita, "
-          f"{int((~is_tf & ~changed & m['checksum'].notna()).sum())} con file invariato (pubblicazione non verificata dal confronto), "
-          f"{int((~is_tf & m['checksum'].isna()).sum())} senza file")
-    print(f"- altri timeframe: {int((is_tf & changed).sum())} file cambiati (inclusi i ricalcoli)")
-    if hourly:
-        counts = {status: sum(row["status"] == status for row in hourly)
-                  for status in ("updated", "verified_no_new", "unverified")}
-        print(f"- Yahoo 1h: {counts['updated']} aggiornati, {counts['verified_no_new']} verificati senza novità, "
-              f"{counts['unverified']} non verificati")
-        for row in hourly:
-            if row["status"] == "unverified":
-                print(f"    {row['ticker']}: {row['reason']}")
-    daily = m[m["frequency"] == "giornaliera"].copy()
-    daily["last"] = pd.to_datetime(daily["last"])
-    stale = daily[daily["last"] < pd.Timestamp.now().normalize() - pd.Timedelta(days=7)]
-    if len(stale):
-        print(f"- {len(stale)} serie giornaliere ferme da più di 7 giorni (ultima data utile):")
-        for _, r in stale.sort_values("last").iterrows():
-            print(f"    {r['file']}: {r['last']:%d/%m/%Y}")
-    failed = [r for r in results if not r[2]]
-    print(f"\nPassi: {len(results) - len(failed)} riusciti, {len(failed)} in errore")
-    sys.exit(1 if failed else 0)
+    if a.plan and not a.archive_out:
+        print("\n".join(f"{step}: sospeso, richiede verifica individuale" for step in steps))
+        return
+    raise SystemExit("Raccolta massiva sospesa: nessuna fonte autorizzata per questo runner. Usare --plan; non scavalcare diritti e vintage.")
 
 
 if __name__ == "__main__":

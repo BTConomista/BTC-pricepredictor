@@ -177,7 +177,7 @@ def test_contro_il_caso_e_corretto():
 
 
 def test_giudica_corregge_su_tutte_le_celle():
-    r = lambda h, z, p2: {"scelte": pd.DataFrame({"h": h, "gruppo": ["a", "b"], "punti": 0.1, "punti_x": [0.1, p2], "z": z, "indipendenti": 40}), "z_max": {"scelte": np.arange(200.0) * h / 100}}  # noqa: E731
+    r = lambda h, z, p2: {"scelte": pd.DataFrame({"h": h, "gruppo": ["a", "b"], "punti": 0.1, "arena": "dal 2021", "punti_2021-22": [0.1, p2], "punti_2023-25": 0.1, "z": z, "indipendenti": 40}), "z_max": {"scelte": np.arange(200.0) * h / 100}}  # noqa: E731
     o = X5.giudica([r(1, [1.95, 9.0], 0.1), r(2, [9.0, 9.0], -0.1)])["scelte"]
     assert o["p_corretto"].iloc[0] == pytest.approx((1 + 102) / 201) and o["p_corretto"].iloc[1] == pytest.approx(1 / 201)      # contano anche i mondi dell'altra cella
     assert o["promosso"].tolist() == [False, True, True, False]
@@ -230,7 +230,7 @@ def test_regole_su_un_mercato_finto(finto):
     d, X = finto
     o = C.regole(d, X, 7, 1, mondi=60)
     r, m = o["regole"], o["regole_migliori"]
-    assert (r["regole"] == 86).all() and (r["p"] < 0.02).all() and (r["azzeccate"] > 0.7).all() and (F.corretto(r["z"], o["z_max"]["regole"]) < 0.02).all()
+    assert r["regole"].tolist() == [70, 86] and (r["p"] < 0.02).all() and (r["azzeccate"] > 0.7).all() and (F.corretto(r["z"], o["z_max"]["regole"]) < 0.02).all()
     assert m.groupby("arena").head(2)["regola"].str.startswith("curva").all() and (F.corretto(m.groupby("arena").head(1)["z"], o["z_max"]["regole_migliori"]) < 0.02).all()
     pred, y = np.array([1, 0, -1, 1.0]), np.array([1, 0, 0, 0.0])
     assert C.guadagno(pred, y) == pytest.approx(1 + 1 - 1 - 1 * -0.5)
@@ -254,8 +254,18 @@ def test_tocco_corregge_solo_se_sa(finto):
         C.tocco(d, X, E, 7, "dal 2021")
 
 
-def test_mondo_e_letture_di_v4():
+def mock_external(monkeypatch, idx):
+    # No actual vendor CSV belongs in a synthetic null test.
+    g = np.random.default_rng(42)
+    a = pd.DataFrame(g.normal(size=(len(idx), 6)), idx,
+                     ["fng", "fng30", "cot_leva", "cot_gestori", "cot_leva28", "cot_gestori28"])
+    monkeypatch.setattr(I.Q, "sentiment", lambda i: a[["fng", "fng30"]].reindex(i))
+    monkeypatch.setattr(I.K, "ufficiali", lambda i: a.reindex(i))
+    monkeypatch.setattr(I.Q, "posizioni", lambda u: u[["cot_leva", "cot_gestori", "cot_leva28", "cot_gestori28"]])
+
+def test_mondo_e_letture_di_v4(monkeypatch):
     d = I.dati.sintetiche(5226, seme=1)
+    mock_external(monkeypatch, d.index)
     metodo = {h: "FREQ" for h in K5.TOCCO}
     vero, finto = K5.mondo((d, 3, None, metodo)), K5.mondo((d, 3, 1, metodo))
     n, P = len(d), I.T.probabilita(d, 7, {m: {7: np.ones(len(d))} for m in ("FREQ", "EWMA", "GARCH")})
@@ -272,6 +282,7 @@ def test_mondo_e_letture_di_v4():
 
 def test_taratura_gira(monkeypatch):
     d = I.dati.sintetiche(5226)
+    mock_external(monkeypatch, d.index)
     g = pd.DataFrame({k: np.random.default_rng(i).normal(size=len(d)) for i, k in enumerate(["cot_leva", *sum(I.ALTRE.values(), [])])}, index=d.index)
     monkeypatch.setattr(I, "tabella", lambda f, _: I.Q.zone(f).join(I.Q.sentiment(f.index)).join(I.Q.posizioni(I.K.ufficiali(f.index)).drop(columns="cot_leva")).join(g).ffill())
     r = K5.taratura((d, {}, 3, 1, 7, "dal 2021", 20))

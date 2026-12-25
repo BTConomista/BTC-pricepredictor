@@ -540,6 +540,7 @@ def alt_data() -> None:
 
 # ------------------------------------------------------------------ main
 def main() -> None:
+    raise SystemExit("Download aggregato legacy sospeso: usare le routine di acquisizione verificate singolarmente")
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="fred,yahoo,blockchain,coinmetrics,llama,fng,cftc,gpr,fdic,moon,alt,"
                                        "rates,treasury,mcap,dominance,sce,fomc")

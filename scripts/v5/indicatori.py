@@ -37,16 +37,11 @@ DA = pd.Timestamp("2012-01-01", tz="UTC")
 
 def _repo(k: str) -> bytes:
     """Testo originale, solo righe già note al cutoff."""
-    f = dati.REPO / "data" / "external" / FILE[k]
-    if k != "gpr":
-        return K._taglia(f)
-    r = f.read_text().splitlines()
-    return ("\n".join([r[0], *[x for x in r[1:] if x[:10] <= dati.ULTIMO_GIORNO]]) + "\n").encode()
+    raise dati.E.InputNotCleared("V5: serve export fisicamente pre-cutoff e registro diritti verificato per ogni fonte")
 
 
 def _onchain(k: str, cartella: Path) -> bytes:
-    r = (dati.fuori_repo(cartella) / f"{ONCHAIN[k]}.csv").read_text().splitlines()
-    return ("\n".join([r[0], *[x for x in r[1:] if x[:10] <= dati.ULTIMO_GIORNO]]) + "\n").encode()
+    raise dati.E.InputNotCleared("V5 on-chain: vintage storico non verificato")
 
 
 def indirizzo(nome: str) -> str:
@@ -100,13 +95,13 @@ def altri(indice: pd.DatetimeIndex, grezzi: dict[str, bytes]) -> pd.DataFrame:
 
 
 def tabella(d: pd.DataFrame, grezzi: dict[str, bytes], in_piu: pd.DataFrame | None = None) -> pd.DataFrame:
-    """Tutti gli indicatori tranne la fase del ciclo, che dipende dall'orizzonte. Dopo il primo valore, un buco tiene l'ultimo dato noto."""
+    """Tutti gli indicatori tranne la fase del ciclo, che dipende dall'orizzonte. I dati scaduti o mancanti restano NaN."""
     u = K.ufficiali(d.index)
     c = K.caratteristiche(d, u)
     X = Q.zone(d).join(Q.sentiment(d.index)).join(Q.posizioni(u)).join(c[sum((ALTRE[k] for k in ("tendenza", "dollaro", "tassi", "liquidità Fed")), [])]).join(altri(d.index, grezzi))
     if in_piu is not None:
         X = X.join(in_piu.reindex(d.index))
-    return X.replace([np.inf, -np.inf], np.nan).ffill()
+    return X.replace([np.inf, -np.inf], np.nan)
 
 
 def con_fase(X: pd.DataFrame, d: pd.DataFrame, h: int) -> pd.DataFrame:

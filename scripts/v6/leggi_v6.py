@@ -22,7 +22,7 @@ CELLE = [c for c in V.CELLE if c[0] == "gara"] + [("direzione", h, "dal 2017") f
 
 def guadagni(m: dict[str, np.ndarray], giu: float, su: float, giorni: int = B.TEMPO) -> np.ndarray:
     """Rendimento lordo di chi compra alla chiusura e vende al primo dei due livelli, o alla chiusura dell'ultimo giorno."""
-    y, quando = B.gara(m, giu, su, giorni)
+    y, quando = B.gara_proxy_legacy(m, giu, su, giorni)
     c, n = m["close"], len(m["close"])
     g = np.where(y > 0.5, su, giu)
     resta = quando[:n - giorni] == 0
@@ -62,7 +62,7 @@ def basi(d: pd.DataFrame, m: dict[str, np.ndarray]) -> pd.DataFrame:
     r = np.log(d["close"]).diff()
     mu, var = r.rolling(4 * 365, min_periods=365).mean(), r.rolling(90).var()
     for g, (a, b) in B.GARE.items():
-        y = pd.Series(B.gara(m, a, b)[0][:, 0], t).iloc[B.riga(t, B.DA):n]
+        y = pd.Series(B.gara_proxy_legacy(m, a, b)[0][:, 0], t).iloc[B.riga(t, B.DA):n]
         noto = y.shift(B.TEMPO)
         P = {"solo distanze, nessuna tendenza": pd.Series(float(con_tendenza(0.0, 1.0, a, b)), y.index), "tendenza di 4 anni e volatilità di 90 giorni": pd.Series(con_tendenza(mu, var, a, b), t).reindex(y.index),
              "frequenza di tutta la storia": noto.expanding(365).mean(), "frequenza degli ultimi 4 anni": noto.rolling(4 * 365, min_periods=365).mean(), "frequenza degli ultimi 2 anni": noto.rolling(2 * 365, min_periods=365).mean()}
@@ -131,6 +131,11 @@ def main(out: Path) -> None:
 
 
 if __name__ == "__main__":
+    import sys as _guard_sys
+    from pathlib import Path as _GuardPath
+    _guard_sys.path.insert(0, str(_GuardPath(__file__).resolve().parents[1]))
+    from forecast_integrity import block_legacy
+    block_legacy("leggi_v6.py")
     a = argparse.ArgumentParser()
     a.add_argument("--out", type=Path, required=True)
     main(A.I.dati.fuori_repo(a.parse_args().out))

@@ -53,8 +53,11 @@ def giudica(parti: list[dict]) -> dict[str, pd.DataFrame]:
         o[k]["p_corretto"] = F.corretto(o[k]["z"], reduce(np.maximum, [x["z_max"][k] for x in parti if k in x["z_max"]]))
     for k, (v, n) in METRO.items():
         if k in o:
-            per = o[k][[c for c in o[k] if c.startswith({"vantaggio": "vant"}.get(v, v) + "_")]]
-            o[k]["promosso"] = (o[k]["p_corretto"] < SOGLIA) & (o[k][v] > 0) & ((per > 0) | per.isna()).all(axis=1) & (o[k][n] >= 30)
+            pref = {"vantaggio": "vant"}.get(v, v)
+            def stable(r):
+                periods = C.PERIODI.get(r.get("arena"), {})
+                return bool(periods) and all(pd.notna(r.get(f"{pref}_{name}")) and r[f"{pref}_{name}"] > 0 for name in periods)
+            o[k]["promosso"] = (o[k]["p_corretto"] < SOGLIA) & (o[k][v] > 0) & o[k].apply(stable, axis=1) & (o[k][n] >= 30)
     return o
 
 
@@ -77,9 +80,15 @@ def lineare_e_logistica(d: pd.DataFrame, tab: pd.DataFrame) -> pd.DataFrame:
     for h in I.Q.ORIZZONTI:
         X, y, n = I.con_fase(tab, d, h), I.K.esito(d["close"].to_numpy(), h), len(t) - h
         for nome, v in ({"tutte e quattro": sum(I.QUATTRO.values(), [])} | I.QUATTRO).items():
-            a = I.Q.cammina(X[v], y, h)[i0:n] > 0.5
-            b = C.cammina(X[v].to_numpy(float), np.nan_to_num(y)[:, None], [(nome, np.arange(len(v))[None, :])], G, i0, h, C.tagli(t)[0], quante=0)["previsioni"][i0:n, 0] > 0.5
-            righe.append({"h": h, "famiglie": nome, "stessa_direzione": (a == b).mean(), "azzeccate_logistica": (a == (y[i0:n] > 0.5)).mean(), "azzeccate_lineare": (b == (y[i0:n] > 0.5)).mean(), "sempre_su": y[i0:n].mean()})
+            a = I.Q.cammina(X[v], y, h)[i0:n]
+            b = C.cammina(X[v].to_numpy(float), np.nan_to_num(y)[:, None], [(nome, np.arange(len(v))[None, :])], G, i0, h, C.tagli(t)[0], quante=0)["previsioni"][i0:n, 0]
+            ok = np.isfinite(a) & np.isfinite(b) & np.isfinite(y[i0:n])
+            a, b, obs = a[ok] > .5, b[ok] > .5, y[i0:n][ok] > .5
+            righe.append({"h": h, "famiglie": nome, "matched": int(ok.sum()), "coverage": float(ok.mean()),
+                          "stessa_direzione": (a == b).mean() if len(a) else np.nan,
+                          "azzeccate_logistica": (a == obs).mean() if len(a) else np.nan,
+                          "azzeccate_lineare": (b == obs).mean() if len(b) else np.nan,
+                          "sempre_su": obs.mean() if len(obs) else np.nan})
     return pd.DataFrame(righe)
 
 
@@ -123,4 +132,9 @@ def main():
 
 
 if __name__ == "__main__":
+    import sys as _guard_sys
+    from pathlib import Path as _GuardPath
+    _guard_sys.path.insert(0, str(_GuardPath(__file__).resolve().parents[1]))
+    from forecast_integrity import block_legacy
+    block_legacy("esegui_v5.py")
     main()

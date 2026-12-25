@@ -345,8 +345,8 @@ def test_sorpresa_prima_uscita_e_scala_solo_passata():
         A += [aspettativa(id=f"v{i}", periodo=str(i), valore=9.0, catturato_at_utc=(t - pd.Timedelta(days=9)).isoformat()),
               aspettativa(id=f"n{i}", periodo=str(i), valore=0.2, catturato_at_utc=(t - pd.Timedelta(days=1)).isoformat()),
               aspettativa(id=f"d{i}", periodo=str(i), valore=5.0, catturato_at_utc=(t + pd.Timedelta(days=1)).isoformat())]
-        U += [{"evento": "PCE", "periodo": str(i), "valore": 0.2 + g.normal(0, 0.1), "unita": "% m/m", "uscita_at_utc": t.isoformat()},
-              {"evento": "PCE", "periodo": str(i), "valore": 7.0, "unita": "% m/m", "uscita_at_utc": (t + pd.Timedelta(days=30)).isoformat()}]
+        U += [{"evento": "PCE", "periodo": str(i), "valore": 0.2 + g.normal(0, 0.1), "unita": "% m/m", "uscita_at_utc": t.isoformat(), "catturato_at_utc": t.isoformat()},
+              {"evento": "PCE", "periodo": str(i), "valore": 7.0, "unita": "% m/m", "uscita_at_utc": (t + pd.Timedelta(days=30)).isoformat(), "catturato_at_utc": (t + pd.Timedelta(days=30)).isoformat()}]
     s = MA.sorprese(A, U)
     assert len(s) == 14 and (s["atteso"] == 0.2).all() and s["sorpresa"].abs().max() < 1
     assert s["z"].isna().sum() == 8 and s["z"].iloc[9] == pytest.approx(s["sorpresa"].iloc[9] / s["sorpresa"].iloc[:9].std())
@@ -362,7 +362,7 @@ def test_event_study_e_previsione_separati():
     p = pd.Series(100 * np.exp(np.cumsum(r)), index=idx)
     e = MA.event_study(p, pd.DatetimeIndex([t]))
     assert (e["rango"] == 1).all() and (e["rend"] > 0.015).all() and (e["controlli"] >= 8).all()
-    k = MA.dopo_evento(p, pd.DataFrame({"t": [t], "z": [1.0]}))
+    k = MA.dopo_evento(p, pd.DataFrame({"t": [t], "available_at": [t], "z": [1.0]}))
     assert k["ingresso_at"].iloc[0] > t and abs(k["rend"].iloc[0]) < 0.015          # il salto non è una previsione
     assert np.isnan(MA.event_study(p.drop(t), pd.DatetimeIndex([t]))["rend"]).all()     # un minuto mancante non si riporta
 
@@ -372,8 +372,8 @@ def test_event_study_e_previsione_separati():
 def emissione(d):
     spec = P.congela(d.iloc[:2700], "x")
     w = d.iloc[2700 - P.FINESTRA + 60:2760]
-    ora = w.index[-1].to_pydatetime() + timedelta(hours=7)
-    return spec, w, ora, P.emetti(w, spec, ora, ora - timedelta(minutes=1), "sha", "commit")
+    ora = w.index[-1].to_pydatetime()
+    return spec, w, ora, P.emetti(w, spec, ora, ora, "sha", "commit")
 
 
 def test_emissione_completa_e_coerente(d, emissione):
@@ -448,11 +448,13 @@ def test_cli_senza_dati_non_scrive(tmp_path):
     assert not (tmp_path / "out").exists()
 
 
-def test_passo_giornaliero_emette_una_volta_e_valuta_solo_il_maturato(tmp_path):
+def test_passo_giornaliero_emette_una_volta_e_valuta_solo_il_maturato(tmp_path, monkeypatch):
     import quotidiano as Q
     d = P.dati.sintetiche(3000)
     a, b = d.iloc[:-1].iloc[-P.FINESTRA:], d.iloc[-P.FINESTRA:]
-    t = lambda x: (x.index[-1] + pd.Timedelta(hours=10)).to_pydatetime()  # noqa: E731
+    monkeypatch.setattr(P, "CARTELLA", tmp_path)
+    (tmp_path / f"specifica_{P.VERSIONE}.json").write_text(json.dumps(P.congela(d.iloc[:2700], "synthetic")))
+    t = lambda x: x.index[-1].to_pydatetime()  # noqa: E731
     Q.passo_v2(a, "x", t(a), t(a), tmp_path)
     prima = {f: f.read_bytes() for f in tmp_path.rglob("*.jsonl")}
     assert len(prima) == 1 and "già presente" in Q.passo_v2(a, "x", t(a), t(a), tmp_path)[0]
@@ -463,18 +465,13 @@ def test_passo_giornaliero_emette_una_volta_e_valuta_solo_il_maturato(tmp_path):
     assert len(e) == 1 and e[0].stem.endswith("_h01") and "(1 esiti)" in "\n".join(Q.stato_v2(tmp_path))
 
 
-def test_un_guasto_in_una_specifica_non_ferma_le_altre(tmp_path, monkeypatch, capsys):
+def test_runner_legacy_sospeso_prima_di_scaricare(tmp_path, monkeypatch):
     import quotidiano as Q
 
-    def rotto(*_):
-        raise RuntimeError("guasto")
-    monkeypatch.setattr(Q.P, "recenti", lambda *_: (None, "x", datetime(2030, 1, 1, tzinfo=timezone.utc)))
+    def forbidden(*_):
+        raise AssertionError("Il runner sospeso non deve scaricare nulla")
+    monkeypatch.setattr(Q.P, "recenti", forbidden)
     monkeypatch.setattr(Q, "STATO", tmp_path / "S.md")
-    monkeypatch.setattr(Q, "STATI", [lambda: ["## Sana"]])
-    monkeypatch.setattr(Q, "PASSI", [rotto, lambda *_: ["emessa"]])
-    Q.main()
-    s = Q.STATO.read_text()
-    assert "## Sana" in s and "ERRORE in rotto" in s and "emessa" in capsys.readouterr().out
-    monkeypatch.setattr(Q, "PASSI", [rotto])
-    with pytest.raises(SystemExit):
+    with pytest.raises(SystemExit, match="sospeso"):
         Q.main()
+    assert not Q.STATO.exists()

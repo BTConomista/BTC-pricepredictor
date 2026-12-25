@@ -1,5 +1,7 @@
 # Backtest V6: quale livello arriva prima, con tutti i dati, tutta l'analisi tecnica e tutte le combinazioni
 
+> **Nota della revisione 25/12/2026:** la gara descritta qui è una proxy binaria legacy, non la probabilità di quale barriera venga davvero raggiunta prima. Due tocchi nella stessa candela o nessun tocco entro 90 giorni non definiscono un vincitore. I risultati restano esplorativi, nessun modello promosso. [Audit e limiti](../forecast-maintenance/README.md).
+
 Eseguito il 25/12/2026. Regole fissate prima in [`protocollo.md`](protocollo.md) (commit `5c80df8`, precedente a ogni risultato). Risultati **storici esplorativi** fino al 07/12/2025, su anni già studiati da V1 a V5. Le sezioni 8, 9 e 10 contengono aggiunte fatte **dopo** aver visto i risultati.
 
 ## In breve

@@ -49,7 +49,7 @@ def nome(cella: tuple) -> str:
 def bersaglio(m: dict, errori: np.ndarray | None, tipo: str, quale) -> tuple[np.ndarray, int, int, int]:
     """Y, giorni perché l'esito sia noto, giorni che occupa, prima riga utile."""
     if tipo == "gara":
-        return B.gara(m, *B.GARE[quale])[0], B.TEMPO, PESO_GARA, 0
+        return B.gara_proxy_legacy(m, *B.GARE[quale])[0], B.TEMPO, B.TEMPO, 0
     if tipo == "direzione":
         return B.direzione(m, quale), quale, quale, 0
     h, v = quale
@@ -179,8 +179,13 @@ def giudica(parti: list[dict]) -> dict[str, pd.DataFrame]:
         r = out[k]
         r["p_corretto"] = Z.corretto(r["z"].abs() if k == "segnali" else r["z"], m)
         if k in ("combinazioni", "scelte", "insieme"):
-            per = r[[c for c in r if c.startswith("tolto_")]]
-            r["promosso"] = (r["p_corretto"] < SOGLIA) & (r["tolto"] > 0) & ((per > 0) | per.isna()).all(axis=1) & (r["indipendenti"] >= INDIPENDENTI) & r["di_allora"]
+            def stable(row):
+                arena = B.ARENE.get(row.get("arena"))
+                if not arena:
+                    return False
+                periods = [k for k, (_, end) in PERIODI.items() if end > arena[0]]
+                return all(pd.notna(row.get(f"tolto_{k}")) and row[f"tolto_{k}"] > 0 for k in periods)
+            r["promosso"] = (r["p_corretto"] < SOGLIA) & (r["tolto"] > 0) & r.apply(stable, axis=1) & (r["indipendenti"] >= INDIPENDENTI) & r["di_allora"]
         elif k == "regole":
             r["promosso"] = (r["p_corretto"] < SOGLIA) & (np.sign(r["prima"]) == np.sign(r["dopo"])) & (r["indipendenti"] >= INDIPENDENTI) & r["di_allora"]
         else:
@@ -340,4 +345,9 @@ def main():
 
 
 if __name__ == "__main__":
+    import sys as _guard_sys
+    from pathlib import Path as _GuardPath
+    _guard_sys.path.insert(0, str(_GuardPath(__file__).resolve().parents[1]))
+    from forecast_integrity import block_legacy
+    block_legacy("esegui_v6.py")
     main()

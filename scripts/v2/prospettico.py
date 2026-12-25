@@ -16,6 +16,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import forecast_integrity as FI
+
 import barriere as B
 import dati
 import intervalli as I
@@ -94,8 +98,7 @@ def emetti(d: pd.DataFrame, spec: dict, emesso: datetime, input_at: datetime, sh
     t = c.index[-1]
     if len(c) < FINESTRA:
         raise ValueError("Finestra incompleta")
-    if t > pd.Timestamp(input_at) or input_at > emesso:
-        raise ValueError("Ordine temporale non valido: chiusura <= input <= emissione")
+    FI.require_full_window(t, input_at, emesso)
     p0, v = float(c.iloc[-1]), varianze(c, spec)
     sopra = bool(p0 > c.iloc[-200:].mean())
     righe = []
@@ -162,20 +165,24 @@ def esiti(righe: list[dict], d: pd.DataFrame, valutato: datetime) -> list[dict]:
     lc = np.log(d["close"])
     out = []
     for r in righe:
+        if not FI.comparable(r):
+            continue
         t0, t1, h = pd.Timestamp(r["origin_close_utc"]), pd.Timestamp(r["target_at_utc"]), r["horizon_days"]
         if t1 not in d.index or t0 not in d.index or t1 > pd.Timestamp(valutato):
             continue
         w = d.loc[t0:t1]
-        if len(w) != h + 1:
+        if not FI.contiguous_window(d, t0, t1) or len(w) != h + 1:
             continue
         o = {k: r[k] for k in ("experiment_id", "model_id", "version", "origin_close_utc", "target_at_utc", "horizon_days")}
         o |= {"scored_at_utc": valutato.isoformat()}
         f = r["forecast"]
         if "vol_annua" in f:
+            if float(w["close"].iloc[0]) != r["origin_price_usd"]:
+                continue  # origin revised: do not compare a different price vintage
             y = float(365 / h * (lc.loc[t0:t1].diff().dropna() ** 2).sum())
             o |= {"outcome": {"vol_annua": np.sqrt(y)}, "loss": {"qlike": float(V.qlike(y, f["vol_annua"] ** 2))}}
         elif "q50_usd" in f:
-            q = np.array([list(f.values())]) / r["origin_price_usd"]
+            q = np.array([[f[f"q{int(p * 100):02d}_usd"] for p in I.P]]) / r["origin_price_usd"]
             y = np.array([float(w["close"].iloc[-1]) / r["origin_price_usd"]])
             o |= {"outcome": {"close_usd": float(w["close"].iloc[-1])}, "loss": {"pinball_pct": float(100 * I.pinball(y, q).mean())}}
         else:

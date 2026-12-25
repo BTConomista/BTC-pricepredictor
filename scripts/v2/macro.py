@@ -3,7 +3,7 @@
 Un'aspettativa entra solo se catturata PRIMA dell'uscita: mai consenso ricostruito, mai il dato precedente al
 suo posto. Sorpresa = prima pubblicazione - ultima aspettativa archiviata dello stesso tipo, divisa per la
 deviazione standard delle sole sorprese precedenti comparabili. Reazione (−5/+30/+60 minuti) e previsione
-(24 ore dal primo prezzo dopo l'uscita) sono due studi separati. Serve un prezzo al minuto con diritti
+(24 ore dal primo prezzo dopo la disponibilità verificata) sono due studi separati. Serve un prezzo al minuto con diritti
 verificati: oggi non c'è, quindi il codice è provato solo su dati inventati.
 """
 
@@ -67,19 +67,34 @@ def sorprese(aspettative: list[dict], uscite: list[dict], minimo: int = MIN_PREC
     """Prima pubblicazione meno ultima aspettativa precedente, per tipo. z solo con almeno `minimo` precedenti."""
     prime = {}
     for u in sorted(uscite, key=lambda u: _utc(u["uscita_at_utc"])):
-        prime.setdefault((u["evento"], u["periodo"]), u)                 # le revisioni successive non contano
+        # Different units and release definitions are different series.
+        key = (u["evento"], u["periodo"], u["unita"], u.get("fonte", ""))
+        prime.setdefault(key, u)
     righe = []
-    for (ev, per), u in prime.items():
+    for (ev, per, unita, fonte), u in prime.items():
         t = _utc(u["uscita_at_utc"])
+        if not u.get("catturato_at_utc"):
+            continue  # no evidenced availability
+        disponibile = max(t, _utc(u["catturato_at_utc"]))
         for tipo in TIPI:
-            c = [a for a in aspettative if (a["evento"], a["periodo"], a["tipo"], a["unita"]) == (ev, per, tipo, u["unita"]) and _utc(a["catturato_at_utc"]) < t]
+            c = [a for a in aspettative if (a["evento"], a["periodo"], a["tipo"], a["unita"]) ==
+                 (ev, per, tipo, unita) and _utc(a["catturato_at_utc"]) < t]
             if c:
                 a = max(c, key=lambda a: _utc(a["catturato_at_utc"]))
-                righe.append({"evento": ev, "periodo": per, "tipo": tipo, "t": t, "atteso": float(a["valore"]), "uscito": float(u["valore"]),
+                righe.append({"evento": ev, "periodo": per, "tipo": tipo, "unita": unita, "fonte_uscita": fonte,
+                              "fonte_attesa": a.get("fonte", ""), "t": t, "available_at": disponibile,
+                              "atteso": float(a["valore"]), "uscito": float(u["valore"]),
                               "sorpresa": float(u["valore"]) - float(a["valore"])})
-    d = pd.DataFrame(righe, columns=["evento", "periodo", "tipo", "t", "atteso", "uscito", "sorpresa"]).sort_values("t", ignore_index=True)
-    sd = d.groupby(["evento", "tipo"])["sorpresa"].transform(lambda s: s.shift().expanding(min_periods=minimo).std())
-    return d.assign(z=d["sorpresa"] / sd.where(sd > 0))
+    cols = ["evento", "periodo", "tipo", "unita", "fonte_uscita", "fonte_attesa", "t", "available_at",
+            "atteso", "uscito", "sorpresa"]
+    d = pd.DataFrame(righe, columns=cols).sort_values("available_at", ignore_index=True)
+    d["z"] = np.nan
+    for _, g in d.groupby(["evento", "tipo", "unita", "fonte_uscita", "fonte_attesa"]):
+        for i, r in g.iterrows():
+            past = g.loc[g["available_at"] < r["available_at"], "sorpresa"]
+            if len(past) >= minimo and (sd := past.std()) > 0:
+                d.loc[i, "z"] = r["sorpresa"] / sd
+    return d
 
 
 def _rend(p: pd.Series, da: pd.Timestamp, a: pd.Timestamp) -> float:
@@ -108,8 +123,11 @@ def dopo_evento(minuti: pd.Series, s: pd.DataFrame, ore: int = 24) -> pd.DataFra
     """Predittivo: dal primo prezzo osservato DOPO l'uscita (entro 5 minuti) a `ore` ore più tardi."""
     out = []
     for r in s.itertuples():
-        w = minuti[(minuti.index > r.t) & (minuti.index <= r.t + pd.Timedelta(minutes=5))].dropna()
+        if not hasattr(r, "available_at") or pd.isna(r.available_at):
+            continue
+        a = max(_utc(r.t), _utc(r.available_at))
+        w = minuti[(minuti.index > a) & (minuti.index <= a + pd.Timedelta(minutes=5))].dropna()
         fine = w.index[0] + pd.Timedelta(hours=ore) if len(w) else None
         ok = fine is not None and fine in minuti.index and np.isfinite(minuti.loc[fine])
-        out.append({"t": r.t, "z": r.z, "ingresso_at": w.index[0] if len(w) else pd.NaT, "rend": np.log(minuti.loc[fine] / w.iloc[0]) if ok else np.nan})
+        out.append({"t": r.t, "available_at": a, "z": r.z, "ingresso_at": w.index[0] if len(w) else pd.NaT, "rend": np.log(minuti.loc[fine] / w.iloc[0]) if ok else np.nan})
     return pd.DataFrame(out)

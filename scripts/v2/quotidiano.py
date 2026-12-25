@@ -24,6 +24,7 @@ import prospettico_v3 as P3  # noqa: E402
 import prospettico_v31 as P31  # noqa: E402
 import prospettico_v4 as P4  # noqa: E402
 import volatilita as V  # noqa: E402
+import forecast_integrity as FI
 
 STATO = P.CARTELLA / "STATO.md"
 
@@ -66,7 +67,7 @@ def stato_v2(cartella=P.CARTELLA) -> list[str]:
         q, v = prende("V2-2A-intervalli", "GARCH", h)["forecast"], prende("V2-1-volatilita", "GARCH", h)["forecast"]["vol_annua"]
         out.append(f"- **{h} {'giorno' if h == 1 else 'giorni'}** (chiusura del {pd.Timestamp(prende('V2-1-volatilita', 'GARCH', h)['target_at_utc']) - pd.Timedelta(days=1):%d/%m/%Y}): "
                    f"50% tra {k(q['q25_usd'])} e {k(q['q75_usd'])} $; 90% tra {k(q['q05_usd'])} e {k(q['q95_usd'])} $; volatilità annua {100 * v:.0f}%.")
-    e = leggi(cartella / "esiti")
+    e = FI.clean_outcomes(leggi(cartella / "esiti"), r)
     out += ["", f"Giorni emessi: {len({x['origin_close_utc'] for x in r})}. Errore medio finora, modello GARCH contro il suo benchmark (più basso è meglio):", ""]
     for h in V.ORIZZONTI:
         for esp, base, m, nome in (("V2-1-volatilita", "PERS30", "qlike", "volatilità, QLIKE"), ("V2-2A-intervalli", "EMP", "pinball_pct", "intervalli, pinball %")):
@@ -98,26 +99,7 @@ PASSI, STATI = [passo_v2, passo_v3, passo_v31, passo_v4], [stato_v2, P4.stato, P
 
 
 def main():
-    d, sha, preso = P.recenti(datetime.now(timezone.utc), os.environ.get("EXPLORE21_KEY"))
-    note, errori = [], []
-    for p in PASSI:                                                            # un guasto in una specifica non ferma le altre
-        try:
-            note += p(d, sha, preso, None)
-        except Exception as e:  # noqa: BLE001
-            errori.append(f"ERRORE in {p.__name__}: {e!r}")
-    falliti = len(errori)
-    righe = ["# Stato delle previsioni", "", f"Riscritto dal passo giornaliero il {preso:%d/%m/%Y} alle {preso:%H:%M} UTC. Gli originali sono nei file `.jsonl` e non cambiano mai.", ""]
-    for s in STATI:
-        try:
-            righe += s() + [""]
-        except Exception as e:  # noqa: BLE001
-            errori.append(f"ERRORE nel riassunto {s.__name__}: {e!r}")
-    if errori:
-        righe += ["## Problemi", "", *[f"- {e}" for e in errori], ""]
-    STATO.write_text("\n".join(righe) + "\nData: Explore21 (https://charts.explore21.com), CC BY 4.0. Ricerca, non un consiglio di investimento.\n")
-    print("\n".join(note + errori + [str(STATO)]))
-    if falliti == len(PASSI):                 # si ferma solo se non è uscita nessuna previsione
-        raise SystemExit(1)
+    FI.block_legacy("quotidiano V2–V4")
 
 
 if __name__ == "__main__":

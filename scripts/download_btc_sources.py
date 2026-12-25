@@ -164,6 +164,7 @@ def main() -> None:
     ap.add_argument("--out", default="data/btc")
     ap.add_argument("--only", default="cmc,bitfinex,coinbase,okx,yahoo")      # blockchain: in quarantena, si ferma con un errore
     args = ap.parse_args()
+    raise SystemExit("Download BTC legacy sospeso: verificare i diritti per la singola fonte")
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     only = set(args.only.split(","))

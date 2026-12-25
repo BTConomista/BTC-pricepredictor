@@ -43,7 +43,8 @@ SKIP_SOURCES = {"alfred", "placebo", "treasurydirect", "eventi"}   # versioni, p
 SKIP_FILES = {"altri/fdic_bank_failures.csv", "treasury_fiscale/buybacks.csv"}   # elenchi di eventi, non serie numeriche
 HELPERS = {"release_uncertain", "release_time_verified", "vintage", "interval_hours", "split_after", "coverage_status"}
 # Non viene letta, rigenerata o cancellata: ferma alla fonte e con vintage non verificati.
-QUARANTINED_SOURCES = {"blockchain_com"}
+QUARANTINED_SOURCES = {"blockchain_com", "yahoo", "fred", "alfred", "binance", "coinmetrics",
+                       "defillama", "cmc_global", "mcap"}
 # Questi conteggi sono definiti su giorni UTC consecutivi, indipendentemente
 # dalle sedute di mercato. Non inferire calendari di borsa da giorni osservati.
 UTC_DAILY_SOURCES = {"wikimedia", "alternative_me"}
@@ -172,7 +173,9 @@ def conteggi(a: pd.DataFrame) -> dict:
 
 
 def orarie(cat: pd.DataFrame) -> list[dict]:
-    """Candele orarie raccolte da Yahoo (non si toccano) e le 4h che ne derivano."""
+    """Candele orarie: non leggere fonti sospese."""
+    if "yahoo" in QUARANTINED_SOURCES:
+        return []
     rows = []
     for p in sorted((OUT / "yahoo").glob("*_1h.csv")):
         h = pd.read_csv(p)
@@ -211,7 +214,8 @@ def main() -> None:
                             step=pd.Timedelta(days=1) if continuous else None)
             rows.append({**write(src, name, tf, agg), "base_file": f,
                          "base_frequency": r["frequency"], "pit_status": r["pit_status"], "kind": "derivato", **conteggi(agg)})
-    rows += orarie(cat)
+    if "yahoo" not in QUARANTINED_SOURCES:
+        rows += orarie(cat)
     # Mantieni le righe storiche non rigenerate.
     new = pd.DataFrame(rows)
     if new.empty:

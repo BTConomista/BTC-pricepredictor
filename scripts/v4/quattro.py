@@ -112,10 +112,10 @@ def letture(d: pd.DataFrame, X: dict[int, pd.DataFrame], P: dict[int, np.ndarray
 
 # ---------------------------------------------------------------- E2: tutto insieme
 def logistica(X: np.ndarray, y: np.ndarray, Z: np.ndarray) -> np.ndarray:
-    from sklearn.linear_model import LogisticRegression
+    from forecast_integrity import logistic_regression
     m, s = X.mean(0), X.std(0)
     s = np.where(s > 0, s, 1)
-    return LogisticRegression(alpha=100.0, max_iter=500).fit((X - m) / s, y).predict_proba(np.clip((Z - m) / s, -5, 5))[:, 1]
+    return logistic_regression(alpha=100.0, max_iter=500, solver="lbfgs").fit((X - m) / s, y).predict_proba(np.clip((Z - m) / s, -5, 5))[:, 1]
 
 
 def cammina(X: pd.DataFrame, y: np.ndarray, h: int, inizio: pd.Timestamp = INIZIO) -> np.ndarray:

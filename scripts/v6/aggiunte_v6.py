@@ -191,7 +191,7 @@ def fasce(dati: dict) -> pd.DataFrame:
     f = pd.cut(dati["X"]["power_law"], FASCE).astype(str).str.replace("(-9.0, ", "(, ", regex=False).str.replace(", 9.0]", ", ]", regex=False)
     tab, n = [], len(d)
     for g, (a, b) in B.GARE.items():
-        y = pd.Series(B.gara(m, a, b)[0][:, 0], t)[f.notna() & (t >= pd.Timestamp("2013-01-01", tz="UTC")) & (np.arange(n) < n - B.TEMPO)]
+        y = pd.Series(B.gara_proxy_legacy(m, a, b)[0][:, 0], t)[f.notna() & (t >= pd.Timestamp("2013-01-01", tz="UTC")) & (np.arange(n) < n - B.TEMPO)]
         tab += [{"tipo": "gara", "bersaglio": g, "fascia": k, "giorni": len(v), "anni": " ".join(str(x) for x in sorted(set(v.index.year))), "successo": v.mean()} for k, v in y.groupby(f)] + [{"tipo": "gara", "bersaglio": g, "fascia": "tutti", "giorni": len(y), "successo": y.mean()}]
     lo, hi, c = (pd.Series(m[k][:, 0], t) for k in ("low", "high", "close"))
     for h in B.TOCCO:
@@ -206,7 +206,7 @@ def fasce(dati: dict) -> pd.DataFrame:
 def anni(dati: dict) -> pd.DataFrame:
     """Quante volte +11,8% arriva prima di −8,5%, anno per anno dal 2013: nei giorni con il prezzo almeno il 45% sotto la Power Law, e nei terzi della variazione a 91 giorni della curva 5-30 anni (soglie del solo passato)."""
     t, n, tab = dati["d"].index, len(dati["d"]), []
-    y = pd.Series(B.gara({k: v[:, :1] for k, v in dati["m"].items()}, *B.GARE["45k o 55k"])[0][:, 0], t)[(t >= pd.Timestamp("2013-01-01", tz="UTC")) & (np.arange(n) < n - B.TEMPO)]
+    y = pd.Series(B.gara_proxy_legacy({k: v[:, :1] for k, v in dati["m"].items()}, *B.GARE["45k o 55k"])[0][:, 0], t)[(t >= pd.Timestamp("2013-01-01", tz="UTC")) & (np.arange(n) < n - B.TEMPO)]
     c, pl = dati["terzi"]["curva5_30_91"].reindex(y.index), dati["X"]["power_law"].reindex(y.index)
     for nome, q in {"prezzo almeno il 45% sotto la Power Law": pl <= -0.6, "curva 5-30: terzo basso": c == -1, "curva 5-30: terzo medio": c == 0, "curva 5-30: terzo alto": c == 1, "tutti i giorni": y.notna()}.items():
         tab += [{"giorni_di": nome, "anno": a, "giorni": int(k.sum()), "successo": y[k].mean()} for a, k in [("dal 2013", q), *((str(b), q & (y.index.year == b)) for b in range(2013, 2026))] if k.any()]
@@ -221,7 +221,7 @@ def metodi(dati: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
     X = A.con_fase(dati["X"], d, V.PESO_GARA)[nomi].to_numpy(float)[:, :, None].astype(np.float32)
     s = slice(inizio, n - B.TEMPO)
     for g in B.GARE:
-        y, P = B.gara(m, *B.GARE[g])[0][s, 0], {}
+        y, P = B.gara_proxy_legacy(m, *B.GARE[g])[0][s, 0], {}
         for base in PARTENZE["gara"]:
             Y, h, peso, prima = esito(m, None, ("gara", g, "dal 2014"), base)
             p0 = partenza(m, *B.GARE[g], base)[s, 0]
@@ -246,7 +246,7 @@ def media_dei_quattro(m: dict[str, np.ndarray], t: pd.DatetimeIndex, X: np.ndarr
         p0 = partenza(m, *B.GARE[gara], base)[s]
         x, a0 = lineare(X, Y, {CORREZIONE: np.arange(2)}, pista, inizio, h, peso, max(B.riga(t, B.DA), prima))
         P += [p0, p0 + x[CORREZIONE][inizio - a0:n - h - a0]]
-    return np.mean(P, 0), B.gara(m, *B.GARE[gara])[0][s], s
+    return np.mean(P, 0), B.gara_proxy_legacy(m, *B.GARE[gara])[0][s], s
 
 
 def quattro(dati: dict, minimo: int = L.MINIMI) -> pd.DataFrame:
@@ -310,7 +310,7 @@ def con_i_dati(dati: dict, valori: pd.Series, quando: pd.Timestamp, detto: pd.Se
     K, tab = np.arange(len(nomi)), []
     for gara in B.GARE:
         P, y, s = media_dei_quattro(m, t, X2, gara)
-        Y, base = B.gara(m, *B.GARE[gara])[0], np.mean([partenza(m, *B.GARE[gara], k) for k in PARTENZE["gara"]], 0)
+        Y, base = B.gara_proxy_legacy(m, *B.GARE[gara])[0], np.mean([partenza(m, *B.GARE[gara], k) for k in PARTENZE["gara"]], 0)
         senza = base[s].copy()
         base[s] = P
         E = (Y - base).astype(np.float32)
@@ -461,6 +461,11 @@ def main(out: Path, letti: Path | None, giorno: str | None) -> None:
 
 
 if __name__ == "__main__":
+    import sys as _guard_sys
+    from pathlib import Path as _GuardPath
+    _guard_sys.path.insert(0, str(_GuardPath(__file__).resolve().parents[1]))
+    from forecast_integrity import block_legacy
+    block_legacy("aggiunte_v6.py")
     a = argparse.ArgumentParser()
     a.add_argument("--out", type=Path, required=True)
     a.add_argument("--oggi", type=Path)

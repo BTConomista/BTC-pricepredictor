@@ -29,7 +29,7 @@ def adesso(d: pd.DataFrame, rec: pd.DataFrame, onchain: Path) -> pd.Series:
     c = I.K.caratteristiche(rec, u)
     g = {n: (est / f).read_bytes() for n, f in I.FILE.items()} | {n: (onchain / f"{f}.csv").read_bytes() for n, f in I.ONCHAIN.items()}
     X = I.Q.zone(rec, (float(d["high"].iloc[k]), d.index[k])).join(I.Q.sentiment(t, t[-1].date().isoformat())).join(I.Q.posizioni(u)).join(c[sum((I.ALTRE[n] for n in ("tendenza", "dollaro", "tassi", "liquidità Fed")), [])]).join(I.altri(t, g))
-    return X.ffill().iloc[-1]
+    return X.iloc[-1]
 
 
 def leggi(d: pd.DataFrame, tab: pd.DataFrame, x: pd.Series, quando: pd.Timestamp, h: int, arena: str, in_piu: dict | None = None) -> pd.DataFrame:
@@ -51,6 +51,11 @@ def leggi(d: pd.DataFrame, tab: pd.DataFrame, x: pd.Series, quando: pd.Timestamp
 
 
 if __name__ == "__main__":
+    import sys as _guard_sys
+    from pathlib import Path as _GuardPath
+    _guard_sys.path.insert(0, str(_GuardPath(__file__).resolve().parents[1]))
+    from forecast_integrity import block_legacy
+    block_legacy("oggi.py")
     a = argparse.ArgumentParser()
     a.add_argument("--dati", type=Path, required=True)
     a.add_argument("--onchain", type=Path, required=True)

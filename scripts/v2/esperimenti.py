@@ -114,6 +114,9 @@ def main(argv=None):
     a.add_argument("--dati", type=Path)
     a.add_argument("--out", type=Path)
     x = a.parse_args(argv)
+    if x.comando in ("emetti", "esiti", "fotografie"):
+        from forecast_integrity import block_legacy
+        block_legacy(x.comando)
     spec = P.CARTELLA / f"specifica_{P.VERSIONE}.json"
     if x.comando == "prova":
         return prova()

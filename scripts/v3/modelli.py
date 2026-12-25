@@ -22,9 +22,9 @@ DA = pd.Timestamp("2013-01-01", tz="UTC")
 
 def _stimatori():
     from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
-    from sklearn.linear_model import LogisticRegression
+    from forecast_integrity import logistic_regression
     from sklearn.neighbors import KNeighborsClassifier
-    return {"LOGIT": LogisticRegression(alpha=100.0, max_iter=500),
+    return {"LOGIT": logistic_regression(alpha=100.0, max_iter=500, solver="lbfgs"),
             "BOOST": HistGradientBoostingClassifier(max_depth=3, learning_rate=0.05, max_iter=120, min_samples_leaf=100, l2_regularization=1.0, early_stopping=False, random_state=0),
             "FORESTA": RandomForestClassifier(n_estimators=200, min_samples_leaf=50, max_features="sqrt", random_state=0, n_jobs=1),
             "VICINI": KNeighborsClassifier(n_neighbors=100)}
