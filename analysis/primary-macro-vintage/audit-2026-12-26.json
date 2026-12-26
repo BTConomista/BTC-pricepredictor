@@ -1,0 +1,144 @@
+{
+  "appended_artifacts": 1,
+  "audit_after_registration": {
+    "as_of_utc": "2026-12-26T07:39:09.350519Z",
+    "by_source": {
+      "bea": 9,
+      "census": 3,
+      "census_hud": 4,
+      "dol_eta": 3,
+      "eia": 6
+    },
+    "known_at_as_of": 25,
+    "latest_known_at_utc": "2026-12-26T07:39:09.350519Z",
+    "scope": "forward_observation_audit_only",
+    "series_unit_frequency_keys": 24,
+    "training_or_model_promotion": false,
+    "versions": 25
+  },
+  "audit_before_registration": {
+    "as_of_utc": "2026-12-26T07:39:09.350518Z",
+    "by_source": {
+      "bea": 9,
+      "census": 3,
+      "census_hud": 4,
+      "dol_eta": 3,
+      "eia": 6
+    },
+    "known_at_as_of": 22,
+    "latest_known_at_utc": "2026-12-26T07:39:09.350519Z",
+    "scope": "forward_observation_audit_only",
+    "series_unit_frequency_keys": 24,
+    "training_or_model_promotion": false,
+    "versions": 25
+  },
+  "dol_before_registration": {
+    "as_of_utc": "2026-12-26T07:39:09.350518Z",
+    "reason": "no_known_requested_period",
+    "rows": [],
+    "status": "unavailable"
+  },
+  "dol_initial_and_calendar_lags": {
+    "as_of_utc": "2026-12-26T07:39:09.350519Z",
+    "rows": [
+      {
+        "lag": 0,
+        "observation": {
+          "artifact_commit": "e3c53701a4daff91cd306e91933362799896ffe2",
+          "artifact_sha256": "56a35e00899dc0516be276b1b996370c62886b0351a5e3f3764fb33341bc45e7",
+          "captured_at_utc": "2026-12-26T07:27:05.712048Z",
+          "frequency": "week-ending-saturday",
+          "kind": "observation",
+          "known_at_utc": "2026-12-26T07:39:09.350519Z",
+          "observation_period": "2026-12-19",
+          "public_seen_at_utc": "2026-12-26T07:29:05.630229Z",
+          "registered_at_utc": "2026-12-26T07:39:09.350519Z",
+          "release_date": "2026-12-23",
+          "released_at_utc": "2026-12-23T13:30:00Z",
+          "series": "DOL initial unemployment insurance claims",
+          "source": "dol_eta",
+          "source_url": "https://www.dol.gov/ui/data.pdf?_bhlid=e68e771645e4299da1c79c25b0cba9797485edc8#page=1",
+          "unit": "claims, seasonally adjusted",
+          "value": "181000",
+          "verified_at_utc": "2026-12-26T07:29:05.630229Z",
+          "version_kind": "advance_estimate"
+        },
+        "status": "known"
+      },
+      {
+        "lag": 1,
+        "observation": null,
+        "status": "unavailable"
+      },
+      {
+        "lag": 2,
+        "observation": null,
+        "status": "unavailable"
+      }
+    ],
+    "status": "known"
+  },
+  "dol_latest_and_calendar_lags": {
+    "as_of_utc": "2026-12-26T07:39:09.350519Z",
+    "rows": [
+      {
+        "lag": 0,
+        "observation": {
+          "artifact_commit": "e3c53701a4daff91cd306e91933362799896ffe2",
+          "artifact_sha256": "56a35e00899dc0516be276b1b996370c62886b0351a5e3f3764fb33341bc45e7",
+          "captured_at_utc": "2026-12-26T07:27:05.712048Z",
+          "frequency": "week-ending-saturday",
+          "kind": "observation",
+          "known_at_utc": "2026-12-26T07:39:09.350519Z",
+          "observation_period": "2026-12-12",
+          "public_seen_at_utc": "2026-12-26T07:29:05.630229Z",
+          "registered_at_utc": "2026-12-26T07:39:09.350519Z",
+          "release_date": "2026-12-23",
+          "released_at_utc": "2026-12-23T13:30:00Z",
+          "series": "DOL continuing insured unemployment",
+          "source": "dol_eta",
+          "source_url": "https://www.dol.gov/ui/data.pdf?_bhlid=e68e771645e4299da1c79c25b0cba9797485edc8#page=1",
+          "unit": "claims, seasonally adjusted",
+          "value": "1652000",
+          "verified_at_utc": "2026-12-26T07:29:05.630229Z",
+          "version_kind": "advance_estimate"
+        },
+        "status": "known"
+      },
+      {
+        "lag": 1,
+        "observation": {
+          "artifact_commit": "e3c53701a4daff91cd306e91933362799896ffe2",
+          "artifact_sha256": "56a35e00899dc0516be276b1b996370c62886b0351a5e3f3764fb33341bc45e7",
+          "captured_at_utc": "2026-12-26T07:27:05.712048Z",
+          "frequency": "week-ending-saturday",
+          "kind": "observation",
+          "known_at_utc": "2026-12-26T07:39:09.350519Z",
+          "observation_period": "2026-12-05",
+          "public_seen_at_utc": "2026-12-26T07:29:05.630229Z",
+          "registered_at_utc": "2026-12-26T07:39:09.350519Z",
+          "release_date": "2026-12-23",
+          "released_at_utc": "2026-12-23T13:30:00Z",
+          "series": "DOL continuing insured unemployment",
+          "source": "dol_eta",
+          "source_url": "https://www.dol.gov/ui/data.pdf?_bhlid=e68e771645e4299da1c79c25b0cba9797485edc8#page=1",
+          "unit": "claims, seasonally adjusted",
+          "value": "1671000",
+          "verified_at_utc": "2026-12-26T07:29:05.630229Z",
+          "version_kind": "revision"
+        },
+        "status": "known"
+      },
+      {
+        "lag": 2,
+        "observation": null,
+        "status": "unavailable"
+      }
+    ],
+    "status": "known"
+  },
+  "note": "Forward observation audit only; omitted periods are unavailable; revised prior period never displaces latest period; previous estimate 1683000 is not a registered vintage.",
+  "prior_registry_sha256": "39ab2ce26a800c7bd18ce93ce4185b3e840b2880f93170ed6734a63409f40259",
+  "prior_versions_unchanged": 22,
+  "registry_sha256": "25c32f98154a0b1b54747efe388c04d3b40f8e3dcc850808e0ba153701a248a1"
+}
