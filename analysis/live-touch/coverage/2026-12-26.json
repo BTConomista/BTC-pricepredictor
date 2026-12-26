@@ -1,0 +1,85 @@
+{
+  "as_of_utc": "2026-12-26T02:20:20.847651Z",
+  "by_horizon": {
+    "1": {
+      "due": 0,
+      "due_abstained_levels": 0,
+      "due_levels": 0,
+      "missing": 0,
+      "pending": 2,
+      "pending_abstained_levels": 13,
+      "scored": 0,
+      "scored_levels": 0
+    },
+    "14": {
+      "due": 0,
+      "due_abstained_levels": 0,
+      "due_levels": 0,
+      "missing": 0,
+      "pending": 2,
+      "pending_abstained_levels": 5,
+      "scored": 0,
+      "scored_levels": 0
+    },
+    "3": {
+      "due": 0,
+      "due_abstained_levels": 0,
+      "due_levels": 0,
+      "missing": 0,
+      "pending": 2,
+      "pending_abstained_levels": 11,
+      "scored": 0,
+      "scored_levels": 0
+    },
+    "30": {
+      "due": 0,
+      "due_abstained_levels": 0,
+      "due_levels": 0,
+      "missing": 0,
+      "pending": 2,
+      "pending_abstained_levels": 5,
+      "scored": 0,
+      "scored_levels": 0
+    },
+    "60": {
+      "due": 0,
+      "due_abstained_levels": 0,
+      "due_levels": 0,
+      "missing": 0,
+      "pending": 2,
+      "pending_abstained_levels": 7,
+      "scored": 0,
+      "scored_levels": 0
+    },
+    "7": {
+      "due": 0,
+      "due_abstained_levels": 0,
+      "due_levels": 0,
+      "missing": 0,
+      "pending": 2,
+      "pending_abstained_levels": 9,
+      "scored": 0,
+      "scored_levels": 0
+    },
+    "90": {
+      "due": 0,
+      "due_abstained_levels": 0,
+      "due_levels": 0,
+      "missing": 0,
+      "pending": 2,
+      "pending_abstained_levels": 16,
+      "scored": 0,
+      "scored_levels": 0
+    }
+  },
+  "expected_issuance_days": 1,
+  "first_expected_window": "2026-12-26",
+  "future_window_already_issued": [
+    "2026-12-27"
+  ],
+  "invalid_records": [],
+  "missing_issuance_days": [],
+  "missing_outcomes": [],
+  "note": "Window counts are not independent trials; threshold observations are not window counts. Pending does not mean missing.",
+  "recorded_issuance_days": 1
+}
