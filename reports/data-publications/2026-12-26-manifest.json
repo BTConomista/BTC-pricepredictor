@@ -1,0 +1,105 @@
+{
+  "base_commit": "532059aea9e926b76a03c83d99ca82cc888357d1",
+  "base_tree": "062a12cfa2f9aae036d194318071b5a9a8bb45be",
+  "captured_by_utc": "2026-12-26T07:27:05.712048+00:00",
+  "date_utc": "2026-12-26",
+  "inventory_paths": 1285,
+  "coverage": {
+    "rights_not_verified": 55,
+    "not_verified_this_run": 55,
+    "derived_not_regenerated": 262,
+    "paused_collection_yahoo": 279,
+    "paused_fred_alfred": 155,
+    "published_append": 4,
+    "verified_no_new_release": 56,
+    "source_stale_latest_day_unverified": 4,
+    "derived_blocked_input": 414,
+    "verified_source_no_new_observation": 1
+  },
+  "appended_rows": 4,
+  "updates": [
+    {
+      "path": "data/external/altri/wikipedia_en_Bitcoin.csv",
+      "count": 1,
+      "last_before": "2026-12-24",
+      "last_after": "2026-12-25",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Bitcoin/daily/20261225/20261225",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-26T07:27:05.712048+00:00",
+      "git_blob": "dd439435316186f224cda2df60e7fa00ad561f86",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/altri/wikipedia_it_Bitcoin.csv",
+      "count": 1,
+      "last_before": "2026-12-24",
+      "last_after": "2026-12-25",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/it.wikipedia/all-access/user/Bitcoin/daily/20261225/20261225",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-26T07:27:05.712048+00:00",
+      "git_blob": "5fcf3fbe25467748e18910ba8beb785d08bc5432",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/altri/wikipedia_en_Cryptocurrency.csv",
+      "count": 1,
+      "last_before": "2026-12-24",
+      "last_after": "2026-12-25",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Cryptocurrency/daily/20261225/20261225",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-26T07:27:05.712048+00:00",
+      "git_blob": "482398699f295c4fb61001c3ebbe4b039c3aeef6",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/alternative_me/fear_greed.csv",
+      "count": 1,
+      "last_before": "2026-12-25",
+      "last_after": "2026-12-26",
+      "url": "https://api.alternative.me/fng/",
+      "credit": "Alternative.me Crypto Fear & Greed Index (BTC), https://alternative.me/crypto/fear-and-greed-index/",
+      "capture_upper_bound_utc": "2026-12-26T07:27:05.712048+00:00",
+      "git_blob": "84b79d28ce266296b5ab70e8c43d911156874d6b",
+      "release_at_utc": null
+    }
+  ],
+  "primary_macro_release_vintage": {
+    "path": "reports/data-publications/primary-macro-2026-12-26.json",
+    "new_observations": 2,
+    "revision_observations": 1
+  },
+  "strategy": "Verified EDGAR; no new 8-K/8-K/A after previous accession 0001193125-26-504333.",
+  "priority": "No priority raw archive: acquisition/reuse limits remain unverified, no suspended sources queried.",
+  "fed_h41": "Last verified Dec17; Dec24 federal closure, weekly releases deferred to Dec28, official https://www.federalreserve.gov/newsevents/2026-december.htm",
+  "models": {
+    "closed_day_utc": "2026-12-25",
+    "tests_passed": 11,
+    "reference_close_usd": 49875.53
+  },
+  "market_scenarios": {
+    "tests_passed": 7,
+    "cot_latest": "2026-12-21",
+    "prior_week_caveat": "COT metric actually compares previous observed release Dec16, not calendar week.",
+    "texas": {
+      "actual_date": "2026-12-24",
+      "hours": 24,
+      "descriptive_mae_mw": 1171.71,
+      "prior_capture_forecasts_exactly_match": true,
+      "latest_forecast_date": "2026-12-25",
+      "latest_actual_hours": 0
+    },
+    "rates_fx_energy": "No new confirmed Treasury observation, H.10, CFTC or EIA release; no duplicate snapshot."
+  },
+  "claims": {
+    "source": "DOL ETA weekly claims, original Dec23 release",
+    "original_embargo_utc": "2026-12-23T13:30:00Z",
+    "capture_conservative": true,
+    "new_observations": 2,
+    "revision_observations": 1,
+    "previous_estimate_not_backdated": true,
+    "source_document_sha256": "f5e10cc34507833629acf25331fcf7f942a8c4f13c8c5339eb66457107757000",
+    "rights_url": "https://www.dol.gov/general/aboutdol/copyright"
+  },
+  "debt_latest": "Dec23 verified identical, no later observation returned by official API; no fabricated holiday value.",
+  "jgb_latest": "Dec24 identical, Dec25 not present; latest day unverified, not treated as holiday unchanged."
+}
