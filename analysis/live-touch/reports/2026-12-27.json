@@ -1,0 +1,775 @@
+{
+  "cells": {
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|down|absolute_level:39349.3": {
+      "all": {
+        "baseline_brier": 0.00018527123148284953,
+        "baseline_log_loss": 0.013704922418693323,
+        "brier": 0.00018527123148284953,
+        "log_loss": 0.013704922418693323,
+        "outcome": 0.0,
+        "probability": 0.013611437524481003,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.013611437524481003,
+      "disjoint": {
+        "baseline_brier": 0.00018527123148284953,
+        "baseline_log_loss": 0.013704922418693323,
+        "brier": 0.00018527123148284953,
+        "log_loss": 0.013704922418693323,
+        "outcome": 0.0,
+        "probability": 0.013611437524481003,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|down|absolute_level:40000": {
+      "all": {
+        "baseline_brier": 0.00033532165486899044,
+        "baseline_log_loss": 0.018481526186604508,
+        "brier": 0.00033532165486899044,
+        "log_loss": 0.018481526186604508,
+        "outcome": 0.0,
+        "probability": 0.018311790050920485,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.018311790050920485,
+      "disjoint": {
+        "baseline_brier": 0.00033532165486899044,
+        "baseline_log_loss": 0.018481526186604508,
+        "brier": 0.00033532165486899044,
+        "log_loss": 0.018481526186604508,
+        "outcome": 0.0,
+        "probability": 0.018311790050920485,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|down|absolute_level:41808.6": {
+      "all": {
+        "baseline_brier": 0.0010890258520923214,
+        "baseline_log_loss": 0.03355718859205183,
+        "brier": 0.0010890258520923214,
+        "log_loss": 0.03355718859205183,
+        "outcome": 0.0,
+        "probability": 0.03300039169604387,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.03300039169604387,
+      "disjoint": {
+        "baseline_brier": 0.0010890258520923214,
+        "baseline_log_loss": 0.03355718859205183,
+        "brier": 0.0010890258520923214,
+        "log_loss": 0.03355718859205183,
+        "outcome": 0.0,
+        "probability": 0.03300039169604387,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|down|absolute_level:44268": {
+      "all": {
+        "baseline_brier": 0.005124047436799697,
+        "baseline_log_loss": 0.07427370344341531,
+        "brier": 0.005124047436799697,
+        "log_loss": 0.07427370344341531,
+        "outcome": 0.0,
+        "probability": 0.07158245201723462,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.07158245201723462,
+      "disjoint": {
+        "baseline_brier": 0.005124047436799697,
+        "baseline_log_loss": 0.07427370344341531,
+        "brier": 0.005124047436799697,
+        "log_loss": 0.07427370344341531,
+        "outcome": 0.0,
+        "probability": 0.07158245201723462,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|down|absolute_level:45000": {
+      "all": {
+        "baseline_brier": 0.008892645135811743,
+        "baseline_log_loss": 0.0990480618071144,
+        "brier": 0.008892645135811743,
+        "log_loss": 0.0990480618071144,
+        "outcome": 0.0,
+        "probability": 0.09430082256169213,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.09430082256169213,
+      "disjoint": {
+        "baseline_brier": 0.008892645135811743,
+        "baseline_log_loss": 0.0990480618071144,
+        "brier": 0.008892645135811743,
+        "log_loss": 0.0990480618071144,
+        "outcome": 0.0,
+        "probability": 0.09430082256169213,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|down|absolute_level:46727.3": {
+      "all": {
+        "baseline_brier": 0.040416275239117935,
+        "baseline_log_loss": 0.22444188693257427,
+        "brier": 0.040416275239117935,
+        "log_loss": 0.22444188693257427,
+        "outcome": 0.0,
+        "probability": 0.2010379945162554,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.2010379945162554,
+      "disjoint": {
+        "baseline_brier": 0.040416275239117935,
+        "baseline_log_loss": 0.22444188693257427,
+        "brier": 0.040416275239117935,
+        "log_loss": 0.22444188693257427,
+        "outcome": 0.0,
+        "probability": 0.2010379945162554,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|down|absolute_level:48202.9": {
+      "all": {
+        "baseline_brier": 0.18572960062192678,
+        "baseline_log_loss": 0.5638108262862689,
+        "brier": 0.18572960062192678,
+        "log_loss": 0.5638108262862689,
+        "outcome": 0.0,
+        "probability": 0.4309635722679201,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.4309635722679201,
+      "disjoint": {
+        "baseline_brier": 0.18572960062192678,
+        "baseline_log_loss": 0.5638108262862689,
+        "brier": 0.18572960062192678,
+        "log_loss": 0.5638108262862689,
+        "outcome": 0.0,
+        "probability": 0.4309635722679201,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|down|absolute_level:48694.8": {
+      "all": {
+        "baseline_brier": 0.18827033171729948,
+        "baseline_log_loss": 0.5689868212788983,
+        "brier": 0.18827033171729948,
+        "log_loss": 0.5689868212788983,
+        "outcome": 1.0,
+        "probability": 0.5660987074030552,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.43390129259694477,
+      "disjoint": {
+        "baseline_brier": 0.18827033171729948,
+        "baseline_log_loss": 0.5689868212788983,
+        "brier": 0.18827033171729948,
+        "log_loss": 0.5689868212788983,
+        "outcome": 1.0,
+        "probability": 0.5660987074030552,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|down|absolute_level:48940.7": {
+      "all": {
+        "baseline_brier": 0.11901554072848712,
+        "baseline_log_loss": 0.4230991132429664,
+        "brier": 0.11901554072848712,
+        "log_loss": 0.4230991132429664,
+        "outcome": 1.0,
+        "probability": 0.6550137093615355,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.34498629063846453,
+      "disjoint": {
+        "baseline_brier": 0.11901554072848712,
+        "baseline_log_loss": 0.4230991132429664,
+        "brier": 0.11901554072848712,
+        "log_loss": 0.4230991132429664,
+        "outcome": 1.0,
+        "probability": 0.6550137093615355,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|down|relative_bin:0.005": {
+      "all": {
+        "baseline_brier": 0.11901554072848712,
+        "baseline_log_loss": 0.4230991132429664,
+        "brier": 0.11901554072848712,
+        "log_loss": 0.4230991132429664,
+        "outcome": 1.0,
+        "probability": 0.6550137093615355,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.34498629063846453,
+      "disjoint": {
+        "baseline_brier": 0.11901554072848712,
+        "baseline_log_loss": 0.4230991132429664,
+        "brier": 0.11901554072848712,
+        "log_loss": 0.4230991132429664,
+        "outcome": 1.0,
+        "probability": 0.6550137093615355,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|down|relative_bin:0.01": {
+      "all": {
+        "baseline_brier": 0.18827033171729948,
+        "baseline_log_loss": 0.5689868212788983,
+        "brier": 0.18827033171729948,
+        "log_loss": 0.5689868212788983,
+        "outcome": 1.0,
+        "probability": 0.5660987074030552,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.43390129259694477,
+      "disjoint": {
+        "baseline_brier": 0.18827033171729948,
+        "baseline_log_loss": 0.5689868212788983,
+        "brier": 0.18827033171729948,
+        "log_loss": 0.5689868212788983,
+        "outcome": 1.0,
+        "probability": 0.5660987074030552,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|down|relative_bin:0.02": {
+      "all": {
+        "baseline_brier": 0.18572960062192678,
+        "baseline_log_loss": 0.5638108262862689,
+        "brier": 0.18572960062192678,
+        "log_loss": 0.5638108262862689,
+        "outcome": 0.0,
+        "probability": 0.4309635722679201,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.4309635722679201,
+      "disjoint": {
+        "baseline_brier": 0.18572960062192678,
+        "baseline_log_loss": 0.5638108262862689,
+        "brier": 0.18572960062192678,
+        "log_loss": 0.5638108262862689,
+        "outcome": 0.0,
+        "probability": 0.4309635722679201,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|down|relative_bin:0.05": {
+      "all": {
+        "baseline_brier": 0.040416275239117935,
+        "baseline_log_loss": 0.22444188693257427,
+        "brier": 0.040416275239117935,
+        "log_loss": 0.22444188693257427,
+        "outcome": 0.0,
+        "probability": 0.2010379945162554,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.2010379945162554,
+      "disjoint": {
+        "baseline_brier": 0.040416275239117935,
+        "baseline_log_loss": 0.22444188693257427,
+        "brier": 0.040416275239117935,
+        "log_loss": 0.22444188693257427,
+        "outcome": 0.0,
+        "probability": 0.2010379945162554,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|down|relative_bin:0.1": {
+      "all": {
+        "baseline_brier": 0.00700834628630572,
+        "baseline_log_loss": 0.08666088262526486,
+        "brier": 0.00700834628630572,
+        "log_loss": 0.08666088262526486,
+        "outcome": 0.0,
+        "probability": 0.08294163728946338,
+        "threshold_observations": 2,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.08294163728946338,
+      "disjoint": {
+        "baseline_brier": 0.00700834628630572,
+        "baseline_log_loss": 0.08666088262526486,
+        "brier": 0.00700834628630572,
+        "log_loss": 0.08666088262526486,
+        "outcome": 0.0,
+        "probability": 0.08294163728946338,
+        "threshold_observations": 2,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|down|relative_bin:0.15": {
+      "all": {
+        "baseline_brier": 0.0010890258520923214,
+        "baseline_log_loss": 0.03355718859205183,
+        "brier": 0.0010890258520923214,
+        "log_loss": 0.03355718859205183,
+        "outcome": 0.0,
+        "probability": 0.03300039169604387,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.03300039169604387,
+      "disjoint": {
+        "baseline_brier": 0.0010890258520923214,
+        "baseline_log_loss": 0.03355718859205183,
+        "brier": 0.0010890258520923214,
+        "log_loss": 0.03355718859205183,
+        "outcome": 0.0,
+        "probability": 0.03300039169604387,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|down|relative_bin:0.2": {
+      "all": {
+        "baseline_brier": 0.00026029644317592,
+        "baseline_log_loss": 0.016093224302648916,
+        "brier": 0.00026029644317592,
+        "log_loss": 0.016093224302648916,
+        "outcome": 0.0,
+        "probability": 0.015961613787700744,
+        "threshold_observations": 2,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.015961613787700744,
+      "disjoint": {
+        "baseline_brier": 0.00026029644317592,
+        "baseline_log_loss": 0.016093224302648916,
+        "brier": 0.00026029644317592,
+        "log_loss": 0.016093224302648916,
+        "outcome": 0.0,
+        "probability": 0.015961613787700744,
+        "threshold_observations": 2,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|up|absolute_level:49432.6": {
+      "all": {
+        "baseline_brier": 0.0947255530961401,
+        "baseline_log_loss": 0.3678444721904203,
+        "brier": 0.0947255530961401,
+        "log_loss": 0.3678444721904203,
+        "outcome": 1.0,
+        "probability": 0.6922248335291814,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.3077751664708186,
+      "disjoint": {
+        "baseline_brier": 0.0947255530961401,
+        "baseline_log_loss": 0.3678444721904203,
+        "brier": 0.0947255530961401,
+        "log_loss": 0.3678444721904203,
+        "outcome": 1.0,
+        "probability": 0.6922248335291814,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|up|absolute_level:49678.5": {
+      "all": {
+        "baseline_brier": 0.15120918126014432,
+        "baseline_log_loss": 0.4924230734273315,
+        "brier": 0.15120918126014432,
+        "log_loss": 0.4924230734273315,
+        "outcome": 1.0,
+        "probability": 0.6111437524481003,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.38885624755189974,
+      "disjoint": {
+        "baseline_brier": 0.15120918126014432,
+        "baseline_log_loss": 0.4924230734273315,
+        "brier": 0.15120918126014432,
+        "log_loss": 0.4924230734273315,
+        "outcome": 1.0,
+        "probability": 0.6111437524481003,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|up|absolute_level:50000": {
+      "all": {
+        "baseline_brier": 0.23051658348687423,
+        "baseline_log_loss": 0.6541600057777031,
+        "brier": 0.23051658348687423,
+        "log_loss": 0.6541600057777031,
+        "outcome": 1.0,
+        "probability": 0.5198785742264003,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.48012142577359973,
+      "disjoint": {
+        "baseline_brier": 0.23051658348687423,
+        "baseline_log_loss": 0.6541600057777031,
+        "brier": 0.23051658348687423,
+        "log_loss": 0.6541600057777031,
+        "outcome": 1.0,
+        "probability": 0.5198785742264003,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|up|absolute_level:50170.4": {
+      "all": {
+        "baseline_brier": 0.2256529092061458,
+        "baseline_log_loss": 0.6444129745338367,
+        "brier": 0.2256529092061458,
+        "log_loss": 0.6444129745338367,
+        "outcome": 0.0,
+        "probability": 0.47502937720329025,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.47502937720329025,
+      "disjoint": {
+        "baseline_brier": 0.2256529092061458,
+        "baseline_log_loss": 0.6444129745338367,
+        "brier": 0.2256529092061458,
+        "log_loss": 0.6444129745338367,
+        "outcome": 0.0,
+        "probability": 0.47502937720329025,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|up|absolute_level:51646": {
+      "all": {
+        "baseline_brier": 0.05427093099843828,
+        "baseline_log_loss": 0.2652179209941359,
+        "brier": 0.05427093099843828,
+        "log_loss": 0.2652179209941359,
+        "outcome": 0.0,
+        "probability": 0.23296122209165687,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.23296122209165687,
+      "disjoint": {
+        "baseline_brier": 0.05427093099843828,
+        "baseline_log_loss": 0.2652179209941359,
+        "brier": 0.05427093099843828,
+        "log_loss": 0.2652179209941359,
+        "outcome": 0.0,
+        "probability": 0.23296122209165687,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|up|absolute_level:54105.3": {
+      "all": {
+        "baseline_brier": 0.006653779283805339,
+        "baseline_log_loss": 0.08509035185243595,
+        "brier": 0.006653779283805339,
+        "log_loss": 0.08509035185243595,
+        "outcome": 0.0,
+        "probability": 0.08157070113591852,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.08157070113591852,
+      "disjoint": {
+        "baseline_brier": 0.006653779283805339,
+        "baseline_log_loss": 0.08509035185243595,
+        "brier": 0.006653779283805339,
+        "log_loss": 0.08509035185243595,
+        "outcome": 0.0,
+        "probability": 0.08157070113591852,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|up|absolute_level:55000": {
+      "all": {
+        "baseline_brier": 0.0032369102101641825,
+        "baseline_log_loss": 0.05857643680051015,
+        "brier": 0.0032369102101641825,
+        "log_loss": 0.05857643680051015,
+        "outcome": 0.0,
+        "probability": 0.05689385037211124,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.05689385037211124,
+      "disjoint": {
+        "baseline_brier": 0.0032369102101641825,
+        "baseline_log_loss": 0.05857643680051015,
+        "brier": 0.0032369102101641825,
+        "log_loss": 0.05857643680051015,
+        "outcome": 0.0,
+        "probability": 0.05689385037211124,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|up|absolute_level:56564.6": {
+      "all": {
+        "baseline_brier": 0.001181388178143913,
+        "baseline_log_loss": 0.034975916029045345,
+        "brier": 0.001181388178143913,
+        "log_loss": 0.034975916029045345,
+        "outcome": 0.0,
+        "probability": 0.03437132784958872,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.03437132784958872,
+      "disjoint": {
+        "baseline_brier": 0.001181388178143913,
+        "baseline_log_loss": 0.034975916029045345,
+        "brier": 0.001181388178143913,
+        "log_loss": 0.034975916029045345,
+        "outcome": 0.0,
+        "probability": 0.03437132784958872,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|up|absolute_level:59024": {
+      "all": {
+        "baseline_brier": 0.00023037841397316187,
+        "baseline_log_loss": 0.015294589916894039,
+        "brier": 0.00023037841397316187,
+        "log_loss": 0.015294589916894039,
+        "outcome": 0.0,
+        "probability": 0.015178221699960831,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.015178221699960831,
+      "disjoint": {
+        "baseline_brier": 0.00023037841397316187,
+        "baseline_log_loss": 0.015294589916894039,
+        "brier": 0.00023037841397316187,
+        "log_loss": 0.015294589916894039,
+        "outcome": 0.0,
+        "probability": 0.015178221699960831,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|up|relative_bin:0.005": {
+      "all": {
+        "baseline_brier": 0.0947255530961401,
+        "baseline_log_loss": 0.3678444721904203,
+        "brier": 0.0947255530961401,
+        "log_loss": 0.3678444721904203,
+        "outcome": 1.0,
+        "probability": 0.6922248335291814,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.3077751664708186,
+      "disjoint": {
+        "baseline_brier": 0.0947255530961401,
+        "baseline_log_loss": 0.3678444721904203,
+        "brier": 0.0947255530961401,
+        "log_loss": 0.3678444721904203,
+        "outcome": 1.0,
+        "probability": 0.6922248335291814,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|up|relative_bin:0.01": {
+      "all": {
+        "baseline_brier": 0.15120918126014432,
+        "baseline_log_loss": 0.4924230734273315,
+        "brier": 0.15120918126014432,
+        "log_loss": 0.4924230734273315,
+        "outcome": 1.0,
+        "probability": 0.6111437524481003,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.38885624755189974,
+      "disjoint": {
+        "baseline_brier": 0.15120918126014432,
+        "baseline_log_loss": 0.4924230734273315,
+        "brier": 0.15120918126014432,
+        "log_loss": 0.4924230734273315,
+        "outcome": 1.0,
+        "probability": 0.6111437524481003,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|up|relative_bin:0.02": {
+      "all": {
+        "baseline_brier": 0.22808474634651002,
+        "baseline_log_loss": 0.6492864901557699,
+        "brier": 0.22808474634651002,
+        "log_loss": 0.6492864901557699,
+        "outcome": 0.5,
+        "probability": 0.4974539757148453,
+        "threshold_observations": 2,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.0025460242851547132,
+      "disjoint": {
+        "baseline_brier": 0.22808474634651002,
+        "baseline_log_loss": 0.6492864901557699,
+        "brier": 0.22808474634651002,
+        "log_loss": 0.6492864901557699,
+        "outcome": 0.5,
+        "probability": 0.4974539757148453,
+        "threshold_observations": 2,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|up|relative_bin:0.05": {
+      "all": {
+        "baseline_brier": 0.05427093099843828,
+        "baseline_log_loss": 0.2652179209941359,
+        "brier": 0.05427093099843828,
+        "log_loss": 0.2652179209941359,
+        "outcome": 0.0,
+        "probability": 0.23296122209165687,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.23296122209165687,
+      "disjoint": {
+        "baseline_brier": 0.05427093099843828,
+        "baseline_log_loss": 0.2652179209941359,
+        "brier": 0.05427093099843828,
+        "log_loss": 0.2652179209941359,
+        "outcome": 0.0,
+        "probability": 0.23296122209165687,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|up|relative_bin:0.1": {
+      "all": {
+        "baseline_brier": 0.0049453447469847605,
+        "baseline_log_loss": 0.07183339432647305,
+        "brier": 0.0049453447469847605,
+        "log_loss": 0.07183339432647305,
+        "outcome": 0.0,
+        "probability": 0.06923227575401489,
+        "threshold_observations": 2,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.06923227575401489,
+      "disjoint": {
+        "baseline_brier": 0.0049453447469847605,
+        "baseline_log_loss": 0.07183339432647305,
+        "brier": 0.0049453447469847605,
+        "log_loss": 0.07183339432647305,
+        "outcome": 0.0,
+        "probability": 0.06923227575401489,
+        "threshold_observations": 2,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|up|relative_bin:0.15": {
+      "all": {
+        "baseline_brier": 0.001181388178143913,
+        "baseline_log_loss": 0.034975916029045345,
+        "brier": 0.001181388178143913,
+        "log_loss": 0.034975916029045345,
+        "outcome": 0.0,
+        "probability": 0.03437132784958872,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.03437132784958872,
+      "disjoint": {
+        "baseline_brier": 0.001181388178143913,
+        "baseline_log_loss": 0.034975916029045345,
+        "brier": 0.001181388178143913,
+        "log_loss": 0.034975916029045345,
+        "outcome": 0.0,
+        "probability": 0.03437132784958872,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    },
+    "touch-v1.0|1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5|1|up|relative_bin:0.2": {
+      "all": {
+        "baseline_brier": 0.00023037841397316187,
+        "baseline_log_loss": 0.015294589916894039,
+        "brier": 0.00023037841397316187,
+        "log_loss": 0.015294589916894039,
+        "outcome": 0.0,
+        "probability": 0.015178221699960831,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "calibration_gap_disjoint": 0.015178221699960831,
+      "disjoint": {
+        "baseline_brier": 0.00023037841397316187,
+        "baseline_log_loss": 0.015294589916894039,
+        "brier": 0.00023037841397316187,
+        "log_loss": 0.015294589916894039,
+        "outcome": 0.0,
+        "probability": 0.015178221699960831,
+        "threshold_observations": 1,
+        "windows": 1
+      },
+      "status": "descriptive_only"
+    }
+  },
+  "status": "descriptive_actual_forecasts_only",
+  "unique_horizon_outcomes": 1,
+  "version": "touch-v1.0"
+}

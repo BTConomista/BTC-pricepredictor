@@ -1,0 +1,5362 @@
+{
+  "as_of_utc": "2026-12-27T02:20:18.630119Z",
+  "cells": {
+    "14|fixed_usd|at_reference|40000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "fixed_usd",
+      "level": 40000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "14|fixed_usd|at_reference|45000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "fixed_usd",
+      "level": 45000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "14|fixed_usd|at_reference|50000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "fixed_usd",
+      "level": 50000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "14|fixed_usd|at_reference|55000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "fixed_usd",
+      "level": 55000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "14|fixed_usd|down|40000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "fixed_usd",
+      "level": 40000.0,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "14|fixed_usd|down|45000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "fixed_usd",
+      "level": 45000.0,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "14|fixed_usd|down|50000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "fixed_usd",
+      "level": 50000.0,
+      "side": "down",
+      "status": "not_issued"
+    },
+    "14|fixed_usd|down|55000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "fixed_usd",
+      "level": 55000.0,
+      "side": "down",
+      "status": "not_issued"
+    },
+    "14|fixed_usd|up|40000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "fixed_usd",
+      "level": 40000.0,
+      "side": "up",
+      "status": "not_issued"
+    },
+    "14|fixed_usd|up|45000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "fixed_usd",
+      "level": 45000.0,
+      "side": "up",
+      "status": "not_issued"
+    },
+    "14|fixed_usd|up|50000": {
+      "all": null,
+      "counts": {
+        "abstained": 1,
+        "eligible": 2,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 1,
+        "pending_eligible": 2,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "fixed_usd",
+      "level": 50000.0,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "14|fixed_usd|up|55000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "fixed_usd",
+      "level": 55000.0,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "14|relative|down|0.005": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "relative",
+      "level": 0.005,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "14|relative|down|0.01": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "relative",
+      "level": 0.01,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "14|relative|down|0.02": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "relative",
+      "level": 0.02,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "14|relative|down|0.05": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "relative",
+      "level": 0.05,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "14|relative|down|0.1": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "relative",
+      "level": 0.1,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "14|relative|down|0.15": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "relative",
+      "level": 0.15,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "14|relative|down|0.2": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "relative",
+      "level": 0.2,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "14|relative|down|0.3": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "relative",
+      "level": 0.3,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "14|relative|down|0.4": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "relative",
+      "level": 0.4,
+      "side": "down",
+      "status": "abstained_only"
+    },
+    "14|relative|down|0.5": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "relative",
+      "level": 0.5,
+      "side": "down",
+      "status": "abstained_only"
+    },
+    "14|relative|up|0.005": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "relative",
+      "level": 0.005,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "14|relative|up|0.01": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "relative",
+      "level": 0.01,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "14|relative|up|0.02": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "relative",
+      "level": 0.02,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "14|relative|up|0.05": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "relative",
+      "level": 0.05,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "14|relative|up|0.1": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "relative",
+      "level": 0.1,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "14|relative|up|0.15": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "relative",
+      "level": 0.15,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "14|relative|up|0.2": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "relative",
+      "level": 0.2,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "14|relative|up|0.3": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "relative",
+      "level": 0.3,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "14|relative|up|0.4": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "relative",
+      "level": 0.4,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "14|relative|up|0.5": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 14,
+      "kind": "relative",
+      "level": 0.5,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "1|fixed_usd|at_reference|40000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 1,
+      "kind": "fixed_usd",
+      "level": 40000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "1|fixed_usd|at_reference|45000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 1,
+      "kind": "fixed_usd",
+      "level": 45000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "1|fixed_usd|at_reference|50000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 1,
+      "kind": "fixed_usd",
+      "level": 50000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "1|fixed_usd|at_reference|55000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 1,
+      "kind": "fixed_usd",
+      "level": 55000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "1|fixed_usd|down|40000": {
+      "all": {
+        "baseline_brier": 0.00033532165486899044,
+        "baseline_log_loss": 0.018481526186604508,
+        "brier": 0.00033532165486899044,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.018311790050920485,
+        "hits": 0,
+        "log_loss": 0.018481526186604508,
+        "mean_probability": 0.018311790050920485,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.018311790050920485,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.0,0.1)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 1,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 2,
+        "scored": 1
+      },
+      "disjoint": {
+        "baseline_brier": 0.00033532165486899044,
+        "baseline_log_loss": 0.018481526186604508,
+        "brier": 0.00033532165486899044,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.018311790050920485,
+        "hits": 0,
+        "log_loss": 0.018481526186604508,
+        "mean_probability": 0.018311790050920485,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.018311790050920485,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.0,0.1)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "horizon_days": 1,
+      "kind": "fixed_usd",
+      "level": 40000.0,
+      "side": "down",
+      "status": "descriptive_small_sample"
+    },
+    "1|fixed_usd|down|45000": {
+      "all": {
+        "baseline_brier": 0.008892645135811743,
+        "baseline_log_loss": 0.0990480618071144,
+        "brier": 0.008892645135811743,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.09430082256169213,
+        "hits": 0,
+        "log_loss": 0.0990480618071144,
+        "mean_probability": 0.09430082256169213,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.09430082256169213,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.0,0.1)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 1,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 2,
+        "scored": 1
+      },
+      "disjoint": {
+        "baseline_brier": 0.008892645135811743,
+        "baseline_log_loss": 0.0990480618071144,
+        "brier": 0.008892645135811743,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.09430082256169213,
+        "hits": 0,
+        "log_loss": 0.0990480618071144,
+        "mean_probability": 0.09430082256169213,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.09430082256169213,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.0,0.1)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "horizon_days": 1,
+      "kind": "fixed_usd",
+      "level": 45000.0,
+      "side": "down",
+      "status": "descriptive_small_sample"
+    },
+    "1|fixed_usd|down|50000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 1,
+      "kind": "fixed_usd",
+      "level": 50000.0,
+      "side": "down",
+      "status": "not_issued"
+    },
+    "1|fixed_usd|down|55000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 1,
+      "kind": "fixed_usd",
+      "level": 55000.0,
+      "side": "down",
+      "status": "not_issued"
+    },
+    "1|fixed_usd|up|40000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 1,
+      "kind": "fixed_usd",
+      "level": 40000.0,
+      "side": "up",
+      "status": "not_issued"
+    },
+    "1|fixed_usd|up|45000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 1,
+      "kind": "fixed_usd",
+      "level": 45000.0,
+      "side": "up",
+      "status": "not_issued"
+    },
+    "1|fixed_usd|up|50000": {
+      "all": {
+        "baseline_brier": 0.23051658348687423,
+        "baseline_log_loss": 0.6541600057777031,
+        "brier": 0.23051658348687423,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.48012142577359973,
+        "hits": 1,
+        "log_loss": 0.6541600057777031,
+        "mean_probability": 0.5198785742264003,
+        "non_hits": 0,
+        "observed_rate": 1.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.5198785742264003,
+            "observed_rate": 1.0,
+            "probability_bin": "[0.5,0.6)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "counts": {
+        "abstained": 1,
+        "eligible": 2,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 1,
+        "missing_eligible": 0,
+        "pending_abstained": 1,
+        "pending_eligible": 1,
+        "scored": 1
+      },
+      "disjoint": {
+        "baseline_brier": 0.23051658348687423,
+        "baseline_log_loss": 0.6541600057777031,
+        "brier": 0.23051658348687423,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.48012142577359973,
+        "hits": 1,
+        "log_loss": 0.6541600057777031,
+        "mean_probability": 0.5198785742264003,
+        "non_hits": 0,
+        "observed_rate": 1.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.5198785742264003,
+            "observed_rate": 1.0,
+            "probability_bin": "[0.5,0.6)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "horizon_days": 1,
+      "kind": "fixed_usd",
+      "level": 50000.0,
+      "side": "up",
+      "status": "descriptive_small_sample"
+    },
+    "1|fixed_usd|up|55000": {
+      "all": {
+        "baseline_brier": 0.0032369102101641825,
+        "baseline_log_loss": 0.05857643680051015,
+        "brier": 0.0032369102101641825,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.05689385037211124,
+        "hits": 0,
+        "log_loss": 0.05857643680051015,
+        "mean_probability": 0.05689385037211124,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.05689385037211124,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.0,0.1)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 1,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 2,
+        "scored": 1
+      },
+      "disjoint": {
+        "baseline_brier": 0.0032369102101641825,
+        "baseline_log_loss": 0.05857643680051015,
+        "brier": 0.0032369102101641825,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.05689385037211124,
+        "hits": 0,
+        "log_loss": 0.05857643680051015,
+        "mean_probability": 0.05689385037211124,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.05689385037211124,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.0,0.1)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "horizon_days": 1,
+      "kind": "fixed_usd",
+      "level": 55000.0,
+      "side": "up",
+      "status": "descriptive_small_sample"
+    },
+    "1|relative|down|0.005": {
+      "all": {
+        "baseline_brier": 0.11901554072848712,
+        "baseline_log_loss": 0.4230991132429664,
+        "brier": 0.11901554072848712,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.34498629063846453,
+        "hits": 1,
+        "log_loss": 0.4230991132429664,
+        "mean_probability": 0.6550137093615355,
+        "non_hits": 0,
+        "observed_rate": 1.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.6550137093615355,
+            "observed_rate": 1.0,
+            "probability_bin": "[0.6,0.7)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 1,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 2,
+        "scored": 1
+      },
+      "disjoint": {
+        "baseline_brier": 0.11901554072848712,
+        "baseline_log_loss": 0.4230991132429664,
+        "brier": 0.11901554072848712,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.34498629063846453,
+        "hits": 1,
+        "log_loss": 0.4230991132429664,
+        "mean_probability": 0.6550137093615355,
+        "non_hits": 0,
+        "observed_rate": 1.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.6550137093615355,
+            "observed_rate": 1.0,
+            "probability_bin": "[0.6,0.7)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "horizon_days": 1,
+      "kind": "relative",
+      "level": 0.005,
+      "side": "down",
+      "status": "descriptive_small_sample"
+    },
+    "1|relative|down|0.01": {
+      "all": {
+        "baseline_brier": 0.18827033171729948,
+        "baseline_log_loss": 0.5689868212788983,
+        "brier": 0.18827033171729948,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.43390129259694477,
+        "hits": 1,
+        "log_loss": 0.5689868212788983,
+        "mean_probability": 0.5660987074030552,
+        "non_hits": 0,
+        "observed_rate": 1.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.5660987074030552,
+            "observed_rate": 1.0,
+            "probability_bin": "[0.5,0.6)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 1,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 2,
+        "scored": 1
+      },
+      "disjoint": {
+        "baseline_brier": 0.18827033171729948,
+        "baseline_log_loss": 0.5689868212788983,
+        "brier": 0.18827033171729948,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.43390129259694477,
+        "hits": 1,
+        "log_loss": 0.5689868212788983,
+        "mean_probability": 0.5660987074030552,
+        "non_hits": 0,
+        "observed_rate": 1.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.5660987074030552,
+            "observed_rate": 1.0,
+            "probability_bin": "[0.5,0.6)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "horizon_days": 1,
+      "kind": "relative",
+      "level": 0.01,
+      "side": "down",
+      "status": "descriptive_small_sample"
+    },
+    "1|relative|down|0.02": {
+      "all": {
+        "baseline_brier": 0.18572960062192678,
+        "baseline_log_loss": 0.5638108262862689,
+        "brier": 0.18572960062192678,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.4309635722679201,
+        "hits": 0,
+        "log_loss": 0.5638108262862689,
+        "mean_probability": 0.4309635722679201,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.4309635722679201,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.4,0.5)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 1,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 2,
+        "scored": 1
+      },
+      "disjoint": {
+        "baseline_brier": 0.18572960062192678,
+        "baseline_log_loss": 0.5638108262862689,
+        "brier": 0.18572960062192678,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.4309635722679201,
+        "hits": 0,
+        "log_loss": 0.5638108262862689,
+        "mean_probability": 0.4309635722679201,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.4309635722679201,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.4,0.5)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "horizon_days": 1,
+      "kind": "relative",
+      "level": 0.02,
+      "side": "down",
+      "status": "descriptive_small_sample"
+    },
+    "1|relative|down|0.05": {
+      "all": {
+        "baseline_brier": 0.040416275239117935,
+        "baseline_log_loss": 0.22444188693257427,
+        "brier": 0.040416275239117935,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.2010379945162554,
+        "hits": 0,
+        "log_loss": 0.22444188693257427,
+        "mean_probability": 0.2010379945162554,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.2010379945162554,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.2,0.3)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 1,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 2,
+        "scored": 1
+      },
+      "disjoint": {
+        "baseline_brier": 0.040416275239117935,
+        "baseline_log_loss": 0.22444188693257427,
+        "brier": 0.040416275239117935,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.2010379945162554,
+        "hits": 0,
+        "log_loss": 0.22444188693257427,
+        "mean_probability": 0.2010379945162554,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.2010379945162554,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.2,0.3)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "horizon_days": 1,
+      "kind": "relative",
+      "level": 0.05,
+      "side": "down",
+      "status": "descriptive_small_sample"
+    },
+    "1|relative|down|0.1": {
+      "all": {
+        "baseline_brier": 0.005124047436799697,
+        "baseline_log_loss": 0.07427370344341531,
+        "brier": 0.005124047436799697,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.07158245201723462,
+        "hits": 0,
+        "log_loss": 0.07427370344341531,
+        "mean_probability": 0.07158245201723462,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.07158245201723462,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.0,0.1)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 1,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 2,
+        "scored": 1
+      },
+      "disjoint": {
+        "baseline_brier": 0.005124047436799697,
+        "baseline_log_loss": 0.07427370344341531,
+        "brier": 0.005124047436799697,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.07158245201723462,
+        "hits": 0,
+        "log_loss": 0.07427370344341531,
+        "mean_probability": 0.07158245201723462,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.07158245201723462,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.0,0.1)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "horizon_days": 1,
+      "kind": "relative",
+      "level": 0.1,
+      "side": "down",
+      "status": "descriptive_small_sample"
+    },
+    "1|relative|down|0.15": {
+      "all": {
+        "baseline_brier": 0.0010890258520923214,
+        "baseline_log_loss": 0.03355718859205183,
+        "brier": 0.0010890258520923214,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.03300039169604387,
+        "hits": 0,
+        "log_loss": 0.03355718859205183,
+        "mean_probability": 0.03300039169604387,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.03300039169604387,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.0,0.1)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 1,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 2,
+        "scored": 1
+      },
+      "disjoint": {
+        "baseline_brier": 0.0010890258520923214,
+        "baseline_log_loss": 0.03355718859205183,
+        "brier": 0.0010890258520923214,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.03300039169604387,
+        "hits": 0,
+        "log_loss": 0.03355718859205183,
+        "mean_probability": 0.03300039169604387,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.03300039169604387,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.0,0.1)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "horizon_days": 1,
+      "kind": "relative",
+      "level": 0.15,
+      "side": "down",
+      "status": "descriptive_small_sample"
+    },
+    "1|relative|down|0.2": {
+      "all": {
+        "baseline_brier": 0.00018527123148284953,
+        "baseline_log_loss": 0.013704922418693323,
+        "brier": 0.00018527123148284953,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.013611437524481003,
+        "hits": 0,
+        "log_loss": 0.013704922418693323,
+        "mean_probability": 0.013611437524481003,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.013611437524481003,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.0,0.1)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 1,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 2,
+        "scored": 1
+      },
+      "disjoint": {
+        "baseline_brier": 0.00018527123148284953,
+        "baseline_log_loss": 0.013704922418693323,
+        "brier": 0.00018527123148284953,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.013611437524481003,
+        "hits": 0,
+        "log_loss": 0.013704922418693323,
+        "mean_probability": 0.013611437524481003,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.013611437524481003,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.0,0.1)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "horizon_days": 1,
+      "kind": "relative",
+      "level": 0.2,
+      "side": "down",
+      "status": "descriptive_small_sample"
+    },
+    "1|relative|down|0.3": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 1,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 2,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 1,
+      "kind": "relative",
+      "level": 0.3,
+      "side": "down",
+      "status": "abstained_only"
+    },
+    "1|relative|down|0.4": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 1,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 2,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 1,
+      "kind": "relative",
+      "level": 0.4,
+      "side": "down",
+      "status": "abstained_only"
+    },
+    "1|relative|down|0.5": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 1,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 2,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 1,
+      "kind": "relative",
+      "level": 0.5,
+      "side": "down",
+      "status": "abstained_only"
+    },
+    "1|relative|up|0.005": {
+      "all": {
+        "baseline_brier": 0.0947255530961401,
+        "baseline_log_loss": 0.3678444721904203,
+        "brier": 0.0947255530961401,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.3077751664708186,
+        "hits": 1,
+        "log_loss": 0.3678444721904203,
+        "mean_probability": 0.6922248335291814,
+        "non_hits": 0,
+        "observed_rate": 1.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.6922248335291814,
+            "observed_rate": 1.0,
+            "probability_bin": "[0.6,0.7)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 1,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 2,
+        "scored": 1
+      },
+      "disjoint": {
+        "baseline_brier": 0.0947255530961401,
+        "baseline_log_loss": 0.3678444721904203,
+        "brier": 0.0947255530961401,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.3077751664708186,
+        "hits": 1,
+        "log_loss": 0.3678444721904203,
+        "mean_probability": 0.6922248335291814,
+        "non_hits": 0,
+        "observed_rate": 1.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.6922248335291814,
+            "observed_rate": 1.0,
+            "probability_bin": "[0.6,0.7)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "horizon_days": 1,
+      "kind": "relative",
+      "level": 0.005,
+      "side": "up",
+      "status": "descriptive_small_sample"
+    },
+    "1|relative|up|0.01": {
+      "all": {
+        "baseline_brier": 0.15120918126014432,
+        "baseline_log_loss": 0.4924230734273315,
+        "brier": 0.15120918126014432,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.38885624755189974,
+        "hits": 1,
+        "log_loss": 0.4924230734273315,
+        "mean_probability": 0.6111437524481003,
+        "non_hits": 0,
+        "observed_rate": 1.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.6111437524481003,
+            "observed_rate": 1.0,
+            "probability_bin": "[0.6,0.7)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 1,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 2,
+        "scored": 1
+      },
+      "disjoint": {
+        "baseline_brier": 0.15120918126014432,
+        "baseline_log_loss": 0.4924230734273315,
+        "brier": 0.15120918126014432,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.38885624755189974,
+        "hits": 1,
+        "log_loss": 0.4924230734273315,
+        "mean_probability": 0.6111437524481003,
+        "non_hits": 0,
+        "observed_rate": 1.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.6111437524481003,
+            "observed_rate": 1.0,
+            "probability_bin": "[0.6,0.7)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "horizon_days": 1,
+      "kind": "relative",
+      "level": 0.01,
+      "side": "up",
+      "status": "descriptive_small_sample"
+    },
+    "1|relative|up|0.02": {
+      "all": {
+        "baseline_brier": 0.2256529092061458,
+        "baseline_log_loss": 0.6444129745338367,
+        "brier": 0.2256529092061458,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.47502937720329025,
+        "hits": 0,
+        "log_loss": 0.6444129745338367,
+        "mean_probability": 0.47502937720329025,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.47502937720329025,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.4,0.5)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 1,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 2,
+        "scored": 1
+      },
+      "disjoint": {
+        "baseline_brier": 0.2256529092061458,
+        "baseline_log_loss": 0.6444129745338367,
+        "brier": 0.2256529092061458,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.47502937720329025,
+        "hits": 0,
+        "log_loss": 0.6444129745338367,
+        "mean_probability": 0.47502937720329025,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.47502937720329025,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.4,0.5)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "horizon_days": 1,
+      "kind": "relative",
+      "level": 0.02,
+      "side": "up",
+      "status": "descriptive_small_sample"
+    },
+    "1|relative|up|0.05": {
+      "all": {
+        "baseline_brier": 0.05427093099843828,
+        "baseline_log_loss": 0.2652179209941359,
+        "brier": 0.05427093099843828,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.23296122209165687,
+        "hits": 0,
+        "log_loss": 0.2652179209941359,
+        "mean_probability": 0.23296122209165687,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.23296122209165687,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.2,0.3)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 1,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 2,
+        "scored": 1
+      },
+      "disjoint": {
+        "baseline_brier": 0.05427093099843828,
+        "baseline_log_loss": 0.2652179209941359,
+        "brier": 0.05427093099843828,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.23296122209165687,
+        "hits": 0,
+        "log_loss": 0.2652179209941359,
+        "mean_probability": 0.23296122209165687,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.23296122209165687,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.2,0.3)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "horizon_days": 1,
+      "kind": "relative",
+      "level": 0.05,
+      "side": "up",
+      "status": "descriptive_small_sample"
+    },
+    "1|relative|up|0.1": {
+      "all": {
+        "baseline_brier": 0.006653779283805339,
+        "baseline_log_loss": 0.08509035185243595,
+        "brier": 0.006653779283805339,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.08157070113591852,
+        "hits": 0,
+        "log_loss": 0.08509035185243595,
+        "mean_probability": 0.08157070113591852,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.08157070113591852,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.0,0.1)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 1,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 2,
+        "scored": 1
+      },
+      "disjoint": {
+        "baseline_brier": 0.006653779283805339,
+        "baseline_log_loss": 0.08509035185243595,
+        "brier": 0.006653779283805339,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.08157070113591852,
+        "hits": 0,
+        "log_loss": 0.08509035185243595,
+        "mean_probability": 0.08157070113591852,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.08157070113591852,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.0,0.1)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "horizon_days": 1,
+      "kind": "relative",
+      "level": 0.1,
+      "side": "up",
+      "status": "descriptive_small_sample"
+    },
+    "1|relative|up|0.15": {
+      "all": {
+        "baseline_brier": 0.001181388178143913,
+        "baseline_log_loss": 0.034975916029045345,
+        "brier": 0.001181388178143913,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.03437132784958872,
+        "hits": 0,
+        "log_loss": 0.034975916029045345,
+        "mean_probability": 0.03437132784958872,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.03437132784958872,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.0,0.1)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 1,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 2,
+        "scored": 1
+      },
+      "disjoint": {
+        "baseline_brier": 0.001181388178143913,
+        "baseline_log_loss": 0.034975916029045345,
+        "brier": 0.001181388178143913,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.03437132784958872,
+        "hits": 0,
+        "log_loss": 0.034975916029045345,
+        "mean_probability": 0.03437132784958872,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.03437132784958872,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.0,0.1)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "horizon_days": 1,
+      "kind": "relative",
+      "level": 0.15,
+      "side": "up",
+      "status": "descriptive_small_sample"
+    },
+    "1|relative|up|0.2": {
+      "all": {
+        "baseline_brier": 0.00023037841397316187,
+        "baseline_log_loss": 0.015294589916894039,
+        "brier": 0.00023037841397316187,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.015178221699960831,
+        "hits": 0,
+        "log_loss": 0.015294589916894039,
+        "mean_probability": 0.015178221699960831,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.015178221699960831,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.0,0.1)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 1,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 2,
+        "scored": 1
+      },
+      "disjoint": {
+        "baseline_brier": 0.00023037841397316187,
+        "baseline_log_loss": 0.015294589916894039,
+        "brier": 0.00023037841397316187,
+        "brier_skill": 0.0,
+        "calibration_gap": 0.015178221699960831,
+        "hits": 0,
+        "log_loss": 0.015294589916894039,
+        "mean_probability": 0.015178221699960831,
+        "non_hits": 1,
+        "observed_rate": 0.0,
+        "observed_rate_wilson_95_descriptive": null,
+        "reliability_bins": [
+          {
+            "mean_probability": 0.015178221699960831,
+            "observed_rate": 0.0,
+            "probability_bin": "[0.0,0.1)",
+            "windows": 1
+          }
+        ],
+        "windows": 1
+      },
+      "horizon_days": 1,
+      "kind": "relative",
+      "level": 0.2,
+      "side": "up",
+      "status": "descriptive_small_sample"
+    },
+    "1|relative|up|0.3": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 1,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 2,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 1,
+      "kind": "relative",
+      "level": 0.3,
+      "side": "up",
+      "status": "abstained_only"
+    },
+    "1|relative|up|0.4": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 1,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 2,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 1,
+      "kind": "relative",
+      "level": 0.4,
+      "side": "up",
+      "status": "abstained_only"
+    },
+    "1|relative|up|0.5": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 1,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 2,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 1,
+      "kind": "relative",
+      "level": 0.5,
+      "side": "up",
+      "status": "abstained_only"
+    },
+    "30|fixed_usd|at_reference|40000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "fixed_usd",
+      "level": 40000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "30|fixed_usd|at_reference|45000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "fixed_usd",
+      "level": 45000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "30|fixed_usd|at_reference|50000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "fixed_usd",
+      "level": 50000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "30|fixed_usd|at_reference|55000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "fixed_usd",
+      "level": 55000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "30|fixed_usd|down|40000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "fixed_usd",
+      "level": 40000.0,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "30|fixed_usd|down|45000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "fixed_usd",
+      "level": 45000.0,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "30|fixed_usd|down|50000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "fixed_usd",
+      "level": 50000.0,
+      "side": "down",
+      "status": "not_issued"
+    },
+    "30|fixed_usd|down|55000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "fixed_usd",
+      "level": 55000.0,
+      "side": "down",
+      "status": "not_issued"
+    },
+    "30|fixed_usd|up|40000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "fixed_usd",
+      "level": 40000.0,
+      "side": "up",
+      "status": "not_issued"
+    },
+    "30|fixed_usd|up|45000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "fixed_usd",
+      "level": 45000.0,
+      "side": "up",
+      "status": "not_issued"
+    },
+    "30|fixed_usd|up|50000": {
+      "all": null,
+      "counts": {
+        "abstained": 1,
+        "eligible": 2,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 1,
+        "pending_eligible": 2,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "fixed_usd",
+      "level": 50000.0,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "30|fixed_usd|up|55000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "fixed_usd",
+      "level": 55000.0,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "30|relative|down|0.005": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "relative",
+      "level": 0.005,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "30|relative|down|0.01": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "relative",
+      "level": 0.01,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "30|relative|down|0.02": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "relative",
+      "level": 0.02,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "30|relative|down|0.05": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "relative",
+      "level": 0.05,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "30|relative|down|0.1": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "relative",
+      "level": 0.1,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "30|relative|down|0.15": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "relative",
+      "level": 0.15,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "30|relative|down|0.2": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "relative",
+      "level": 0.2,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "30|relative|down|0.3": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "relative",
+      "level": 0.3,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "30|relative|down|0.4": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "relative",
+      "level": 0.4,
+      "side": "down",
+      "status": "abstained_only"
+    },
+    "30|relative|down|0.5": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "relative",
+      "level": 0.5,
+      "side": "down",
+      "status": "abstained_only"
+    },
+    "30|relative|up|0.005": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "relative",
+      "level": 0.005,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "30|relative|up|0.01": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "relative",
+      "level": 0.01,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "30|relative|up|0.02": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "relative",
+      "level": 0.02,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "30|relative|up|0.05": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "relative",
+      "level": 0.05,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "30|relative|up|0.1": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "relative",
+      "level": 0.1,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "30|relative|up|0.15": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "relative",
+      "level": 0.15,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "30|relative|up|0.2": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "relative",
+      "level": 0.2,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "30|relative|up|0.3": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "relative",
+      "level": 0.3,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "30|relative|up|0.4": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "relative",
+      "level": 0.4,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "30|relative|up|0.5": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 30,
+      "kind": "relative",
+      "level": 0.5,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "3|fixed_usd|at_reference|40000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "fixed_usd",
+      "level": 40000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "3|fixed_usd|at_reference|45000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "fixed_usd",
+      "level": 45000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "3|fixed_usd|at_reference|50000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "fixed_usd",
+      "level": 50000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "3|fixed_usd|at_reference|55000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "fixed_usd",
+      "level": 55000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "3|fixed_usd|down|40000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "fixed_usd",
+      "level": 40000.0,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "3|fixed_usd|down|45000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "fixed_usd",
+      "level": 45000.0,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "3|fixed_usd|down|50000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "fixed_usd",
+      "level": 50000.0,
+      "side": "down",
+      "status": "not_issued"
+    },
+    "3|fixed_usd|down|55000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "fixed_usd",
+      "level": 55000.0,
+      "side": "down",
+      "status": "not_issued"
+    },
+    "3|fixed_usd|up|40000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "fixed_usd",
+      "level": 40000.0,
+      "side": "up",
+      "status": "not_issued"
+    },
+    "3|fixed_usd|up|45000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "fixed_usd",
+      "level": 45000.0,
+      "side": "up",
+      "status": "not_issued"
+    },
+    "3|fixed_usd|up|50000": {
+      "all": null,
+      "counts": {
+        "abstained": 1,
+        "eligible": 2,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 1,
+        "pending_eligible": 2,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "fixed_usd",
+      "level": 50000.0,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "3|fixed_usd|up|55000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "fixed_usd",
+      "level": 55000.0,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "3|relative|down|0.005": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "relative",
+      "level": 0.005,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "3|relative|down|0.01": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "relative",
+      "level": 0.01,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "3|relative|down|0.02": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "relative",
+      "level": 0.02,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "3|relative|down|0.05": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "relative",
+      "level": 0.05,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "3|relative|down|0.1": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "relative",
+      "level": 0.1,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "3|relative|down|0.15": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "relative",
+      "level": 0.15,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "3|relative|down|0.2": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "relative",
+      "level": 0.2,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "3|relative|down|0.3": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "relative",
+      "level": 0.3,
+      "side": "down",
+      "status": "abstained_only"
+    },
+    "3|relative|down|0.4": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "relative",
+      "level": 0.4,
+      "side": "down",
+      "status": "abstained_only"
+    },
+    "3|relative|down|0.5": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "relative",
+      "level": 0.5,
+      "side": "down",
+      "status": "abstained_only"
+    },
+    "3|relative|up|0.005": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "relative",
+      "level": 0.005,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "3|relative|up|0.01": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "relative",
+      "level": 0.01,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "3|relative|up|0.02": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "relative",
+      "level": 0.02,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "3|relative|up|0.05": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "relative",
+      "level": 0.05,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "3|relative|up|0.1": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "relative",
+      "level": 0.1,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "3|relative|up|0.15": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "relative",
+      "level": 0.15,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "3|relative|up|0.2": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "relative",
+      "level": 0.2,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "3|relative|up|0.3": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "relative",
+      "level": 0.3,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "3|relative|up|0.4": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "relative",
+      "level": 0.4,
+      "side": "up",
+      "status": "abstained_only"
+    },
+    "3|relative|up|0.5": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 3,
+      "kind": "relative",
+      "level": 0.5,
+      "side": "up",
+      "status": "abstained_only"
+    },
+    "60|fixed_usd|at_reference|40000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "fixed_usd",
+      "level": 40000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "60|fixed_usd|at_reference|45000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "fixed_usd",
+      "level": 45000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "60|fixed_usd|at_reference|50000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "fixed_usd",
+      "level": 50000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "60|fixed_usd|at_reference|55000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "fixed_usd",
+      "level": 55000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "60|fixed_usd|down|40000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "fixed_usd",
+      "level": 40000.0,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "60|fixed_usd|down|45000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "fixed_usd",
+      "level": 45000.0,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "60|fixed_usd|down|50000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "fixed_usd",
+      "level": 50000.0,
+      "side": "down",
+      "status": "not_issued"
+    },
+    "60|fixed_usd|down|55000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "fixed_usd",
+      "level": 55000.0,
+      "side": "down",
+      "status": "not_issued"
+    },
+    "60|fixed_usd|up|40000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "fixed_usd",
+      "level": 40000.0,
+      "side": "up",
+      "status": "not_issued"
+    },
+    "60|fixed_usd|up|45000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "fixed_usd",
+      "level": 45000.0,
+      "side": "up",
+      "status": "not_issued"
+    },
+    "60|fixed_usd|up|50000": {
+      "all": null,
+      "counts": {
+        "abstained": 1,
+        "eligible": 2,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 1,
+        "pending_eligible": 2,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "fixed_usd",
+      "level": 50000.0,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "60|fixed_usd|up|55000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "fixed_usd",
+      "level": 55000.0,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "60|relative|down|0.005": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "relative",
+      "level": 0.005,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "60|relative|down|0.01": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "relative",
+      "level": 0.01,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "60|relative|down|0.02": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "relative",
+      "level": 0.02,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "60|relative|down|0.05": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "relative",
+      "level": 0.05,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "60|relative|down|0.1": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "relative",
+      "level": 0.1,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "60|relative|down|0.15": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "relative",
+      "level": 0.15,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "60|relative|down|0.2": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "relative",
+      "level": 0.2,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "60|relative|down|0.3": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "relative",
+      "level": 0.3,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "60|relative|down|0.4": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "relative",
+      "level": 0.4,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "60|relative|down|0.5": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "relative",
+      "level": 0.5,
+      "side": "down",
+      "status": "abstained_only"
+    },
+    "60|relative|up|0.005": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "relative",
+      "level": 0.005,
+      "side": "up",
+      "status": "abstained_only"
+    },
+    "60|relative|up|0.01": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "relative",
+      "level": 0.01,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "60|relative|up|0.02": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "relative",
+      "level": 0.02,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "60|relative|up|0.05": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "relative",
+      "level": 0.05,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "60|relative|up|0.1": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "relative",
+      "level": 0.1,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "60|relative|up|0.15": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "relative",
+      "level": 0.15,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "60|relative|up|0.2": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "relative",
+      "level": 0.2,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "60|relative|up|0.3": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "relative",
+      "level": 0.3,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "60|relative|up|0.4": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "relative",
+      "level": 0.4,
+      "side": "up",
+      "status": "abstained_only"
+    },
+    "60|relative|up|0.5": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 60,
+      "kind": "relative",
+      "level": 0.5,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "7|fixed_usd|at_reference|40000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "fixed_usd",
+      "level": 40000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "7|fixed_usd|at_reference|45000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "fixed_usd",
+      "level": 45000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "7|fixed_usd|at_reference|50000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "fixed_usd",
+      "level": 50000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "7|fixed_usd|at_reference|55000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "fixed_usd",
+      "level": 55000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "7|fixed_usd|down|40000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "fixed_usd",
+      "level": 40000.0,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "7|fixed_usd|down|45000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "fixed_usd",
+      "level": 45000.0,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "7|fixed_usd|down|50000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "fixed_usd",
+      "level": 50000.0,
+      "side": "down",
+      "status": "not_issued"
+    },
+    "7|fixed_usd|down|55000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "fixed_usd",
+      "level": 55000.0,
+      "side": "down",
+      "status": "not_issued"
+    },
+    "7|fixed_usd|up|40000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "fixed_usd",
+      "level": 40000.0,
+      "side": "up",
+      "status": "not_issued"
+    },
+    "7|fixed_usd|up|45000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "fixed_usd",
+      "level": 45000.0,
+      "side": "up",
+      "status": "not_issued"
+    },
+    "7|fixed_usd|up|50000": {
+      "all": null,
+      "counts": {
+        "abstained": 1,
+        "eligible": 2,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 1,
+        "pending_eligible": 2,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "fixed_usd",
+      "level": 50000.0,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "7|fixed_usd|up|55000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "fixed_usd",
+      "level": 55000.0,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "7|relative|down|0.005": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "relative",
+      "level": 0.005,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "7|relative|down|0.01": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "relative",
+      "level": 0.01,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "7|relative|down|0.02": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "relative",
+      "level": 0.02,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "7|relative|down|0.05": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "relative",
+      "level": 0.05,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "7|relative|down|0.1": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "relative",
+      "level": 0.1,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "7|relative|down|0.15": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "relative",
+      "level": 0.15,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "7|relative|down|0.2": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "relative",
+      "level": 0.2,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "7|relative|down|0.3": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "relative",
+      "level": 0.3,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "7|relative|down|0.4": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "relative",
+      "level": 0.4,
+      "side": "down",
+      "status": "abstained_only"
+    },
+    "7|relative|down|0.5": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "relative",
+      "level": 0.5,
+      "side": "down",
+      "status": "abstained_only"
+    },
+    "7|relative|up|0.005": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "relative",
+      "level": 0.005,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "7|relative|up|0.01": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "relative",
+      "level": 0.01,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "7|relative|up|0.02": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "relative",
+      "level": 0.02,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "7|relative|up|0.05": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "relative",
+      "level": 0.05,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "7|relative|up|0.1": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "relative",
+      "level": 0.1,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "7|relative|up|0.15": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "relative",
+      "level": 0.15,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "7|relative|up|0.2": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "relative",
+      "level": 0.2,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "7|relative|up|0.3": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "relative",
+      "level": 0.3,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "7|relative|up|0.4": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "relative",
+      "level": 0.4,
+      "side": "up",
+      "status": "abstained_only"
+    },
+    "7|relative|up|0.5": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 7,
+      "kind": "relative",
+      "level": 0.5,
+      "side": "up",
+      "status": "abstained_only"
+    },
+    "90|fixed_usd|at_reference|40000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "fixed_usd",
+      "level": 40000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "90|fixed_usd|at_reference|45000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "fixed_usd",
+      "level": 45000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "90|fixed_usd|at_reference|50000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "fixed_usd",
+      "level": 50000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "90|fixed_usd|at_reference|55000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "fixed_usd",
+      "level": 55000.0,
+      "side": "at_reference",
+      "status": "not_issued"
+    },
+    "90|fixed_usd|down|40000": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "fixed_usd",
+      "level": 40000.0,
+      "side": "down",
+      "status": "abstained_only"
+    },
+    "90|fixed_usd|down|45000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "fixed_usd",
+      "level": 45000.0,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "90|fixed_usd|down|50000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "fixed_usd",
+      "level": 50000.0,
+      "side": "down",
+      "status": "not_issued"
+    },
+    "90|fixed_usd|down|55000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "fixed_usd",
+      "level": 55000.0,
+      "side": "down",
+      "status": "not_issued"
+    },
+    "90|fixed_usd|up|40000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "fixed_usd",
+      "level": 40000.0,
+      "side": "up",
+      "status": "not_issued"
+    },
+    "90|fixed_usd|up|45000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 0,
+        "issued": 0,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "fixed_usd",
+      "level": 45000.0,
+      "side": "up",
+      "status": "not_issued"
+    },
+    "90|fixed_usd|up|50000": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "fixed_usd",
+      "level": 50000.0,
+      "side": "up",
+      "status": "abstained_only"
+    },
+    "90|fixed_usd|up|55000": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "fixed_usd",
+      "level": 55000.0,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "90|relative|down|0.005": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "relative",
+      "level": 0.005,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "90|relative|down|0.01": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "relative",
+      "level": 0.01,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "90|relative|down|0.02": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "relative",
+      "level": 0.02,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "90|relative|down|0.05": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "relative",
+      "level": 0.05,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "90|relative|down|0.1": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "relative",
+      "level": 0.1,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "90|relative|down|0.15": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "relative",
+      "level": 0.15,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "90|relative|down|0.2": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "relative",
+      "level": 0.2,
+      "side": "down",
+      "status": "abstained_only"
+    },
+    "90|relative|down|0.3": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "relative",
+      "level": 0.3,
+      "side": "down",
+      "status": "abstained_only"
+    },
+    "90|relative|down|0.4": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "relative",
+      "level": 0.4,
+      "side": "down",
+      "status": "pending_or_unscored"
+    },
+    "90|relative|down|0.5": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "relative",
+      "level": 0.5,
+      "side": "down",
+      "status": "abstained_only"
+    },
+    "90|relative|up|0.005": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "relative",
+      "level": 0.005,
+      "side": "up",
+      "status": "abstained_only"
+    },
+    "90|relative|up|0.01": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "relative",
+      "level": 0.01,
+      "side": "up",
+      "status": "abstained_only"
+    },
+    "90|relative|up|0.02": {
+      "all": null,
+      "counts": {
+        "abstained": 3,
+        "eligible": 0,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 3,
+        "pending_eligible": 0,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "relative",
+      "level": 0.02,
+      "side": "up",
+      "status": "abstained_only"
+    },
+    "90|relative|up|0.05": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "relative",
+      "level": 0.05,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "90|relative|up|0.1": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "relative",
+      "level": 0.1,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "90|relative|up|0.15": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "relative",
+      "level": 0.15,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "90|relative|up|0.2": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "relative",
+      "level": 0.2,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "90|relative|up|0.3": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "relative",
+      "level": 0.3,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "90|relative|up|0.4": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "relative",
+      "level": 0.4,
+      "side": "up",
+      "status": "pending_or_unscored"
+    },
+    "90|relative|up|0.5": {
+      "all": null,
+      "counts": {
+        "abstained": 0,
+        "eligible": 3,
+        "issued": 3,
+        "matured_abstained": 0,
+        "matured_eligible": 0,
+        "missing_eligible": 0,
+        "pending_abstained": 0,
+        "pending_eligible": 3,
+        "scored": 0
+      },
+      "disjoint": null,
+      "horizon_days": 90,
+      "kind": "relative",
+      "level": 0.5,
+      "side": "up",
+      "status": "pending_or_unscored"
+    }
+  },
+  "coverage": {
+    "as_of_utc": "2026-12-27T02:20:18.630119Z",
+    "by_horizon": {
+      "1": {
+        "due": 1,
+        "due_abstained_levels": 6,
+        "due_levels": 18,
+        "missing": 0,
+        "pending": 2,
+        "pending_abstained_levels": 13,
+        "scored": 1,
+        "scored_levels": 18
+      },
+      "14": {
+        "due": 0,
+        "due_abstained_levels": 0,
+        "due_levels": 0,
+        "missing": 0,
+        "pending": 3,
+        "pending_abstained_levels": 7,
+        "scored": 0,
+        "scored_levels": 0
+      },
+      "3": {
+        "due": 0,
+        "due_abstained_levels": 0,
+        "due_levels": 0,
+        "missing": 0,
+        "pending": 3,
+        "pending_abstained_levels": 16,
+        "scored": 0,
+        "scored_levels": 0
+      },
+      "30": {
+        "due": 0,
+        "due_abstained_levels": 0,
+        "due_levels": 0,
+        "missing": 0,
+        "pending": 3,
+        "pending_abstained_levels": 7,
+        "scored": 0,
+        "scored_levels": 0
+      },
+      "60": {
+        "due": 0,
+        "due_abstained_levels": 0,
+        "due_levels": 0,
+        "missing": 0,
+        "pending": 3,
+        "pending_abstained_levels": 10,
+        "scored": 0,
+        "scored_levels": 0
+      },
+      "7": {
+        "due": 0,
+        "due_abstained_levels": 0,
+        "due_levels": 0,
+        "missing": 0,
+        "pending": 3,
+        "pending_abstained_levels": 13,
+        "scored": 0,
+        "scored_levels": 0
+      },
+      "90": {
+        "due": 0,
+        "due_abstained_levels": 0,
+        "due_levels": 0,
+        "missing": 0,
+        "pending": 3,
+        "pending_abstained_levels": 24,
+        "scored": 0,
+        "scored_levels": 0
+      }
+    },
+    "expected_issuance_days": 2,
+    "first_expected_window": "2026-12-26",
+    "future_window_already_issued": [
+      "2026-12-28"
+    ],
+    "invalid_records": [],
+    "missing_issuance_days": [],
+    "missing_outcomes": [],
+    "note": "Window counts are not independent trials; threshold observations are not window counts. Pending does not mean missing.",
+    "recorded_issuance_days": 2
+  },
+  "evidence": {
+    "012d35848d392db2f46310362a60c3903728b5e2bb34ec324da53c145f5edc5c": {
+      "forecast_sha256": "bbc6e23b430935756e8b1a8ab24b252a1cb07aa753476724457f49c5f5d8664e",
+      "outcome_sha256": {
+        "1": "45d1d975ec1581071c3947db34d4b6efb541d38501cb66cf32205ed751ad7a3c"
+      },
+      "receipt_sha256": "178b2922752d1148a71c55cffe7768c12fec16d4af5a673e49587edfcb70809d"
+    },
+    "184ce6134192b4ec85c771538191de910940dfa29616d10d53bb437683cc5332": {
+      "forecast_sha256": "aad1e770c1d8df30670c9921dfc70400b96ba139310c4a63775280893b8ad660",
+      "receipt_sha256": "d302cf0c463e19b1975a18b90173dca7c61c5784711f14611e96dce30345df39"
+    },
+    "b52a60d4300b54783f0c402e74d4058130c2b1aacd856d1db151bdf43d015519": {
+      "forecast_sha256": "626b5ba8179c8e544490af63ca1721b54109ba95fdb5dc217faed6b1358a7e76",
+      "receipt_sha256": "d9cae4957eca66ed6c50ebc6485001ca20d08d6c2236c718e216be3686a5b6d6"
+    }
+  },
+  "integrity": {
+    "actual_evaluation_recomputed": false,
+    "forecasts": 3,
+    "outcomes": 1,
+    "staged_day": null,
+    "verified_receipts": 3
+  },
+  "model": "touch-v1.0",
+  "notes": [
+    "Fixed USD cells and exact relative cells are separate views; may share the same threshold observation. Never add counts across them.",
+    "Fixed USD targets are split by side relative to origin. At-reference is an abstention.",
+    "Disjoint windows exclude overlapping target dates, not all statistical dependence. Wilson intervals for observed rate only, >=30 nonoverlapping windows and >=5 of each class; not inference about the underlying prediction.",
+    "Brier and log loss are matched, baseline is identical for touch-v1.0; no outperformance claim. No metric for pending, unscored or abstained outcomes.",
+    "Only issued forecasts and verified outcomes are used. Missing issuance days remain separate in coverage. No trading signal or model promotion."
+  ],
+  "schema": "touch-scorecard-v1",
+  "spec_sha256": "1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5",
+  "unique_forecasts": 3,
+  "unique_horizon_outcomes": 1
+}
