@@ -1,0 +1,97 @@
+{
+  "base_commit": "b24a292ac541525f1a10b1a218499f8d77ae3523",
+  "base_tree": "ca018eecbc9130fc5e00e62378d5f1ef249f69bd",
+  "captured_by_utc": "2026-12-27T07:53:36.119665+00:00",
+  "date_utc": "2026-12-27",
+  "inventory_paths": 1285,
+  "coverage": {
+    "rights_not_verified": 55,
+    "not_verified_this_run": 55,
+    "derived_not_regenerated": 262,
+    "paused_collection_yahoo": 279,
+    "paused_fred_alfred": 155,
+    "published_append": 4,
+    "verified_no_new_release": 56,
+    "source_stale_latest_day_unverified": 4,
+    "derived_blocked_input": 414,
+    "verified_source_no_new_observation": 1
+  },
+  "appended_rows": 4,
+  "updates": [
+    {
+      "path": "data/external/altri/wikipedia_en_Bitcoin.csv",
+      "count": 1,
+      "last_before": "2026-12-25",
+      "last_after": "2026-12-26",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Bitcoin/daily/20261226/20261226",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-27T07:53:36.119665+00:00",
+      "git_blob": "8a1fd29168baff58a642c510dc5aa510ee2c6e68",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/altri/wikipedia_it_Bitcoin.csv",
+      "count": 1,
+      "last_before": "2026-12-25",
+      "last_after": "2026-12-26",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/it.wikipedia/all-access/user/Bitcoin/daily/20261226/20261226",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-27T07:53:36.119665+00:00",
+      "git_blob": "19e5a8cd5aaaf4b8391bb8d4fef299560771eda5",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/altri/wikipedia_en_Cryptocurrency.csv",
+      "count": 1,
+      "last_before": "2026-12-25",
+      "last_after": "2026-12-26",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Cryptocurrency/daily/20261226/20261226",
+      "credit": "Wikimedia Analytics (CC0), human pageviews",
+      "capture_upper_bound_utc": "2026-12-27T07:53:36.119665+00:00",
+      "git_blob": "f61f37cc0eb12486c7c04c80bd2d9e416210168d",
+      "release_at_utc": null
+    },
+    {
+      "path": "data/external/alternative_me/fear_greed.csv",
+      "count": 1,
+      "last_before": "2026-12-26",
+      "last_after": "2026-12-27",
+      "url": "https://api.alternative.me/fng/",
+      "credit": "Alternative.me Crypto Fear & Greed Index (BTC), https://alternative.me/crypto/fear-and-greed-index/",
+      "capture_upper_bound_utc": "2026-12-27T07:53:36.119665+00:00",
+      "git_blob": "b27846d9009dc3dcfe1cdf930d0c3bdab5bece3c",
+      "release_at_utc": null
+    }
+  ],
+  "primary_macro_release_vintage": {
+    "new_observations": 0,
+    "note": "No new eligible primary macro release verified. Dec23 DOL already published Dec26; Tokyo preliminary CPI is not national CPI; no substitution. Budget draft is not actual issuance/debt."
+  },
+  "strategy": "Verified EDGAR; no new 8-K/8-K/A after previous accession 0001193125-26-504333.",
+  "priority": "No priority raw archive: acquisition/reuse limits remain unverified, no suspended sources queried.",
+  "fed_h41": "Last verified Dec17; Dec24 federal closure, weekly releases deferred to Dec28, official https://www.federalreserve.gov/newsevents/2026-december.htm",
+  "models": {
+    "closed_day_utc": "2026-12-26",
+    "tests_passed": 11,
+    "reference_close_usd": 49306.39,
+    "realized_price_usd": 49426.47,
+    "mvrv": 0.99757044,
+    "mayer": 0.72103414,
+    "mining_reference_usd": 46867.76
+  },
+  "market_scenarios": {
+    "tests_passed": 7,
+    "cot_latest": "2026-12-21",
+    "prior_week_caveat": "COT metric actually compares previous observed release Dec16, not calendar week.",
+    "texas_actual_day": "2026-12-25",
+    "actual_hours": 24,
+    "forecast_matches_prior_24_hours": true,
+    "descriptive_mae_mw": 3076.17,
+    "forecast_day": "2026-12-26",
+    "forecast_hours": 24,
+    "actual_for_last_day": 0,
+    "prospective_hours": 0
+  },
+  "debt_latest": "2026-12-23",
+  "jgb_latest": "2026-12-24"
+}
