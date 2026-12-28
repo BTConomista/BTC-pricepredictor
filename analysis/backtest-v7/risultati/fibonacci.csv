@@ -1,0 +1,23 @@
+dove,tipo,rapporto,inversioni,eccesso,p,p_corretto
+"Bitcoin, candele orarie",ritracciamento,0.236,18808,1.2857142857142854,0.10111048753582713,1.0
+"Bitcoin, candele orarie",ritracciamento,0.382,18808,1.0868486352357316,0.24604259384593707,1.0
+"Bitcoin, candele orarie",ritracciamento,0.5,18808,0.9115191986644405,0.8872275073889445,1.0
+"Bitcoin, candele orarie",ritracciamento,0.618,18808,0.918631178707224,0.8794937466664097,1.0
+"Bitcoin, candele orarie",ritracciamento,0.786,18808,1.02262443438914,0.4481632366240023,1.0
+"Bitcoin, candele orarie",ritracciamento,tutti insieme,18808,1.0450675465421644,0.5561,1.0
+"Bitcoin, candele orarie",estensione,1.0,10251,0.953367875647668,0.661360630608646,1.0
+"Bitcoin, candele orarie",estensione,1.272,10251,1.1067193675889326,0.2516577302334413,1.0
+"Bitcoin, candele orarie",estensione,1.618,10251,0.876712328767123,0.7458919020987833,1.0
+"Bitcoin, candele orarie",estensione,2.618,10251,0.4999999999999999,0.9226990032827678,1.0
+"Bitcoin, candele orarie",estensione,tutti insieme,10251,0.859199893000931,0.8199,1.0
+"tutti i mercati, giornaliere",ritracciamento,0.236,104492,0.9256017505470456,0.9337130478648291,1.0
+"tutti i mercati, giornaliere",ritracciamento,0.382,104492,1.0202821869488534,0.4519110044473693,1.0
+"tutti i mercati, giornaliere",ritracciamento,0.5,104492,0.9849521203830366,0.7805363618517318,1.0
+"tutti i mercati, giornaliere",ritracciamento,0.618,104492,0.9378744875433614,0.9836161398465098,1.0
+"tutti i mercati, giornaliere",ritracciamento,0.786,104492,0.9846249417611427,0.7891827082245475,1.0
+"tutti i mercati, giornaliere",ritracciamento,tutti insieme,104492,0.970667097436688,0.9886,1.0
+"tutti i mercati, giornaliere",estensione,1.0,53369,1.021202942449156,0.3436705364298631,1.0
+"tutti i mercati, giornaliere",estensione,1.272,53369,1.0196649672250542,0.3885128443817679,1.0
+"tutti i mercati, giornaliere",estensione,1.618,53369,0.9238451935081146,0.8184790451090107,1.0
+"tutti i mercati, giornaliere",estensione,2.618,53369,1.111111111111111,0.277392850318352,1.0
+"tutti i mercati, giornaliere",estensione,tutti insieme,53369,1.0189560535733588,0.4229,1.0

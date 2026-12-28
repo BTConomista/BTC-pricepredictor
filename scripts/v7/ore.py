@@ -40,7 +40,7 @@ def posto(s: pd.Series, n: int = ANNO) -> pd.Series:
     return 2 * s.rolling(n, min_periods=n // 2).rank(pct=True) - 1
 
 
-def continui(d: pd.DataFrame, b: pd.DataFrame) -> pd.DataFrame:
+def continui(d: pd.DataFrame, b: pd.DataFrame, n_posto: int = ANNO) -> pd.DataFrame:
     """Indicatori continui: d è Bitstamp, b è Binance con gli acquisti aggressivi (taker_buy_volume)."""
     c, v = d["close"], d["volume"]
     lc, H, L, K = np.log(c), *(d[k].to_numpy(float) for k in ("high", "low", "close"))
@@ -62,7 +62,7 @@ def continui(d: pd.DataFrame, b: pd.DataFrame) -> pd.DataFrame:
     volume = b["volume"].reindex(d.index)
     for n in (1, 4, 12, 24, 72, 168, 720):
         X[f"cvd_{n}h"] = delta.rolling(n, min_periods=max(1, int(0.9 * n))).sum() / volume.rolling(n, min_periods=max(1, int(0.9 * n))).sum().replace(0, np.nan)
-    X = {k: posto(x) for k, x in X.items()}
+    X = {k: posto(x, n_posto) for k, x in X.items()}
     X |= {f"divergenza_cvd_{n}h": (X[f"cvd_{n}h"] - X[f"rendimento_{n}h"]) / 2 for n in (24, 72, 168)}      # + = si compra ma il prezzo non sale
     return pd.DataFrame(X, index=d.index)
 
@@ -104,51 +104,66 @@ def prove(d: pd.DataFrame, P: pd.DataFrame) -> pd.DataFrame:
     return x.sort_values("t", key=lambda v: -v.abs()).reset_index(drop=True)
 
 
-def alberi(d: pd.DataFrame, X: pd.DataFrame, B: int = st.REPLICHE) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Gradient boosting riaddestrato ogni anno sul solo passato. L'errore si confronta con la frequenza di «su» nello stesso passato."""
+def modello():
     from sklearn.ensemble import HistGradientBoostingClassifier
-    c, anni, tab, D = d["close"].to_numpy(float), d.index.year.to_numpy(), [], {}
+    return HistGradientBoostingClassifier(max_iter=150, learning_rate=0.04, max_leaf_nodes=15, min_samples_leaf=500, l2_regularization=10.0, random_state=C.SEME)
+
+
+def previsioni(t: pd.DatetimeIndex, Z: np.ndarray, r: np.ndarray, h: int, anni=range(2018, 2026)) -> tuple[np.ndarray, np.ndarray]:
+    """Probabilità di salire nelle prossime h ore secondo gli alberi, riaddestrati ogni anno sul solo passato; e la frequenza di «su» in quello stesso passato."""
+    y, P, base = (r > 0).astype(float), np.full(len(r), np.nan), np.full(len(r), np.nan)
+    for a in anni:
+        prova = np.asarray(t.year == a) & np.isfinite(r)
+        i = np.flatnonzero(t.year == a)[0]
+        passato = np.zeros(len(r), bool)
+        passato[:i - h] = True                                 # solo ore il cui esito è già noto
+        passato &= np.asarray(t >= pd.Timestamp("2013-01-01", tz="UTC")) & np.isfinite(r)
+        m = modello().fit(Z[passato], y[passato])
+        P[prova], base[prova] = m.predict_proba(Z[prova])[:, 1], y[passato].mean()
+    return P, base
+
+
+def alberi(d: pd.DataFrame, X: pd.DataFrame, B: int = st.REPLICHE) -> tuple[pd.DataFrame, dict]:
+    """Gradient boosting contro la frequenza di «su» nello stesso passato. Ritorna anche le singole probabilità."""
+    c, tab, prob = d["close"].to_numpy(float), [], {}
     Z = X.to_numpy(np.float32)
     for h in ALBERI:
         r = C.dopo(c, h)
-        y, P, base = (r > 0).astype(float), np.full(len(c), np.nan), np.full(len(c), np.nan)
-        for a in range(2018, 2026):
-            prova = (anni == a) & np.isfinite(r)
-            i = np.flatnonzero(anni == a)[0]
-            passato = np.zeros(len(c), bool)
-            passato[:i - h] = True                             # solo ore il cui esito è già noto
-            passato &= (d.index >= pd.Timestamp("2013-01-01", tz="UTC")) & np.isfinite(r)
-            m = HistGradientBoostingClassifier(max_iter=150, learning_rate=0.04, max_leaf_nodes=15, min_samples_leaf=500, l2_regularization=10.0, random_state=C.SEME).fit(Z[passato], y[passato])
-            P[prova], base[prova] = m.predict_proba(Z[prova])[:, 1], y[passato].mean()
-        q = np.isfinite(P)
+        P, base = prob[h] = previsioni(d.index, Z, r, h)
+        q, y = np.isfinite(P), (r > 0).astype(float)
         E = pd.Series((base[q] - y[q]) ** 2 - (P[q] - y[q]) ** 2, d.index[q])
-        D[h] = E.groupby(E.index.ceil("D")).mean()
+        D = E.groupby(E.index.ceil("D")).mean()
         lontano = q & (np.abs(P - base) >= 0.05)
         g = np.sign(P[lontano] - base[lontano]) * r[lontano]
         tab.append({"ore": h, "casi": int(q.sum()), "azzeccate": ((P[q] > 0.5) == (y[q] > 0)).mean(), "sempre_su": y[q].mean(), "errore_tolto": E.mean() / ((base[q] - y[q]) ** 2).mean(),
-                    "p": st.confronto(D[h].to_frame("x"), st.blocco(max(1, h // 24)), B)["p"].iloc[0], "convinto_casi": int(lontano.sum()),
+                    "p": st.confronto(D.to_frame("x"), st.blocco(max(1, h // 24)), B)["p"].iloc[0], "convinto_casi": int(lontano.sum()),
                     "convinto_azzeccate": (g > 0).mean() if len(g) else np.nan, "convinto_guadagno_netto": g.mean() - COSTO if len(g) else np.nan})
     x = pd.DataFrame(tab)
-    return x.assign(p_holm=st.holm(x["p"])), pd.DataFrame(D)
+    return x.assign(p_holm=st.holm(x["p"])), prob
+
+
+def ingredienti(d: pd.DataFrame, b: pd.DataFrame, uno: pd.DataFrame, q4: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Tutti i segnali da provare uno per uno, e la tabella per gli alberi (indicatori continui, ora, giorno, saldo dei segnali tecnici nelle ultime 24 ore)."""
+    K = continui(d, b)
+    K.loc[K.index < DA_CVD, [c for c in K if "cvd" in c]] = np.nan
+    P = pd.concat([uno.reindex(d.index), q4.reindex(d.index), K, orologio(d)], axis=1)
+    F = K.assign(ora=d.index.hour, giorno=d.index.dayofweek)
+    for nome, e in (("1h", uno), ("4h", q4)):
+        F[f"saldo_{nome}"] = e.reindex(d.index).fillna(0).sum(axis=1).rolling(24).sum()
+    return P.loc[:, (P.loc[DA:].fillna(0) != 0).sum() >= 30], F
+
+
+def carica() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    d, b = C.orario(), C.orario("binance_btcusdt")
+    return d, *ingredienti(d, b, segnali(d.loc["2013-06-01":]).add_prefix("1h "), segnali(C.raggruppa(d, "4h")).add_prefix("4h "))
 
 
 def main(out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
-    d, b = C.orario(), C.orario("binance_btcusdt")
-    quattro = C.raggruppa(d, "4h")
-    uno = segnali(d.loc["2013-06-01":]).add_prefix("1h ")
-    q4 = segnali(quattro).add_prefix("4h ").reindex(d.index)
-    K = continui(d, b)
-    K.loc[K.index < DA_CVD, [c for c in K if "cvd" in c]] = np.nan
-    P = pd.concat([uno.reindex(d.index), q4, K, orologio(d)], axis=1)
-    P = P.loc[:, (P.loc[DA:].fillna(0) != 0).sum() >= 30]
+    d, P, F = carica()
     x = prove(d, P)
     x.to_csv(out / "ore_segnali.csv", index=False)
-    F = K.join(orologio(d)[[]]).assign(ora=d.index.hour, giorno=d.index.dayofweek)
-    for nome, e in (("1h", uno), ("4h", q4)):                 # segnali tecnici riassunti: saldo nelle ultime 24 ore
-        F[f"saldo_{nome}"] = e.reindex(d.index).fillna(0).sum(axis=1).rolling(24).sum()
-    a, _ = alberi(d, F)
-    a.to_csv(out / "ore_alberi.csv", index=False)
+    alberi(d, F)[0].to_csv(out / "ore_alberi.csv", index=False)
     print(len(x), "prove;", int((x["p_corretto"] < 0.05).sum()), "sotto 0,05;", int(x["passa"].sum()), "passano")
 
 

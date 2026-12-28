@@ -107,7 +107,8 @@ def main(out: Path) -> None:
     t = n[~n["meta_mandato"]].dropna()
     natale = pd.concat([natale, pd.DataFrame([{"mercato": "Bitcoin", "giorni": h, "casi": int((m["giorni"] == h).sum()), "saliti": (m.loc[m["giorni"] == h, "rendimento"] > 0).mean(), "medio": np.expm1(np.log1p(m.loc[m["giorni"] == h, "rendimento"]).mean()),
                         "saliti_altri_anni": (t.loc[t["giorni"] == h, "rendimento"] > 0).mean(), "medio_altri_anni": np.expm1(np.log1p(t.loc[t["giorni"] == h, "rendimento"]).mean())} for h in (90, 180, 365)])], ignore_index=True)
-    for nome, y in (("secolo_elezioni", x), ("secolo_fasi", fasi), ("secolo_28_dicembre", natale), ("secolo_bitcoin", n), ("halving_litecoin", H)):
+    cicli = np.expm1(dopo_le_elezioni(r).set_index("anno")).reset_index()
+    for nome, y in (("secolo_elezioni", x), ("secolo_cicli", cicli), ("secolo_fasi", fasi), ("secolo_28_dicembre", natale), ("secolo_bitcoin", n), ("halving_litecoin", H)):
         y.to_csv(out / f"{nome}.csv", index=False)
     print(len(r), "sedute dal", r.index[0].date(), "al", r.index[-1].date())
 

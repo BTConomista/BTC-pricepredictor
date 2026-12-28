@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 
 import comune as C
+import controlli
 import mercati
 import ore
 import prova_simulatore
@@ -35,6 +36,7 @@ def main(out: Path, cartella: Path, dvol: Path | None) -> None:
     mercati.main(out)
     secolo.main(out)
     prova_simulatore.main(out, cartella, dvol)
+    controlli.main(out, cartella, ["ore", "mercati", "gare", "tocchi"])      # aggiunti dopo i risultati
 
 
 if __name__ == "__main__":

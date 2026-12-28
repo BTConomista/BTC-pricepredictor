@@ -32,6 +32,18 @@ def misura(d: pd.DataFrame, quale: str, ore: pd.DataFrame | None = None) -> np.n
     return x["sum"].where(x["size"] == 24).reindex(d.index).to_numpy()
 
 
+def spinta_ciclo(fase: np.ndarray, r: np.ndarray, h: np.ndarray, futuri: np.ndarray, storica: float) -> np.ndarray:
+    """Metà spinta storica e metà quella dei giorni passati nella stessa fase del ciclo di 4 anni (peso gaussiano di 45 giorni). `fase` e `futuri`: giorni dalla nascita di Bitcoin."""
+    out = np.full(len(futuri), storica)
+    if len(r) > 200:
+        v = (fase[None, :] - futuri[:, None] + ANNI4 / 2) % ANNI4 - ANNI4 / 2
+        w = np.exp(-0.5 * (v / LARGHEZZA) ** 2)
+        peso = w @ h
+        ok = peso > 1e-3 * h.mean()
+        out[ok] = (w @ r)[ok] / peso[ok]
+    return (storica + out) / 2
+
+
 class Stato:
     """Tutto quello che si sa a ogni chiusura: volatilità prevista, livello medio, forme dei giorni passati, spinte."""
 
@@ -86,14 +98,7 @@ class Stato:
         fase = (self.t[s] - GENESI).days.to_numpy()
         oggi = (self.t[i] - GENESI).days
         nodi = np.unique(np.r_[np.arange(0, giorni, 10), giorni - 1])
-        ciclo = np.full(len(nodi), storica)
-        if vecchi.sum() > 200:
-            v = (fase[vecchi][None, :] - (oggi + 1 + nodi)[:, None] + ANNI4 / 2) % ANNI4 - ANNI4 / 2
-            w = np.exp(-0.5 * (v / LARGHEZZA) ** 2)
-            peso = w @ h[vecchi]
-            ok = peso > 1e-3 * h.mean()
-            ciclo[ok] = (w @ r[vecchi])[ok] / peso[ok]
-        ciclo = (storica + np.interp(np.arange(giorni), nodi, ciclo)) / 2
+        ciclo = np.interp(np.arange(giorni), nodi, spinta_ciclo(fase[vecchi], r[vecchi], h[vecchi], oggi + 1 + nodi, storica))
         x = self.pl[s - 1]
         q = np.isfinite(x)
         N = np.array([[h[q].sum(), (h[q] * x[q]).sum()], [(h[q] * x[q]).sum(), (h[q] * x[q] ** 2).sum()]])
