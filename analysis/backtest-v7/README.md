@@ -130,6 +130,7 @@ Un solo motore per tocchi, gare, direzione e fasce. Ogni giorno simulato prende 
 - **Fasce: quelle di V3.** Quelle del simulatore sono troppo strette: a 90 giorni la fascia al 70% conteneva il prezzo il 53% delle volte.
 - **Il modello orario dal vivo è una versione ridotta:** 33 indicatori invece di tutti, solo dalle candele Bitstamp, solo a 1 e 4 ore. Dal 2018 al 2025 azzecca il 54,9 e il 54,1%, come quello completo.
 - **Cose pratiche:** la gara tra i due multipli di 5.000 $ più vicini, il prezzo di pareggio, i livelli attorno al prezzo, almeno 10 minuti tra emissione e inizio della finestra.
+- **Fasce per le prossime ore,** aggiunte il 29/12: `python scripts/v7/fasce_ore.py` le calcola dal prezzo del momento. Da 1 a 24 ore la fascia al 70% ha contenuto il prezzo tra il 68 e il 71% delle volte, quella al 90% tra l'89 e il 90%, su circa 69.500 ore dal 2018 al 2025. Anno per anno la prima va dal 64 al 75%.
 - **Controlli:** tutti i file `controllo_*.csv` in [`risultati/`](risultati/).
 
 ## 9. Previsioni dal vivo, versione v7.0

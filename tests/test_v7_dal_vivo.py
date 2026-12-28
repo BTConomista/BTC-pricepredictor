@@ -175,3 +175,19 @@ def test_livelli_e_gare_seguono_il_prezzo():
     assert F.livelli(48600.0) == [40000, 45000, 50000, 55000, 60000] and F.gare(48600.0) == [(45000, 50000), *F.GARE]
     assert F.livelli(50000.0) == [40000, 45000, 55000, 60000]
     assert F.gare(72300.0) == [(70000, 75000)] and set(F.LIVELLI) < set(F.livelli(72300.0)) and max(F.livelli(72300.0)) == 90000
+
+
+def test_le_fasce_delle_prossime_ore_usano_solo_il_passato():
+    import fasce_ore as FO
+    g = np.random.default_rng(3)
+    t = pd.date_range("2015-01-01 01:00", "2019-12-31 23:00", freq="h", tz="UTC")
+    c = pd.Series(100 * np.exp(np.cumsum(0.004 * g.standard_t(5, len(t)))), t)
+    d = FO.prova(c, range(2018, 2020)).query("anno == 'tutti'")
+    assert d["dentro_70%"].between(0.67, 0.73).all() and d["dentro_90%"].between(0.88, 0.92).all()
+    fine = pd.Timestamp("2018-01-01", tz="UTC")
+    dopo = c.where(c.index <= fine, c * 5)                       # il futuro cambia, i quantili no
+    assert all(FO.quantili(c, h, fine) == FO.quantili(dopo, h, fine) for h in FO.ORIZZONTI)
+    k = t.get_loc(fine)
+    assert FO.volatilita(c).iloc[:k + 1].equals(FO.volatilita(dopo).iloc[:k + 1])
+    f = FO.adesso(c, c, 200.0)
+    assert all(q["90%"][0] < q["70%"][0] < 200 < q["70%"][1] < q["90%"][1] for q in f.values())
