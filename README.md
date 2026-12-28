@@ -537,11 +537,12 @@ Osservazione importante: gli indicatori tecnici sono trasformazioni del prezzo e
 - **Multi-timeframe**: gli stessi strumenti su 1h, 4h, 1d, 1w, 1M. Un livello visibile sul settimanale dovrebbe pesare più di uno sull'orario.
 - **Esclusi per ora**: onde di Elliott e Wyckoff, perché troppo soggettivi per essere tradotti in regole automatiche senza enormi margini di interpretazione.
 
-**Stato al 25/12/2026.** L'elenco è stato provato quasi tutto. Mancano il CVD, le estensioni di Fibonacci come obiettivi e i timeframe orario e mensile.
+**Stato al 28/12/2026.** L'elenco è stato provato quasi tutto, su candele da 1 ora a 1 mese.
 
 - **V1** ([`analysis/backtest.md`](analysis/backtest.md)): medie, MACD, RSI, stocastico, Supertrend, ADX, Ichimoku, Bollinger, OBV, 14 tipi di supporto e resistenza contro livelli finti.
 - **V6** ([`analysis/backtest-v6/`](analysis/backtest-v6/README.md)): quasi tutte le funzioni di TA-Lib, candele, figure, armonici, divergenze, Fibonacci, trendline, volume profile, VWAP, confluenze, più timeframe (4 ore, giorno, settimana), da soli e combinati con gli altri dati.
-- **Risultato:** nessuno strumento supera il confronto con la fortuna.
+- **V7** ([`analysis/backtest-v7/`](analysis/backtest-v7/README.md)): CVD, candele orarie e mensili, estensioni di Fibonacci, numeri tondi, e gli stessi segnali su altri 125 mercati.
+- **Risultato:** su candele giornaliere e più lunghe nessuno strumento supera il confronto con la fortuna. Su candele orarie il prezzo tende a proseguire, ma il vantaggio è più piccolo dei costi e si sta spegnendo.
 
 ### 9.2 Come testarli in modo oggettivo
 
@@ -579,6 +580,14 @@ Stesso schema dello studio sulle medie, esteso ai livelli orizzontali:
 6. Ciò che supera i test diventa feature: distanza dal supporto e dalla resistenza più vicini, loro forza, confluenza.
 
 ### 9.5 Primi backtest
+
+**Backtest V7** (28/12/2026, dati mai usati prima e un solo simulatore per tutte le previsioni; esplorativo fino al 07/12/2025): [`analysis/backtest-v7/`](analysis/backtest-v7/README.md).
+
+- **45.000 o 55.000 $ dal 28/12/2026:** 45.000 prima, 57 a 42. Dal 2017, da distanze quasi uguali, 56 volte su 100 (da 48 a 63). Sopra i 49.360 $ torna favorito 55.000.
+- **Le prossime ore si prevedono, ma i costi si mangiano il vantaggio:** 54,8% a 1 ora e 54,0% a 4 ore dal 2018, circa 52% nel 2025.
+- **Analisi tecnica su 126 mercati, Fibonacci e numeri tondi:** nessun segnale regge.
+- **Il ciclo di 4 anni si vede anche nella borsa USA dal 1926:** +16,5% nell'anno dopo le elezioni di metà mandato, contro +8,5%. Il numero col ciclo si pubblica accanto a quello principale.
+- **Prospettico:** la v7.0 emette una previsione al giorno, che parte sempre dall'ora successiva: [`ULTIMA.md`](analysis/backtest-v7/prospettico/ULTIMA.md). Le emissioni di V2, V3 e V4 sono sospese dal 25/12.
 
 **Backtest V6** (25/12/2026, quale livello arriva prima, con tutti i dati, l'analisi tecnica e tutte le combinazioni; esplorativo fino al 07/12/2025): [`analysis/backtest-v6/`](analysis/backtest-v6/README.md).
 

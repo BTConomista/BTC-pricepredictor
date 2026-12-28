@@ -8,6 +8,7 @@ from pathlib import Path
 
 import comune as C
 import grafici as G2  # stile e colori di V2
+import matplotlib.patheffects as pe
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -101,7 +102,7 @@ def previsione(file: Path) -> None:
     ax.fill_between(t, q[0.10], q[0.90], color=BLU, alpha=0.16, lw=0, label="8 volte su 10")
     ax.fill_between(t, q[0.15], q[0.85], color=BLU, alpha=0.32, lw=0, label="7 volte su 10")
     ax.plot(t[0], p0, "o", color=INCHIOSTRO, ms=8, mec="white", mew=1.4)
-    ax.annotate(f"{dollari(p0)} $", (t[0], p0), (8, -3), textcoords="offset points", fontsize=9.5, fontweight="bold", color=INCHIOSTRO)
+    ax.annotate(f"{dollari(p0)} $", (t[0], p0), (9, -9), textcoords="offset points", fontsize=9.5, fontweight="bold", color=INCHIOSTRO, path_effects=[pe.withStroke(linewidth=3, foreground="white")])
     for v in map(int, f["tocchi"]["30"]):
         ax.axhline(v, color=GRIGIO, lw=0.9, ls=(0, (4, 3)))
         T = f["tocchi"]
@@ -112,7 +113,7 @@ def previsione(file: Path) -> None:
     ax.minorticks_off()
     ax.set_xticks([t[g.index(h)] for h in (0, 14, 30, 60, 90)], [f"{t[g.index(h)]:%d/%m}\n{'oggi' if h == 0 else f'{h} giorni'}" for h in (0, 14, 30, 60, 90)])
     fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.01, 0.91), ncol=2, frameon=False, fontsize=9)
-    _fine(fig, f"previsione_{file.stem}.png", "Dove può stare il prezzo nei prossimi 90 giorni", f"Previsione v7.0 emessa il {pd.Timestamp(f['emessa_utc']):%d/%m/%Y alle %H:%M} UTC. Le fasce non dicono la direzione", "Prezzo: Bitstamp BTC/USD. Fasce v3.0, tocchi v4.0. Ricerca, non un consiglio di investimento.", 0.85)
+    _fine(fig, f"previsione_{file.stem}.png", "Dove può stare il prezzo nei prossimi 90 giorni", f"Previsione v7.0 emessa il {pd.Timestamp(f['emessa_utc']):%d/%m/%Y alle %H:%M} UTC. Le fasce non dicono la direzione", "Prezzo: Bitstamp BTC/USD. Fasce v3.0; tocchi: media tra v4.0 e simulatore. Ricerca, non un consiglio di investimento.", 0.85)
 
 
 if __name__ == "__main__":
