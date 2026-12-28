@@ -1,0 +1,2159 @@
+{
+  "schema": "coverage-recovery-v1",
+  "verified_at_utc": "2026-12-28T20:25:05.039090Z",
+  "repo_base": "ef7744f7ace6bd5337c90e94db4a1c92057bdb03",
+  "scope": "Recover four stale existing series; no change to BTC model, original timing, other sources or the morning coverage file. Government-produced factual statistics only; credit U.S. Department of the Treasury and Bureau of the Fiscal Service; no logos or documents reproduced.",
+  "tic": {
+    "source": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table1.txt",
+    "source_sha256": "a03b86f965c8dd3db3ec037bc451806e9a529bcd893c208d21e23a9a01c1589c",
+    "release_url": "https://home.treasury.gov/news/press-releases/sb0712",
+    "release_date": "2026-12-15",
+    "next_release_scheduled": "2027-01-19",
+    "source_period": "2026-10",
+    "unit": "million USD",
+    "version": "rolling table retrieved and verified now; original October vintage not independently archived; conservative availability now, release_time_verified=False",
+    "new_rows": [
+      {
+        "path": "data/external/tic/slt_cina.csv",
+        "country": "China, Mainland",
+        "country_code": "41408",
+        "date": "2026-10-01",
+        "available_at": "2026-12-28T20:25:05.039090Z",
+        "for_lt_total_pos": "1074986",
+        "for_lt_total_net": "-11015",
+        "for_lt_treas_pos": "534899",
+        "for_lt_treas_net": "-10871",
+        "for_lt_eqty_pos": "395548",
+        "for_lt_eqty_net": "214",
+        "for_lt_corp_pos": "14980",
+        "for_lt_agcy_pos": "129559",
+        "release_time_verified": "False"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "country": "Japan",
+        "country_code": "42609",
+        "date": "2026-10-01",
+        "available_at": "2026-12-28T20:25:05.039090Z",
+        "for_lt_total_pos": "3057940",
+        "for_lt_total_net": "13870",
+        "for_lt_treas_pos": "1065079",
+        "for_lt_treas_net": "14817",
+        "for_lt_eqty_pos": "1413593",
+        "for_lt_eqty_net": "8316",
+        "for_lt_corp_pos": "327844",
+        "for_lt_agcy_pos": "251424",
+        "release_time_verified": "False"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "country": "Grand Total",
+        "country_code": "99996",
+        "date": "2026-10-01",
+        "available_at": "2026-12-28T20:25:05.039090Z",
+        "for_lt_total_pos": "39485942",
+        "for_lt_total_net": "-29078",
+        "for_lt_treas_pos": "7895745",
+        "for_lt_treas_net": "-22782",
+        "for_lt_eqty_pos": "24799938",
+        "for_lt_eqty_net": "-3924",
+        "for_lt_corp_pos": "5375810",
+        "for_lt_agcy_pos": "1414449",
+        "release_time_verified": "False"
+      }
+    ],
+    "observed_revisions": [
+      {
+        "path": "data/external/tic/slt_cina.csv",
+        "date": "2024-12-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "1311570",
+        "current_rolling_value": "1311569",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_cina.csv",
+        "date": "2024-12-01",
+        "field": "for_lt_corp_pos",
+        "archived_value": "19260",
+        "current_rolling_value": "19259",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_cina.csv",
+        "date": "2026-06-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "1162059",
+        "current_rolling_value": "1161802",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_cina.csv",
+        "date": "2026-06-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "415390",
+        "current_rolling_value": "415133",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_cina.csv",
+        "date": "2026-09-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "1083303",
+        "current_rolling_value": "1083435",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_cina.csv",
+        "date": "2026-09-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "402935",
+        "current_rolling_value": "403067",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2024-12-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "2577997",
+        "current_rolling_value": "2578007",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2024-12-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "1061572",
+        "current_rolling_value": "1061582",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2025-06-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "2761584",
+        "current_rolling_value": "2761585",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2025-06-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "1166243",
+        "current_rolling_value": "1166244",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2025-12-01",
+        "field": "for_lt_total_net",
+        "archived_value": "-10129",
+        "current_rolling_value": "-10137",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2025-12-01",
+        "field": "for_lt_eqty_net",
+        "archived_value": "2477",
+        "current_rolling_value": "2469",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2026-01-01",
+        "field": "for_lt_total_net",
+        "archived_value": "17914",
+        "current_rolling_value": "17845",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2026-01-01",
+        "field": "for_lt_eqty_net",
+        "archived_value": "926",
+        "current_rolling_value": "857",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2026-06-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "3037131",
+        "current_rolling_value": "3037983",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2026-06-01",
+        "field": "for_lt_total_net",
+        "archived_value": "-8537",
+        "current_rolling_value": "-8538",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2026-06-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "1400499",
+        "current_rolling_value": "1400381",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2026-06-01",
+        "field": "for_lt_eqty_net",
+        "archived_value": "423",
+        "current_rolling_value": "422",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2026-06-01",
+        "field": "for_lt_corp_pos",
+        "archived_value": "315392",
+        "current_rolling_value": "315761",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2026-06-01",
+        "field": "for_lt_agcy_pos",
+        "archived_value": "275009",
+        "current_rolling_value": "275610",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2026-07-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "2998287",
+        "current_rolling_value": "2999153",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2026-07-01",
+        "field": "for_lt_total_net",
+        "archived_value": "-6454",
+        "current_rolling_value": "-6591",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2026-07-01",
+        "field": "for_lt_treas_net",
+        "archived_value": "-8846",
+        "current_rolling_value": "-8989",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2026-07-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "1392349",
+        "current_rolling_value": "1392106",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2026-07-01",
+        "field": "for_lt_eqty_net",
+        "archived_value": "1993",
+        "current_rolling_value": "1999",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2026-07-01",
+        "field": "for_lt_corp_pos",
+        "archived_value": "312700",
+        "current_rolling_value": "313809",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2026-08-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "3055693",
+        "current_rolling_value": "3056802",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2026-08-01",
+        "field": "for_lt_total_net",
+        "archived_value": "16218",
+        "current_rolling_value": "16200",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2026-08-01",
+        "field": "for_lt_treas_net",
+        "archived_value": "11858",
+        "current_rolling_value": "11840",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2026-08-01",
+        "field": "for_lt_corp_pos",
+        "archived_value": "314535",
+        "current_rolling_value": "315644",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2026-09-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "3036999",
+        "current_rolling_value": "3037037",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_giappone.csv",
+        "date": "2026-09-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "1427883",
+        "current_rolling_value": "1427921",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2024-12-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "31624151",
+        "current_rolling_value": "31735235",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2024-12-01",
+        "field": "for_lt_total_net",
+        "archived_value": "67760",
+        "current_rolling_value": "78127",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2024-12-01",
+        "field": "for_lt_treas_pos",
+        "archived_value": "7313969",
+        "current_rolling_value": "7315630",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2024-12-01",
+        "field": "for_lt_treas_net",
+        "archived_value": "-35836",
+        "current_rolling_value": "-35310",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2024-12-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "18363623",
+        "current_rolling_value": "18451121",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2024-12-01",
+        "field": "for_lt_eqty_net",
+        "archived_value": "60685",
+        "current_rolling_value": "68238",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2024-12-01",
+        "field": "for_lt_corp_pos",
+        "archived_value": "4591542",
+        "current_rolling_value": "4613416",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2024-12-01",
+        "field": "for_lt_agcy_pos",
+        "archived_value": "1355017",
+        "current_rolling_value": "1355068",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-01-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "32120538",
+        "current_rolling_value": "32228075",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-01-01",
+        "field": "for_lt_total_net",
+        "archived_value": "1822",
+        "current_rolling_value": "10907",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-01-01",
+        "field": "for_lt_treas_pos",
+        "archived_value": "7279343",
+        "current_rolling_value": "7279507",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-01-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "18861965",
+        "current_rolling_value": "18948352",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-01-01",
+        "field": "for_lt_eqty_net",
+        "archived_value": "-17413",
+        "current_rolling_value": "-8078",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-01-01",
+        "field": "for_lt_corp_pos",
+        "archived_value": "4623814",
+        "current_rolling_value": "4644755",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-01-01",
+        "field": "for_lt_agcy_pos",
+        "archived_value": "1355416",
+        "current_rolling_value": "1355461",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-02-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "32098715",
+        "current_rolling_value": "32208658",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-02-01",
+        "field": "for_lt_total_net",
+        "archived_value": "141739",
+        "current_rolling_value": "151181",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-02-01",
+        "field": "for_lt_treas_pos",
+        "archived_value": "7499810",
+        "current_rolling_value": "7499975",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-02-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "18554064",
+        "current_rolling_value": "18642810",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-02-01",
+        "field": "for_lt_eqty_net",
+        "archived_value": "20559",
+        "current_rolling_value": "29173",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-02-01",
+        "field": "for_lt_corp_pos",
+        "archived_value": "4670859",
+        "current_rolling_value": "4691768",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-02-01",
+        "field": "for_lt_agcy_pos",
+        "archived_value": "1373982",
+        "current_rolling_value": "1374105",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-03-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "31368789",
+        "current_rolling_value": "31486349",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-03-01",
+        "field": "for_lt_total_net",
+        "archived_value": "183047",
+        "current_rolling_value": "195542",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-03-01",
+        "field": "for_lt_treas_pos",
+        "archived_value": "7637370",
+        "current_rolling_value": "7637552",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-03-01",
+        "field": "for_lt_treas_net",
+        "archived_value": "127977",
+        "current_rolling_value": "127994",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-03-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "17666552",
+        "current_rolling_value": "17761652",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-03-01",
+        "field": "for_lt_eqty_net",
+        "archived_value": "5355",
+        "current_rolling_value": "16344",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-03-01",
+        "field": "for_lt_corp_pos",
+        "archived_value": "4705494",
+        "current_rolling_value": "4727660",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-03-01",
+        "field": "for_lt_agcy_pos",
+        "archived_value": "1359373",
+        "current_rolling_value": "1359485",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-04-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "31268943",
+        "current_rolling_value": "31363295",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-04-01",
+        "field": "for_lt_total_net",
+        "archived_value": "-67091",
+        "current_rolling_value": "-56910",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-04-01",
+        "field": "for_lt_treas_pos",
+        "archived_value": "7596183",
+        "current_rolling_value": "7596267",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-04-01",
+        "field": "for_lt_treas_net",
+        "archived_value": "-58453",
+        "current_rolling_value": "-58474",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-04-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "17581821",
+        "current_rolling_value": "17656679",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-04-01",
+        "field": "for_lt_eqty_net",
+        "archived_value": "-16802",
+        "current_rolling_value": "-7370",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-04-01",
+        "field": "for_lt_corp_pos",
+        "archived_value": "4753727",
+        "current_rolling_value": "4773056",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-04-01",
+        "field": "for_lt_agcy_pos",
+        "archived_value": "1337212",
+        "current_rolling_value": "1337293",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-05-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "32398907",
+        "current_rolling_value": "32523461",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-05-01",
+        "field": "for_lt_total_net",
+        "archived_value": "316562",
+        "current_rolling_value": "344666",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-05-01",
+        "field": "for_lt_treas_pos",
+        "archived_value": "7619114",
+        "current_rolling_value": "7619200",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-05-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "18654946",
+        "current_rolling_value": "18761040",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-05-01",
+        "field": "for_lt_eqty_net",
+        "archived_value": "115775",
+        "current_rolling_value": "142216",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-05-01",
+        "field": "for_lt_corp_pos",
+        "archived_value": "4789765",
+        "current_rolling_value": "4808058",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-05-01",
+        "field": "for_lt_agcy_pos",
+        "archived_value": "1335082",
+        "current_rolling_value": "1335163",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-06-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "33574537",
+        "current_rolling_value": "33716239",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-06-01",
+        "field": "for_lt_total_net",
+        "archived_value": "199234",
+        "current_rolling_value": "215167",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-06-01",
+        "field": "for_lt_treas_pos",
+        "archived_value": "7673568",
+        "current_rolling_value": "7673641",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-06-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "19674591",
+        "current_rolling_value": "19796238",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-06-01",
+        "field": "for_lt_eqty_net",
+        "archived_value": "163579",
+        "current_rolling_value": "177749",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-06-01",
+        "field": "for_lt_corp_pos",
+        "archived_value": "4884589",
+        "current_rolling_value": "4904537",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-06-01",
+        "field": "for_lt_agcy_pos",
+        "archived_value": "1341789",
+        "current_rolling_value": "1341823",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-07-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "33958784",
+        "current_rolling_value": "34092430",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-07-01",
+        "field": "for_lt_total_net",
+        "archived_value": "65510",
+        "current_rolling_value": "73192",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-07-01",
+        "field": "for_lt_treas_pos",
+        "archived_value": "7694029",
+        "current_rolling_value": "7694076",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-07-01",
+        "field": "for_lt_treas_net",
+        "archived_value": "43693",
+        "current_rolling_value": "43695",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-07-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "20028441",
+        "current_rolling_value": "20142804",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-07-01",
+        "field": "for_lt_eqty_net",
+        "archived_value": "-18525",
+        "current_rolling_value": "-11885",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-07-01",
+        "field": "for_lt_corp_pos",
+        "archived_value": "4890964",
+        "current_rolling_value": "4910161",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-07-01",
+        "field": "for_lt_agcy_pos",
+        "archived_value": "1345350",
+        "current_rolling_value": "1345389",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-08-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "34626597",
+        "current_rolling_value": "34761398",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-08-01",
+        "field": "for_lt_total_net",
+        "archived_value": "180271",
+        "current_rolling_value": "194237",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-08-01",
+        "field": "for_lt_treas_pos",
+        "archived_value": "7807864",
+        "current_rolling_value": "7807925",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-08-01",
+        "field": "for_lt_treas_net",
+        "archived_value": "49014",
+        "current_rolling_value": "49026",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-08-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "20485718",
+        "current_rolling_value": "20602235",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-08-01",
+        "field": "for_lt_eqty_net",
+        "archived_value": "87246",
+        "current_rolling_value": "100453",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-08-01",
+        "field": "for_lt_corp_pos",
+        "archived_value": "4964627",
+        "current_rolling_value": "4982804",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-08-01",
+        "field": "for_lt_agcy_pos",
+        "archived_value": "1368388",
+        "current_rolling_value": "1368434",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-09-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "35540225",
+        "current_rolling_value": "35682324",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-09-01",
+        "field": "for_lt_total_net",
+        "archived_value": "204363",
+        "current_rolling_value": "218748",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-09-01",
+        "field": "for_lt_treas_pos",
+        "archived_value": "7818348",
+        "current_rolling_value": "7818413",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-09-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "21281409",
+        "current_rolling_value": "21401781",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-09-01",
+        "field": "for_lt_eqty_net",
+        "archived_value": "128058",
+        "current_rolling_value": "139993",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-09-01",
+        "field": "for_lt_corp_pos",
+        "archived_value": "5056659",
+        "current_rolling_value": "5078279",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-09-01",
+        "field": "for_lt_agcy_pos",
+        "archived_value": "1383809",
+        "current_rolling_value": "1383851",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-10-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "36052016",
+        "current_rolling_value": "36185630",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-10-01",
+        "field": "for_lt_total_net",
+        "archived_value": "52808",
+        "current_rolling_value": "69347",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-10-01",
+        "field": "for_lt_treas_pos",
+        "archived_value": "7791890",
+        "current_rolling_value": "7791979",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-10-01",
+        "field": "for_lt_treas_net",
+        "archived_value": "-58158",
+        "current_rolling_value": "-58135",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-10-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "21776584",
+        "current_rolling_value": "21891224",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-10-01",
+        "field": "for_lt_eqty_net",
+        "archived_value": "60227",
+        "current_rolling_value": "76896",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-10-01",
+        "field": "for_lt_corp_pos",
+        "archived_value": "5078802",
+        "current_rolling_value": "5097645",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-10-01",
+        "field": "for_lt_agcy_pos",
+        "archived_value": "1404740",
+        "current_rolling_value": "1404782",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-11-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "36338303",
+        "current_rolling_value": "36513130",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-11-01",
+        "field": "for_lt_total_net",
+        "archived_value": "215554",
+        "current_rolling_value": "243205",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-11-01",
+        "field": "for_lt_treas_pos",
+        "archived_value": "7911510",
+        "current_rolling_value": "7911598",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-11-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "21891470",
+        "current_rolling_value": "22046705",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-11-01",
+        "field": "for_lt_eqty_net",
+        "archived_value": "94518",
+        "current_rolling_value": "122118",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-11-01",
+        "field": "for_lt_corp_pos",
+        "archived_value": "5136754",
+        "current_rolling_value": "5156216",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-11-01",
+        "field": "for_lt_agcy_pos",
+        "archived_value": "1398569",
+        "current_rolling_value": "1398611",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-12-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "36494614",
+        "current_rolling_value": "36494613",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-12-01",
+        "field": "for_lt_total_net",
+        "archived_value": "124744",
+        "current_rolling_value": "-41346",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-12-01",
+        "field": "for_lt_treas_net",
+        "archived_value": "-21677",
+        "current_rolling_value": "-21658",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-12-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "22127855",
+        "current_rolling_value": "22127854",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2025-12-01",
+        "field": "for_lt_eqty_net",
+        "archived_value": "119033",
+        "current_rolling_value": "-37579",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-01-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "36807683",
+        "current_rolling_value": "36807688",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-01-01",
+        "field": "for_lt_total_net",
+        "archived_value": "61202",
+        "current_rolling_value": "-95634",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-01-01",
+        "field": "for_lt_treas_pos",
+        "archived_value": "7849689",
+        "current_rolling_value": "7849688",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-01-01",
+        "field": "for_lt_treas_net",
+        "archived_value": "48461",
+        "current_rolling_value": "49093",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-01-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "22379578",
+        "current_rolling_value": "22379581",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-01-01",
+        "field": "for_lt_eqty_net",
+        "archived_value": "-9109",
+        "current_rolling_value": "-164655",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-01-01",
+        "field": "for_lt_corp_pos",
+        "archived_value": "5185087",
+        "current_rolling_value": "5185090",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-04-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "37740100",
+        "current_rolling_value": "37761997",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-04-01",
+        "field": "for_lt_corp_pos",
+        "archived_value": "5247862",
+        "current_rolling_value": "5269759",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-05-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "39159498",
+        "current_rolling_value": "39199587",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-05-01",
+        "field": "for_lt_total_net",
+        "archived_value": "262845",
+        "current_rolling_value": "280698",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-05-01",
+        "field": "for_lt_corp_pos",
+        "archived_value": "5321342",
+        "current_rolling_value": "5361431",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-06-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "39195788",
+        "current_rolling_value": "39192326",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-06-01",
+        "field": "for_lt_total_net",
+        "archived_value": "210958",
+        "current_rolling_value": "211115",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-06-01",
+        "field": "for_lt_treas_pos",
+        "archived_value": "7872325",
+        "current_rolling_value": "7872326",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-06-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "24506565",
+        "current_rolling_value": "24501870",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-06-01",
+        "field": "for_lt_eqty_net",
+        "archived_value": "182874",
+        "current_rolling_value": "183031",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-06-01",
+        "field": "for_lt_corp_pos",
+        "archived_value": "5377600",
+        "current_rolling_value": "5378207",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-06-01",
+        "field": "for_lt_agcy_pos",
+        "archived_value": "1439298",
+        "current_rolling_value": "1439923",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-07-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "38864863",
+        "current_rolling_value": "38884067",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-07-01",
+        "field": "for_lt_total_net",
+        "archived_value": "40616",
+        "current_rolling_value": "40179",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-07-01",
+        "field": "for_lt_treas_pos",
+        "archived_value": "7783259",
+        "current_rolling_value": "7783280",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-07-01",
+        "field": "for_lt_treas_net",
+        "archived_value": "-3560",
+        "current_rolling_value": "-3703",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-07-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "24341337",
+        "current_rolling_value": "24359804",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-07-01",
+        "field": "for_lt_eqty_net",
+        "archived_value": "3705",
+        "current_rolling_value": "3435",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-07-01",
+        "field": "for_lt_corp_pos",
+        "archived_value": "5316962",
+        "current_rolling_value": "5317678",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-08-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "39905701",
+        "current_rolling_value": "39909734",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-08-01",
+        "field": "for_lt_total_net",
+        "archived_value": "307038",
+        "current_rolling_value": "112118",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-08-01",
+        "field": "for_lt_treas_net",
+        "archived_value": "108603",
+        "current_rolling_value": "108705",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-08-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "25187922",
+        "current_rolling_value": "25187919",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-08-01",
+        "field": "for_lt_eqty_net",
+        "archived_value": "149928",
+        "current_rolling_value": "-47397",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-08-01",
+        "field": "for_lt_corp_pos",
+        "archived_value": "5395122",
+        "current_rolling_value": "5399158",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-09-01",
+        "field": "for_lt_total_pos",
+        "archived_value": "39751546",
+        "current_rolling_value": "39755769",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-09-01",
+        "field": "for_lt_total_net",
+        "archived_value": "186707",
+        "current_rolling_value": "191727",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-09-01",
+        "field": "for_lt_eqty_pos",
+        "archived_value": "25217530",
+        "current_rolling_value": "25219555",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-09-01",
+        "field": "for_lt_eqty_net",
+        "archived_value": "66790",
+        "current_rolling_value": "66787",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      },
+      {
+        "path": "data/external/tic/slt_totale.csv",
+        "date": "2026-09-01",
+        "field": "for_lt_corp_pos",
+        "archived_value": "5327067",
+        "current_rolling_value": "5329265",
+        "observed_at": "2026-12-28T20:25:05.039090Z"
+      }
+    ],
+    "old_periods_unmatched": []
+  },
+  "auctions": {
+    "source": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/treasury-securities-auctions-data-updated",
+    "api": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/treasury_securities_auctions_v2",
+    "query": "comp_auction_close_date:gte:2026-12-16,comp_auction_close_date:lte:2026-12-28; page[size]=100",
+    "api_response_sha256": "6dd89b500830d3a1b1525a4f701ffdb8aa49c27f558784f48258e01ba205a044",
+    "overlap_matched_old_rows": 6,
+    "overlap_source_sha256": "23740502aa9765eb51682a013bb7ecfd987e8e0c06877344575a80869cfe627f",
+    "overlap_only_rounding_tolerance_relative": "6e-10 (old serialized numeric precision); new exact represented values",
+    "publication_note": "Verified official PDFs. API record_date is not initial public timestamp (can be later than capture); do not use it as publication date. Conservative available_at = actual verification; old +15 minute estimates unchanged and not validated. Missing coupon or yield remains empty; bill discount/investment rates separate.",
+    "records": [
+      {
+        "auction_date": "2026-12-16",
+        "cusip": "912797XS1",
+        "result_pdf": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261216_1.pdf",
+        "result_pdf_sha256": "a7a0b74551063b36ed85642f5bb044b3efd6a3d1d419f2643a87c5c1a3eb9ec8",
+        "pdf_crosscheck": "date, CUSIP, bid-to-cover",
+        "api_record_date": "2026-12-22",
+        "available_at": "2026-12-28T20:25:05.039090Z",
+        "high_discount_rate_pct": "4.365",
+        "investment_rate_pct": "4.490",
+        "discount_margin_pct": null,
+        "mapped_row": {
+          "date": "2026-12-16",
+          "available_at": "2026-12-28T20:25:05.039090Z",
+          "cusip": "912797XS1",
+          "security_type": "Bill",
+          "security_term": "17-Week",
+          "closing_time": "11:30 AM",
+          "reopening": "No",
+          "tips": "",
+          "frn": "",
+          "offering_amount": "75000000000",
+          "total_tendered": "235488395000",
+          "total_accepted": "75001165700",
+          "bid_to_cover": "3.14",
+          "high_yield": "",
+          "median_yield": "",
+          "low_yield": "",
+          "coupon": "",
+          "allotted_at_high_pct": "",
+          "competitive_awarded": "73548469700",
+          "primary_dealers_awarded": "22564457500",
+          "direct_bidders_awarded": "3771899000",
+          "indirect_bidders_awarded": "47212113200",
+          "soma_holdings": "22184491600",
+          "issue_date": "2026-12-22T00:00:00",
+          "maturity_date": "2027-04-20T00:00:00",
+          "primary_dealers_share": "0.3067971038967789699640752689",
+          "direct_bidders_share": "0.05128453406828667163961400546",
+          "indirect_bidders_share": "0.6419183620349343583963107257"
+        }
+      },
+      {
+        "auction_date": "2026-12-17",
+        "cusip": "912797WQ6",
+        "result_pdf": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261217_1.pdf",
+        "result_pdf_sha256": "d60ae6ef6712cbdd597d2f40000103fc415bcd142f29668fafde63dbfc7d49cf",
+        "pdf_crosscheck": "date, CUSIP, bid-to-cover",
+        "api_record_date": "2026-12-22",
+        "available_at": "2026-12-28T20:25:05.039090Z",
+        "high_discount_rate_pct": "4.135",
+        "investment_rate_pct": "4.206",
+        "discount_margin_pct": null,
+        "mapped_row": {
+          "date": "2026-12-17",
+          "available_at": "2026-12-28T20:25:05.039090Z",
+          "cusip": "912797WQ6",
+          "security_type": "Bill",
+          "security_term": "4-Week",
+          "closing_time": "11:30 AM",
+          "reopening": "Yes",
+          "tips": "",
+          "frn": "",
+          "offering_amount": "100000000000",
+          "total_tendered": "293954690700",
+          "total_accepted": "100000403100",
+          "bid_to_cover": "2.94",
+          "high_yield": "",
+          "median_yield": "",
+          "low_yield": "",
+          "coupon": "",
+          "allotted_at_high_pct": "",
+          "competitive_awarded": "92524264700",
+          "primary_dealers_awarded": "28203115000",
+          "direct_bidders_awarded": "3463940000",
+          "indirect_bidders_awarded": "60857209700",
+          "soma_holdings": "22184491600",
+          "issue_date": "2026-12-22T00:00:00",
+          "maturity_date": "2027-01-19T00:00:00",
+          "primary_dealers_share": "0.3048185802010486012541097233",
+          "direct_bidders_share": "0.03743817917636474878140804074",
+          "indirect_bidders_share": "0.6577432406225866499644822360"
+        }
+      },
+      {
+        "auction_date": "2026-12-17",
+        "cusip": "912797WZ6",
+        "result_pdf": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261217_2.pdf",
+        "result_pdf_sha256": "df0b04daa063ba89387e3db8660264d2cf6b2ce22f628aba543ea500d6c507ec",
+        "pdf_crosscheck": "date, CUSIP, bid-to-cover",
+        "api_record_date": "2026-12-22",
+        "available_at": "2026-12-28T20:25:05.039090Z",
+        "high_discount_rate_pct": "4.245",
+        "investment_rate_pct": "4.333",
+        "discount_margin_pct": null,
+        "mapped_row": {
+          "date": "2026-12-17",
+          "available_at": "2026-12-28T20:25:05.039090Z",
+          "cusip": "912797WZ6",
+          "security_type": "Bill",
+          "security_term": "8-Week",
+          "closing_time": "11:30 AM",
+          "reopening": "Yes",
+          "tips": "",
+          "frn": "",
+          "offering_amount": "95000000000",
+          "total_tendered": "266832027300",
+          "total_accepted": "95000419800",
+          "bid_to_cover": "2.81",
+          "high_yield": "",
+          "median_yield": "",
+          "low_yield": "",
+          "coupon": "",
+          "allotted_at_high_pct": "",
+          "competitive_awarded": "91745835500",
+          "primary_dealers_awarded": "28969450000",
+          "direct_bidders_awarded": "5940900000",
+          "indirect_bidders_awarded": "56835485500",
+          "soma_holdings": "22184491600",
+          "issue_date": "2026-12-22T00:00:00",
+          "maturity_date": "2027-02-16T00:00:00",
+          "primary_dealers_share": "0.3157576563788554740449227257",
+          "direct_bidders_share": "0.06475389283473253671552209037",
+          "indirect_bidders_share": "0.6194884507864119892395551840"
+        }
+      },
+      {
+        "auction_date": "2026-12-21",
+        "cusip": "912797WL7",
+        "result_pdf": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261221_1.pdf",
+        "result_pdf_sha256": "e94e439d23bac9f3e896c1618c7238ffc4e287dc8baca7c06347c16e89296d7d",
+        "pdf_crosscheck": "date, CUSIP, bid-to-cover",
+        "api_record_date": "2026-12-24",
+        "available_at": "2026-12-28T20:25:05.039090Z",
+        "high_discount_rate_pct": "4.345",
+        "investment_rate_pct": "4.454",
+        "discount_margin_pct": null,
+        "mapped_row": {
+          "date": "2026-12-21",
+          "available_at": "2026-12-28T20:25:05.039090Z",
+          "cusip": "912797WL7",
+          "security_type": "Bill",
+          "security_term": "13-Week",
+          "closing_time": "11:30 AM",
+          "reopening": "Yes",
+          "tips": "",
+          "frn": "",
+          "offering_amount": "95000000000",
+          "total_tendered": "267657803900",
+          "total_accepted": "95000803900",
+          "bid_to_cover": "2.82",
+          "high_yield": "",
+          "median_yield": "",
+          "low_yield": "",
+          "coupon": "",
+          "allotted_at_high_pct": "",
+          "competitive_awarded": "92319743000",
+          "primary_dealers_awarded": "30924000000",
+          "direct_bidders_awarded": "7174000000",
+          "indirect_bidders_awarded": "54221743000",
+          "soma_holdings": "27676347100",
+          "issue_date": "2026-12-24T00:00:00",
+          "maturity_date": "2027-03-25T00:00:00",
+          "primary_dealers_share": "0.3349662704325335914334163604",
+          "direct_bidders_share": "0.07770818859406920142747797727",
+          "indirect_bidders_share": "0.5873255409733972071391056624"
+        }
+      },
+      {
+        "auction_date": "2026-12-21",
+        "cusip": "912797XN2",
+        "result_pdf": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261221_2.pdf",
+        "result_pdf_sha256": "ec6dd66ba165bf99cb70e2d14c0139df172fcc97799f173c0b127cebbd23dc86",
+        "pdf_crosscheck": "date, CUSIP, bid-to-cover",
+        "api_record_date": "2026-12-24",
+        "available_at": "2026-12-28T20:25:05.039090Z",
+        "high_discount_rate_pct": "4.500",
+        "investment_rate_pct": "4.669",
+        "discount_margin_pct": null,
+        "mapped_row": {
+          "date": "2026-12-21",
+          "available_at": "2026-12-28T20:25:05.039090Z",
+          "cusip": "912797XN2",
+          "security_type": "Bill",
+          "security_term": "26-Week",
+          "closing_time": "11:30 AM",
+          "reopening": "No",
+          "tips": "",
+          "frn": "",
+          "offering_amount": "82000000000",
+          "total_tendered": "220900591000",
+          "total_accepted": "82000281000",
+          "bid_to_cover": "2.69",
+          "high_yield": "",
+          "median_yield": "",
+          "low_yield": "",
+          "coupon": "",
+          "allotted_at_high_pct": "",
+          "competitive_awarded": "80069342000",
+          "primary_dealers_awarded": "29513480000",
+          "direct_bidders_awarded": "8234470000",
+          "indirect_bidders_awarded": "42321392000",
+          "soma_holdings": "27676347100",
+          "issue_date": "2026-12-24T00:00:00",
+          "maturity_date": "2027-06-24T00:00:00",
+          "primary_dealers_share": "0.3685990075951916777335325174",
+          "direct_bidders_share": "0.1028417343557038348085837898",
+          "indirect_bidders_share": "0.5285592580491044874578836929"
+        }
+      },
+      {
+        "auction_date": "2026-12-22",
+        "cusip": "912797VV6",
+        "result_pdf": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261222_1.pdf",
+        "result_pdf_sha256": "4d57d0c47995a78d289a0c9e78edb85e4a2a9c56ec162cde365f7d4b9a58cfba",
+        "pdf_crosscheck": "date, CUSIP, bid-to-cover",
+        "api_record_date": "2026-12-24",
+        "available_at": "2026-12-28T20:25:05.039090Z",
+        "high_discount_rate_pct": "4.220",
+        "investment_rate_pct": "4.300",
+        "discount_margin_pct": null,
+        "mapped_row": {
+          "date": "2026-12-22",
+          "available_at": "2026-12-28T20:25:05.039090Z",
+          "cusip": "912797VV6",
+          "security_type": "Bill",
+          "security_term": "6-Week",
+          "closing_time": "11:30 AM",
+          "reopening": "Yes",
+          "tips": "",
+          "frn": "",
+          "offering_amount": "90000000000",
+          "total_tendered": "248684003900",
+          "total_accepted": "90000538800",
+          "bid_to_cover": "2.76",
+          "high_yield": "",
+          "median_yield": "",
+          "low_yield": "",
+          "coupon": "",
+          "allotted_at_high_pct": "",
+          "competitive_awarded": "86595661900",
+          "primary_dealers_awarded": "26777255000",
+          "direct_bidders_awarded": "5583510000",
+          "indirect_bidders_awarded": "54234896900",
+          "soma_holdings": "27676347100",
+          "issue_date": "2026-12-24T00:00:00",
+          "maturity_date": "2027-02-04T00:00:00",
+          "primary_dealers_share": "0.3092216678350720014532275317",
+          "direct_bidders_share": "0.06447794124430614231496508718",
+          "indirect_bidders_share": "0.6263003909206218562318073811"
+        }
+      },
+      {
+        "auction_date": "2026-12-22",
+        "cusip": "912797XL6",
+        "result_pdf": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261222_2.pdf",
+        "result_pdf_sha256": "b626a95ee133db9d3b401209e2861de5cd15441419e9315808cfae5a87f88d55",
+        "pdf_crosscheck": "date, CUSIP, bid-to-cover",
+        "api_record_date": "2026-12-24",
+        "available_at": "2026-12-28T20:25:05.039090Z",
+        "high_discount_rate_pct": "4.515",
+        "investment_rate_pct": "4.741",
+        "discount_margin_pct": null,
+        "mapped_row": {
+          "date": "2026-12-22",
+          "available_at": "2026-12-28T20:25:05.039090Z",
+          "cusip": "912797XL6",
+          "security_type": "Bill",
+          "security_term": "52-Week",
+          "closing_time": "11:30 AM",
+          "reopening": "No",
+          "tips": "",
+          "frn": "",
+          "offering_amount": "54000000000",
+          "total_tendered": "175710198100",
+          "total_accepted": "54000631100",
+          "bid_to_cover": "3.25",
+          "high_yield": "",
+          "median_yield": "",
+          "low_yield": "",
+          "coupon": "",
+          "allotted_at_high_pct": "",
+          "competitive_awarded": "52445899000",
+          "primary_dealers_awarded": "12752380000",
+          "direct_bidders_awarded": "2084190000",
+          "indirect_bidders_awarded": "37609329000",
+          "soma_holdings": "27676347100",
+          "issue_date": "2026-12-24T00:00:00",
+          "maturity_date": "2027-12-23T00:00:00",
+          "primary_dealers_share": "0.2431530442446987132397139384",
+          "direct_bidders_share": "0.03973980882661578553549058240",
+          "indirect_bidders_share": "0.7171071469286855012247954792"
+        }
+      },
+      {
+        "auction_date": "2026-12-22",
+        "cusip": "912810UZ9",
+        "result_pdf": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261222_3.pdf",
+        "result_pdf_sha256": "e1ee54ff0d081a13eee374333a7ff72e6107b3e58d33b8347592758705fb45fc",
+        "pdf_crosscheck": "date, CUSIP, bid-to-cover",
+        "api_record_date": "2026-12-28",
+        "available_at": "2026-12-28T20:25:05.039090Z",
+        "high_discount_rate_pct": null,
+        "investment_rate_pct": null,
+        "discount_margin_pct": null,
+        "mapped_row": {
+          "date": "2026-12-22",
+          "available_at": "2026-12-28T20:25:05.039090Z",
+          "cusip": "912810UZ9",
+          "security_type": "Bond",
+          "security_term": "19-Year 11-Month",
+          "closing_time": "01:00 PM",
+          "reopening": "Yes",
+          "tips": "No",
+          "frn": "No",
+          "offering_amount": "13000000000",
+          "total_tendered": "36392905100",
+          "total_accepted": "13000012100",
+          "bid_to_cover": "2.80",
+          "high_yield": "5.440",
+          "median_yield": "5.390",
+          "low_yield": "4.445",
+          "coupon": "5.375",
+          "allotted_at_high_pct": "19.58",
+          "competitive_awarded": "12928047000",
+          "primary_dealers_awarded": "810391000",
+          "direct_bidders_awarded": "4159916000",
+          "indirect_bidders_awarded": "7957740000",
+          "soma_holdings": "0",
+          "issue_date": "2026-12-28T00:00:00",
+          "maturity_date": "2046-11-15T00:00:00",
+          "primary_dealers_share": "0.06268471950945104082619749139",
+          "direct_bidders_share": "0.3217745108754632466914762918",
+          "indirect_bidders_share": "0.6155407696150857124823262168"
+        }
+      },
+      {
+        "auction_date": "2026-12-23",
+        "cusip": "912797XT9",
+        "result_pdf": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261223_2.pdf",
+        "result_pdf_sha256": "77e280b36801218f09ca2ba0c38f4a50266279fd55336fdca77437ab13f856bb",
+        "pdf_crosscheck": "date, CUSIP, bid-to-cover",
+        "api_record_date": "2026-12-29",
+        "available_at": "2026-12-28T20:25:05.039090Z",
+        "high_discount_rate_pct": "4.435",
+        "investment_rate_pct": "4.563",
+        "discount_margin_pct": null,
+        "mapped_row": {
+          "date": "2026-12-23",
+          "available_at": "2026-12-28T20:25:05.039090Z",
+          "cusip": "912797XT9",
+          "security_type": "Bill",
+          "security_term": "17-Week",
+          "closing_time": "11:30 AM",
+          "reopening": "No",
+          "tips": "",
+          "frn": "",
+          "offering_amount": "75000000000",
+          "total_tendered": "222172081000",
+          "total_accepted": "75000206000",
+          "bid_to_cover": "2.96",
+          "high_yield": "",
+          "median_yield": "",
+          "low_yield": "",
+          "coupon": "",
+          "allotted_at_high_pct": "",
+          "competitive_awarded": "73806950000",
+          "primary_dealers_awarded": "27775825000",
+          "direct_bidders_awarded": "5676950000",
+          "indirect_bidders_awarded": "40354175000",
+          "soma_holdings": "19849613300",
+          "issue_date": "2026-12-29T00:00:00",
+          "maturity_date": "2027-04-27T00:00:00",
+          "primary_dealers_share": "0.3763307520497730904745420316",
+          "direct_bidders_share": "0.07691619827130100891582703255",
+          "indirect_bidders_share": "0.5467530496789259006096309358"
+        }
+      },
+      {
+        "auction_date": "2026-12-23",
+        "cusip": "91282CRR4",
+        "result_pdf": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261223_3.pdf",
+        "result_pdf_sha256": "b8b9ec0ccc1149ad5b0054d4986776c1c64c63d66b148c0ba694dae336f8d2bd",
+        "pdf_crosscheck": "date, CUSIP, bid-to-cover",
+        "api_record_date": "2026-12-31",
+        "available_at": "2026-12-28T20:25:05.039090Z",
+        "high_discount_rate_pct": null,
+        "investment_rate_pct": null,
+        "discount_margin_pct": null,
+        "mapped_row": {
+          "date": "2026-12-23",
+          "available_at": "2026-12-28T20:25:05.039090Z",
+          "cusip": "91282CRR4",
+          "security_type": "Note",
+          "security_term": "4-Year 10-Month",
+          "closing_time": "01:00 PM",
+          "reopening": "Yes",
+          "tips": "Yes",
+          "frn": "No",
+          "offering_amount": "24000000000",
+          "total_tendered": "62887082800",
+          "total_accepted": "24000017100",
+          "bid_to_cover": "2.62",
+          "high_yield": "2.712",
+          "median_yield": "2.665",
+          "low_yield": "2.610",
+          "coupon": "2.250",
+          "allotted_at_high_pct": "28.36",
+          "competitive_awarded": "23848118300",
+          "primary_dealers_awarded": "1115000000",
+          "direct_bidders_awarded": "5488934300",
+          "indirect_bidders_awarded": "17244184000",
+          "soma_holdings": "20391415500",
+          "issue_date": "2026-12-31T00:00:00",
+          "maturity_date": "2031-10-15T00:00:00",
+          "primary_dealers_share": "0.04675421288898923316729773183",
+          "direct_bidders_share": "0.2301621549738790083073346713",
+          "indirect_bidders_share": "0.7230836321371317585253675968"
+        }
+      },
+      {
+        "auction_date": "2026-12-23",
+        "cusip": "91282CRS2",
+        "result_pdf": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261223_1.pdf",
+        "result_pdf_sha256": "5ee2835dd7b89660d2e741dd0fb293b4633677bdd24a02cd123e7b00174b7815",
+        "pdf_crosscheck": "date, CUSIP, bid-to-cover",
+        "api_record_date": "2026-12-28",
+        "available_at": "2026-12-28T20:25:05.039090Z",
+        "high_discount_rate_pct": null,
+        "investment_rate_pct": null,
+        "discount_margin_pct": "0.075",
+        "mapped_row": {
+          "date": "2026-12-23",
+          "available_at": "2026-12-28T20:25:05.039090Z",
+          "cusip": "91282CRS2",
+          "security_type": "Note",
+          "security_term": "1-Year 10-Month",
+          "closing_time": "11:30 AM",
+          "reopening": "Yes",
+          "tips": "No",
+          "frn": "Yes",
+          "offering_amount": "28000000000",
+          "total_tendered": "79512329700",
+          "total_accepted": "28000112700",
+          "bid_to_cover": "2.84",
+          "high_yield": "",
+          "median_yield": "",
+          "low_yield": "",
+          "coupon": "",
+          "allotted_at_high_pct": "",
+          "competitive_awarded": "27975783000",
+          "primary_dealers_awarded": "10090870000",
+          "direct_bidders_awarded": "200000000",
+          "indirect_bidders_awarded": "17684913000",
+          "soma_holdings": "0",
+          "issue_date": "2026-12-28T00:00:00",
+          "maturity_date": "2028-10-31T00:00:00",
+          "primary_dealers_share": "0.3607001812960874053105144546",
+          "direct_bidders_share": "0.007149040296745224253419466401",
+          "indirect_bidders_share": "0.6321507784071673704360660790"
+        }
+      },
+      {
+        "auction_date": "2026-12-24",
+        "cusip": "912797WR4",
+        "result_pdf": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261224_1.pdf",
+        "result_pdf_sha256": "7346efc45d962aa0770653ff1e06a88f48a96ff0cb2c0be5b7d11e0a2e8c3800",
+        "pdf_crosscheck": "date, CUSIP, bid-to-cover",
+        "api_record_date": "2026-12-29",
+        "available_at": "2026-12-28T20:25:05.039090Z",
+        "high_discount_rate_pct": "4.165",
+        "investment_rate_pct": "4.237",
+        "discount_margin_pct": null,
+        "mapped_row": {
+          "date": "2026-12-24",
+          "available_at": "2026-12-28T20:25:05.039090Z",
+          "cusip": "912797WR4",
+          "security_type": "Bill",
+          "security_term": "4-Week",
+          "closing_time": "10:00 AM",
+          "reopening": "Yes",
+          "tips": "",
+          "frn": "",
+          "offering_amount": "90000000000",
+          "total_tendered": "260046737400",
+          "total_accepted": "90000197400",
+          "bid_to_cover": "2.89",
+          "high_yield": "",
+          "median_yield": "",
+          "low_yield": "",
+          "coupon": "",
+          "allotted_at_high_pct": "",
+          "competitive_awarded": "82625529000",
+          "primary_dealers_awarded": "22953200000",
+          "direct_bidders_awarded": "4000000000",
+          "indirect_bidders_awarded": "55672329000",
+          "soma_holdings": "19849613300",
+          "issue_date": "2026-12-29T00:00:00",
+          "maturity_date": "2027-01-26T00:00:00",
+          "primary_dealers_share": "0.2777979188490278833797239592",
+          "direct_bidders_share": "0.04841118778192633417209347005",
+          "indirect_bidders_share": "0.6737908933690457824481825708"
+        }
+      },
+      {
+        "auction_date": "2026-12-24",
+        "cusip": "912797XA0",
+        "result_pdf": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261224_2.pdf",
+        "result_pdf_sha256": "5142f02cf8bd74f8df3e2bd4e4bc05431bd2b29c2b06474c0879b75d1191de60",
+        "pdf_crosscheck": "date, CUSIP, bid-to-cover",
+        "api_record_date": "2026-12-29",
+        "available_at": "2026-12-28T20:25:05.039090Z",
+        "high_discount_rate_pct": "4.295",
+        "investment_rate_pct": "4.384",
+        "discount_margin_pct": null,
+        "mapped_row": {
+          "date": "2026-12-24",
+          "available_at": "2026-12-28T20:25:05.039090Z",
+          "cusip": "912797XA0",
+          "security_type": "Bill",
+          "security_term": "8-Week",
+          "closing_time": "10:00 AM",
+          "reopening": "Yes",
+          "tips": "",
+          "frn": "",
+          "offering_amount": "95000000000",
+          "total_tendered": "291783179300",
+          "total_accepted": "95000885300",
+          "bid_to_cover": "3.07",
+          "high_yield": "",
+          "median_yield": "",
+          "low_yield": "",
+          "coupon": "",
+          "allotted_at_high_pct": "",
+          "competitive_awarded": "92456641000",
+          "primary_dealers_awarded": "21220500000",
+          "direct_bidders_awarded": "6220600000",
+          "indirect_bidders_awarded": "65015541000",
+          "soma_holdings": "19849613300",
+          "issue_date": "2026-12-29T00:00:00",
+          "maturity_date": "2027-02-23T00:00:00",
+          "primary_dealers_share": "0.2295183966287505512989596929",
+          "direct_bidders_share": "0.06728126755113242757759283078",
+          "indirect_bidders_share": "0.7032003358201170211234474763"
+        }
+      },
+      {
+        "auction_date": "2026-12-28",
+        "cusip": "912797WM5",
+        "result_pdf": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261228_3.pdf",
+        "result_pdf_sha256": "14b73683497bad8eba9fba77b3e0ff86142cce88578b54724ebfc28d638cdec1",
+        "pdf_crosscheck": "date, CUSIP, bid-to-cover",
+        "api_record_date": "2026-12-31",
+        "available_at": "2026-12-28T20:25:05.039090Z",
+        "high_discount_rate_pct": "4.365",
+        "investment_rate_pct": "4.475",
+        "discount_margin_pct": null,
+        "mapped_row": {
+          "date": "2026-12-28",
+          "available_at": "2026-12-28T20:25:05.039090Z",
+          "cusip": "912797WM5",
+          "security_type": "Bill",
+          "security_term": "91-Day",
+          "closing_time": "01:00 PM ET",
+          "reopening": "Yes",
+          "tips": "",
+          "frn": "",
+          "offering_amount": "95000000000",
+          "total_tendered": "277135622600",
+          "total_accepted": "95000430000",
+          "bid_to_cover": "2.92",
+          "high_yield": "",
+          "median_yield": "",
+          "low_yield": "",
+          "coupon": "",
+          "allotted_at_high_pct": "",
+          "competitive_awarded": "91256670500",
+          "primary_dealers_awarded": "28157530000",
+          "direct_bidders_awarded": "8237430000",
+          "indirect_bidders_awarded": "54861710500",
+          "soma_holdings": "24921543200",
+          "issue_date": "2026-12-31T00:00:00",
+          "maturity_date": "2027-04-01T00:00:00",
+          "primary_dealers_share": "0.3085531155774524997600038454",
+          "direct_bidders_share": "0.09026660686683720287603523734",
+          "indirect_bidders_share": "0.6011802775557102973639609172"
+        }
+      },
+      {
+        "auction_date": "2026-12-28",
+        "cusip": "912797XP7",
+        "result_pdf": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261228_2.pdf",
+        "result_pdf_sha256": "86d514ef61b5a3bf941d03ed7495938f87e758f2d4ad4acec977cbe6f2ceb6c9",
+        "pdf_crosscheck": "date, CUSIP, bid-to-cover",
+        "api_record_date": "2026-12-31",
+        "available_at": "2026-12-28T20:25:05.039090Z",
+        "high_discount_rate_pct": "4.510",
+        "investment_rate_pct": "4.679",
+        "discount_margin_pct": null,
+        "mapped_row": {
+          "date": "2026-12-28",
+          "available_at": "2026-12-28T20:25:05.039090Z",
+          "cusip": "912797XP7",
+          "security_type": "Bill",
+          "security_term": "182-Day",
+          "closing_time": "11:30 AM ET",
+          "reopening": "No",
+          "tips": "",
+          "frn": "",
+          "offering_amount": "82000000000",
+          "total_tendered": "247319991000",
+          "total_accepted": "82000635000",
+          "bid_to_cover": "3.02",
+          "high_yield": "",
+          "median_yield": "",
+          "low_yield": "",
+          "coupon": "",
+          "allotted_at_high_pct": "",
+          "competitive_awarded": "79687164000",
+          "primary_dealers_awarded": "24093390000",
+          "direct_bidders_awarded": "8358700000",
+          "indirect_bidders_awarded": "47235074000",
+          "soma_holdings": "24921543200",
+          "issue_date": "2026-12-31T00:00:00",
+          "maturity_date": "2027-07-01T00:00:00",
+          "primary_dealers_share": "0.3023496983780223374494793164",
+          "direct_bidders_share": "0.1048939324782596102930705377",
+          "indirect_bidders_share": "0.5927563691437180522574501459"
+        }
+      },
+      {
+        "auction_date": "2026-12-28",
+        "cusip": "91282CSC6",
+        "result_pdf": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261228_1.pdf",
+        "result_pdf_sha256": "b4311bec79f7fe78853848b0730c07fce7205b3c409c6a9455ce7241f0171baa",
+        "pdf_crosscheck": "date, CUSIP, bid-to-cover",
+        "api_record_date": "2026-12-31",
+        "available_at": "2026-12-28T20:25:05.039090Z",
+        "high_discount_rate_pct": null,
+        "investment_rate_pct": null,
+        "discount_margin_pct": null,
+        "mapped_row": {
+          "date": "2026-12-28",
+          "available_at": "2026-12-28T20:25:05.039090Z",
+          "cusip": "91282CSC6",
+          "security_type": "Note",
+          "security_term": "2-Year",
+          "closing_time": "11:30 AM ET",
+          "reopening": "No",
+          "tips": "No",
+          "frn": "No",
+          "offering_amount": "69000000000",
+          "total_tendered": "170697400000",
+          "total_accepted": "69000000000",
+          "bid_to_cover": "2.47",
+          "high_yield": "4.864",
+          "median_yield": "4.800",
+          "low_yield": "4.700",
+          "coupon": "4.750",
+          "allotted_at_high_pct": "82.00",
+          "competitive_awarded": "68149201000",
+          "primary_dealers_awarded": "6716600000",
+          "direct_bidders_awarded": "23264100000",
+          "indirect_bidders_awarded": "38168501000",
+          "soma_holdings": "20391415500",
+          "issue_date": "2026-12-31T00:00:00",
+          "maturity_date": "2028-12-31T00:00:00",
+          "primary_dealers_share": "0.09855728169138769506630019037",
+          "direct_bidders_share": "0.3413701064521651545114960335",
+          "indirect_bidders_share": "0.5600726118564471504222037761"
+        }
+      },
+      {
+        "auction_date": "2026-12-28",
+        "cusip": "91282CSD4",
+        "result_pdf": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261228_4.pdf",
+        "result_pdf_sha256": "5278e294b2d4f0f627f8f14066265efc7b40d102de00c57207cb8d587f820ca5",
+        "pdf_crosscheck": "date, CUSIP, bid-to-cover",
+        "api_record_date": "2026-12-31",
+        "available_at": "2026-12-28T20:25:05.039090Z",
+        "high_discount_rate_pct": null,
+        "investment_rate_pct": null,
+        "discount_margin_pct": null,
+        "mapped_row": {
+          "date": "2026-12-28",
+          "available_at": "2026-12-28T20:25:05.039090Z",
+          "cusip": "91282CSD4",
+          "security_type": "Note",
+          "security_term": "5-Year",
+          "closing_time": "01:00 PM ET",
+          "reopening": "No",
+          "tips": "No",
+          "frn": "No",
+          "offering_amount": "70000000000",
+          "total_tendered": "158171887500",
+          "total_accepted": "70000002500",
+          "bid_to_cover": "2.26",
+          "high_yield": "4.888",
+          "median_yield": "4.810",
+          "low_yield": "4.750",
+          "coupon": "4.875",
+          "allotted_at_high_pct": "49.19",
+          "competitive_awarded": "69768603000",
+          "primary_dealers_awarded": "6859842500",
+          "direct_bidders_awarded": "20086897500",
+          "indirect_bidders_awarded": "42821863000",
+          "soma_holdings": "20391415500",
+          "issue_date": "2026-12-31T00:00:00",
+          "maturity_date": "2031-12-31T00:00:00",
+          "primary_dealers_share": "0.09832277278075927649002804313",
+          "direct_bidders_share": "0.2879074058570443212113620793",
+          "indirect_bidders_share": "0.6137698213621964022986098776"
+        }
+      }
+    ]
+  },
+  "checks": [
+    "Three TIC series: original row prefix preserved, exact same fields, known codes and October period; current rolling revisions separately observed, not overwritten.",
+    "17 auction records, six overlapping existing rows matched within rounding precision, official result PDFs cross-checked, all keys unique, original bytes preserved.",
+    "Catalog changed only for four recovered paths.",
+    "FDIC: latest entry in repository, United Fidelity Bank 2026-11-27, confirmed by BankFind; no subsequent event established in the sources checked.",
+    "ECB M2 file through October; next November release scheduled 30 December, exact October value not independently verified in this check.",
+    "No claim that all 1,285 paths are current; other rights and missing-source conditions remain."
+  ],
+  "coverage_morning": {
+    "report": "reports/data-publications/2026-12-28-coverage.csv",
+    "path_count": 1285,
+    "published_append": 8,
+    "verified_no_new": 57,
+    "not_verified": 55,
+    "rights_or_paused": 489,
+    "derived_not_regenerated": 262,
+    "derived_blocked_input": 414,
+    "evening_recovered_direct_paths": 4,
+    "evening_new_rows": 20,
+    "remaining_not_verified_morning_paths_excluding_four_recovered_and_FDIC_event_check": 50
+  },
+  "files": [
+    {
+      "path": "data/external/tic/slt_cina.csv",
+      "old_blob": "836351650446fe9e4c339b63e738af9c4902ac09",
+      "new_blob": "ecedb179f0d5740df0a20a05a05448017128d212",
+      "rows_added": 1
+    },
+    {
+      "path": "data/external/tic/slt_giappone.csv",
+      "old_blob": "4fb90fb9e7ebcda48fe9c2613c364278cc92d334",
+      "new_blob": "f8d9184c3cf6b7184deaab4f192becf719b68dd7",
+      "rows_added": 1
+    },
+    {
+      "path": "data/external/tic/slt_totale.csv",
+      "old_blob": "4a93d4b5ef997f1c0c38a0a93d95350032cbb7bb",
+      "new_blob": "86a389fcc4a2195c8e4113ae25c179a8c4326c18",
+      "rows_added": 1
+    },
+    {
+      "path": "data/external/treasurydirect/auctions.csv",
+      "old_blob": "6f44d30714b7a661b8aa7991a492b42801e81217",
+      "new_blob": "7180e2558544174ae3c873faa0a00870758c9d43",
+      "rows_added": 17
+    },
+    {
+      "path": "data/external/catalog.csv",
+      "old_blob": "1da85cbc57b656762092827f56ea6be6ebd094d1",
+      "new_blob": "5326c16bd4f11fc0287f4d2e7474e1b84f7c52ef"
+    }
+  ]
+}
