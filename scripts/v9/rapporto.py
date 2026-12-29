@@ -99,7 +99,8 @@ def riepilogo(D: dict, R: pd.DataFrame) -> pd.DataFrame:
         for chi, C in _per_famiglia(D).items():
             r = {"periodo": periodo, "chi": {"vere": "metodi veri", "caso": "segnali tirati a caso"}[chi], "metodi": int(sum(c.n[p] for c in C))}
             voci = {"budget_100": lambda c: (c.su[0, 0, p], c.n[p]), "budget_25": lambda c: (c.su[0, 2, p], c.n[p]), "media_regole": lambda c: (c.su[0][vere, p].mean(), c.n[p]), "media_regole_fermi": lambda c: (c.fermi[vere, p].mean(), c.n[p]), "budget_a_caso": lambda c: (c.su[0][~vere, p].mean(), c.n[p]),
-                    "budget_100_battono_titoli_di_stato": lambda c: (c.oltre[0, p], c.n[p]), "budget_100_caduta": lambda c: (c.somme["caduta"][0, p], c.n[p]), "budget_100_battono_tenere": lambda c: (c.batte[0, p], c.n[p]), "media_regole_battono_tenere": lambda c: (c.batte[vere, p].mean(), c.n[p])}
+                    "budget_100_battono_titoli_di_stato": lambda c: (c.oltre[0, p], c.n[p]), "budget_100_caduta": lambda c: (c.somme["caduta"][0, p], c.n[p]), "budget_100_costi_005": lambda c: (c.su[1, 0, p], c.n[p]), "budget_100_senza_costi": lambda c: (c.su[2, 0, p], c.n[p]), "budget_100_cambi_all_anno": lambda c: (c.somme["cambi"][0, p], c.n[p]), "budget_100_capitale_in_gioco": lambda c: (c.somme["capitale"][0, p], c.n[p]),
+                    "budget_100_battono_tenere": lambda c: (c.batte[0, p], c.n[p]), "media_regole_battono_tenere": lambda c: (c.batte[vere, p].mean(), c.n[p])}
             for j, (_, dopo) in enumerate(E.SCELTE):
                 if dopo == periodo:
                     voci |= {f"scelta{x}_per_{y}{z}": lambda c, j=j, k=k, dove=dove: (c.scelte[dove][j, k], c.scelte["n"][j, k]) for k, (x, y) in enumerate(SCELTE, 1) for dove, z in (("su", ""), ("meglio", "_meglio_del_100"), ("batte", "_battono_tenere"), ("oltre", "_battono_titoli_di_stato"), ("fermi", "_fermi"), ("caduta", "_caduta"))}
