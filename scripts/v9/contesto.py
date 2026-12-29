@@ -46,8 +46,8 @@ def vicini(t: pd.DatetimeIndex, quando: pd.DatetimeIndex) -> np.ndarray:
     return np.isin(t.floor("D").as_unit("ns").asi8, quando.floor("D").as_unit("ns").asi8)
 
 
-def tutto(b: B.Banco, L: G.Libreria, v8: Path, modelli: np.ndarray | None, volatilita: pd.Series) -> tuple[list[str], np.ndarray, np.ndarray]:
-    """Nomi «gruppo: nome», quota di chi compra, quota di chi vende: (giorni, voci). `modelli`: probabilità media dei modelli meno quella solita, un valore al giorno. `volatilita`: prevista a 7 giorni, annua."""
+def tutto(b: B.Banco, L: G.Libreria, v8: Path, modelli: np.ndarray | None, volatilita: pd.Series) -> tuple[list[str], np.ndarray, np.ndarray, np.ndarray]:
+    """Nomi «gruppo: nome», quota di chi compra, quota di chi vende: (giorni, voci). E la classe di ogni giorno per i climi di budget.CLIMI: (giorni, climi). `modelli`: probabilità media dei modelli meno quella solita, un valore al giorno. `volatilita`: prevista a 7 giorni, annua."""
     t = griglia()
     k = int(t.get_loc(B.DA))
     c = b.ore["close"].reindex(t).ffill().to_numpy(float)
@@ -74,6 +74,7 @@ def tutto(b: B.Banco, L: G.Libreria, v8: Path, modelli: np.ndarray | None, volat
         verso("mercato: ", su, segui=f"con la tendenza dei {n} giorni")
         if n == 200:
             verso("mercato: ", su, contro="contro la tendenza dei 200 giorni")
+            sale = su
     s30 = lc.diff().rolling(30).std().to_numpy() * np.sqrt(365)
     for o in (0.20, 0.40, 0.60):
         uguale(f"mercato: oscillazioni di Bitcoin al {o:.0%} l'anno", np.minimum(1, o / s30))
@@ -141,6 +142,10 @@ def tutto(b: B.Banco, L: G.Libreria, v8: Path, modelli: np.ndarray | None, volat
     verso("notizie e sentiment: ", posto(D["put/call di Chicago, totale"].rolling(5, min_periods=3).mean()), segui="con la paura delle opzioni (put/call di Chicago)")
     verso("notizie e sentiment: ", posto(D["Fear & Greed delle azioni"]), contro="Fear & Greed delle azioni: contro la folla")
 
+    # climi, nell'ordine di budget.CLIMI: tendenza e volatilità (4 classi), Fear & Greed (3), tono delle notizie rispetto all'ultimo anno (3), giorno della settimana (7)
+    terzi = lambda x: np.digitize(np.nan_to_num(np.asarray(x, float), nan=0.5), (1 / 3, 2 / 3))  # noqa: E731
+    climi = np.column_stack([2 * sale + calmo, terzi(fg), terzi(tono), t.dayofweek]).astype(np.int32)[-B.SETTIMANE * 7:]
+
     # controllo: budget a caso, uno nuovo ogni settimana
     g = np.random.default_rng(B.SEME)
     for i in range(CASO):
@@ -149,7 +154,7 @@ def tutto(b: B.Banco, L: G.Libreria, v8: Path, modelli: np.ndarray | None, volat
     su, giu = (np.column_stack([P[n][j] for n in nomi]).astype(np.float32) for j in (0, 1))
     if not (np.isfinite(su).all() and np.isfinite(giu).all()):
         raise ValueError("Contesto incompleto")
-    return nomi, su, giu
+    return nomi, su, giu, climi
 
 
 def calendario(t: pd.DatetimeIndex) -> tuple[np.ndarray, np.ndarray]:
@@ -165,10 +170,10 @@ def prevista(b: B.Banco) -> pd.Series:
 
 
 def salva(lavoro: Path, v8: Path, b: B.Banco, L: G.Libreria, modelli: np.ndarray | None) -> None:
-    nomi, su, giu = tutto(b, L, v8, modelli, prevista(b))
-    np.savez_compressed(lavoro / "contesto.npz", nomi=np.array(nomi), su=su, giu=giu)
+    nomi, su, giu, climi = tutto(b, L, v8, modelli, prevista(b))
+    np.savez_compressed(lavoro / "contesto.npz", nomi=np.array(nomi), su=su, giu=giu, climi=climi)
 
 
-def carica(lavoro: Path) -> tuple[list[str], np.ndarray, np.ndarray]:
+def carica(lavoro: Path) -> tuple[list[str], np.ndarray, np.ndarray, np.ndarray]:
     z = np.load(lavoro / "contesto.npz")
-    return [str(x) for x in z["nomi"]], z["su"], z["giu"]
+    return [str(x) for x in z["nomi"]], z["su"], z["giu"], z["climi"]

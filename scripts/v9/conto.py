@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 SORGENTE = Path(__file__).with_name("conto.c")
-OPZIONI = ["-O3", "-march=native", "-mprefer-vector-width=512", "-ffast-math", "-fno-finite-math-only", "-shared", "-fPIC"]
+OPZIONI = ["-O3", "-march=native", "-mprefer-vector-width=512", "-ffast-math", "-shared", "-fPIC"]
 TIPI = ("fisso", "importo", "freq_soglia", "freq_lineare", "kelly", "fiducia", "fiducia_soglia", "somma", "curva", "perse_di_fila", "vinte_di_fila", "martingala", "antimartingala", "dalembert", "controdalembert",
         "carta_dd", "compra_dd", "stop_mese", "cppi", "tipp", "stop_giocata", "media_ribasso", "piramide", "graduale", "fresco", "maturo", "contesto", "vol_propria", "prodotto", "ultime_giocate", "kelly_giocate",
         "clima", "clima_fiducia", "ottima", "banda", "media", "migliore")
@@ -46,13 +46,24 @@ def _c(x, tipo=F) -> np.ndarray:
     return np.ascontiguousarray(x, tipo)
 
 
-def corri(d: dict[str, np.ndarray], regole: pd.DataFrame, contesto: tuple[np.ndarray, np.ndarray], calendario: tuple[np.ndarray, np.ndarray], climi: np.ndarray, costo: float, lato: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """d: g, x, u, s, e (giorni x metodi). climi: classe di ogni giorno (giorni x climi). Ritorna guadagno netto, esposizione e cambi per regola, settimana e metodo."""
+def allineato(*forma) -> np.ndarray:
+    """Memoria che comincia a un multiplo di 64 byte: il motore ci scrive a blocchi di 16 numeri."""
+    n = int(np.prod(forma))
+    x = np.empty(n + 16, F)
+    k = (-x.ctypes.data % 64) // 4
+    return x[k:k + n].reshape(forma)
+
+
+def corri(d: dict[str, np.ndarray], regole: pd.DataFrame, contesto: tuple[np.ndarray, np.ndarray], calendario: tuple[np.ndarray, np.ndarray], climi: np.ndarray, costo: float, lato: np.ndarray | None = None, tratto: np.ndarray | None = None, riusa: tuple[np.ndarray, ...] | None = None) -> tuple[np.ndarray, ...]:
+    """d: g, x, u, s, e (giorni x metodi). climi: classe di ogni giorno (giorni x climi). Ritorna guadagno netto, esposizione e cambi per regola, settimana e metodo; poi, per regola, tratto e metodo, la somma giornaliera del capitale in gioco.
+    `tratto`: a quale tratto appartiene ogni giorno. `riusa`: uscite di una chiamata uguale, da sovrascrivere (chiedere ogni volta centinaia di MB nuovi costa più del conto)."""
     T, M = d["g"].shape
     R, su, giu = len(regole), _c(contesto[0]), _c(contesto[1])
     if su.shape != giu.shape or su.shape[0] != T or T % 7 or not all(d[k].shape == (T, M) for k in "xuse"):
         raise ValueError("Forme disallineate")
-    a, b, k = (np.empty((R, T // 7, M), F) for _ in range(3))
+    a, b, k = riusa[:3] if riusa else (allineato(R, T // 7, M) for _ in range(3))
+    if a.shape != (R, T // 7, M):
+        raise ValueError("Uscite di un'altra misura")
     G, X, U, S, E = (_c(d[q]) for q in "gxuse")
     L = _c(np.zeros(M) if lato is None else lato)
     q = {c: _c(regole[c], t) for c, t in (("tipo", I), ("a", F), ("b", F), ("k", F), ("finestra", I), ("j1", I), ("j2", I))}
@@ -60,23 +71,78 @@ def corri(d: dict[str, np.ndarray], regole: pd.DataFrame, contesto: tuple[np.nda
     cl = _c(climi, I)
     if cl.shape[0] != T or cl.min() < 0 or cl.max() >= CLASSI:
         raise ValueError("Climi sbagliati")
-    e = libreria().corri(T, M, R, su.shape[1], ctypes.c_float(costo), _p(G), _p(X), _p(U), _p(S), _p(E), _p(L), _p(su), _p(giu), _p(q["tipo"]), _p(q["a"]), _p(q["b"]), _p(q["k"]), _p(q["finestra"]), _p(q["j1"]), _p(q["j2"]), _p(anno), _p(mese), cl.shape[1], _p(cl),
-                         _p(a), _p(b), _p(k))
+    tr = _c(np.zeros(T) if tratto is None else tratto, I)
+    c = riusa[3] if riusa else allineato(R, int(tr.max()) + 1, M)
+    e = libreria().corri(T, M, R, su.shape[1], ctypes.c_float(costo), _p(G), _p(X), _p(U), _p(S), _p(E), _p(L), _p(su), _p(giu), _p(q["tipo"]), _p(q["a"]), _p(q["b"]), _p(q["k"]), _p(q["finestra"]), _p(q["j1"]), _p(q["j2"]), _p(anno), _p(mese),
+                         cl.shape[1], _p(cl), _p(tr), _p(a), _p(b), _p(k), _p(c))
     if e:
         raise RuntimeError(f"Motore: errore {e}")
-    return a, b, k
+    return a, b, k, c
 
 
-def riassumi(a: np.ndarray, b: np.ndarray, k: np.ndarray, periodi: list[tuple[int, int]], mu, risparmi=(0.0,)) -> dict[str, np.ndarray]:
-    """Per regola, periodo e metodo. `cresce` ha anche il costo (regole, costi, periodi, metodi): 1,20 vuol dire +20%. `t`: abilità netta in errori standard."""
+CAMPI = ("g", "x", "gg", "gx", "xx", "cambi", "massimo", "minimo", "caduta")   # come in conto.c, poi la crescita a ogni livello di costo
+
+
+def tratti(a: np.ndarray, b: np.ndarray, k: np.ndarray, pezzi: list[tuple[int, int]], costo: float, risparmi=(0.0,)) -> np.ndarray:
+    """Somme per tratto di settimane: (regole, tratti, campi + costi, metodi)."""
     R, W, M = a.shape
-    P, Q = len(periodi), len(risparmi)
-    o = {n: np.empty((R, P, M), F) for n in ("e1", "e2", "espo", "cambi", "caduta")} | {"cresce": np.empty((R, Q, P, M), F)}
-    da, fino, m, r = _c([x for x, _ in periodi], I), _c([x for _, x in periodi], I), _c(mu), _c(risparmi)
-    libreria().riassumi(R, W, M, P, Q, _p(da), _p(fino), _p(m), _p(r), _p(a), _p(b), _p(k), _p(o["cresce"]), _p(o["e1"]), _p(o["e2"]), _p(o["espo"]), _p(o["cambi"]), _p(o["caduta"]))
-    with np.errstate(divide="ignore", invalid="ignore"):
-        o["t"] = np.where(o["e2"] > 0, o["e1"] / np.sqrt(o["e2"]), np.nan).astype(F)
+    o = allineato(R, len(pezzi), len(CAMPI) + len(risparmi), M)
+    da, fino, r = _c([x for x, _ in pezzi], I), _c([x for _, x in pezzi], I), _c(risparmi)
+    libreria().tratti(R, W, M, len(pezzi), _p(da), _p(fino), len(risparmi), _p(r), ctypes.c_float(costo), _p(a), _p(b), _p(k), _p(o))
     return o
+
+
+def periodo(o: np.ndarray, quali: slice, mu: float, costo: float) -> dict[str, np.ndarray]:
+    """Unisce tratti vicini in un periodo. `cresce` (costi, regole, metodi): 1,20 vuol dire +20%. `t`: guadagno in più rispetto ad avere sempre la stessa quantità media, meno i costi, in errori standard, come in V8.
+    `lordo`: lo stesso prima dei costi."""
+    o = o[:, quali]
+    g, x, gg, gx, xx, cambi = (o[:, :, j].sum(1) for j in range(6))
+    q = gg - 2 * mu * gx + mu * mu * xx
+    with np.errstate(divide="ignore", invalid="ignore"):
+        s = np.where(q > 1e-8, 1 / np.sqrt(np.maximum(q, 1e-12)), np.nan)
+    cresce = np.moveaxis(o[:, :, len(CAMPI):].prod(1), 1, 0)
+    base, picco, giu = np.ones_like(g), np.ones_like(g), np.zeros_like(g)
+    for j in range(o.shape[1]):
+        su, basso, dd = o[:, j, 6], o[:, j, 7], o[:, j, 8]
+        giu = np.minimum(np.minimum(giu, dd), base * basso / picco - 1)
+        picco = np.maximum(picco, base * su)
+        base = base * o[:, j, len(CAMPI)]
+    return {"cresce": cresce, "t": (g - mu * x - costo * cambi) * s, "lordo": (g - mu * x) * s, "espo": x, "cambi": cambi, "caduta": giu}
+
+
+def scorri(a: np.ndarray, b: np.ndarray, k: np.ndarray, finestre: np.ndarray, mu: np.ndarray, costo: float, soglie: np.ndarray, cap: int = 4_000_000) -> tuple[np.ndarray, np.ndarray]:
+    """Chi supera la soglia in ogni finestra passata: righe (finestra, criterio, regola, metodo) e valori. Criterio 0: logaritmo della crescita; 1: abilità netta."""
+    R, W, M = a.shape
+    chi, v = np.empty((cap, 4), I), np.empty(cap, F)
+    f = libreria().scorri
+    f.restype = ctypes.c_long
+    da, fino, m, s = _c(finestre[:, 0], I), _c(finestre[:, 1], I), _c(mu), _c(soglie)
+    n = f(R, W, M, len(finestre), _p(da), _p(fino), _p(m), ctypes.c_float(costo), _p(a), _p(b), _p(k), _p(s), ctypes.c_long(cap), _p(chi), _p(v))
+    if n > cap:
+        raise MemoryError(f"Troppi candidati: {n}")
+    return chi[:n].copy(), v[:n].copy()
+
+
+class Caso:
+    """Mercati a segni casuali: uno per settimana, uguale per tutti i metodi. Di ognuno si usa anche l'opposto."""
+
+    def __init__(self, periodi: list[tuple[int, int]], mu: list[float], settimane: int, mondi: int = 1000, seme: int = 20260101):
+        s = np.random.default_rng(seme).integers(0, 2, (mondi // 2, settimane), dtype=np.uint8)
+        self.segni = np.concatenate([2.0 * s - 1, 1 - 2.0 * s]).astype(F)      # mondi x settimane
+        self.da, self.a, self.mu, self.mondi = _c([x for x, _ in periodi], I), _c([x for _, x in periodi], I), _c(mu), mondi
+        self.byte = []
+        for x, y in periodi:                                                   # sei settimane alla volta, come in conto.c
+            z = np.zeros((mondi // 2, -(-(y - x) // 6) * 6), np.uint8)
+            z[:, :y - x] = s[:, x:y]
+            self.byte.append(np.ascontiguousarray((z.reshape(mondi // 2, -1, 6) << np.arange(6, dtype=np.uint8)).sum(2).astype(np.uint8).T))      # gruppi x mondi
+        self._p = (ctypes.c_void_p * len(periodi))(*(x.ctypes.data for x in self.byte))
+
+    def massimi(self, a: np.ndarray, b: np.ndarray, o: np.ndarray | None = None) -> np.ndarray:
+        """Il punteggio più alto di ogni mondo, per periodo: (periodi, mondi). `o`: massimi già trovati, da aggiornare."""
+        R, W, M = a.shape
+        o = np.full((len(self.da), self.mondi), -99, F) if o is None else o
+        libreria().casi(R, W, M, len(self.da), _p(self.da), _p(self.a), _p(self.mu), self.mondi // 2, self._p, _p(a), _p(b), _p(o))
+        return o
 
 
 # ---------------------------------------------------------------- lo stesso conto, scritto in modo semplice
