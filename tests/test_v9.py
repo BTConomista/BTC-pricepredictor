@@ -768,7 +768,7 @@ def test_quote_di_oggi_e_pagina():
     assert (oggi.del_(0.84), oggi.del_(0.9), oggi.del_(0.08), oggi.del_(0.11), oggi.del_(0.18)) == ("dell'84%", "del 90%", "dell'8%", "dell'11%", "del 18%")
 
 
-def test_oggi_va_avanti_se_manca_una_fonte(monkeypatch):
+def test_oggi_va_avanti_se_manca_una_fonte(monkeypatch, tmp_path):
     """Il VIX non risponde, i giornali sono fermi da mesi: restano le altre regole, e la pagina dice che cosa manca."""
     adesso = pd.Timestamp("2027-01-10 05:00", tz="UTC")
     h = pd.DataFrame({"close": 100.0 + np.arange(231 * 24) % 37}, pd.date_range(end=adesso, periods=231 * 24, freq="h"))
@@ -782,13 +782,48 @@ def test_oggi_va_avanti_se_manca_una_fonte(monkeypatch):
         return b'{"data": [{"value": "40", "timestamp": "%d"}]}' % int((adesso - pd.Timedelta(hours=5)).timestamp())
 
     monkeypatch.setattr(oggi, "leggi", leggi)
+    monkeypatch.setattr(oggi.lettura, "storia", lambda: None)
+    monkeypatch.setattr(oggi.lettura, "leggi", lambda h, prima: dict.fromkeys(oggi.lettura.NOMI, 0.0) | {oggi.lettura.SIMILI: 5 / 7, "fino a": h.index[-1]})
     monkeypatch.setattr(oggi.pd, "read_excel", lambda *a, **k: pd.DataFrame({"date": pd.date_range(end="2026-08-01", periods=400), "News Sentiment": np.arange(400.0)}))
     x = oggi.segnali(adesso)
     assert x["mancano"] == ["vix", "giornali"] and x["paura"] == 40
+    assert x["conosciuti"].pop("fino a") == adesso.floor("D")                   # si decide sulle candele chiuse a mezzanotte, come nel backtest
     nomi = {n for n, _, _ in oggi.quote(x, adesso)}
     assert "Fear & Greed: con la folla" in nomi and not any("VIX" in n or "giornali" in n for n in nomi)
     testo = oggi.pagina(adesso, x, pd.DataFrame({"regola": PUBBLICATE["nome"], "guadagno dal 2023": 0.1, "guadagno dal 2024": -0.2}))
     assert "**Non letto oggi:** VIX." in testo and "**Non letto oggi:** tono dei giornali di economia." in testo and "Fear & Greed del 10/01." in testo
+    assert "Sei metodi conosciuti" not in testo
+    q = pd.DataFrame({"regola": PUBBLICATE["nome"], "guadagno dal 2023": 0.1, "guadagno dal 2024": -0.2})
+    oggi.registra(adesso, x, tmp_path / "vivo.csv")
+    assert pd.read_csv(tmp_path / "vivo.csv").set_index("regola")["budget"][oggi.lettura.SIMILI] == pytest.approx(0.7143)
+    testo = oggi.pagina(adesso, x, q, oggi.dal_vivo(tmp_path / "vivo.csv", x["prezzo"]), None, None, pd.read_csv(oggi.FAMOSI))
+    seconda = [r for r in testo.split("## Sei metodi conosciuti")[1].splitlines() if r.startswith("|")]
+    assert len(seconda) == 8 and len({r.count("|") for r in seconda}) == 1 and seconda[2].startswith(f"| {oggi.lettura.SIMILI} | **71%** |") and "**1 su 6 dicono di stare dentro**" in testo
+
+
+def test_lettura_dei_metodi_conosciuti():
+    """La lettura dal vivo fa gli stessi conti di V8; con un mercato che sale o che scende dice quello che deve."""
+    import cicli
+    import fuori
+    import lettura
+    import serie
+    caso = np.random.default_rng(8)
+    lc = np.cumsum(caso.normal(0.001, 0.03, 900))
+    v8 = serie.liscia(serie.segno(serie.analogie(lc, 30, (7,), (25,))[7, 25]), 7)
+    for t in (700, 800, 900):
+        assert lettura.simili(lc[:t], lc[:10]) == pytest.approx(max(0, v8[t - 1]))
+    giorni = pd.date_range("2012-01-01", "2025-06-01", tz="UTC").as_unit("ns")
+    c = pd.Series(np.exp(np.cumsum(caso.normal(0.001, 0.03, len(giorni)))), giorni)
+    x = pd.Series(np.log((giorni - lettura.GENESI).days.to_numpy(float)), giorni)
+    assert lettura.power_law(c) == pytest.approx(fuori.residuo(np.log(c), x).iloc[-1], abs=1e-6)
+    assert np.sign(lettura.stessa_fase(c)) == cicli.analogo(np.log(c.to_numpy()), giorni, 90)[-1]
+    ore = pd.date_range("2026-05-10 01:00", periods=231 * 24, freq="h", tz="UTC").as_unit("ns")
+    for verso in (1, -1):
+        p = 100 * np.exp(verso * np.linspace(0, 1, len(ore)) + 0.01 * np.sin(np.arange(len(ore)) / 15))
+        h = pd.DataFrame({"open": np.r_[p[0], p[:-1]], "high": p * 1.001, "low": p * 0.999, "close": p, "volume": 1.0}, ore)
+        y = lettura.leggi(h, c)
+        assert list(y) == list(lettura.NOMI) and all(0 <= v <= 1 for v in y.values())
+        assert [y[n] for n in (lettura.NUVOLA, lettura.MOMENTO, lettura.STRUTTURA)] == [float(verso > 0)] * 3
 
 
 def test_oggi_non_scarica_i_prezzi_messi_da_parte(monkeypatch):
