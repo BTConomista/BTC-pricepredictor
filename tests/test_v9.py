@@ -391,6 +391,23 @@ def test_le_somme_per_famiglia_sono_giuste():
     assert np.exp(valori[q].max()) == pytest.approx(np.prod(1 + A[ok, :fin[-1, 1]], axis=1).max(), rel=1e-3)
 
 
+def test_regole_divise_per_quante_volte_si_opera():
+    """Una famiglia che opera poco e una che opera molto finiscono in righe diverse; le medie sono tra famiglie, non tra metodi; quelle troppo piccole restano fuori."""
+    R, k = budget.elenco(contesti()), len(rapporto.P)
+    a_caso = (R["gruppo"] == "a caso").to_numpy()
+
+    def conto(n, cambi, su, dt):
+        z = np.full((len(R), k), float(n))
+        return types.SimpleNamespace(n=np.full(k, n), su=np.stack([z * su] * 3), somme={"cambi": z * cambi, "t": z * -1.0, "dt": z * np.where(a_caso, 0.0, dt)[:, None]})
+
+    vuote = {f: {"famiglie": {"x": conto(100, 10, 0.4, 0.0)}} for f in rapporto.CASO}
+    d = rapporto.cambi_e_regole({**vuote, "semplici": {"famiglie": {"piano": conto(50, 12, 0.5, 0.1), "piano, tanti": conto(5000, 24, 0.3, 0.3), "svelta": conto(80, 600, 0.1, 2.0), "minuscola": conto(3, 600, 1.0, 9.0)}}}, R)
+    x = d[(d["periodo"] == "dal 2023") & (d["chi"] == "metodi veri")].set_index("cambi_all_anno")
+    assert list(x.index) == ["fino a 25", "oltre 250"] and list(x["famiglie"]) == [2, 1] and list(x["metodi"]) == [5050, 80]
+    assert x.loc["fino a 25", "in_positivo_budget_100"] == pytest.approx(0.4) and x.loc["fino a 25", "abilita_in_piu: probabilità"] == pytest.approx(0.2)
+    assert x.loc["oltre 250", "abilita_in_piu: probabilità"] == pytest.approx(2.0) and x["abilita_in_piu: a caso"].eq(0).all()
+
+
 def test_il_controllo_sui_budget_vede_chi_sa_il_futuro_e_non_premia_il_caso():
     """Su chi tiene Bitcoin: una regola che conosce già la settimana deve risultare non fortuna anche contando le altre 163; con contesti a caso quasi nessun'altra deve passare."""
     g = np.random.default_rng(3)

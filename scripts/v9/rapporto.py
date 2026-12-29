@@ -197,6 +197,27 @@ def lati(D: dict, R: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(righe)
 
 
+CAMBI = {"fino a 25": (0, 25), "da 25 a 100": (25, 100), "da 100 a 250": (100, 250), "oltre 250": (250, np.inf)}
+
+
+def cambi_e_regole(D: dict, R: pd.DataFrame) -> pd.DataFrame:
+    """Le regole aiutano perché scelgono bene o perché fanno operare di meno? Famiglie divise per quante volte l'anno si compra o si vende l'intero capitale, a budget pieno; per ogni tipo di regola, abilità aggiunta e quota in positivo. Media tra le famiglie."""
+    righe = []
+    for p, periodo in enumerate(P):
+        for chi, C in _per_famiglia(D).items():
+            C = [c for c in C if c.n[p] >= 20]
+            anno = np.array([c.somme["cambi"][0, p] / c.n[p] for c in C])
+            for classe, (da, a) in CAMBI.items():
+                q = [c for c, x in zip(C, anno) if da <= x < a]
+                if q:
+                    r = {"periodo": periodo, "chi": {"vere": "metodi veri", "caso": "segnali tirati a caso"}[chi], "cambi_all_anno": classe, "famiglie": len(q), "metodi": int(sum(c.n[p] for c in q)), "in_positivo_budget_100": np.mean([c.su[0, 0, p] / c.n[p] for c in q]), "abilita_budget_100": np.mean([c.somme["t"][0, p] / c.n[p] for c in q])}
+                    for g in R["gruppo"].unique():
+                        k = (R["gruppo"] == g).to_numpy()
+                        r |= {f"abilita_in_piu: {g}": np.mean([c.somme["dt"][k, p].mean() / c.n[p] for c in q]), f"in_positivo: {g}": np.mean([c.su[0, k, p].mean() / c.n[p] for c in q])}
+                    righe.append(r)
+    return pd.DataFrame(righe)
+
+
 def distribuzione(D: dict) -> pd.DataFrame:
     """Quanti metodi per fascia di guadagno, budget fisso al 100%: veri e a caso."""
     F, righe = _per_famiglia(D), []
@@ -395,6 +416,7 @@ def main() -> None:
     out(regole(D, g["R"], fortuna(x.lavoro)), "regole")
     out(modi(D, g["R"]), "modi")
     out(lati(D, g["R"]), "lati")
+    out(cambi_e_regole(D, g["R"]), "cambi_e_regole")
     out(distribuzione(D), "distribuzione")
     out(migliori(D, b, x.v8, x.lavoro, g, x.processi), "migliori")
     u, scelti = uso_reale(x.lavoro, b)
