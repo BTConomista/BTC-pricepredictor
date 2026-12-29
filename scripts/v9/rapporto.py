@@ -10,6 +10,7 @@ import pickle
 from pathlib import Path
 
 import conto as M
+import contesto as X
 import giorni as G
 import numpy as np
 import pandas as pd
@@ -336,6 +337,26 @@ def aiuto(b, g: dict, S: np.ndarray | dict, lato: float = 1.0, mondi: int = 2000
     return pd.DataFrame(c)
 
 
+def halving(b) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """La regola che sposta di più i conti guarda solo quanti mesi sono passati dall'halving. Applicata a chi tiene Bitcoin: i giorni in cui ha comprato e venduto, e quanto cambia il guadagno vendendo o ricomprando in altri mesi."""
+    r, t = b.r["1d"].astype(float), pd.date_range(B.DA, periods=G.T, freq="D").as_unit("ns")
+    mesi = X.leggi(t, "eventi/giorni_dal_halving.csv", "days_since_halving").to_numpy(float) / 30.44
+
+    def dentro(vende: float, ricompra: float) -> np.ndarray:
+        return ((mesi < vende) | (mesi >= ricompra)).astype(float)
+
+    def guadagno(q: np.ndarray, p: str) -> float:
+        z = E.settimane(p)
+        return float(np.prod((1 + q * r - E.COSTO * np.abs(np.diff(q, prepend=0)))[z.start * 7:z.stop * 7]) - 1)
+
+    q = dentro(18, 30)
+    cambi = np.flatnonzero(np.diff(q, prepend=1 - q[0]))
+    fine = [*cambi[1:], G.T]
+    giorni = pd.DataFrame([{"dal": t[i].date(), "al": t[j - 1].date(), "posizione": "in Bitcoin" if q[i] else "fuori", "Bitcoin nel frattempo": np.prod(1 + r[i:j]) - 1} for i, j in zip(cambi, fine)])
+    altri = pd.DataFrame([{"vende al mese": v, "ricompra al mese": c, **{f"guadagno {p}": guadagno(dentro(v, c), p) for p in P}} for v in (12, 14, 16, 17, 18, 19, 20, 22, 24) for c in (24, 26, 28, 30, 32, 34, 36) if c - v >= 6])
+    return giorni, altri
+
+
 def main() -> None:
     a = argparse.ArgumentParser()
     a.add_argument("--v8", type=Path, required=True)
@@ -366,6 +387,8 @@ def main() -> None:
     vivo = {k: d[k][:, :, i].sum(0) for k in "gxu"} | {k: d[k][:, i] / 100 for k in "se"}
     for chi, nome in ((vivo, "modello_a_ore"), (np.ones(G.T), "tenere_bitcoin")):
         out(pd.concat([tutte_le_regole(b, g, chi), aiuto(b, g, chi)], axis=1), nome)
+    for d, nome in zip(halving(b), ("halving", "halving_altri_mesi")):
+        out(d, nome)
     out(pd.read_csv(x.lavoro / "giudice_pagella.csv"), "giudice")
     tot = sum(c.metodi for f, q in D.items() for c in q["famiglie"].values())
     veri = sum(c.metodi for f, q in D.items() if f not in CASO for c in q["famiglie"].values())
