@@ -93,7 +93,7 @@ class Conto:
         self.casse = np.zeros((R, P, CASSE), np.int32)
         self.tn, self.tsu, self.tt, self.tdt = z(tipi, P), z(tipi, R, P), z(tipi, R, P), z(tipi, R, P)      # per seconda etichetta
         # colonne: budget fisso; poi la regola scelta per guadagno passato e per abilità passata tra tutte, e tra quelle che guardano solo il metodo
-        self.scelte = {k: z(len(SCELTE), 5) for k in ("n", "su", "log", "meglio", "t", "dt", "batte", "oltre", "salvati", "persi", "caduta")}
+        self.scelte = {k: z(len(SCELTE), 5) for k in ("n", "su", "log", "meglio", "t", "dt", "batte", "oltre", "salvati", "persi", "fermi", "caduta")}
         self.quali = z(len(SCELTE), 4, R)
         self.con_senno = z(len(SCELTE), 2)                                      # metodi che hanno almeno una regola in positivo, col senno di poi: tra tutte, e tra quelle che guardano solo il metodo
         self.cima = {(p, c): np.zeros((0, 4)) for p in PROVE for c in ("guadagno", "abilità")}      # valore, metodo, regola, valore nel periodo prima
@@ -142,7 +142,7 @@ class Conto:
             for k, r in enumerate((np.zeros(len(i), int), *(np.where(chi, y, -99).argmax(0) for chi in (ok, pure) for y in (c0, t0)))):
                 a, z = c1[r, m], t1[r, m]
                 for nome, y in (("n", v), ("su", (a > 1 + 1e-6) & v), ("log", np.log(np.maximum(a, 1e-9)) * v), ("meglio", (a > c1[0] * (1 + 1e-6)) & v), ("t", z * v), ("dt", (z - t1[0]) * v),
-                                ("batte", (a > g["tenere"][dopo]) & v), ("oltre", (a > g["cassa"][dopo]) & v), ("salvati", (a > 1 + 1e-6) & ~su0 & v), ("persi", (a <= 1 + 1e-6) & su0 & v), ("caduta", giu[r, m] * v)):
+                                ("batte", (a > g["tenere"][dopo]) & v), ("oltre", (a > g["cassa"][dopo]) & v), ("salvati", (a > 1 + 1e-6) & ~su0 & v), ("persi", (a <= 1 + 1e-6) & su0 & v), ("fermi", (np.abs(a - 1) <= 1e-6) & v), ("caduta", giu[r, m] * v)):
                     self.scelte[nome][j, k] += y.sum()
                 if k:
                     self.quali[j, k - 1] += np.bincount(r[v], minlength=len(c0))

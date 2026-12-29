@@ -52,7 +52,7 @@ def famiglie(D: dict, R: pd.DataFrame) -> pd.DataFrame:
                     continue
                 su = quota(c.su[0, :, p], n)
                 meglio = int(np.where(vere, su, -1).argmax())
-                r = {"fonte": SETTORI[fonte], "famiglia": nome, "periodo": periodo, "metodi": int(n), "tentativi": int(n) * len(R), "in_positivo_budget_100": su[0], "in_positivo_budget_25": su[2], "in_positivo_media_regole": su[vere].mean(),
+                r = {"fonte": SETTORI[fonte], "famiglia": nome, "periodo": periodo, "metodi": int(n), "tentativi": int(n) * len(R), "in_positivo_budget_100": su[0], "in_positivo_budget_25": su[2], "in_positivo_media_regole": su[vere].mean(), "fermi_media_regole": quota(c.fermi[vere, p], n).mean(),
                      "regola_con_piu_positivi": R["nome"].iloc[meglio], "in_positivo_quella_regola": su[meglio], "guadagno_tipico_budget_100": np.expm1(c.somme["log"][0, p] / n), "battono_tenere_budget_100": quota(c.batte[0, p], n),
                      "abilita_budget_100": c.somme["t"][0, p] / n}
                 for j, (_, dopo) in enumerate(E.SCELTE):
@@ -97,11 +97,12 @@ def riepilogo(D: dict, R: pd.DataFrame) -> pd.DataFrame:
     for p, periodo in enumerate(P):
         for chi, C in _per_famiglia(D).items():
             r = {"periodo": periodo, "chi": {"vere": "metodi veri", "caso": "segnali tirati a caso"}[chi], "metodi": int(sum(c.n[p] for c in C))}
-            voci = {"budget_100": lambda c: (c.su[0, 0, p], c.n[p]), "budget_25": lambda c: (c.su[0, 2, p], c.n[p]), "media_regole": lambda c: (c.su[0][vere, p].mean(), c.n[p]), "budget_a_caso": lambda c: (c.su[0][~vere, p].mean(), c.n[p]),
-                    "budget_100_battono_tenere": lambda c: (c.batte[0, p], c.n[p]), "media_regole_battono_tenere": lambda c: (c.batte[vere, p].mean(), c.n[p])}
+            voci = {"budget_100": lambda c: (c.su[0, 0, p], c.n[p]), "budget_25": lambda c: (c.su[0, 2, p], c.n[p]), "media_regole": lambda c: (c.su[0][vere, p].mean(), c.n[p]), "media_regole_fermi": lambda c: (c.fermi[vere, p].mean(), c.n[p]), "budget_a_caso": lambda c: (c.su[0][~vere, p].mean(), c.n[p]),
+                    "budget_100_battono_titoli_di_stato": lambda c: (c.oltre[0, p], c.n[p]), "budget_100_caduta": lambda c: (c.somme["caduta"][0, p], c.n[p]), "budget_100_battono_tenere": lambda c: (c.batte[0, p], c.n[p]), "media_regole_battono_tenere": lambda c: (c.batte[vere, p].mean(), c.n[p])}
             for j, (_, dopo) in enumerate(E.SCELTE):
                 if dopo == periodo:
-                    voci |= {f"scelta{x}_per_{y}{z}": lambda c, j=j, k=k, dove=dove: (c.scelte[dove][j, k], c.scelte["n"][j, k]) for k, (x, y) in enumerate(SCELTE, 1) for dove, z in (("su", ""), ("meglio", "_meglio_del_100"))}
+                    voci |= {f"scelta{x}_per_{y}{z}": lambda c, j=j, k=k, dove=dove: (c.scelte[dove][j, k], c.scelte["n"][j, k]) for k, (x, y) in enumerate(SCELTE, 1) for dove, z in (("su", ""), ("meglio", "_meglio_del_100"), ("batte", "_battono_tenere"), ("oltre", "_battono_titoli_di_stato"), ("fermi", "_fermi"), ("caduta", "_caduta"))}
+                    voci |= {f"scelta{x}_per_{y}_{che}": lambda c, j=j, k=k, che=che: (c.scelte[che][j, k], c.scelte["su"][j, 0] if che == "persi" else c.scelte["n"][j, 0] - c.scelte["su"][j, 0]) for k, (x, y) in enumerate(SCELTE, 1) for che in ("salvati", "persi")}
                     voci |= {f"senno_di_poi{x}": lambda c, j=j, k=k: (c.con_senno[j, k], c.scelte["n"][j, 0]) for k, x in enumerate(("", "_solo_metodo"))}
             for k, f in voci.items():
                 x, n = np.array([f(c) for c in C], float).T
@@ -138,7 +139,8 @@ def fortuna(lavoro: Path) -> dict[str, np.ndarray]:
 def regole(D: dict, R: pd.DataFrame, caso: dict | None) -> pd.DataFrame:
     """Una riga per regola e periodo: medie tra le famiglie vere, e le stesse per i segnali tirati a caso."""
     F = _per_famiglia(D)
-    f = {"in_positivo": lambda c: quota(c.su[0], c.n), "in_positivo_costi_005": lambda c: quota(c.su[1], c.n), "in_positivo_senza_costi": lambda c: quota(c.su[2], c.n), "battono_tenere": lambda c: quota(c.batte, c.n), "guadagno_tipico": lambda c: np.expm1(quota(c.somme["log"], c.n)),
+    f = {"in_positivo": lambda c: quota(c.su[0], c.n), "in_positivo_costi_005": lambda c: quota(c.su[1], c.n), "in_positivo_senza_costi": lambda c: quota(c.su[2], c.n), "battono_tenere": lambda c: quota(c.batte, c.n), "battono_titoli_di_stato": lambda c: quota(c.oltre, c.n), "fermi": lambda c: quota(c.fermi, c.n),
+         "salvati": lambda c: quota(c.salvati, c.n - c.su[0, :1]), "rovinati": lambda c: quota(c.su[0, :1] + c.salvati - c.su[0], c.su[0, :1]), "guadagno_tipico": lambda c: np.expm1(quota(c.somme["log"], c.n)),
          "abilita": lambda c: quota(c.somme["t"], c.n), "abilita_in_piu": lambda c: quota(c.somme["dt"], c.n), "capitale_in_gioco": lambda c: quota(c.somme["capitale"], c.n), "cambi_all_anno": lambda c: quota(c.somme["cambi"], c.n),
          "caduta_peggiore": lambda c: quota(c.somme["caduta"], c.n)}
     V = {k: (media(F["vere"], g), media(F["caso"], g)) for k, g in f.items()}
@@ -147,7 +149,7 @@ def regole(D: dict, R: pd.DataFrame, caso: dict | None) -> pd.DataFrame:
         d = pd.DataFrame({"n": np.arange(len(R)), "gruppo": R["gruppo"].to_numpy(), "regola": R["nome"].to_numpy(), "periodo": periodo})
         for k, (v, c) in V.items():
             d[k] = v[:, p]
-            if k in ("in_positivo", "abilita_in_piu", "guadagno_tipico"):
+            if k in ("in_positivo", "abilita_in_piu", "guadagno_tipico", "salvati", "rovinati"):
                 d[f"{k}_a_caso"] = c[:, p]
         if caso:
             for k in ("p", "p_tutte"):

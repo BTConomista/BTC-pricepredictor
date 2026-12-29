@@ -102,6 +102,13 @@ def test_le_quote_scritte_sono_quelle_del_conto(prova):
     np.testing.assert_allclose(K, a_settimane(cambi).sum(2), atol=1e-4)
 
 
+def test_chi_non_investe_resta_fermo_e_non_va_in_positivo(prova):
+    """Con budget zero il capitale resta uguale all'ultima cifra: dopo anni di arrotondamenti non deve sembrare un guadagno."""
+    A, Be, K, _ = corri(prova)
+    vuote = (Be == 0) & (K == 0)
+    assert vuote.any() and (A[vuote] == 0).all()
+
+
 def test_un_conto_fatto_a_mano():
     """10.000 euro, budget fisso del 25%, compra e tiene: +10% il primo giorno, −10% il secondo, poi fermo."""
     T = 28
@@ -353,6 +360,8 @@ def test_le_somme_per_famiglia_sono_giuste():
         assert o.n[j] == v.sum()
         for conto, soglia in ((o.su[0, :, j], 1), (o.batte[:, j], 1.2), (o.oltre[:, j], 1.05)):       # chi sta a un milionesimo dalla soglia può cadere da una parte o dall'altra
             assert (((w[:, -1] > soglia + 2e-5) & v).sum(1) <= conto).all() and (conto <= ((w[:, -1] > soglia - 2e-5) & v).sum(1)).all()
+        fermo = ((np.abs(w[:, -1] - 1) <= 1e-6) & v).sum(1)
+        assert (np.abs(o.fermi[:, j] - fermo) <= 1).all()
         assert (np.abs(o.salvati[:, j] - ((w[:, -1] > 1) & (w[0, -1] <= 1) & v).sum(1)) <= 1).all() and o.salvati[0, j] == 0
         np.testing.assert_allclose(o.somme["log"][:, j], np.log(w[:, -1])[:, v].sum(1), atol=0.02)
         np.testing.assert_allclose(o.somme["caduta"][:, j], (w / np.maximum(1, np.maximum.accumulate(w, axis=1)) - 1).min(1)[:, v].sum(1), atol=0.02)
