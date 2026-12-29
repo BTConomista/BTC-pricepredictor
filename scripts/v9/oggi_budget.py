@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import io
 import json
+import sys
 import urllib.request
 
 import giorni as G
@@ -25,6 +26,10 @@ HALVING = pd.Timestamp("2024-04-20", tz="UTC")
 TENERE = G.BASE / "risultati" / "tenere_bitcoin.csv"
 PAGINA = G.BASE / "OGGI.md"
 FONTI = {"paura": "https://api.alternative.me/fng/?limit=3", "vix": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv", "giornali": "https://www.frbsf.org/wp-content/uploads/news_sentiment_data.xlsx"}
+
+
+NOMI = {"paura": "Fear & Greed", "vix": "VIX", "giornali": "tono dei giornali di economia"}
+VECCHIO = 30 * G1                                                              # un dato più vecchio di così non si usa
 
 
 def leggi(url: str) -> bytes:
@@ -45,19 +50,40 @@ def ore(adesso: pd.Timestamp) -> pd.DataFrame:
     return x[x.index <= adesso]
 
 
-def segnali(adesso: pd.Timestamp) -> dict:
-    h = ore(adesso)
-    c = h["close"][h.index.hour == 0]
-    x = {"prezzo": float(h["close"].iloc[-1]), "ora": h.index[-1], "chiusure": c, "modello": float(M.posizioni(h, M.carica()).iloc[-1])}
+def paura(adesso: pd.Timestamp) -> tuple[float, pd.Timestamp]:
     d = json.loads(leggi(FONTI["paura"]))["data"][0]
-    x |= {"paura": int(d["value"]), "paura del": pd.Timestamp(int(d["timestamp"]), unit="s", tz="UTC")}
+    return int(d["value"]), pd.Timestamp(int(d["timestamp"]), unit="s", tz="UTC")
+
+
+def vix(adesso: pd.Timestamp) -> tuple[float, pd.Timestamp]:
     v = pd.read_csv(io.BytesIO(leggi(FONTI["vix"])))
     v = pd.Series(v["CLOSE"].to_numpy(float), pd.to_datetime(v["DATE"], format="%m/%d/%Y", utc=True) + pd.Timedelta(hours=22, minutes=15))
-    x |= {"vix": float(v[v.index <= adesso].iloc[-1]), "vix del": v[v.index <= adesso].index[-1]}
+    v = v[v.index <= adesso]
+    return float(v.iloc[-1]), v.index[-1]
+
+
+def giornali(adesso: pd.Timestamp) -> tuple[float, pd.Timestamp]:
+    """Il tono di oggi rispetto all'ultimo anno, con gli 8 giorni di ritardo del backtest."""
     g = pd.read_excel(io.BytesIO(leggi(FONTI["giornali"])), sheet_name="Data").dropna()
-    g = pd.Series(g["News Sentiment"].to_numpy(float), pd.to_datetime(g["date"], utc=True) + 8 * G1)      # si usa con 8 giorni di ritardo, come nel backtest
+    g = pd.Series(g["News Sentiment"].to_numpy(float), pd.to_datetime(g["date"], utc=True) + 8 * G1)
     g = g[g.index <= adesso].iloc[-365:]
-    return x | {"giornali": float(g.rank(pct=True).iloc[-1]), "giornali del": g.index[-1] - 8 * G1}
+    return float(g.rank(pct=True).iloc[-1]), g.index[-1] - 8 * G1
+
+
+def segnali(adesso: pd.Timestamp) -> dict:
+    """I prezzi servono per forza; se manca una delle altre fonti, si va avanti senza le sue regole e la pagina lo dice."""
+    h = ore(adesso)
+    x = {"prezzo": float(h["close"].iloc[-1]), "ora": h.index[-1], "chiusure": h["close"][h.index.hour == 0], "modello": float(M.posizioni(h, M.carica()).iloc[-1]), "mancano": []}
+    for nome, f in (("paura", paura), ("vix", vix), ("giornali", giornali)):
+        try:
+            v, quando = f(adesso)
+            if not np.isfinite(v) or adesso - quando > VECCHIO:
+                raise ValueError("dato vecchio o vuoto")
+            x |= {nome: v, f"{nome} del": quando}
+        except (OSError, ValueError, KeyError, IndexError, ImportError) as e:
+            print(f"{NOMI[nome]}: non letto ({type(e).__name__})", file=sys.stderr)
+            x["mancano"].append(nome)
+    return x
 
 
 def del_(v: float) -> str:
@@ -73,18 +99,21 @@ def quote(x: dict, adesso: pd.Timestamp) -> list[tuple[str, float, str]]:
     mesi = (adesso - HALVING) / G1 / 30.44
     d = lambda v: f"{v:,.0f} $".replace(",", ".")  # noqa: E731
     su = float(c.iloc[-1] > m200)
-    return [("con il ciclo dell'halving (compra nei mesi 0-18 e 30-48)", float(mesi < 18 or mesi >= 30), f"mese {int(mesi)}"),
+    o = [("con il ciclo dell'halving (compra nei mesi 0-18 e 30-48)", float(mesi < 18 or mesi >= 30), f"mese {int(mesi)}"),
             ("con la tendenza dei 50 giorni", float(c.iloc[-1] > m50), f"media a {d(m50)}"),
-            ("con la tendenza dei 200 giorni", su, f"media a {d(m200)}"),
-            ("contro la tendenza dei 200 giorni", 1 - su, f"media a {d(m200)}"),
-            ("oscillazioni di Bitcoin al 40% l'anno", min(1.0, 0.40 / oscilla), f"negli ultimi 30 giorni oscilla {del_(oscilla)} l'anno"),
-            ("oscillazioni di Bitcoin al 20% l'anno", min(1.0, 0.20 / oscilla), f"negli ultimi 30 giorni oscilla {del_(oscilla)} l'anno"),
-            ("meno budget quando la borsa ha paura (15 diviso VIX)", min(1.0, 15 / x["vix"]), f"VIX a {x['vix']:.1f}".replace(".", ",")),
-            ("solo con VIX sopra 20", float(x["vix"] >= 20), f"VIX a {x['vix']:.1f}".replace(".", ",")),
-            ("Fear & Greed: contro la folla", 1 - x["paura"] / 100, f"indice a {x['paura']}"),
-            ("Fear & Greed: con la folla", x["paura"] / 100, f"indice a {x['paura']}"),
-            ("Fear & Greed: compra solo sotto 25, vendi solo sopra 75", float(x["paura"] < 25), f"indice a {x['paura']}"),
-            ("giornali di economia: con il tono", x["giornali"], f"tono migliore {del_(x['giornali'])} dei giorni dell'ultimo anno")]
+         ("con la tendenza dei 200 giorni", su, f"media a {d(m200)}"),
+         ("contro la tendenza dei 200 giorni", 1 - su, f"media a {d(m200)}"),
+         ("oscillazioni di Bitcoin al 40% l'anno", min(1.0, 0.40 / oscilla), f"negli ultimi 30 giorni oscilla {del_(oscilla)} l'anno"),
+         ("oscillazioni di Bitcoin al 20% l'anno", min(1.0, 0.20 / oscilla), f"negli ultimi 30 giorni oscilla {del_(oscilla)} l'anno")]
+    if "vix" in x:
+        perche = f"VIX a {x['vix']:.1f}".replace(".", ",")
+        o += [("meno budget quando la borsa ha paura (15 diviso VIX)", min(1.0, 15 / x["vix"]), perche), ("solo con VIX sopra 20", float(x["vix"] >= 20), perche)]
+    if "paura" in x:
+        perche = f"indice a {x['paura']}"
+        o += [("Fear & Greed: contro la folla", 1 - x["paura"] / 100, perche), ("Fear & Greed: con la folla", x["paura"] / 100, perche), ("Fear & Greed: compra solo sotto 25, vendi solo sopra 75", float(x["paura"] < 25), perche)]
+    if "giornali" in x:
+        o.append(("giornali di economia: con il tono", x["giornali"], f"tono migliore {del_(x['giornali'])} dei giorni dell'ultimo anno"))
+    return o
 
 
 def pagina(adesso: pd.Timestamp, x: dict, storia: pd.DataFrame) -> str:
@@ -98,7 +127,7 @@ def pagina(adesso: pd.Timestamp, x: dict, storia: pd.DataFrame) -> str:
     t = s.loc["fissa 100%"]
     righe += [f"| Tenere sempre tutto | 100% | | {pct(t['guadagno dal 2023'])} | {pct(t['guadagno dal 2024'])} |", "", f"- **Il modello a ore di V8** adesso tiene in Bitcoin il {100 * x['modello']:.0f}% del capitale.",
               "- **Nessuna di queste regole ha battuto chi tiene in modo distinguibile dalla fortuna.** Quando non sono d'accordo tra loro, il passato non dice a chi credere.",
-              f"- Dati: Fear & Greed del {x['paura del']:%d/%m}, VIX del {x['vix del']:%d/%m}, tono dei giornali fino al {x['giornali del']:%d/%m}.", "", "Come sono state provate: [`README.md`](README.md). È ricerca, non un consiglio di investimento.", ""]
+              *[f"- Dati: {letti}." for letti in [", ".join(f"{NOMI[n]} {'fino al' if n == 'giornali' else 'del'} {x[f'{n} del']:%d/%m}" for n in NOMI if n in x)] if letti], *[f"- **Non letto oggi:** {NOMI[n]}. Le sue regole mancano." for n in x.get("mancano", [])], "", "Come sono state provate: [`README.md`](README.md). È ricerca, non un consiglio di investimento.", ""]
     return "\n".join(righe)
 
 

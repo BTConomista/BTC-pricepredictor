@@ -535,6 +535,29 @@ def test_quote_di_oggi_e_pagina():
     assert (oggi.del_(0.84), oggi.del_(0.9), oggi.del_(0.08), oggi.del_(0.11), oggi.del_(0.18)) == ("dell'84%", "del 90%", "dell'8%", "dell'11%", "del 18%")
 
 
+def test_oggi_va_avanti_se_manca_una_fonte(monkeypatch):
+    """Il VIX non risponde, i giornali sono fermi da mesi: restano le altre regole, e la pagina dice che cosa manca."""
+    adesso = pd.Timestamp("2027-01-10 05:00", tz="UTC")
+    h = pd.DataFrame({"close": 100.0 + np.arange(231 * 24) % 37}, pd.date_range(end=adesso, periods=231 * 24, freq="h"))
+    monkeypatch.setattr(oggi, "ore", lambda t: h)
+    monkeypatch.setattr(oggi.M, "carica", lambda: None)
+    monkeypatch.setattr(oggi.M, "posizioni", lambda h, m: pd.Series([0.2], h.index[-1:]))
+
+    def leggi(url):
+        if url == oggi.FONTI["vix"]:
+            raise OSError("non risponde")
+        return b'{"data": [{"value": "40", "timestamp": "%d"}]}' % int((adesso - pd.Timedelta(hours=5)).timestamp())
+
+    monkeypatch.setattr(oggi, "leggi", leggi)
+    monkeypatch.setattr(oggi.pd, "read_excel", lambda *a, **k: pd.DataFrame({"date": pd.date_range(end="2026-08-01", periods=400), "News Sentiment": np.arange(400.0)}))
+    x = oggi.segnali(adesso)
+    assert x["mancano"] == ["vix", "giornali"] and x["paura"] == 40
+    nomi = {n for n, _, _ in oggi.quote(x, adesso)}
+    assert "Fear & Greed: con la folla" in nomi and not any("VIX" in n or "giornali" in n for n in nomi)
+    testo = oggi.pagina(adesso, x, pd.DataFrame({"regola": PUBBLICATE["nome"], "guadagno dal 2023": 0.1, "guadagno dal 2024": -0.2}))
+    assert "**Non letto oggi:** VIX." in testo and "**Non letto oggi:** tono dei giornali di economia." in testo and "Fear & Greed del 10/01." in testo
+
+
 def test_oggi_non_scarica_i_prezzi_messi_da_parte(monkeypatch):
     monkeypatch.setattr(oggi, "leggi", lambda url: pytest.fail("non doveva scaricare niente"))
     with pytest.raises(ValueError, match="messi da parte"):
