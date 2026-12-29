@@ -1,0 +1,249 @@
+gruppo,periodo,sicurezza_da,sicurezza_a,previsioni,quota,azzeccate,sempre_su,resa_media
+apprendimento automatico,2018-22,0.5,0.525,289975,0.19744,0.50082,0.50193,0.00017983
+apprendimento automatico,2018-22,0.525,0.55,264636,0.18019,0.50732,0.50764,0.0011066
+apprendimento automatico,2018-22,0.55,0.6,392045,0.26694,0.51457,0.51455,0.0030905
+apprendimento automatico,2018-22,0.6,0.65,222200,0.1513,0.51968,0.52124,0.0048052
+apprendimento automatico,2018-22,0.65,0.7,110704,0.075378,0.51649,0.51846,0.0033762
+apprendimento automatico,2018-22,0.7,1,189089,0.12875,0.51507,0.51346,0.0033677
+apprendimento automatico,dal 2023,0.5,0.525,185057,0.21555,0.50268,0.52814,0.00051867
+apprendimento automatico,dal 2023,0.525,0.55,166314,0.19372,0.50737,0.53131,0.0014798
+apprendimento automatico,dal 2023,0.55,0.6,240049,0.2796,0.51845,0.53364,0.0026178
+apprendimento automatico,dal 2023,0.6,0.65,116421,0.1356,0.52084,0.53721,0.0034745
+apprendimento automatico,dal 2023,0.65,0.7,56079,0.065319,0.5162,0.53819,0.0028096
+apprendimento automatico,dal 2023,0.7,1,94614,0.1102,0.51306,0.54148,0.0020058
+apprendimento automatico,dal 2024,0.5,0.525,118380,0.20919,0.50512,0.52532,0.00076783
+apprendimento automatico,dal 2024,0.525,0.55,107198,0.18943,0.51019,0.52772,0.0017472
+apprendimento automatico,dal 2024,0.55,0.6,159048,0.28105,0.51755,0.53078,0.002499
+apprendimento automatico,dal 2024,0.6,0.65,79179,0.13992,0.52039,0.53572,0.0031832
+apprendimento automatico,dal 2024,0.65,0.7,38272,0.06763,0.51254,0.53668,0.0025233
+apprendimento automatico,dal 2024,0.7,1,63822,0.11278,0.50716,0.53933,0.0013391
+apprendimento automatico,otto anni,0.5,0.525,475032,0.20412,0.50154,0.51214,0.00031183
+apprendimento automatico,otto anni,0.525,0.55,430950,0.18518,0.50734,0.51677,0.0012506
+apprendimento automatico,otto anni,0.55,0.6,632094,0.27161,0.51605,0.5218,0.002911
+apprendimento automatico,otto anni,0.6,0.65,338621,0.14551,0.52008,0.52673,0.0043477
+apprendimento automatico,otto anni,0.65,0.7,166783,0.071667,0.5164,0.5251,0.0031857
+apprendimento automatico,otto anni,0.7,1,283703,0.12191,0.5144,0.5228,0.0029135
+apprendimento automatico con le notizie,2018-22,0.5,0.525,88164,0.17998,0.50626,0.5072,0.00080301
+apprendimento automatico con le notizie,2018-22,0.525,0.55,78560,0.16038,0.51203,0.50747,0.0023771
+apprendimento automatico con le notizie,2018-22,0.55,0.6,117618,0.24011,0.51683,0.51433,0.0027621
+apprendimento automatico con le notizie,2018-22,0.6,0.65,63746,0.13014,0.51319,0.51235,0.002614
+apprendimento automatico con le notizie,2018-22,0.65,0.7,36779,0.075083,0.51374,0.5151,0.0026579
+apprendimento automatico con le notizie,2018-22,0.7,1,104977,0.21431,0.51433,0.516,0.0025603
+apprendimento automatico con le notizie,dal 2023,0.5,0.525,55158,0.19267,0.50111,0.52119,0.00080058
+apprendimento automatico con le notizie,dal 2023,0.525,0.55,51251,0.17902,0.50428,0.52563,0.0012161
+apprendimento automatico con le notizie,dal 2023,0.55,0.6,69687,0.24342,0.51766,0.53727,0.0025908
+apprendimento automatico con le notizie,dal 2023,0.6,0.65,33254,0.11616,0.51898,0.53972,0.0028575
+apprendimento automatico con le notizie,dal 2023,0.65,0.7,18532,0.064733,0.51317,0.53982,0.0028482
+apprendimento automatico con le notizie,dal 2023,0.7,1,58400,0.20399,0.51486,0.54176,0.0023406
+apprendimento automatico con le notizie,dal 2024,0.5,0.525,35598,0.18864,0.50174,0.51655,0.00069427
+apprendimento automatico con le notizie,dal 2024,0.525,0.55,32795,0.17379,0.50221,0.52118,0.00073493
+apprendimento automatico con le notizie,dal 2024,0.55,0.6,46375,0.24575,0.52058,0.53565,0.0026711
+apprendimento automatico con le notizie,dal 2024,0.6,0.65,22977,0.12176,0.52579,0.54032,0.0028123
+apprendimento automatico con le notizie,dal 2024,0.65,0.7,12699,0.067294,0.51957,0.53689,0.0029049
+apprendimento automatico con le notizie,dal 2024,0.7,1,38265,0.20277,0.51726,0.53961,0.0021255
+apprendimento automatico con le notizie,otto anni,0.5,0.525,143322,0.18466,0.50428,0.51259,0.00080207
+apprendimento automatico con le notizie,otto anni,0.525,0.55,129811,0.16726,0.50897,0.51464,0.0019187
+apprendimento automatico con le notizie,otto anni,0.55,0.6,187305,0.24133,0.51714,0.52286,0.0026983
+apprendimento automatico con le notizie,otto anni,0.6,0.65,97000,0.12498,0.51518,0.52173,0.0026975
+apprendimento automatico con le notizie,otto anni,0.65,0.7,55311,0.071265,0.51355,0.52339,0.0027216
+apprendimento automatico con le notizie,otto anni,0.7,1,163377,0.2105,0.51452,0.52521,0.0024817
+tutti gli indicatori insieme (V6),2018-22,0.5,0.525,23858,0.032005,0.48872,0.49983,-0.0021196
+tutti gli indicatori insieme (V6),2018-22,0.525,0.55,61449,0.082432,0.47526,0.48094,0.00637
+tutti gli indicatori insieme (V6),2018-22,0.55,0.6,342249,0.45912,0.51994,0.52115,0.032878
+tutti gli indicatori insieme (V6),2018-22,0.6,0.65,277885,0.37277,0.48079,0.48134,0.095484
+tutti gli indicatori insieme (V6),2018-22,0.65,0.7,35992,0.048282,0.2128,0.2128,-0.11985
+tutti gli indicatori insieme (V6),2018-22,0.7,1,4017,0.0053887,0.21832,0.21832,-0.13827
+tutti gli indicatori insieme (V6),dal 2023,0.5,0.525,15062,0.028623,0.59673,0.62581,0.025266
+tutti gli indicatori insieme (V6),dal 2023,0.525,0.55,65249,0.124,0.58776,0.599,0.032198
+tutti gli indicatori insieme (V6),dal 2023,0.55,0.6,339652,0.64546,0.59745,0.60182,0.065219
+tutti gli indicatori insieme (V6),dal 2023,0.6,0.65,103276,0.19626,0.62999,0.63062,0.12983
+tutti gli indicatori insieme (V6),dal 2023,0.65,0.7,2427,0.0046122,0.45406,0.45406,0.039098
+tutti gli indicatori insieme (V6),dal 2023,0.7,1,552,0.001049,0.75181,0.75181,0.10851
+tutti gli indicatori insieme (V6),dal 2024,0.5,0.525,7401,0.021731,0.55465,0.59127,0.0071679
+tutti gli indicatori insieme (V6),dal 2024,0.525,0.55,37146,0.10907,0.56248,0.56262,0.0167
+tutti gli indicatori insieme (V6),dal 2024,0.55,0.6,209338,0.61466,0.55764,0.55922,0.046826
+tutti gli indicatori insieme (V6),dal 2024,0.6,0.65,83755,0.24592,0.59918,0.59918,0.10711
+tutti gli indicatori insieme (V6),dal 2024,0.65,0.7,2386,0.0070057,0.44593,0.44593,0.035064
+tutti gli indicatori insieme (V6),dal 2024,0.7,1,552,0.0016208,0.75181,0.75181,0.10851
+tutti gli indicatori insieme (V6),otto anni,0.5,0.525,38920,0.030605,0.53052,0.54859,0.0084788
+tutti gli indicatori insieme (V6),otto anni,0.525,0.55,126698,0.099631,0.5332,0.54174,0.019671
+tutti gli indicatori insieme (V6),otto anni,0.55,0.6,681901,0.53623,0.55855,0.56133,0.048987
+tutti gli indicatori insieme (V6),otto anni,0.6,0.65,381161,0.29973,0.52121,0.52179,0.10479
+tutti gli indicatori insieme (V6),otto anni,0.65,0.7,38419,0.030212,0.22804,0.22804,-0.10981
+tutti gli indicatori insieme (V6),otto anni,0.7,1,4569,0.0035929,0.28278,0.28278,-0.10846
+le migliori combinazioni di V6,2018-22,0.5,0.525,10028,0.10977,0.4997,0.48145,0.018252
+le migliori combinazioni di V6,2018-22,0.525,0.55,12405,0.13579,0.48287,0.50302,0.01686
+le migliori combinazioni di V6,2018-22,0.55,0.6,27776,0.30405,0.47559,0.48639,0.023531
+le migliori combinazioni di V6,2018-22,0.6,0.65,21886,0.23957,0.49849,0.50215,0.064905
+le migliori combinazioni di V6,2018-22,0.65,0.7,11270,0.12337,0.4693,0.47187,0.074381
+le migliori combinazioni di V6,2018-22,0.7,1,7989,0.087451,0.43998,0.43948,0.043829
+le migliori combinazioni di V6,dal 2023,0.5,0.525,5150,0.080554,0.52136,0.5868,0.0099198
+le migliori combinazioni di V6,dal 2023,0.525,0.55,7713,0.12064,0.57254,0.59497,0.035376
+le migliori combinazioni di V6,dal 2023,0.55,0.6,21820,0.3413,0.57475,0.58038,0.050123
+le migliori combinazioni di V6,dal 2023,0.6,0.65,13966,0.21845,0.60511,0.60697,0.087807
+le migliori combinazioni di V6,dal 2023,0.65,0.7,8411,0.13156,0.61134,0.61099,0.088977
+le migliori combinazioni di V6,dal 2023,0.7,1,6872,0.10749,0.7321,0.72948,0.1302
+le migliori combinazioni di V6,dal 2024,0.5,0.525,2233,0.053984,0.49754,0.54545,-0.0059316
+le migliori combinazioni di V6,dal 2024,0.525,0.55,3664,0.088579,0.52757,0.54121,0.018341
+le migliori combinazioni di V6,dal 2024,0.55,0.6,11988,0.28982,0.50976,0.51026,0.021014
+le migliori combinazioni di V6,dal 2024,0.6,0.65,9867,0.23854,0.54606,0.5486,0.054593
+le migliori combinazioni di V6,dal 2024,0.65,0.7,7215,0.17443,0.58642,0.58503,0.08106
+le migliori combinazioni di V6,dal 2024,0.7,1,6397,0.15465,0.72722,0.72722,0.13028
+le migliori combinazioni di V6,otto anni,0.5,0.525,15178,0.097742,0.50705,0.5172,0.015425
+le migliori combinazioni di V6,otto anni,0.525,0.55,20118,0.12955,0.51725,0.53827,0.023959
+le migliori combinazioni di V6,otto anni,0.55,0.6,49596,0.31938,0.51922,0.52774,0.035231
+le migliori combinazioni di V6,otto anni,0.6,0.65,35852,0.23088,0.54003,0.54298,0.073826
+le migliori combinazioni di V6,otto anni,0.65,0.7,19681,0.12674,0.53,0.53132,0.080619
+le migliori combinazioni di V6,otto anni,0.7,1,14861,0.095701,0.57506,0.57358,0.083767
+regole di V3,2018-22,0.65,0.7,146,0.002736,0.47945,0.4589,-0.019091
+regole di V3,2018-22,0.7,1,53217,0.99726,0.5403,0.49246,0.15095
+regole di V3,dal 2023,0.65,0.7,15,0.00061185,0.33333,0.33333,-0.0081538
+regole di V3,dal 2023,0.7,1,24501,0.99939,0.63361,0.68422,0.16726
+regole di V3,dal 2024,0.65,0.7,14,0.00089606,0.28571,0.28571,-0.012891
+regole di V3,dal 2024,0.7,1,15610,0.9991,0.60897,0.63126,0.10018
+regole di V3,otto anni,0.65,0.7,161,0.0020673,0.46584,0.4472,-0.018072
+regole di V3,otto anni,0.7,1,77718,0.99793,0.56971,0.55291,0.15609
+modelli di V3,2018-22,0.5,0.525,38973,0.1192,0.49716,0.49457,-0.00082392
+modelli di V3,2018-22,0.525,0.55,36747,0.1124,0.5075,0.49215,-0.004037
+modelli di V3,2018-22,0.55,0.6,66241,0.20261,0.50893,0.50244,-0.0062076
+modelli di V3,2018-22,0.6,0.65,45680,0.13972,0.51955,0.49759,0.0054678
+modelli di V3,2018-22,0.65,0.7,31500,0.096348,0.50902,0.48,0.014833
+modelli di V3,2018-22,0.7,1,107800,0.32972,0.62484,0.55169,0.47393
+modelli di V3,dal 2023,0.5,0.525,26656,0.15095,0.50476,0.57042,0.002701
+modelli di V3,dal 2023,0.525,0.55,24253,0.13734,0.51363,0.5711,0.010302
+modelli di V3,dal 2023,0.55,0.6,40168,0.22746,0.5359,0.58183,0.016731
+modelli di V3,dal 2023,0.6,0.65,25163,0.14249,0.57183,0.6173,0.043347
+modelli di V3,dal 2023,0.65,0.7,16028,0.090762,0.61311,0.66134,0.075924
+modelli di V3,dal 2023,0.7,1,44326,0.25101,0.7522,0.79281,0.3648
+modelli di V3,dal 2024,0.5,0.525,17523,0.1572,0.50425,0.55088,0.0033396
+modelli di V3,dal 2024,0.525,0.55,15834,0.14205,0.51225,0.55046,0.0095372
+modelli di V3,dal 2024,0.55,0.6,25914,0.23248,0.5294,0.56275,0.014932
+modelli di V3,dal 2024,0.6,0.65,16129,0.1447,0.57245,0.59185,0.041405
+modelli di V3,dal 2024,0.65,0.7,10306,0.092457,0.62245,0.63177,0.071058
+modelli di V3,dal 2024,0.7,1,25762,0.23112,0.72925,0.72976,0.19692
+modelli di V3,otto anni,0.5,0.525,65629,0.13034,0.50025,0.52538,0.00060776
+modelli di V3,otto anni,0.525,0.55,61000,0.12114,0.50993,0.52354,0.0016641
+modelli di V3,otto anni,0.55,0.6,106409,0.21132,0.51911,0.53241,0.0024514
+modelli di V3,otto anni,0.6,0.65,70843,0.14069,0.53812,0.54011,0.018922
+modelli di V3,otto anni,0.65,0.7,47528,0.094389,0.54412,0.54115,0.035435
+modelli di V3,otto anni,0.7,1,152126,0.30212,0.66195,0.62194,0.44213
+logistiche di V4,2018-22,0.5,0.525,6543,0.1961,0.4799,0.46645,-0.01152
+logistiche di V4,2018-22,0.525,0.55,5202,0.15591,0.43906,0.49769,-0.016206
+logistiche di V4,2018-22,0.55,0.6,9086,0.27232,0.47832,0.47149,-0.0018
+logistiche di V4,2018-22,0.6,0.65,4569,0.13694,0.50777,0.46443,0.027622
+logistiche di V4,2018-22,0.65,0.7,3014,0.090334,0.50697,0.52721,0.062506
+logistiche di V4,2018-22,0.7,1,4951,0.14839,0.44153,0.49647,0.045928
+logistiche di V4,dal 2023,0.5,0.525,5032,0.1629,0.58048,0.68521,0.045193
+logistiche di V4,dal 2023,0.525,0.55,6218,0.20129,0.56208,0.57366,0.024848
+logistiche di V4,dal 2023,0.55,0.6,9751,0.31567,0.50292,0.57256,0.0051456
+logistiche di V4,dal 2023,0.6,0.65,4345,0.14066,0.53786,0.57998,0.029057
+logistiche di V4,dal 2023,0.65,0.7,2254,0.072969,0.48314,0.59406,-0.00041288
+logistiche di V4,dal 2023,0.7,1,3290,0.10651,0.65502,0.75167,0.12663
+logistiche di V4,dal 2024,0.5,0.525,3240,0.16224,0.57809,0.64167,0.040765
+logistiche di V4,dal 2024,0.525,0.55,4053,0.20295,0.55613,0.5697,0.018098
+logistiche di V4,dal 2024,0.55,0.6,6944,0.34772,0.52203,0.54234,0.013188
+logistiche di V4,dal 2024,0.6,0.65,2507,0.12554,0.54687,0.56602,0.039377
+logistiche di V4,dal 2024,0.65,0.7,1289,0.064547,0.48177,0.5159,0.026429
+logistiche di V4,dal 2024,0.7,1,1937,0.096995,0.62829,0.69799,0.12124
+logistiche di V4,otto anni,0.5,0.525,11575,0.18014,0.52363,0.56156,0.013135
+logistiche di V4,otto anni,0.525,0.55,11420,0.17773,0.50604,0.53905,0.0061474
+logistiche di V4,otto anni,0.55,0.6,18837,0.29316,0.49105,0.52381,0.0017954
+logistiche di V4,otto anni,0.6,0.65,8914,0.13873,0.52244,0.52075,0.028321
+logistiche di V4,otto anni,0.65,0.7,5268,0.081986,0.49677,0.55581,0.035585
+logistiche di V4,otto anni,0.7,1,8241,0.12825,0.52676,0.59835,0.078146
+modelli già addestrati,2018-22,0.5,0.525,6497,0.22226,0.49885,0.50854,-0.0012661
+modelli già addestrati,2018-22,0.525,0.55,5697,0.1949,0.48482,0.51167,-0.0018124
+modelli già addestrati,2018-22,0.55,0.6,7356,0.25165,0.49579,0.51523,0.00024202
+modelli già addestrati,2018-22,0.6,0.65,4057,0.13879,0.48755,0.51861,-0.0015234
+modelli già addestrati,2018-22,0.65,0.7,2492,0.085252,0.49478,0.5301,0.0039293
+modelli già addestrati,2018-22,0.7,1,3132,0.10715,0.48372,0.51916,-0.00018995
+modelli già addestrati,dal 2023,0.5,0.525,4366,0.25541,0.49061,0.54214,-0.0018925
+modelli già addestrati,dal 2023,0.525,0.55,3458,0.20229,0.49422,0.51243,0.0010554
+modelli già addestrati,dal 2023,0.55,0.6,4320,0.25272,0.47685,0.53912,-0.0010255
+modelli già addestrati,dal 2023,0.6,0.65,2327,0.13613,0.49635,0.52342,0.0017481
+modelli già addestrati,dal 2023,0.65,0.7,1167,0.06827,0.49871,0.52785,0.0013689
+modelli già addestrati,dal 2023,0.7,1,1456,0.085176,0.51511,0.54945,0.0038878
+modelli già addestrati,dal 2024,0.5,0.525,2888,0.25621,0.50139,0.53532,-0.00019829
+modelli già addestrati,dal 2024,0.525,0.55,2232,0.19801,0.49462,0.52061,0.0012815
+modelli già addestrati,dal 2024,0.55,0.6,2902,0.25745,0.48828,0.52516,-0.0017314
+modelli già addestrati,dal 2024,0.6,0.65,1635,0.14505,0.50275,0.5211,0.0006394
+modelli già addestrati,dal 2024,0.65,0.7,787,0.069819,0.51461,0.52097,0.00046623
+modelli già addestrati,dal 2024,0.7,1,828,0.073456,0.5314,0.58092,0.0043372
+modelli già addestrati,otto anni,0.5,0.525,10863,0.2345,0.49554,0.52205,-0.0015179
+modelli già addestrati,otto anni,0.525,0.55,9155,0.19763,0.48837,0.51196,-0.00072919
+modelli già addestrati,otto anni,0.55,0.6,11676,0.25205,0.48878,0.52407,-0.00022694
+modelli già addestrati,otto anni,0.6,0.65,6384,0.13781,0.49076,0.52036,-0.00033094
+modelli già addestrati,otto anni,0.65,0.7,3659,0.078985,0.49604,0.52938,0.0031127
+modelli già addestrati,otto anni,0.7,1,4588,0.099039,0.49368,0.52877,0.0011041
+"combinazioni di indicatori (V5), a 7 giorni",2018-22,0.5,0.525,2039243,0.15556,0.49307,0.50522,-0.00084194
+"combinazioni di indicatori (V5), a 7 giorni",2018-22,0.525,0.55,2394494,0.18266,0.49894,0.50354,0.0016162
+"combinazioni di indicatori (V5), a 7 giorni",2018-22,0.55,0.6,5841041,0.44558,0.50791,0.50846,0.0061703
+"combinazioni di indicatori (V5), a 7 giorni",2018-22,0.6,0.65,2195639,0.16749,0.50527,0.50613,0.0074262
+"combinazioni di indicatori (V5), a 7 giorni",2018-22,0.65,0.7,531824,0.04057,0.49323,0.49421,0.0042156
+"combinazioni di indicatori (V5), a 7 giorni",2018-22,0.7,1,106480,0.0081228,0.4662,0.46649,-0.0035685
+"combinazioni di indicatori (V5), a 7 giorni",dal 2023,0.5,0.525,1799617,0.23551,0.51537,0.56092,0.0048425
+"combinazioni di indicatori (V5), a 7 giorni",dal 2023,0.525,0.55,2111342,0.2763,0.52524,0.54884,0.0086857
+"combinazioni di indicatori (V5), a 7 giorni",dal 2023,0.55,0.6,3170917,0.41497,0.52737,0.53829,0.0091467
+"combinazioni di indicatori (V5), a 7 giorni",dal 2023,0.6,0.65,503912,0.065945,0.55549,0.56164,0.014015
+"combinazioni di indicatori (V5), a 7 giorni",dal 2023,0.65,0.7,50649,0.0066283,0.68515,0.69674,0.032186
+"combinazioni di indicatori (V5), a 7 giorni",dal 2023,0.7,1,4937,0.00064609,0.79421,0.80535,0.046756
+"combinazioni di indicatori (V5), a 7 giorni",dal 2024,0.5,0.525,1171410,0.2329,0.51597,0.55116,0.0037317
+"combinazioni di indicatori (V5), a 7 giorni",dal 2024,0.525,0.55,1419602,0.28225,0.52328,0.53833,0.0060965
+"combinazioni di indicatori (V5), a 7 giorni",dal 2024,0.55,0.6,2157195,0.42889,0.52602,0.53149,0.0068082
+"combinazioni di indicatori (V5), a 7 giorni",dal 2024,0.6,0.65,264977,0.052683,0.56336,0.56485,0.014418
+"combinazioni di indicatori (V5), a 7 giorni",dal 2024,0.65,0.7,16291,0.003239,0.80394,0.80406,0.055923
+"combinazioni di indicatori (V5), a 7 giorni",dal 2024,0.7,1,199,3.9565e-05,0.93467,0.93467,0.014795
+"combinazioni di indicatori (V5), a 7 giorni",otto anni,0.5,0.525,3838860,0.185,0.50352,0.53133,0.0018229
+"combinazioni di indicatori (V5), a 7 giorni",otto anni,0.525,0.55,4505836,0.21715,0.51127,0.52476,0.0049288
+"combinazioni di indicatori (V5), a 7 giorni",otto anni,0.55,0.6,9011958,0.43431,0.51476,0.51895,0.0072175
+"combinazioni di indicatori (V5), a 7 giorni",otto anni,0.6,0.65,2699551,0.1301,0.51464,0.5165,0.0086561
+"combinazioni di indicatori (V5), a 7 giorni",otto anni,0.65,0.7,582473,0.028071,0.50992,0.51182,0.0066477
+"combinazioni di indicatori (V5), a 7 giorni",otto anni,0.7,1,111417,0.0053695,0.48073,0.48151,-0.0013386
+"combinazioni di indicatori (V5), a 30 giorni",2018-22,0.5,0.525,1318248,0.10056,0.49734,0.54615,0.0062789
+"combinazioni di indicatori (V5), a 30 giorni",2018-22,0.525,0.55,1515876,0.11564,0.49257,0.5219,0.017814
+"combinazioni di indicatori (V5), a 30 giorni",2018-22,0.55,0.6,4185767,0.31931,0.50279,0.51092,0.033728
+"combinazioni di indicatori (V5), a 30 giorni",2018-22,0.6,0.65,3540645,0.2701,0.48528,0.48591,0.031857
+"combinazioni di indicatori (V5), a 30 giorni",2018-22,0.65,0.7,1593515,0.12156,0.49605,0.48771,0.03568
+"combinazioni di indicatori (V5), a 30 giorni",2018-22,0.7,1,954666,0.072827,0.45291,0.43763,0.0049667
+"combinazioni di indicatori (V5), a 30 giorni",dal 2023,0.5,0.525,1205578,0.16125,0.51523,0.62221,0.008984
+"combinazioni di indicatori (V5), a 30 giorni",dal 2023,0.525,0.55,1282375,0.17152,0.53643,0.60866,0.025083
+"combinazioni di indicatori (V5), a 30 giorni",dal 2023,0.55,0.6,2976253,0.39809,0.5513,0.57493,0.041126
+"combinazioni di indicatori (V5), a 30 giorni",dal 2023,0.6,0.65,1581543,0.21154,0.53211,0.54776,0.039447
+"combinazioni di indicatori (V5), a 30 giorni",dal 2023,0.65,0.7,321744,0.043035,0.58366,0.62849,0.051997
+"combinazioni di indicatori (V5), a 30 giorni",dal 2023,0.7,1,108857,0.01456,0.74358,0.80818,0.074658
+"combinazioni di indicatori (V5), a 30 giorni",dal 2024,0.5,0.525,756469,0.1555,0.5112,0.5837,0.0060734
+"combinazioni di indicatori (V5), a 30 giorni",dal 2024,0.525,0.55,816586,0.16786,0.52246,0.5779,0.017549
+"combinazioni di indicatori (V5), a 30 giorni",dal 2024,0.55,0.6,2008152,0.41281,0.53448,0.55069,0.034719
+"combinazioni di indicatori (V5), a 30 giorni",dal 2024,0.6,0.65,1042720,0.21435,0.52026,0.52381,0.037605
+"combinazioni di indicatori (V5), a 30 giorni",dal 2024,0.65,0.7,185379,0.038107,0.60588,0.61376,0.066678
+"combinazioni di indicatori (V5), a 30 giorni",dal 2024,0.7,1,55344,0.011377,0.84983,0.85317,0.095523
+"combinazioni di indicatori (V5), a 30 giorni",otto anni,0.5,0.525,2523826,0.1226,0.50588,0.58248,0.0075711
+"combinazioni di indicatori (V5), a 30 giorni",otto anni,0.525,0.55,2798251,0.13594,0.51267,0.56166,0.021145
+"combinazioni di indicatori (V5), a 30 giorni",otto anni,0.55,0.6,7162020,0.34792,0.52295,0.53752,0.036802
+"combinazioni di indicatori (V5), a 30 giorni",otto anni,0.6,0.65,5122188,0.24883,0.49974,0.50501,0.0342
+"combinazioni di indicatori (V5), a 30 giorni",otto anni,0.65,0.7,1915259,0.093041,0.51076,0.51136,0.038421
+"combinazioni di indicatori (V5), a 30 giorni",otto anni,0.7,1,1063523,0.051665,0.48266,0.47556,0.0121
+"combinazioni di indicatori (V5), a 90 giorni",2018-22,0.5,0.525,1088209,0.083014,0.49335,0.50125,0.0087219
+"combinazioni di indicatori (V5), a 90 giorni",2018-22,0.525,0.55,1123788,0.085728,0.48559,0.48733,0.038095
+"combinazioni di indicatori (V5), a 90 giorni",2018-22,0.55,0.6,2501751,0.19085,0.47175,0.47285,0.068159
+"combinazioni di indicatori (V5), a 90 giorni",2018-22,0.6,0.65,2873659,0.21922,0.46778,0.4635,0.11432
+"combinazioni di indicatori (V5), a 90 giorni",2018-22,0.65,0.7,2292508,0.17488,0.47448,0.47016,0.13929
+"combinazioni di indicatori (V5), a 90 giorni",2018-22,0.7,1,3228809,0.24631,0.49977,0.49981,0.18778
+"combinazioni di indicatori (V5), a 90 giorni",dal 2023,0.5,0.525,728992,0.10346,0.52212,0.70363,0.019099
+"combinazioni di indicatori (V5), a 90 giorni",dal 2023,0.525,0.55,726040,0.10305,0.56331,0.70432,0.055563
+"combinazioni di indicatori (V5), a 90 giorni",dal 2023,0.55,0.6,1521342,0.21592,0.61112,0.69569,0.096811
+"combinazioni di indicatori (V5), a 90 giorni",dal 2023,0.6,0.65,1490526,0.21155,0.64729,0.68535,0.12929
+"combinazioni di indicatori (V5), a 90 giorni",dal 2023,0.65,0.7,1160008,0.16464,0.66776,0.68825,0.14496
+"combinazioni di indicatori (V5), a 90 giorni",dal 2023,0.7,1,1418942,0.20139,0.75061,0.76398,0.19552
+"combinazioni di indicatori (V5), a 90 giorni",dal 2024,0.5,0.525,412749,0.093084,0.52266,0.61757,0.020055
+"combinazioni di indicatori (V5), a 90 giorni",dal 2024,0.525,0.55,417046,0.094053,0.55686,0.62569,0.053629
+"combinazioni di indicatori (V5), a 90 giorni",dal 2024,0.55,0.6,917580,0.20693,0.59466,0.62785,0.088935
+"combinazioni di indicatori (V5), a 90 giorni",dal 2024,0.6,0.65,964479,0.21751,0.62425,0.63177,0.11668
+"combinazioni di indicatori (V5), a 90 giorni",dal 2024,0.65,0.7,764203,0.17234,0.63291,0.63155,0.12483
+"combinazioni di indicatori (V5), a 90 giorni",dal 2024,0.7,1,958093,0.21607,0.71846,0.7161,0.17718
+"combinazioni di indicatori (V5), a 90 giorni",otto anni,0.5,0.525,1817201,0.090163,0.50489,0.58244,0.012885
+"combinazioni di indicatori (V5), a 90 giorni",otto anni,0.525,0.55,1849828,0.091782,0.51609,0.5725,0.044951
+"combinazioni di indicatori (V5), a 90 giorni",otto anni,0.55,0.6,4023093,0.19961,0.52445,0.55712,0.078994
+"combinazioni di indicatori (V5), a 90 giorni",otto anni,0.6,0.65,4364185,0.21654,0.52909,0.53927,0.11943
+"combinazioni di indicatori (V5), a 90 giorni",otto anni,0.65,0.7,3452516,0.1713,0.53942,0.54344,0.1412
+"combinazioni di indicatori (V5), a 90 giorni",otto anni,0.7,1,4647751,0.23061,0.57635,0.58046,0.19015

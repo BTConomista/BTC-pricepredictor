@@ -140,11 +140,12 @@ def _abilita(x: dict[str, np.ndarray], b: B.Banco, p: str) -> tuple[np.ndarray, 
 
 
 def giudice(b: B.Banco, v8: Path, lavoro: Path) -> pd.DataFrame:
-    """Per ogni giudice e lettura: tutti i 2.200 metodi insieme, in parti uguali. Abilità dell'insieme, e probabilità che la differenza rispetto a non avere il giudice sia fortuna (4.000 mercati a segni casuali)."""
+    """Per ogni giudice e lettura: tutti i 2.200 metodi insieme, in parti uguali. Abilità dell'insieme, e probabilità che la differenza rispetto a non avere il giudice sia fortuna (4.000 mercati a segni casuali).
+    Un giudice può migliorare anche solo facendo operare di meno: per questo c'è pure l'abilità prima dei costi, con la sua probabilità."""
     f = E.apri("giudice", b, v8, lavoro)
     r, W = b.r["1d"], B.SETTIMANE
     n = len(f.quali)
-    netto, espo = (np.zeros((len(f.scheda), G.T)) for _ in range(2))
+    netto, espo, cambi = (np.zeros((len(f.scheda), G.T)) for _ in range(3))
     for a in range(0, n, 256):
         j = np.arange(a, min(n, a + 256))
         d, _ = f.base.blocco(f.quali[j])
@@ -152,7 +153,9 @@ def giudice(b: B.Banco, v8: Path, lavoro: Path) -> pd.DataFrame:
             q = np.asarray(f.quote[m][:, j], F)
             x = {k: v * q for k, v in d.items()}
             prima = np.vstack([np.zeros((1, len(j)), F), x["e"][:-1]])
-            netto[m] += (x["g"] - E.COSTO * (np.abs(x["s"] - prima) + x["u"])).sum(1) / n
+            k = (np.abs(x["s"] - prima) + x["u"]).sum(1) / n
+            cambi[m] += k
+            netto[m] += x["g"].sum(1) / n - E.COSTO * k
             espo[m] += x["x"].sum(1) / n
     segni, righe = np.random.default_rng([B.SEME, 14]).choice([-1.0, 1.0], (4000, W)), []
     base = len(f.scheda) - 1                                                   # l'ultima riga: senza giudice
@@ -161,11 +164,14 @@ def giudice(b: B.Banco, v8: Path, lavoro: Path) -> pd.DataFrame:
         s = slice(z.start * 7, z.stop * 7)
         e = (netto - r[s].mean() * espo)[:, s].reshape(len(netto), -1, 7).sum(2)
         t = lambda v: v.sum(-1) / np.sqrt((v ** 2).sum(-1))  # noqa: E731
+        lordo = e + E.COSTO * cambi[:, s].reshape(len(netto), -1, 7).sum(2)
         D = e - e[base]
         for m in range(len(netto)):
             caso = t(D[m] * segni[:, z]) if m != base else np.zeros(1)
+            vero, prova = t(lordo[m]), t(lordo[m] * segni[:, z])
             righe.append({"giudice": f.scheda["famiglia"].iloc[m], "lettura": f.scheda["nome"].iloc[m], "periodo": p, "guadagno": np.prod(1 + netto[m, s]) - 1, "investito": np.abs(espo[m, s]).mean(), "abilita": t(e[m]),
-                          "abilita_in_piu": t(D[m]) if m != base else 0.0, "p_fortuna": (1 + (caso >= t(D[m])).sum()) / 4001 if m != base else np.nan})
+                          "abilita_in_piu": t(D[m]) if m != base else 0.0, "p_fortuna": (1 + (caso >= t(D[m])).sum()) / 4001 if m != base else np.nan,
+                          "cambi_all_anno": cambi[m, s].sum() / ((z.stop - z.start) / 52.18), "guadagno_senza_costi": np.prod(1 + netto[m, s] + E.COSTO * cambi[m, s]) - 1, "abilita_senza_costi": vero, "p_senza_costi": (1 + (prova >= vero).sum()) / 4001})
     return pd.DataFrame(righe)
 
 
@@ -174,11 +180,14 @@ if __name__ == "__main__":
     a.add_argument("--v8", type=Path, required=True)
     a.add_argument("--lavoro", type=Path, required=True)
     a.add_argument("--risultati", type=Path, default=G.BASE / "risultati")
+    a.add_argument("--solo", help="una tabella sola")
     x = a.parse_args()
     M.libreria()
     x.risultati.mkdir(parents=True, exist_ok=True)
     banco = B.Banco(B.C.orario())
     for nome, f in (("sicurezza", lambda: sicurezza(banco, x.lavoro)), ("confronto_notizie", lambda: notizie(banco, x.lavoro)), ("confronto_notizie_per_modello", lambda: notizie_per_modello(banco, x.lavoro)), ("confronto_giudice", lambda: giudice(banco, x.v8, x.lavoro))):
+        if x.solo not in (None, nome):
+            continue
         d = f()
         d.to_csv(x.risultati / f"{nome}.csv", index=False, float_format="%.5g")
         print(nome, d.shape, flush=True)
