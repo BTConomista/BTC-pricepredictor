@@ -63,7 +63,8 @@ def main() -> None:
             scarti.append(abs(np.log((1 + io) / (1 + loro))))
             print(f"    {p:24s} rifatto {100 * io:+9.1f}%   nel rapporto {100 * loro:+9.1f}%")
     print(f"Differenza più grande sul capitale finale: {100 * (np.exp(max(scarti)) - 1):.1f}%")
-    sys.exit(max(scarti) > 0.01)
+    if max(scarti) > 0.01:
+        sys.exit("I numeri rifatti a mano non coincidono con quelli del rapporto")
 
 
 if __name__ == "__main__":
