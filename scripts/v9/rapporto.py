@@ -17,6 +17,7 @@ import numpy as np
 import pandas as pd
 import tutti_i_budget as E
 import uso_reale as U
+from caso_esatto import MESI, SENZA
 
 B = G.B
 CASO = ("caso_giorni", "caso_ore")
@@ -157,6 +158,44 @@ def fortuna(lavoro: Path) -> dict[str, np.ndarray]:
     n = len(finti) + 1
     su = v[:, :, s.index("su")].mean(0)
     return {"dt": vero, "p": (1 + (finti >= vero).sum(0)) / n, "p_tutte": (1 + (massimo[:, None] >= zeta).sum(0)) / n, "basso": np.quantile(finti, 0.025, axis=0), "alto": np.quantile(finti, 0.975, axis=0), "su": su[0], "su_finti": su[1:].mean(0)}
+
+
+def controllo_in_piu(lavoro: Path, R: pd.DataFrame) -> pd.DataFrame:
+    """Le due regole che passano la soglia, guardate meglio. «Ogni mese la regola che finora ha reso di più» può scegliere anche l'halving: rifatta senza. I mesi dell'halving li ha scelti chi conosceva già i cicli: qui si contano tutte le coppie di mesi."""
+    vere = ~pd.read_csv(lavoro / "caso_esatto_famiglie.csv")["fonte"].isin((*CASO, *DERIVATE)).to_numpy()
+    with np.load(lavoro / "caso_esatto.npz") as z:
+        s, v = list(z["stati"]), z["valori"][vere]
+    medie = lambda v, k: v[:, :, s.index(k)].mean(0)  # noqa: E731
+    dt, su, n = medie(v, "dt"), medie(v, "su"), v.shape[1]
+    centro, largo = dt[1:].mean(0), dt[1:].std(0) + 1e-9
+    massimo = ((dt[1:] - centro) / largo).max(1)                                # mercati finti x periodi: la regola più fortunata delle 164
+    nomi, o = R["nome"].tolist(), []
+
+    def riga(controllo, d, q, tetto):
+        vero, finti = d[0], d[1:]
+        zeta = (vero - finti.mean(0)) / (finti.std(0) + 1e-9)
+        for j, p in enumerate(P):
+            o.append({"controllo": controllo, "periodo": p, "abilita_in_piu": vero[j], "in_positivo": q[0, j], "p_da_sola": (1 + (finti[:, j] >= vero[j]).sum()) / n, "p_contando_tutto": (1 + (tetto[:, j] >= zeta[j]).sum()) / n})
+
+    mese, halving_ = nomi.index("ogni mese la regola che finora ha reso di più su questo metodo"), next(i for i, x in enumerate(nomi) if "halving" in x)
+    riga("ogni mese la regola migliore finora: tutte le regole", dt[:, mese], su[:, mese], massimo)
+    for k, nome in enumerate(SENZA):
+        with np.load(lavoro / f"caso_esatto_senza_{k}.npz") as z:
+            i, v = z["regole"].tolist(), z["valori"][vere]
+        fermo = nomi.index("media delle regole: ultimi risultati")              # non usa il contesto: deve venire uguale
+        if not np.allclose(medie(v, "dt")[:, i.index(fermo)], dt[:, fermo], atol=1e-4):
+            raise ValueError("Campioni o mercati diversi")
+        riga(f"ogni mese la regola migliore finora: senza {nome}", medie(v, "dt")[:, i.index(mese)], medie(v, "su")[:, i.index(mese)], massimo)
+    with np.load(lavoro / "caso_esatto_mesi.npz") as z:
+        v = z["valori"][vere]
+    d, q, j = medie(v, "dt")[:, 1:], medie(v, "su")[:, 1:], MESI.index((18, 30))
+    if not np.allclose(d[:, j], dt[:, halving_], atol=1e-4):
+        raise ValueError("La regola dell'halving non è la stessa")
+    altre = ((d[1:] - d[1:].mean(0)) / (d[1:].std(0) + 1e-9)).max(1)
+    riga("halving, mesi 18 e 30: tutte le regole", d[:, j], q[:, j], massimo)
+    riga(f"halving, mesi 18 e 30: tutte le regole e le {len(MESI)} coppie di mesi", d[:, j], q[:, j], np.maximum(massimo, altre))
+    riga("halving, media delle altre coppie di mesi", np.delete(d, j, 1).mean(1), np.delete(q, j, 1).mean(1), np.maximum(massimo, altre))
+    return pd.DataFrame(o)
 
 
 def regole(D: dict, R: pd.DataFrame, caso: dict | None) -> pd.DataFrame:
@@ -427,7 +466,7 @@ def halving(b) -> tuple[pd.DataFrame, pd.DataFrame]:
     cambi = np.flatnonzero(np.diff(q, prepend=1 - q[0]))
     fine = [*cambi[1:], G.T]
     giorni = pd.DataFrame([{"dal": t[i].date(), "al": t[j - 1].date(), "posizione": "in Bitcoin" if q[i] else "fuori", "Bitcoin nel frattempo": np.prod(1 + r[i:j]) - 1} for i, j in zip(cambi, fine)])
-    altri = pd.DataFrame([{"vende al mese": v, "ricompra al mese": c, **{f"guadagno {p}": guadagno(dentro(v, c), p) for p in P}} for v in (12, 14, 16, 17, 18, 19, 20, 22, 24) for c in (24, 26, 28, 30, 32, 34, 36) if c - v >= 6])
+    altri = pd.DataFrame([{"vende al mese": v, "ricompra al mese": c, **{f"guadagno {p}": guadagno(dentro(v, c), p) for p in P}} for v, c in MESI])
     return giorni, altri
 
 
@@ -467,6 +506,8 @@ def main() -> None:
         out(pd.concat([tutte_le_regole(b, g, chi), aiuto(b, g, chi)], axis=1), nome)
     for d, nome in zip(halving(b), ("halving", "halving_altri_mesi")):
         out(d, nome)
+    if (x.lavoro / "caso_esatto_mesi.npz").exists():
+        out(controllo_in_piu(x.lavoro, g["R"]), "controllo_in_piu")
     out(pd.read_csv(x.lavoro / "giudice_pagella.csv"), "giudice")
     tot = sum(c.metodi for f, q in D.items() for c in q["famiglie"].values())
     veri = sum(c.metodi for f, q in D.items() if f not in CASO for c in q["famiglie"].values())

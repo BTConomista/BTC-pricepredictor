@@ -1,0 +1,781 @@
+settimana,guarda,criterio,valore,dopo,metodo,regola,fonte,scelta
+261,3 mesi,guadagno,0.81018,-0.26556,"stocastico 14, da 20/80 fino all'opposto [8h]",solo quando si parla poco di Bitcoin,semplici,testa
+265,3 mesi,guadagno,0.84968,-0.15982,temi_inglese inflation: sopra la media di 365 giorni [1d],"fermo nei giorni di Fed, inflazione e lavoro",semplici,testa
+269,3 mesi,guadagno,0.75606,-0.20996,bitcoin_10_lingue ru: sale in 60 giorni [1d],fissa 100%,semplici,testa
+273,3 mesi,guadagno,1.0765,-0.11132,LQD: sale in 3 giorni [1d],fermo fino a fine mese dopo −10%,semplici,testa
+277,3 mesi,guadagno,0.92101,0.01611,dealer su fed_funds: sale in 7 giorni [1d],fermo per 3 giorni quando Trump scrive di dazi,semplici,testa
+281,3 mesi,guadagno,0.88265,-0.014898,dealer su ust_5y: sopra la media di 30 giorni [1d],"fermo nei giorni di Fed, inflazione e lavoro",semplici,testa
+285,3 mesi,guadagno,0.67445,-0.12131,"maggioranza di [autoregressivo 20, 60 giorni [1d]], [OBV sopra la media 10 [8h]], [DI 21 con ADX sotto 40 [4h]]",fermo quando i dazi sono in prima pagina,combinazioni,testa
+289,3 mesi,guadagno,0.70918,-0.0219,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [temi_inglese ethereum: sale in 30 giorni [1d]], contrario di [DI 21 con ADX sotto 40 [4h]]","fermo nei giorni di Fed, inflazione e lavoro",combinazioni,testa
+293,3 mesi,guadagno,0.58164,0.12521,"maggioranza di [SAR 0.02/0.2 [8h]], contrario di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], [fondi su gbp: sopra la media di 200 giorni [1d]]",solo quando si parla poco di Bitcoin,combinazioni,testa
+297,3 mesi,guadagno,0.61058,-0.011933,"twitter, si parla di Regulation/Politics: sale in 7 giorni","tutto se ha azzeccato più del 50% dei giorni, 90 giorni",notizie,testa
+301,3 mesi,guadagno,0.52621,-0.17479,"maggioranza di [dopo la sessione europa, 12 ore [1h]], contrario di [Power Law: sopra la media di 365 giorni [1d]], contrario di [rottura delle prime 6 ore dalle 08 UTC, per 23 ore [1h]]",mai nel fine settimana,combinazioni,testa
+305,3 mesi,guadagno,0.60216,-0.020187,"twitter, si parla di Prediction: alta (oltre il 50%) rispetto a 90 giorni",solo se è in guadagno in un anno,notizie,testa
+309,3 mesi,guadagno,0.68179,-0.086127,"maggioranza di [bookdepth_btcusdt_1h imbalance_5pct: sale in 0.0416667 giorni [1h]], [MFI 21, sopra 50 [1h]], [c_saldo, 6 candele [4h]]",fermo quando i dazi sono in prima pagina,combinazioni,testa
+313,3 mesi,guadagno,0.81395,0.080527,"reddit, si parla di Long term investing, media di 7 giorni: sopra la media di 90 giorni","fermo nei giorni di Fed, inflazione e lavoro",notizie,testa
+317,3 mesi,guadagno,0.74657,0.19374,bitcoin_10_lingue ko: alta (oltre il 50%) rispetto a 730 giorni [1d],"fermo nei giorni di Fed, inflazione e lavoro",semplici,testa
+321,3 mesi,guadagno,0.78447,-0.1284,bitcoin_10_lingue ko: sopra la media di 30 giorni [1d],"fermo nei giorni di Fed, inflazione e lavoro",semplici,testa
+325,3 mesi,guadagno,1.063,0.089487,dvol_eth_1h close: sopra la media di 7 giorni [1h],stop alla giocata a −3%,semplici,testa
+329,3 mesi,guadagno,1.2221,0.10202,bitcoin_10_lingue de: sale in 1 giorni [1d],solo i primi 3 giorni di ogni giocata,semplici,testa
+333,3 mesi,guadagno,1.4177,-0.061523,bookdepth_btcusdt_1h imbalance_5pct: sale in 0.333333 giorni [1d],obiettivo della giocata a +5%,semplici,testa
+337,3 mesi,guadagno,0.94797,0.1535,bookdepth_btcusdt_1h imbalance_5pct: sale in 0.333333 giorni [1d],solo i primi 3 giorni di ogni giocata,semplici,testa
+341,3 mesi,guadagno,0.72612,0.0089368,"twitter, si parla di Warning: sale in 30 giorni",solo i primi 3 giorni di ogni giocata,notizie,testa
+345,3 mesi,guadagno,0.89114,0.049755,prezzo oltre EMA 10 del 5% [8h],"tutto se ha azzeccato più del 50% dei giorni, un anno",semplici,testa
+349,3 mesi,guadagno,0.94349,-0.13844,"simili: analisi tecnica, ±20% in 90 giorni, dal 2017","fermo dopo 5 giocate perse di fila, finché non ne azzecca una",scommesse,testa
+353,3 mesi,guadagno,0.98937,-0.09803,Ichimoku 20-60-120 Tenkan-Kijun [1d],solo se è in guadagno negli ultimi 90 giorni,semplici,testa
+357,3 mesi,guadagno,0.80694,-0.20929,"maggioranza di [c_saldo, 6 candele [4h]], contrario di [ath_drawdown_1d drawdown_pct: sopra la media di 200 giorni [1d]], [attraversa un multiplo di 1000, 72 ore [1h]]",mai nel fine settimana,combinazioni,testa
+361,3 mesi,guadagno,0.83261,0.018003,"bitcointalk, si parla di ETF, media di 7 giorni: sopra la media di 30 giorni",solo se è in guadagno negli ultimi 30 giorni,notizie,testa
+365,3 mesi,guadagno,0.83448,0.067142,"maggioranza di [prezzo sopra WMA 8 [2h]], [c_saldo, 6 candele [4h]], contrario di [attraversa un multiplo di 1000, 72 ore [1h]]",solo i primi 3 giorni di ogni giocata,combinazioni,testa
+369,3 mesi,guadagno,1.0132,0.069179,acm_term_premium expected_rate_5y: sopra la media di 7 giorni [1d],solo quando si parla molto di Bitcoin,semplici,testa
+373,3 mesi,guadagno,0.72411,0.060656,"maggioranza di [dopo la sessione europa, 12 ore [1h]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]], [bitcoin_10_lingue fr: sale in 14 giorni [1d]]",solo quando si parla molto di Bitcoin,combinazioni,testa
+377,3 mesi,guadagno,0.82932,-0.10665,prezzo oltre EMA 8 del 3% [2h],solo nel clima in cui finora ha guadagnato: giorno della settimana,semplici,testa
+381,3 mesi,guadagno,0.92668,-0.21371,"maggioranza di [prezzo sopra WMA 8 [2h]], [media di 200 settimane: sale in 365 giorni [1d]], [Supertrend 14/5 [2h]]",obiettivo della giocata a +5%,combinazioni,testa
+385,3 mesi,guadagno,0.95784,-0.058134,"maggioranza di [MACD 8-13-5 istogramma che cresce [6h]], [temi_inglese ethereum: sale in 30 giorni [1d]], contrario di [c_saldo, 6 candele [4h]]","fermo nei giorni di Fed, inflazione e lavoro",combinazioni,testa
+389,3 mesi,guadagno,0.75783,-0.10575,"bitcointalk, si parla di Leverage, media di 7 giorni: sale in 90 giorni",solo se è in guadagno negli ultimi 90 giorni,notizie,testa
+393,3 mesi,guadagno,0.61921,-0.0030417,"maggioranza di [flow_BTC in 1 sedute: alta (oltre il 50%) rispetto a 90 giorni [1d]], [dollaro che sale in 28 giorni, 0 settimane prima [1d]], contrario di [prezzo sopra WMA 8 [2h]]",solo se la curva dei guadagni è sopra la sua media di 30 giorni,combinazioni,testa
+397,3 mesi,guadagno,0.48291,-0.11694,geopolitical_risk_daily GPRD_THREAT: sopra la media di 7 giorni [1d],fermo quando i dazi sono in prima pagina,semplici,testa
+401,3 mesi,guadagno,0.46922,-8.7678e-05,"maggioranza di [flow_BTC in 1 sedute: alta (oltre il 50%) rispetto a 90 giorni [1d]], contrario di [mpt_summary rate_mean_q4: sale in 60 giorni [1d]], contrario di [sopra la chiusura del mese prima [1h]]",solo quando si parla poco di Bitcoin,combinazioni,testa
+405,3 mesi,guadagno,0.53674,-0.10056,"maggioranza di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni [1d]], contrario di [mpt_summary rate_mean_q4: sale in 60 giorni [1d]]",solo quando si parla poco di Bitcoin,combinazioni,testa
+409,3 mesi,guadagno,0.63528,-0.12999,"twitter, si parla di Hacks, media di 7 giorni: sale in 7 giorni","tutto se ha azzeccato più del 50% dei giorni, 90 giorni",notizie,testa
+413,3 mesi,guadagno,0.81212,-0.025687,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], [MACD 8-26-9 istogramma che cresce [1d]], contrario di [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",oscillazioni di Bitcoin al 60% l'anno,combinazioni,testa
+261,3 mesi,abilità,4.2667,0.00076449,"maggioranza di [Bollinger 20/2, fino alla media [1w]], contrario di [ath_drawdown_1d drawdown_pct: sopra la media di 200 giorni [1d]], [EMA 400 che sale [1d]]","in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+265,3 mesi,abilità,3.2785,-0.0021367,"pos90 + dd + g_ath, a 60 giorni, dal 2017: solo oltre il 55% (solo compra)",in proporzione a quanto è sicuro il guadagno passato nello stesso clima: Fear & Greed,indicatori,testa
+269,3 mesi,abilità,3.3703,-3.1352e-05,"maggioranza di [macd_incrocio, 12 candele [1w]], [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3% [1d]], contrario di [bandiera, 48 candele [6h]]",Kelly intero sulle giocate,combinazioni,testa
+273,3 mesi,abilità,3.6819,0.039671,"gpr30 + reale + curva, a 14 giorni, dal 2017: mezzo Kelly (solo compra)",solo quando Bitcoin è agitato,indicatori,testa
+277,3 mesi,abilità,4.5465,8.0466e-05,"maggioranza di [prezzo sopra WMA 8 [2h]], [Bollinger 20/2 al rientro, 4h, solo dalle 00 alle 04 UTC [1h]], contrario di [RSAFS crescita annua: sopra la media di 90 giorni [1d]]","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+281,3 mesi,abilità,3.3632,-0.0042226,"reddit, si parla di Adoption, media di 7 giorni: sale in 365 giorni",Kelly intero sulle giocate,notizie,testa
+285,3 mesi,abilità,4.861,-0.0002225,"maggioranza di [Ichimoku 9-26-52 nuvola [4h]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [sussidi USA, da -48 a +0 ore [1h]]","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+289,3 mesi,abilità,3.5576,-4.7088e-06,"reale + ndx_gestori + vix_leva, a 60 giorni, dal 2017: solo oltre il 55% (compra e vende)",solo se è in guadagno negli ultimi 90 giorni,indicatori,testa
+293,3 mesi,abilità,4.2257,0.00040185,"affollamento + curva + ndx_gestori, a 60 giorni, dal 2017: solo oltre il 55% (compra e vende)",giornali di economia: con il tono,indicatori,testa
+297,3 mesi,abilità,5.3283,-0.0021434,"g_ath + spx_gestori + oro_fondi28, a 60 giorni, dal 2017: solo se si scosta dal solito di 3 punti (compra e vende)",Kelly intero sulle giocate,indicatori,testa
+301,3 mesi,abilità,3.9425,5.8055e-05,"wiki30_365 + curva + ndx_gestori, a 7 giorni, dal 2021: in proporzione: niente al 50%, tutto al 60% (solo compra)",entrare un ventesimo al giorno,indicatori,testa
+305,3 mesi,abilità,4.2009,-8.7619e-06,"mvrv + puell + reale90, a 60 giorni, dal 2017: in proporzione: niente al 50%, tutto al 60% (solo compra)",solo dopo 3 giorni che il segnale regge,indicatori,testa
+309,3 mesi,abilità,4.2059,0.00035667,"reale + liq28, a 90 giorni, dal 2017: solo oltre il 55% (compra e vende)",media delle regole: notizie e sentiment,indicatori,testa
+313,3 mesi,abilità,4.0525,0.0038131,"curva + spx_leva28 + vix_leva, a 30 giorni, dal 2017: Kelly (solo compra)","Kelly intero, un anno",indicatori,testa
+317,3 mesi,abilità,3.9669,-0.00046104,"maggioranza di [griglia di 1 giorni, 1 gradini [1h]], [h10_RXI_N_B_CH: sale in 365 giorni [1d]], [agosto-ottobre [1d]]","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+321,3 mesi,abilità,6.4401,0.032288,"gpr30_365 + spx_leva + spx_leva28, a 90 giorni, dal 2017: solo oltre il 55% (compra e vende)","più budget man mano che il metodo scende dal massimo, tutto a −20%",indicatori,testa
+325,3 mesi,abilità,3.9663,-0.00016451,"cot_gestori + usd90 + reale, a 60 giorni, dal 2021: in proporzione allo scostamento dal solito, tutto a 10 punti (compra e vende)","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",indicatori,testa
+329,3 mesi,abilità,4.724,0.0015427,"gpr30_365 + yen30 + vix_leva28, a 90 giorni, dal 2017: Kelly (compra e vende)","più budget man mano che il metodo scende dal massimo, tutto a −20%",indicatori,testa
+333,3 mesi,abilità,4.0574,-0.00020921,"dgiu90 + vix_leva + vix_leva28, a 90 giorni, dal 2017: in proporzione: niente al 50%, tutto al 60% (compra e vende)","d'Alembert: +10 punti dopo una perdita, −10 dopo una vincita",indicatori,testa
+337,3 mesi,abilità,3.984,7.0572e-05,"maggioranza di [d_rsi_nascosta, 48 candele [4h]], contrario di [squeeze che si apre, 24 candele [1d]], [4 candele uguali di fila, 3 candele [1d]]","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+341,3 mesi,abilità,3.527,6.8903e-05,"mvrv + vix_leva, a 60 giorni, dal 2017: in proporzione: niente al 50%, tutto al 60% (solo compra)","aggiungere quando va bene: un quarto, più un quarto ogni +3%",indicatori,testa
+345,3 mesi,abilità,3.347,-0.00021058,"maggioranza di [d_rsi_nascosta, 48 candele [4h]], contrario di [squeeze che si apre, 24 candele [1d]], [4 candele uguali di fila, 3 candele [1d]]","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+349,3 mesi,abilità,3.6004,-0.00026363,"maggioranza di [oltre pivot R1-S1 del settimana prima [1h]], [bitcoin_10_lingue fr: sale in 14 giorni [1d]], contrario di [d_obv_m, 48 candele [1h]]","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+353,3 mesi,abilità,3.5524,7.081e-05,dam_hub_prices_1d hb_hubavg_mean: sale in 3 giorni [1d],"mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",semplici,testa
+357,3 mesi,abilità,3.9071,-2.3842e-07,"curva + spx_leva + vix_leva, a 90 giorni, dal 2017: solo se si scosta dal solito di 3 punti (solo compra)",più acquisti lontano dal massimo storico (tutto a −50%),indicatori,testa
+361,3 mesi,abilità,3.8109,-0.00011563,"maggioranza di [stocastico 50 K sopra D [12h]], [RSI 14 a 30/70, 1h, contrario, senza stop, obiettivo 8% [1h]], contrario di [dal giorno 17 per 15 giorni [1d]]","in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+365,3 mesi,abilità,3.7066,-4.1723e-07,"curva + liq28 + liq91, a 30 giorni, dal 2017: in proporzione allo scostamento dal solito, tutto a 10 punti (solo compra)",più acquisti lontano dal massimo storico (tutto a −50%),indicatori,testa
+369,3 mesi,abilità,5.3309,-0.00012589,"maggioranza di [a_tutti, 48 candele [1h]], contrario di [dal giorno 11 per 15 giorni [1d]], [attraversa un multiplo di 1000, 72 ore [1h]]","in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+373,3 mesi,abilità,4.6377,0.00038028,"maggioranza di [a_tutti, 48 candele [1h]], [entro il 3% dal massimo o minimo di 40 [12h]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]]","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+377,3 mesi,abilità,4.1137,0.011951,"mom30 + usd90 + vix_leva, a 60 giorni, dal 2017: Kelly (solo compra)","più budget man mano che il metodo scende dal massimo, tutto a −20%",indicatori,testa
+381,3 mesi,abilità,3.6935,0.00053048,"affollamento + g_ath + vix_leva28, a 90 giorni, dal 2017: solo oltre il 55% (compra e vende)","più budget man mano che il metodo scende dal massimo, tutto a −20%",indicatori,testa
+385,3 mesi,abilità,3.733,0.0010401,"fng30 + mvrv + ndx_leva28, a 90 giorni, dal 2021: tutto sul lato più probabile (compra e vende)","più budget man mano che il metodo scende dal massimo, tutto a −20%",indicatori,testa
+389,3 mesi,abilità,3.3696,-0.00023186,"fng30 + reale, a 60 giorni, dal 2021: solo se si scosta dal solito di 5 punti (compra e vende)",titoli delle notizie: contro il tono,indicatori,testa
+393,3 mesi,abilità,4.0945,0.0002532,"reale + vix_leva, a 90 giorni, dal 2017: solo se si scosta dal solito di 3 punti (compra e vende)","Kelly intero, tutto il passato",indicatori,testa
+397,3 mesi,abilità,5.1242,-0.00027376,"g_ath + spx_gestori, a 14 giorni, dal 2017: mezzo Kelly (solo compra)","più budget man mano che il metodo scende dal massimo, tutto a −20%",indicatori,testa
+401,3 mesi,abilità,5.0193,-0.00036329,"gpr30 + yen30 + oro_fondi28, a 90 giorni, dal 2017: solo oltre il 60% (compra e vende)","più budget man mano che il metodo scende dal massimo, tutto a −20%",indicatori,testa
+405,3 mesi,abilità,3.9609,-3.6001e-05,"reale + spx_gestori + oro_fondi, a 90 giorni, dal 2017: solo se si scosta dal solito di 3 punti (compra e vende)","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",indicatori,testa
+409,3 mesi,abilità,4.1526,-1.7881e-06,"g_ath + yen30 + liq91, a 60 giorni, dal 2017: in proporzione: niente al 50%, tutto al 60% (solo compra)","fermo nei giorni di Fed, inflazione e lavoro",indicatori,testa
+413,3 mesi,abilità,4.9478,6.5565e-06,"dgiu90 + yen30 + liq28, a 90 giorni, dal 2017: tutto, rispetto al solito (compra e vende)","più budget man mano che il metodo scende dal massimo, tutto a −20%",indicatori,testa
+261,6 mesi,guadagno,1.3249,-0.30498,SMA 20 sopra 21 [8h],"fermo dopo 2 giocate perse di fila, finché non ne azzecca una",semplici,testa
+265,6 mesi,guadagno,1.2359,-0.012885,KRE: alta (oltre il 50%) rispetto a 90 giorni [1d],fermo per 3 giorni quando Trump scrive di dazi,semplici,testa
+269,6 mesi,guadagno,1.1514,0.28545,premio_coinbase_1h premio_media_24h_pct: sale in 3 giorni [1h],fermo quando i dazi sono in prima pagina,semplici,testa
+273,6 mesi,guadagno,1.2357,0.11174,NG_F: sopra la media di 30 giorni [1d],"tutto se il guadagno passato è sicuro al 90%, tutto il passato",semplici,testa
+277,6 mesi,guadagno,1.3032,-0.06383,NG_F: sopra la media di 30 giorni [1d],"tutto se il guadagno passato è sicuro al 90%, tutto il passato",semplici,testa
+281,6 mesi,guadagno,1.1878,-0.0009867,HUT: alta (oltre il 50%) rispetto a 365 giorni [1d],fermo per 3 giorni quando Trump scrive di dazi,semplici,testa
+285,6 mesi,guadagno,1.159,-0.17319,HUT: alta (oltre il 50%) rispetto a 365 giorni [1d],fermo per 3 giorni quando Trump scrive di dazi,semplici,testa
+289,6 mesi,guadagno,1.0818,-0.074731,"ETH_F: Bitcoin contro la serie, sale in 7 giorni [1d]","fermo nei giorni di Fed, inflazione e lavoro",semplici,testa
+293,6 mesi,guadagno,1.1701,-0.11618,SOL-USD: sopra la media di 30 giorni [1d],fermo per 3 giorni quando Trump scrive di dazi,semplici,testa
+297,6 mesi,guadagno,1.0759,-0.053514,"twitter, si parla di Regulation/Politics: sale in 7 giorni","fermo nei giorni di Fed, inflazione e lavoro",notizie,testa
+301,6 mesi,guadagno,0.89792,-0.042653,"twitter, si parla di Regulation/Politics: sale in 7 giorni",solo con VIX sotto 20,notizie,testa
+305,6 mesi,guadagno,0.90159,-0.019922,"twitter, si parla di Prediction: alta (oltre il 50%) rispetto a 90 giorni",solo se è in guadagno negli ultimi 90 giorni,notizie,testa
+309,6 mesi,guadagno,0.89056,0.024179,"episodi: tutto, ±20% in 90 giorni, dal 2021",fermo fino a fine mese dopo −10%,scommesse,testa
+313,6 mesi,guadagno,0.89088,-0.21322,"maggioranza di [MACD 8-13-5 istogramma che cresce [6h]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], contrario di [griglia di 1 giorni, 1 gradini [1h]]","più budget man mano che il metodo scende dal massimo, tutto a −20%",combinazioni,testa
+317,6 mesi,guadagno,0.98339,0.1304,USEPUINDXD: sale in 30 giorni [1d],"tutto se ha azzeccato più del 50% dei giorni, tutto il passato",semplici,testa
+321,6 mesi,guadagno,1.0852,0.086677,"maggioranza di [temi_inglese ethereum: sale in 30 giorni [1d]], contrario di [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni [1d]], [bitcoin_10_lingue fr: sale in 14 giorni [1d]]",mai nel fine settimana,combinazioni,testa
+325,6 mesi,guadagno,1.4458,-0.27672,"maggioranza di [bookdepth_btcusdt_1h imbalance_5pct: sale in 0.0416667 giorni [1h]], [MFI 21, sopra 50 [1h]], [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]]",fissa 100%,combinazioni,testa
+329,6 mesi,guadagno,1.3604,0.078893,"maggioranza di [MACD 8-13-5 istogramma che cresce [6h]], [a_tutti, 48 candele [1h]], [Bollinger 20/2 al rientro, 4h, solo dalle 00 alle 04 UTC [1h]]","fermo nei giorni di Fed, inflazione e lavoro",combinazioni,testa
+333,6 mesi,guadagno,1.4027,0.095756,"maggioranza di [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]], contrario di [c_saldo, 6 candele [4h]], [WMA 21 sopra 30 [4h]]",fermo fino a fine mese dopo −10%,combinazioni,testa
+337,6 mesi,guadagno,1.4772,-0.10013,"maggioranza di [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]], contrario di [c_saldo, 6 candele [4h]], [WMA 21 sopra 30 [4h]]",fermo fino a fine mese dopo −10%,combinazioni,testa
+341,6 mesi,guadagno,1.6126,0.14805,bookdepth_btcusdt_1h imbalance_5pct: sale in 0.333333 giorni [1d],obiettivo della giocata a +5%,semplici,testa
+345,6 mesi,guadagno,1.7137,0.14155,bookdepth_btcusdt_1h imbalance_5pct: sale in 0.333333 giorni [1d],obiettivo della giocata a +5%,semplici,testa
+349,6 mesi,guadagno,1.5287,-0.1446,bookdepth_btcusdt_1h imbalance_5pct: sale in 0.333333 giorni [1d],stop alla giocata a −3%,semplici,testa
+353,6 mesi,guadagno,1.2189,-0.096556,"stocastico 100, da 30/70 fino all'opposto [12h]",fissa 100%,semplici,testa
+357,6 mesi,guadagno,1.1834,0.071404,avg-block-size: sopra la media di 30 giorni [1d],stop alla giocata a −10%,semplici,testa
+361,6 mesi,guadagno,1.2491,-0.17726,metrics_btcusdt_4h open_interest_btc: sale in 1 giorni [8h],stop alla giocata a −3%,semplici,testa
+365,6 mesi,guadagno,1.2341,0.078364,"maggioranza di [MFI 21, sopra 50 [1h]], contrario di [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]], contrario di [volume_reported_spot_usd_1d: sale in 30 giorni [1d]]",fermo per 3 giorni quando Trump scrive di dazi,combinazioni,testa
+369,6 mesi,guadagno,1.2947,-0.027622,"maggioranza di [SMA 21 sopra 55 [12h]], contrario di [dollaro che sale in 28 giorni, 0 settimane prima [1d]], [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3% [1d]]",solo se è in guadagno negli ultimi 90 giorni,combinazioni,testa
+373,6 mesi,guadagno,1.1263,-0.21757,"maggioranza di [prezzo sopra WMA 8 [2h]], [c_saldo, 6 candele [4h]], contrario di [attraversa un multiplo di 1000, 72 ore [1h]]",solo i primi 3 giorni di ogni giocata,combinazioni,testa
+377,6 mesi,guadagno,1.2472,-0.057787,"maggioranza di [Supertrend 14/5 [2h]], [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3% [1d]], contrario di [fondi su gbp: sopra la media di 200 giorni [1d]]",fermo fino a fine mese dopo −5%,combinazioni,testa
+381,6 mesi,guadagno,1.2676,0.24561,"maggioranza di [MACD 8-13-5 istogramma che cresce [6h]], [temi_inglese ethereum: sale in 30 giorni [1d]], contrario di [c_saldo, 6 candele [4h]]","fermo nei giorni di Fed, inflazione e lavoro",combinazioni,testa
+385,6 mesi,guadagno,1.3005,-0.056992,"maggioranza di [MACD 8-13-5 istogramma che cresce [6h]], [temi_inglese ethereum: sale in 30 giorni [1d]], contrario di [c_saldo, 6 candele [4h]]","fermo nei giorni di Fed, inflazione e lavoro",combinazioni,testa
+389,6 mesi,guadagno,1.1817,-0.098559,"maggioranza di [temi_inglese ethereum: sale in 30 giorni [1d]], [prezzo sopra WMA 8 [2h]], contrario di [c_saldo, 6 candele [4h]]","fermo nei giorni di Fed, inflazione e lavoro",combinazioni,testa
+393,6 mesi,guadagno,1.0736,-0.0007143,"maggioranza di [temi_inglese ethereum: sale in 30 giorni [1d]], [prezzo sopra WMA 8 [2h]], contrario di [c_saldo, 6 candele [4h]]",solo se è in guadagno negli ultimi 30 giorni,combinazioni,testa
+397,6 mesi,guadagno,1.0665,-0.083693,prezzo oltre EMA 5 del 5% [8h],"fermo nei giorni di Fed, inflazione e lavoro",semplici,testa
+401,6 mesi,guadagno,0.9854,-0.071227,"maggioranza di [temi_inglese ethereum: sale in 30 giorni [1d]], contrario di [sussidi USA, direzione delle prime 24 ore per 168 ore [1h]], [prezzo sopra WMA 8 [2h]]",stop alla giocata a −3%,combinazioni,testa
+405,6 mesi,guadagno,0.86536,-0.037396,"maggioranza di [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni [1d]], contrario di [prezzo sopra WMA 8 [2h]], contrario di [fondi su gbp: sopra la media di 200 giorni [1d]]",solo se è in guadagno negli ultimi 30 giorni,combinazioni,testa
+409,6 mesi,guadagno,0.83191,0.066665,"maggioranza di [dollaro che sale in 28 giorni, 0 settimane prima [1d]], [mpt_summary rate_mean_q4: sale in 60 giorni [1d]], [flow_FBTC in 3 sedute: positiva [1d]]",solo quando si parla poco di Bitcoin,combinazioni,testa
+413,6 mesi,guadagno,0.92315,-0.096236,DGS30: sopra la media di 7 giorni [1d],solo quando si parla poco di Bitcoin,semplici,testa
+261,6 mesi,abilità,5.2433,0.011243,"reale90 + liq91 + vix_leva28, a 90 giorni, dal 2017: tutto sul lato più probabile (solo compra)","si salva l'80% del capitale di gennaio (CPPI, 3 volte il cuscino)",indicatori,testa
+265,6 mesi,abilità,3.4208,-0.00013471,"maggioranza di [gestori su russell_mini: sopra la media di 365 giorni [1d]], contrario di [c_saldo, 6 candele [4h]], contrario di [RSAFS crescita annua: sopra la media di 90 giorni [1d]]","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+269,6 mesi,abilità,4.0409,-8.9407e-07,fondi su gold: sale in 180 giorni [1d],Kelly intero sulle giocate,semplici,testa
+273,6 mesi,abilità,4.1014,-0.03113,"g_ath + mvrv + curva, a 30 giorni, dal 2017: Kelly (solo compra)",meno budget quando la borsa ha paura (15 diviso VIX),indicatori,testa
+277,6 mesi,abilità,3.4153,0.00075567,"fng + spx_leva28 + vix_leva28, a 30 giorni, dal 2021: mezzo Kelly (compra e vende)","più budget man mano che il metodo scende dal massimo, tutto a −20%",indicatori,testa
+281,6 mesi,abilità,3.9313,-5.0247e-05,"logistica prudente su calendario, a 7 giorni, tutto il passato: mezzo Kelly (compra e vende, al contrario)","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",modelli,testa
+285,6 mesi,abilità,5.0176,-0.00093871,"media4 V3 su prezzo e dati ufficiali, a 30 giorni, ultimi 4 anni: tutto sul lato più probabile (compra e vende, al contrario)",Kelly intero sulle giocate,modelli,testa
+289,6 mesi,abilità,4.1418,-0.00023729,"[reddit, si parla di ETF, media di 7 giorni: alta (oltre il 50%) rispetto a 90 giorni] contro [autoregressivo 3, 120 giorni [1d]]","in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",incroci,testa
+293,6 mesi,abilità,3.9122,0.00014126,"logistica prudente su calendario, a 7 giorni, tutto il passato: mezzo Kelly (compra e vende, al contrario)","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",modelli,testa
+297,6 mesi,abilità,3.5495,0.10939,"tono, media di 7 giorni: sopra la media di 90 giorni",obiettivo della giocata a +5%,notizie,testa
+301,6 mesi,abilità,3.4779,-0.11144,"maggioranza di [dopo la sessione europa, 12 ore [1h]], [sopra_sma50, 12 candele [1d]], contrario di [momento 3 oltre 1 sigma [6h]]",solo se è in perdita negli ultimi 7 giorni,combinazioni,testa
+305,6 mesi,abilità,4.6029,-0.00014287,"maggioranza di [Bollinger 100/3, fino alla media [8h]], contrario di [4 candele uguali di fila, 3 candele [1d]], [sopra_sma50, 12 candele [1d]]","in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+309,6 mesi,abilità,3.8727,8.3566e-05,"fase + sma200 + ndx_leva, a 60 giorni, dal 2017: corretta con i risultati passati, in proporzione (compra e vende)","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",indicatori,testa
+313,6 mesi,abilità,5.3065,1.9193e-05,"fase + sma200 + ndx_leva, a 60 giorni, dal 2017: corretta con i risultati passati, in proporzione (compra e vende)","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",indicatori,testa
+317,6 mesi,abilità,4.3161,-7.4625e-05,"maggioranza di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], [bookdepth_btcusdt_1h imbalance_5pct: sale in 0.0416667 giorni [1h]], contrario di [flow_FBTC in 3 sedute: positiva [1d]]","in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+321,6 mesi,abilità,4.212,-9.0122e-05,"maggioranza di [bookdepth_btcusdt_1h imbalance_5pct: sale in 0.0416667 giorni [1h]], contrario di [50 finestre di 60 giorni più simili, a 1 giorni [1d]], [ath_drawdown_1d drawdown_pct: sopra la media di 200 giorni [1d]]","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+325,6 mesi,abilità,4.7938,-7.4148e-05,"maggioranza di [CCI 20, da -100/100 fino a 0 [1d]], contrario di [RSI 21, da 30/70 fino all'opposto [12h]], contrario di [perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni [1h]]","in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+329,6 mesi,abilità,4.4266,-6.5565e-06,"maggioranza di [MACD 8-13-5 istogramma che cresce [6h]], [momento 14 oltre 1.5 sigma [1w]], contrario di [volume_reported_spot_usd_1d: sale in 30 giorni [1d]]","in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+333,6 mesi,abilità,4.4469,0.00013721,"maggioranza di [fear_greed: sale in 1 giorni [1d]], contrario di [volume_reported_spot_usd_1d: sale in 30 giorni [1d]], [rottura delle prime 6 ore dalle 08 UTC, per 23 ore [1h]]","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+337,6 mesi,abilità,4.7301,3.9339e-06,"gpr30_365 + reale90 + ndx_gestori, a 60 giorni, dal 2017: tutto, rispetto al solito (solo compra)","più budget man mano che il metodo scende dal massimo, tutto a −20%",indicatori,testa
+341,6 mesi,abilità,4.0534,0,"mvrv + liq28 + vix_leva, a 60 giorni, dal 2017: solo oltre il 55% (compra e vende)","tutto se ha azzeccato più del 50% dei giorni, un anno",indicatori,testa
+345,6 mesi,abilità,4.0271,-0.00021905,"maggioranza di [d_rsi_nascosta, 48 candele [4h]], [flow_BTC in 1 sedute: alta (oltre il 50%) rispetto a 90 giorni [1d]], contrario di [squeeze che si apre, 24 candele [1d]]","si salva l'80% del massimo raggiunto (TIPP, 3 volte il cuscino)",combinazioni,testa
+349,6 mesi,abilità,5.1663,-1.0133e-06,"affollamento + vol30 + reale, a 60 giorni, dal 2017: solo se si scosta dal solito di 3 punti (solo compra)",entrare un ventesimo al giorno,indicatori,testa
+353,6 mesi,abilità,4.3034,3.767e-05,"maggioranza di [Donchian 200, esce a 100 [4h]], [Keltner 20/1, fino alla media [2h]], contrario di [bandiera, 48 candele [6h]]","in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+357,6 mesi,abilità,3.8009,-0.28088,"maggioranza di [SMA 21 sopra 55 [12h]], [dollaro che sale in 28 giorni, 0 settimane prima [1d]], [Power Law: sopra la media di 365 giorni [1d]]","mediare al ribasso: un quarto, più un quarto ogni −3%",combinazioni,testa
+361,6 mesi,abilità,5.6784,-0.00099999,"maggioranza di [media di 200 settimane: sale in 365 giorni [1d]], contrario di [sofr p1: alta (oltre il 50%) rispetto a 730 giorni [1d]], [Power Law: sopra la media di 365 giorni [1d]]",un quarto di Kelly sulle giocate,combinazioni,testa
+365,6 mesi,abilità,5.8982,0,"g_ath + mom30 + reale, a 60 giorni, dal 2017: solo oltre il 55% (solo compra)",più acquisti lontano dal massimo storico (tutto a −50%),indicatori,testa
+369,6 mesi,abilità,5.9918,0,"g_ath + mom30 + reale, a 60 giorni, dal 2017: solo oltre il 55% (solo compra)",più acquisti lontano dal massimo storico (tutto a −50%),indicatori,testa
+373,6 mesi,abilità,5.7096,0,"g_ath + mom30 + reale, a 60 giorni, dal 2017: solo oltre il 55% (solo compra)",più acquisti lontano dal massimo storico (tutto a −50%),indicatori,testa
+377,6 mesi,abilità,4.9146,1.7762e-05,"maggioranza di [media di 200 settimane: sale in 365 giorni [1d]], [d_obv_m, 48 candele [1h]], contrario di [fondi su gbp: sopra la media di 200 giorni [1d]]","in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+381,6 mesi,abilità,4.2512,-8.9407e-07,"g_ath + mom30 + reale, a 60 giorni, dal 2017: solo oltre il 55% (solo compra)",più acquisti lontano dal massimo storico (tutto a −50%),indicatori,testa
+385,6 mesi,abilità,4.0311,0,"affollamento + gpr30 + t10_90, a 60 giorni, dal 2017: solo oltre il 60% (compra e vende)","più budget man mano che il metodo scende dal massimo, tutto a −20%",indicatori,testa
+389,6 mesi,abilità,4.4888,0,"gpr30 + reale90 + curva, a 60 giorni, dal 2017: solo oltre il 60% (compra e vende)",contro i piccoli investitori (AAII),indicatori,testa
+393,6 mesi,abilità,4.7153,0.00014937,"g_ath + puell + usd30, a 30 giorni, dal 2017: solo oltre il 52% (compra e vende)","più budget man mano che il metodo scende dal massimo, tutto a −20%",indicatori,testa
+397,6 mesi,abilità,3.4457,4.1723e-06,"maggioranza di [gap del CME oltre 0%, finché non si chiude [1h]], [dopo la sequenza -- [1h]], contrario di [volatilità 168 alta o bassa su 200, 0.9 [1d]]","in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+401,6 mesi,abilità,5.4809,-0.00024247,"g_ath + curva + spx_leva28, a 90 giorni, dal 2017: mezzo Kelly (compra e vende)","più budget man mano che il metodo scende dal massimo, tutto a −20%",indicatori,testa
+405,6 mesi,abilità,5.2523,-6.6161e-06,"maggioranza di [d_rsi_nascosta, 48 candele [4h]], contrario di [RSI 21, da 30/70 fino all'opposto [12h]], contrario di [Power Law: sopra la media di 365 giorni [1d]]",un quarto di Kelly sulle giocate,combinazioni,testa
+409,6 mesi,abilità,5.6793,0.00019348,"g_ath + usd30 + spx_leva28, a 30 giorni, dal 2017: in proporzione: niente al 50%, tutto al 60% (compra e vende)","più budget man mano che il metodo scende dal massimo, tutto a −20%",indicatori,testa
+413,6 mesi,abilità,7.1905,0.00013411,"g_ath + mvrv + spx_leva28, a 30 giorni, dal 2017: in proporzione: niente al 50%, tutto al 60% (compra e vende)","più budget man mano che il metodo scende dal massimo, tutto a −20%",indicatori,testa
+261,12 mesi,guadagno,2.1537,-0.20428,tono dei giornali di economia: sale in 14 giorni,"fermo nei giorni di Fed, inflazione e lavoro",notizie,testa
+265,12 mesi,guadagno,2.3351,0.12854,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [fear_greed: sale in 1 giorni [1d]]",solo quando si parla poco di Bitcoin,combinazioni,testa
+269,12 mesi,guadagno,2.2259,-0.23838,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [fear_greed: sale in 1 giorni [1d]]",solo quando si parla poco di Bitcoin,combinazioni,testa
+273,12 mesi,guadagno,2.289,0.12755,SHY: sale in 7 giorni [1d],fermo fino a fine mese dopo −5%,semplici,testa
+277,12 mesi,guadagno,2.3578,0.11693,yc_aaa_30Y: sopra la media di 7 giorni [1d],"fermo dopo 3 giocate perse di fila, finché non ne azzecca una",semplici,testa
+281,12 mesi,guadagno,2.1626,-0.022681,yc_aaa_30Y: sopra la media di 7 giorni [1d],fermo fino a fine mese dopo −5%,semplici,testa
+285,12 mesi,guadagno,1.7668,-0.0049731,yc_aaa_30Y: sopra la media di 7 giorni [1d],fermo fino a fine mese dopo −5%,semplici,testa
+289,12 mesi,guadagno,1.6443,-0.052018,yc_aaa_30Y: sale in 7 giorni [1d],fermo fino a fine mese dopo −10%,semplici,testa
+293,12 mesi,guadagno,1.5259,-0.13892,"maggioranza di [gestori su russell_mini: sopra la media di 365 giorni [1d]], contrario di [DI 21 con ADX sotto 40 [4h]], [Supertrend 14/5 [2h]]",fermo per 3 giorni quando Trump scrive di dazi,combinazioni,testa
+297,12 mesi,guadagno,1.4654,-0.073202,"maggioranza di [MACD 8-13-5 istogramma che cresce [6h]], [dominance stable_dom: sale in 14 giorni [1d]], contrario di [fondi su gbp: sopra la media di 200 giorni [1d]]",fermo per 3 giorni quando Trump scrive di dazi,combinazioni,testa
+301,12 mesi,guadagno,1.4028,0.13789,metrics_btcusdt_4h open_interest_usd: sale in 180 giorni [1d],solo quando si parla poco di Bitcoin,semplici,testa
+305,12 mesi,guadagno,1.6239,-0.12073,fondi su chf: sale in 60 giorni [1d],fermo per 3 giorni quando Trump scrive di dazi,semplici,testa
+309,12 mesi,guadagno,1.5079,0.034015,"maggioranza di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [sofr p1: alta (oltre il 50%) rispetto a 730 giorni [1d]], contrario di [volume_reported_spot_usd_1d: sale in 30 giorni [1d]]",fermo per 3 giorni quando Trump scrive di dazi,combinazioni,testa
+313,12 mesi,guadagno,1.6532,-0.19432,"maggioranza di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]], contrario di [volume_reported_spot_usd_1d: sale in 30 giorni [1d]]",fermo per 3 giorni quando Trump scrive di dazi,combinazioni,testa
+317,12 mesi,guadagno,1.7851,0.18176,"maggioranza di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], contrario di [DI 21 con ADX sotto 40 [4h]], [MACD 8-26-9 istogramma che cresce [1d]]",fermo per 3 giorni quando Trump scrive di dazi,combinazioni,testa
+321,12 mesi,guadagno,1.7554,-0.19415,"maggioranza di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], contrario di [DI 21 con ADX sotto 40 [4h]], [MACD 8-26-9 istogramma che cresce [1d]]",fermo per 3 giorni quando Trump scrive di dazi,combinazioni,testa
+325,12 mesi,guadagno,1.6105,-0.040722,"maggioranza di [media di 200 settimane: sale in 365 giorni [1d]], contrario di [DI 21 con ADX sotto 40 [4h]], [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]]",fermo quando i dazi sono in prima pagina,combinazioni,testa
+329,12 mesi,guadagno,1.5912,0.039333,miner_1d hashrate_ehs: sopra la media di 90 giorni [1d],fermo per 3 giorni quando Trump scrive di dazi,semplici,testa
+333,12 mesi,guadagno,1.6547,-0.0077168,"bitcointalk, si parla di Long term investing, media di 7 giorni: sale in 180 giorni",solo dopo 3 giorni che il segnale regge,notizie,testa
+337,12 mesi,guadagno,1.7396,-0.10117,"maggioranza di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], contrario di [c_saldo, 6 candele [4h]], [WMA 21 sopra 30 [4h]]",fermo fino a fine mese dopo −10%,combinazioni,testa
+341,12 mesi,guadagno,1.7083,-0.31938,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], [bookdepth_btcusdt_1h imbalance_5pct: sale in 0.0416667 giorni [1h]], [sopra la chiusura del mese prima [1h]]",fissa 100%,combinazioni,testa
+345,12 mesi,guadagno,1.8686,0.14095,bookdepth_btcusdt_1h imbalance_5pct: sale in 0.333333 giorni [1d],obiettivo della giocata a +5%,semplici,testa
+349,12 mesi,guadagno,1.9451,-0.22942,bookdepth_btcusdt_1h imbalance_5pct: sale in 0.333333 giorni [1d],obiettivo della giocata a +5%,semplici,testa
+353,12 mesi,guadagno,2.1301,0.092748,"twitter, si parla di Ban, media di 7 giorni: alta (oltre il 50%) rispetto a 730 giorni",fermo fino a fine mese dopo −10%,notizie,testa
+357,12 mesi,guadagno,1.9934,0.38785,"twitter, si parla di Ban, media di 7 giorni: alta (oltre il 50%) rispetto a 730 giorni",fermo fino a fine mese dopo −10%,notizie,testa
+361,12 mesi,guadagno,2.1892,0.013183,"twitter, si parla di Ban, media di 7 giorni: alta (oltre il 50%) rispetto a 730 giorni",fermo fino a fine mese dopo −10%,notizie,testa
+365,12 mesi,guadagno,2.087,0.060715,"twitter, si parla di Ban, media di 7 giorni: alta (oltre il 50%) rispetto a 730 giorni",fermo fino a fine mese dopo −10%,notizie,testa
+369,12 mesi,guadagno,1.9914,-0.15092,"twitter, si parla di Ban, media di 7 giorni: alta (oltre il 50%) rispetto a 730 giorni",fermo fino a fine mese dopo −10%,notizie,testa
+373,12 mesi,guadagno,1.7842,0.011747,effr volume_bn: sopra la media di 90 giorni [1d],"fermo nei giorni di Fed, inflazione e lavoro",semplici,testa
+377,12 mesi,guadagno,1.6695,-0.031409,mpt_summary prob_hike_q1: sale in 3 giorni [1d],"tutto se ha azzeccato più del 50% dei giorni, 90 giorni",semplici,testa
+381,12 mesi,guadagno,1.639,0.17591,mpt_summary prob_hike_q1: sale in 3 giorni [1d],"tutto se ha azzeccato più del 50% dei giorni, 90 giorni",semplici,testa
+385,12 mesi,guadagno,1.8342,-0.087448,mpt_summary prob_hike_q1: sale in 3 giorni [1d],obiettivo della giocata a +10%,semplici,testa
+389,12 mesi,guadagno,1.7168,-0.0096043,mpt_summary prob_hike_q1: sale in 3 giorni [1d],obiettivo della giocata a +10%,semplici,testa
+393,12 mesi,guadagno,1.802,0.030388,gestori su ust_5y: sopra la media di 30 giorni [1d],mai nel fine settimana,semplici,testa
+397,12 mesi,guadagno,1.6007,0.028839,gestori su ust_5y: sopra la media di 30 giorni [1d],mai nel fine settimana,semplici,testa
+401,12 mesi,guadagno,1.6066,-0.10008,"le 25 migliori fino a quel giorno, tre alla volta, ±10% in 30 giorni, dal 2021",solo nel clima in cui finora ha guadagnato: Fear & Greed,scommesse,testa
+405,12 mesi,guadagno,1.4781,-0.00038391,"GBPUSD_X: sale in 30 giorni, secondo la correlazione [1d]",solo se la curva dei guadagni è sopra la sua media di 90 giorni,semplici,testa
+409,12 mesi,guadagno,1.4563,-0.10209,"maggioranza di [temi_inglese ethereum: sale in 30 giorni [1d]], contrario di [flow_BTC in 1 sedute: alta (oltre il 50%) rispetto a 90 giorni [1d]], [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3% [1d]]",fermo fino a fine mese dopo −10%,combinazioni,testa
+413,12 mesi,guadagno,1.4,0.077706,volume future su spot: alta (oltre il 50%) rispetto a 90 giorni [1d],mai nel fine settimana,semplici,testa
+261,12 mesi,abilità,5.0195,-0.0002659,"maggioranza di [Keltner 20/1, fino alla media [2h]], contrario di [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]], [RSAFS crescita annua: sopra la media di 90 giorni [1d]]","in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+265,12 mesi,abilità,4.1691,0.0085235,"maggioranza di [oltre pivot R1-S1 del settimana prima [1h]], [Ichimoku 10-30-60 Tenkan-Kijun [2h]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",solo se è in perdita negli ultimi 7 giorni,combinazioni,testa
+269,12 mesi,abilità,4.3029,-0.013031,"maggioranza di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], contrario di [dal giorno 11 per 15 giorni [1d]], contrario di [50 finestre di 60 giorni più simili, a 1 giorni [1d]]","mediare al ribasso: un quarto, più un quarto ogni −3%",combinazioni,testa
+273,12 mesi,abilità,4.7601,-0.00026119,"maggioranza di [novembre-aprile [1d]], [M2SL: alta (oltre il 90%) rispetto a 365 giorni [1d]], contrario di [dal giorno 17 per 15 giorni [1d]]","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+277,12 mesi,abilità,4.3215,0.042914,"maggioranza di [c_closingmarubozu, 3 candele [1d]], [gap del CME oltre 0%, finché non si chiude [1h]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",obiettivo della giocata a +5%,combinazioni,testa
+281,12 mesi,abilità,4.2882,0.057993,"maggioranza di [c_closingmarubozu, 3 candele [1d]], [gap del CME oltre 0%, finché non si chiude [1h]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",obiettivo della giocata a +5%,combinazioni,testa
+285,12 mesi,abilità,4.0844,-0.017654,"maggioranza di [c_closingmarubozu, 3 candele [1d]], [gap del CME oltre 0%, finché non si chiude [1h]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",obiettivo della giocata a +5%,combinazioni,testa
+289,12 mesi,abilità,4.0192,-0.0034837,"foresta su prezzo e calendario, a 1 giorni, ultimi 2 anni: Kelly (compra e vende)",solo se è in perdita negli ultimi 7 giorni,modelli,testa
+293,12 mesi,abilità,3.925,-0.082048,"maggioranza di [Donchian 200, esce a 100 [4h]], contrario di [novembre-aprile [1d]], contrario di [sopra_sma50, 12 candele [1d]]",contro il consenso dei segnali tecnici,combinazioni,testa
+297,12 mesi,abilità,3.8996,-0.022813,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], [dopo la sequenza -- [1h]], [dopo la sessione europa, 12 ore [1h]]",solo se è in perdita negli ultimi 7 giorni,combinazioni,testa
+301,12 mesi,abilità,3.8362,-0.16864,"[presa di liquidità 20, 24 candele [2h]] contro [gradient boosting su folla e on-chain, a 3 giorni, tutto il passato, solo se convinto 3% [1d]]","più budget con politica, guerre e dazi incerti",combinazioni,testa
+305,12 mesi,abilità,3.6859,-0.00050485,"maggioranza di [Donchian 200, esce a 100 [4h]], [mpt_summary rate_mean_q4: sale in 60 giorni [1d]], contrario di [bandiera, 48 candele [6h]]","in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+309,12 mesi,abilità,3.9129,-3.0458e-05,"maggioranza di [CLVMNACSCAB1GQDE: sale in 30 giorni [1d]], contrario di [gap del CME oltre 0%, finché non si chiude [1h]], [Power Law: sopra la media di 365 giorni [1d]]","in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+313,12 mesi,abilità,4.7467,-2.1994e-05,"maggioranza di [momento 14 oltre 1.5 sigma [1w]], contrario di [MACD 8-26-9 istogramma che cresce [1d]], [mossa del 3% in 4 ore, 72 ore [1h]]","in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+317,12 mesi,abilità,4.1079,-0.089305,CCSA: sale in 7 giorni [1d],contro il consenso dei segnali tecnici,semplici,testa
+321,12 mesi,abilità,4.4638,-0.00048161,"maggioranza di [gap del CME oltre 0%, finché non si chiude [1h]], [SMA 21 sopra 55 [12h]], contrario di [fear_greed: sale in 1 giorni [1d]]","in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+325,12 mesi,abilità,4.4266,1.502e-05,ORCL: sale in 90 giorni [1d],"in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",semplici,testa
+329,12 mesi,abilità,4.4693,3.7789e-05,ORCL: sale in 90 giorni [1d],"in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",semplici,testa
+333,12 mesi,abilità,5.2136,0.00010633,"maggioranza di [Bollinger 20/2 al rientro, 4h, solo dalle 00 alle 04 UTC [1h]], [RSI 14 a 30/70, 1h, contrario, senza stop, obiettivo 8% [1h]], contrario di [squeeze che si apre, 24 candele [1d]]","si salva l'80% del massimo raggiunto (TIPP, 3 volte il cuscino)",combinazioni,testa
+337,12 mesi,abilità,4.717,0.010722,slt_giappone for_lt_agcy_pos: sale in 30 giorni [1d],contro il consenso dei segnali tecnici,semplici,testa
+341,12 mesi,abilità,5.7481,-0.00022024,"maggioranza di [MACD 8-13-5 istogramma che cresce [6h]], contrario di [RSI 14 a 30/70, 1h, contrario, senza stop, obiettivo 8% [1h]], contrario di [squeeze che si apre, 24 candele [1d]]","in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+345,12 mesi,abilità,4.5958,4.077e-05,ORCL: sale in 90 giorni [1d],"in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",semplici,testa
+349,12 mesi,abilità,4.7238,-7.2718e-05,"maggioranza di [MACD 8-13-5 istogramma che cresce [6h]], contrario di [OBV sopra la media 10 [8h]], contrario di [flow_FBTC in 3 sedute: positiva [1d]]","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+353,12 mesi,abilità,4.1268,-6.8426e-05,ORCL: sale in 90 giorni [1d],"in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",semplici,testa
+357,12 mesi,abilità,4.055,0.097106,"maggioranza di [volatilità 168 alta o bassa su 200, 0.9 [1d]], [presa di liquidità 20, 6 candele [8h]], [rottura delle prime 6 ore dalle 08 UTC, per 23 ore [1h]]",solo se è in perdita negli ultimi 7 giorni,combinazioni,testa
+361,12 mesi,abilità,4.0889,-0.042109,"maggioranza di [SMA 21 sopra 55 [12h]], [OBV sopra la media 10 [8h]], [rottura delle prime 6 ore dalle 08 UTC, per 23 ore [1h]]",solo dopo una giocata persa,combinazioni,testa
+365,12 mesi,abilità,4.3318,-0.12455,"maggioranza di [Keltner 20/1, fino alla media [2h]], [RSI 14 a 30/70, 1h, contrario, senza stop, obiettivo 8% [1h]], [agosto-ottobre [1d]]",solo dopo una giocata persa,combinazioni,testa
+369,12 mesi,abilità,4.0306,0.011746,"[Nasdaq che sale in 91 giorni, 20 settimane prima [1d]] d'accordo con [RSI 3 che sale [4h]]",solo dopo una giocata persa,combinazioni,testa
+373,12 mesi,abilità,4.0346,-0.00014287,"rete neurale su tutto e notizie, a 7 giorni, tutto il passato: corretta con i risultati passati, in proporzione (solo vende, al contrario)","più budget man mano che il metodo scende dal massimo, tutto a −20%",modelli,testa
+377,12 mesi,abilità,4.4531,0,"rete neurale su tutto e notizie, a 7 giorni, tutto il passato: corretta con i risultati passati, in proporzione (solo vende, al contrario)","più budget man mano che il metodo scende dal massimo, tutto a −20%",modelli,testa
+381,12 mesi,abilità,4.2336,-0.00012004,"pos90 + usd30 + spx_gestori, a 60 giorni, dal 2017: corretta con i risultati passati, in proporzione (compra e vende)","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",indicatori,testa
+385,12 mesi,abilità,4.4321,0.0011351,"g_ath + mom30 + reale, a 60 giorni, dal 2017: solo oltre il 55% (solo compra)",più acquisti lontano dal massimo storico (tutto a −50%),indicatori,testa
+389,12 mesi,abilità,4.2509,0.00027871,"g_ath + ndx_gestori + vix_leva, a 14 giorni, dal 2017: mezzo Kelly (solo compra)","più budget man mano che il metodo scende dal massimo, tutto a −20%",indicatori,testa
+393,12 mesi,abilità,4.0543,0.030982,gestori su ust_5y: sopra la media di 30 giorni [1d],mai nel fine settimana,semplici,testa
+397,12 mesi,abilità,3.8674,0.0018643,"maggioranza di [Keltner 20/1, fino alla media [2h]], [SMA 21 sopra 55 [12h]], contrario di [momento 14 oltre 1.5 sigma [1w]]",solo dopo una giocata persa,combinazioni,testa
+401,12 mesi,abilità,4.0805,-0.081773,"maggioranza di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [Ichimoku 10-30-60 Tenkan-Kijun [2h]], [fondi su gbp: sopra la media di 200 giorni [1d]]",solo se è in perdita negli ultimi 7 giorni,combinazioni,testa
+405,12 mesi,abilità,4.0127,0.021008,"bitcointalk, si parla di FUD theme, media di 7 giorni: sopra la media di 90 giorni",solo nel clima in cui finora ha guadagnato: tono delle notizie,notizie,testa
+409,12 mesi,abilità,4.0858,-0.00055373,"sma200 + vol30 + oro_fondi, a 14 giorni, dal 2017: corretta con i risultati passati, in proporzione (compra e vende)","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",indicatori,testa
+413,12 mesi,abilità,4.6241,-8.285e-06,stoccaggi weekly_change: sopra la media di 200 giorni [1d],"in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",semplici,testa
+261,24 mesi,guadagno,3.5672,-0.10676,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], contrario di [mossa di 1 sigma in 12 ore, 24 ore [1h]]","fermo nei giorni di Fed, inflazione e lavoro",combinazioni,testa
+265,24 mesi,guadagno,3.4493,0.04831,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",fermo per 3 giorni quando Trump scrive di dazi,combinazioni,testa
+269,24 mesi,guadagno,3.3196,-0.1918,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",solo se è in guadagno negli ultimi 90 giorni,combinazioni,testa
+273,24 mesi,guadagno,3.292,0.055771,DGS5: sopra la media di 7 giorni [1d],fissa 100%,semplici,testa
+277,24 mesi,guadagno,3.3078,-0.084095,ZN_F: sale in 7 giorni [1d],"fermo nei giorni di Fed, inflazione e lavoro",semplici,testa
+281,24 mesi,guadagno,3.3954,0.021715,SHY: sale in 7 giorni [1d],fermo fino a fine mese dopo −10%,semplici,testa
+285,24 mesi,guadagno,3.1411,0.14285,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",fermo per 3 giorni quando Trump scrive di dazi,combinazioni,testa
+289,24 mesi,guadagno,3.2258,-0.02401,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",fermo per 3 giorni quando Trump scrive di dazi,combinazioni,testa
+293,24 mesi,guadagno,3.0781,0.020666,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], [gestori su russell_mini: sopra la media di 365 giorni [1d]], contrario di [DI 21 con ADX sotto 40 [4h]]",solo quando Bitcoin è calmo,combinazioni,testa
+297,24 mesi,guadagno,2.8727,-0.015542,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",fermo fino a fine mese dopo −10%,combinazioni,testa
+301,24 mesi,guadagno,2.7747,-0.15216,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [SMA 21 sopra 55 [12h]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",solo quando si parla poco di Bitcoin,combinazioni,testa
+305,24 mesi,guadagno,2.7795,0.14,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]]",solo se è in guadagno in 6 mesi,combinazioni,testa
+309,24 mesi,guadagno,2.6593,0.1158,SHY: sale in 7 giorni [1d],fermo fino a fine mese dopo −5%,semplici,testa
+313,24 mesi,guadagno,2.759,-0.082948,SHY: sale in 7 giorni [1d],fermo fino a fine mese dopo −5%,semplici,testa
+317,24 mesi,guadagno,2.5981,0.03496,yc_aaa_30Y: sopra la media di 7 giorni [1d],solo nel clima in cui finora ha guadagnato: tono delle notizie,semplici,testa
+321,24 mesi,guadagno,2.6116,-0.043495,yc_aaa_30Y: sopra la media di 7 giorni [1d],solo nel clima in cui finora ha guadagnato: tono delle notizie,semplici,testa
+325,24 mesi,guadagno,2.6944,-0.035002,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]]",solo se è in guadagno in 6 mesi,combinazioni,testa
+329,24 mesi,guadagno,2.7111,0.11072,h41_liquidita on_rrp: sale in 7 giorni [1d],fermo fino a fine mese dopo −10%,semplici,testa
+333,24 mesi,guadagno,2.7341,-0.0075876,h41_liquidita on_rrp: sale in 7 giorni [1d],"fermo nei giorni di Fed, inflazione e lavoro",semplici,testa
+337,24 mesi,guadagno,2.4535,0.12319,h41_liquidita on_rrp: sale in 7 giorni [1d],fermo quando i dazi sono in prima pagina,semplici,testa
+341,24 mesi,guadagno,2.5207,0.010191,h41_liquidita on_rrp: sale in 7 giorni [1d],"fermo nei giorni di Fed, inflazione e lavoro",semplici,testa
+345,24 mesi,guadagno,2.4848,-0.099501,UNRATE crescita annua: alta (oltre il 50%) rispetto a 90 giorni [1d],solo se la curva dei guadagni è sopra la sua media di 200 giorni,semplici,testa
+349,24 mesi,guadagno,2.4675,-0.10403,fondi su vix: sale in 90 giorni [1d],fermo per 3 giorni quando Trump scrive di dazi,semplici,testa
+353,24 mesi,guadagno,2.4463,0.092123,h41_liquidita on_rrp: sale in 7 giorni [1d],fermo fino a fine mese dopo −10%,semplici,testa
+357,24 mesi,guadagno,2.5065,0.080847,h41_liquidita on_rrp: sale in 7 giorni [1d],fermo fino a fine mese dopo −10%,semplici,testa
+361,24 mesi,guadagno,2.5908,0.011221,"twitter, si parla di Ban, media di 7 giorni: alta (oltre il 50%) rispetto a 730 giorni",fermo fino a fine mese dopo −10%,notizie,testa
+365,24 mesi,guadagno,2.6175,0.060715,"twitter, si parla di Ban, media di 7 giorni: alta (oltre il 50%) rispetto a 730 giorni",fermo fino a fine mese dopo −10%,notizie,testa
+369,24 mesi,guadagno,2.7467,-0.029116,"maggioranza di [Ichimoku 9-26-52 nuvola [4h]], contrario di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], contrario di [WMA 21 sopra 30 [4h]]","più budget man mano che il metodo scende dal massimo, tutto a −20%",combinazioni,testa
+373,24 mesi,guadagno,2.5334,0.10743,"maggioranza di [Ichimoku 9-26-52 nuvola [4h]], contrario di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], contrario di [WMA 21 sopra 30 [4h]]","più budget man mano che il metodo scende dal massimo, tutto a −20%",combinazioni,testa
+377,24 mesi,guadagno,2.3267,0.016225,"maggioranza di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], contrario di [DI 21 con ADX sotto 40 [4h]], [c_saldo, 6 candele [4h]]","fermo dopo 3 giocate perse di fila, finché non ne azzecca una",combinazioni,testa
+381,24 mesi,guadagno,2.395,0.21299,"maggioranza di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], contrario di [DI 21 con ADX sotto 40 [4h]], [c_saldo, 6 candele [4h]]","fermo dopo 3 giocate perse di fila, finché non ne azzecca una",combinazioni,testa
+385,24 mesi,guadagno,2.5086,-0.098551,"maggioranza di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], contrario di [DI 21 con ADX sotto 40 [4h]], [c_saldo, 6 candele [4h]]","fermo dopo 3 giocate perse di fila, finché non ne azzecca una",combinazioni,testa
+389,24 mesi,guadagno,2.3211,-0.012082,"maggioranza di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], contrario di [OBV sopra la media 10 [8h]], [WMA 21 sopra 30 [4h]]",mai nel fine settimana,combinazioni,testa
+393,24 mesi,guadagno,2.275,1.6928e-05,"g_ath + wiki7_90 + curva, a 7 giorni, dal 2021: tutto sul lato più probabile (compra e vende)",solo nel clima in cui finora ha guadagnato: Fear & Greed,indicatori,testa
+397,24 mesi,guadagno,2.2576,-0.047877,"maggioranza di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], contrario di [OBV sopra la media 10 [8h]], [Ichimoku 10-30-60 Tenkan-Kijun [2h]]","fermo dopo 5 giocate perse di fila, finché non ne azzecca una",combinazioni,testa
+401,24 mesi,guadagno,2.4082,0.1127,"twitter, si parla di Ban, media di 7 giorni: alta (oltre il 50%) rispetto a 730 giorni","fermo dopo 5 giocate perse di fila, finché non ne azzecca una",notizie,testa
+405,24 mesi,guadagno,2.5512,0.12867,"twitter, si parla di Ban, media di 7 giorni: alta (oltre il 50%) rispetto a 730 giorni","fermo dopo 5 giocate perse di fila, finché non ne azzecca una",notizie,testa
+409,24 mesi,guadagno,2.4454,-0.083009,"twitter, si parla di Ban, media di 7 giorni: alta (oltre il 50%) rispetto a 730 giorni","fermo dopo 5 giocate perse di fila, finché non ne azzecca una",notizie,testa
+413,24 mesi,guadagno,2.2778,-0.00099999,"twitter, si parla di Ban, media di 7 giorni: alta (oltre il 50%) rispetto a 730 giorni","tutto se il guadagno passato è sicuro all'80%, un anno",notizie,testa
+261,24 mesi,abilità,4.6279,-0.19001,"[MACD, 4h, solo dalle 22 alle 10 UTC [1h]] d'accordo con [RSI 7, da 20/80 fino all'opposto [2h]]",solo dopo una giocata persa,combinazioni,testa
+265,24 mesi,abilità,4.5295,0.040466,metrics_btcusdt_4h account_ls_ratio: sopra la media di 200 giorni [1d],"più budget man mano che il metodo scende dal massimo, tutto a −20%",semplici,testa
+269,24 mesi,abilità,4.6359,0.055593,metrics_btcusdt_4h account_ls_ratio: sopra la media di 200 giorni [1d],"più budget man mano che il metodo scende dal massimo, tutto a −20%",semplici,testa
+273,24 mesi,abilità,4.7504,0.026,metrics_btcusdt_4h account_ls_ratio: sopra la media di 200 giorni [1d],"più budget man mano che il metodo scende dal massimo, tutto a −20%",semplici,testa
+277,24 mesi,abilità,4.7325,0.0097358,metrics_btcusdt_4h account_ls_ratio: sopra la media di 200 giorni [1d],"più budget man mano che il metodo scende dal massimo, tutto a −20%",semplici,testa
+281,24 mesi,abilità,4.86,0.023664,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",obiettivo della giocata a +10%,combinazioni,testa
+285,24 mesi,abilità,4.6881,0.16091,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",obiettivo della giocata a +10%,combinazioni,testa
+289,24 mesi,abilità,4.7402,-0.0083898,"maggioranza di [mpt_summary prob_hike_q4: sale in 14 giorni [1d]], contrario di [gap del CME oltre 0%, finché non si chiude [1h]], contrario di [50 finestre di 60 giorni più simili, a 1 giorni [1d]]","martingala: raddoppia dopo ogni perdita, da un trentaduesimo",combinazioni,testa
+293,24 mesi,abilità,4.544,-0.010689,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",obiettivo della giocata a +10%,combinazioni,testa
+297,24 mesi,abilità,4.4647,-0.074407,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [M2SL: alta (oltre il 90%) rispetto a 365 giorni [1d]], contrario di [sopra la chiusura del mese prima [1h]]",solo quando Bitcoin è calmo,combinazioni,testa
+301,24 mesi,abilità,4.5864,0.0029558,"maggioranza di [Donchian 200, esce a 100 [4h]], [miner_1d hashprice_usd_ph_giorno: alta (oltre il 90%) rispetto a 730 giorni [1d]], contrario di [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",contro il consenso dei segnali tecnici,combinazioni,testa
+305,24 mesi,abilità,4.6794,-0.00020134,"[50 finestre di 60 giorni più simili, a 1 giorni [1d]] contro [dominance alt_mcap: alta (oltre il 80%) rispetto a 365 giorni [1d]]","si salva l'80% del massimo raggiunto (TIPP, 3 volte il cuscino)",combinazioni,testa
+309,24 mesi,abilità,4.3292,0.031045,"maggioranza di [squeeze che si apre, 24 candele [1d]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]], [ath_drawdown_1d drawdown_pct: sopra la media di 200 giorni [1d]]",solo se è in perdita negli ultimi 7 giorni,combinazioni,testa
+313,24 mesi,abilità,4.4808,-0.033781,"maggioranza di [squeeze che si apre, 24 candele [1d]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]], [ath_drawdown_1d drawdown_pct: sopra la media di 200 giorni [1d]]",solo se è in perdita negli ultimi 7 giorni,combinazioni,testa
+317,24 mesi,abilità,4.6042,-0.069821,"maggioranza di [Ichimoku 9-26-52 nuvola [4h]], [miner_1d hashprice_usd_ph_giorno: alta (oltre il 90%) rispetto a 730 giorni [1d]], [fondi su gbp: sopra la media di 200 giorni [1d]]",Fear & Greed delle azioni: contro la folla,combinazioni,testa
+321,24 mesi,abilità,4.7859,-0.00013912,"affollamento + spx_gestori + oro_fondi, a 60 giorni, dal 2017: corretta con i risultati passati, in proporzione (compra e vende)","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",indicatori,testa
+325,24 mesi,abilità,5.2349,-6.1989e-06,"maggioranza di [media di 200 settimane: sale in 365 giorni [1d]], contrario di [momento 14 oltre 1.5 sigma [1w]], contrario di [RSI 14 a 30/70, 1h, contrario, senza stop, obiettivo 8% [1h]]","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+329,24 mesi,abilità,4.7367,3.7551e-05,"maggioranza di [media di 200 settimane: sale in 365 giorni [1d]], contrario di [momento 14 oltre 1.5 sigma [1w]], contrario di [RSI 14 a 30/70, 1h, contrario, senza stop, obiettivo 8% [1h]]","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+333,24 mesi,abilità,4.7257,0.013116,piccoli investitori ribassisti: sale in 7 giorni,"mediare al ribasso: un quarto, più un quarto ogni −3%",notizie,testa
+337,24 mesi,abilità,4.6169,-0.068848,"[sopra l'apertura del settimana [1h]] contro [oro che sale in 91 giorni, 4 settimane prima [1d]]","mediare al ribasso: un quarto, più un quarto ogni −3%",combinazioni,testa
+341,24 mesi,abilità,4.409,0.0331,piccoli investitori ribassisti: sale in 7 giorni,"mediare al ribasso: un quarto, più un quarto ogni −3%",notizie,testa
+345,24 mesi,abilità,4.6795,-0.00046837,"maggioranza di [macd_incrocio, 12 candele [1w]], contrario di [bandiera, 48 candele [6h]], contrario di [sopra_sma50, 12 candele [1d]]","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+349,24 mesi,abilità,5.1629,-2.557e-05,"maggioranza di [momento 14 oltre 1.5 sigma [1w]], contrario di [Bollinger 100/3, fino alla media [8h]], contrario di [sopra_sma50, 12 candele [1d]]","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+353,24 mesi,abilità,4.9574,2.9087e-05,"maggioranza di [macd_incrocio, 12 candele [1w]], contrario di [bandiera, 48 candele [6h]], contrario di [sopra_sma50, 12 candele [1d]]","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+357,24 mesi,abilità,5.5969,-0.00015044,"maggioranza di [macd_incrocio, 12 candele [1w]], contrario di [bandiera, 48 candele [6h]], contrario di [sopra_sma50, 12 candele [1d]]","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+361,24 mesi,abilità,6.9184,-1.7107e-05,texas_electricity_price price_total: sopra la media di 365 giorni [1d],"mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",semplici,testa
+365,24 mesi,abilità,7.0544,1.3113e-05,texas_electricity_price price_total: sopra la media di 365 giorni [1d],"mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",semplici,testa
+369,24 mesi,abilità,5.1793,4.6492e-06,"maggioranza di [momento 14 oltre 1.5 sigma [1w]], contrario di [MACD 8-26-9 istogramma che cresce [1d]], [mossa del 3% in 4 ore, 72 ore [1h]]","in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+373,24 mesi,abilità,4.7611,4.53e-05,texas_electricity_price price_total: sopra la media di 365 giorni [1d],"mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",semplici,testa
+377,24 mesi,abilità,4.9075,-0.00086707,"maggioranza di [Keltner 20/1, fino alla media [2h]], [macd_incrocio, 12 candele [1w]], [a_tutti, 48 candele [6h]]",solo dopo una giocata persa,combinazioni,testa
+381,24 mesi,abilità,4.8384,-5.1677e-05,"maggioranza di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], contrario di [a_tutti, 48 candele [1h]], contrario di [h10_RXI_N_B_CH: sale in 365 giorni [1d]]","si salva l'80% del massimo raggiunto (TIPP, 3 volte il cuscino)",combinazioni,testa
+385,24 mesi,abilità,4.9429,-5.126e-06,"dgiu90 + usd90 + liq91, a 60 giorni, dal 2017: corretta con i risultati passati, in proporzione (compra e vende)","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",indicatori,testa
+389,24 mesi,abilità,4.3403,-0.037159,"twitter, si parla di Prediction, media di 7 giorni: sopra la media di 200 giorni",social: contro l'umore,notizie,testa
+393,24 mesi,abilità,8.1309,-0.0005247,"maggioranza di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], contrario di [momento 14 oltre 1.5 sigma [1w]], contrario di [Power Law: sopra la media di 365 giorni [1d]]","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+397,24 mesi,abilità,8.5896,6.2346e-05,"maggioranza di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], contrario di [momento 14 oltre 1.5 sigma [1w]], contrario di [Power Law: sopra la media di 365 giorni [1d]]","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+401,24 mesi,abilità,4.6009,4.2319e-05,"maggioranza di [Donchian 200, esce a 100 [4h]], [presa di liquidità 100, 12 candele [1d]], [a_tutti, 48 candele [1h]]","in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+405,24 mesi,abilità,7.2303,-2.9743e-05,"maggioranza di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], contrario di [momento 14 oltre 1.5 sigma [1w]], contrario di [Power Law: sopra la media di 365 giorni [1d]]","mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+409,24 mesi,abilità,4.8709,-2.1935e-05,"maggioranza di [CCI 20, da -100/100 fino a 0 [1d]], [a_tutti, 48 candele [1h]], [CLVMNACSCAB1GQDE: sale in 30 giorni [1d]]","in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",combinazioni,testa
+413,24 mesi,abilità,4.757,9.7752e-05,"maggioranza di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], contrario di [a_tutti, 48 candele [1h]], contrario di [h10_RXI_N_B_CH: sale in 365 giorni [1d]]","si salva l'80% del massimo raggiunto (TIPP, 3 volte il cuscino)",combinazioni,testa
+261,tutto il passato,guadagno,5.9082,-0.12398,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se la curva dei guadagni è sopra la sua media di 200 giorni,semplici,testa
+265,tutto il passato,guadagno,5.7769,0,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se la curva dei guadagni è sopra la sua media di 200 giorni,semplici,testa
+269,tutto il passato,guadagno,5.7769,0.26125,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se la curva dei guadagni è sopra la sua media di 200 giorni,semplici,testa
+273,tutto il passato,guadagno,6.009,-0.014569,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se la curva dei guadagni è sopra la sua media di 200 giorni,semplici,testa
+277,tutto il passato,guadagno,5.9943,-0.030657,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se la curva dei guadagni è sopra la sua media di 200 giorni,semplici,testa
+281,tutto il passato,guadagno,5.9632,-0.011927,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se la curva dei guadagni è sopra la sua media di 200 giorni,semplici,testa
+285,tutto il passato,guadagno,5.9512,0.14856,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se la curva dei guadagni è sopra la sua media di 200 giorni,semplici,testa
+289,tutto il passato,guadagno,6.0897,-0.03203,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se la curva dei guadagni è sopra la sua media di 200 giorni,semplici,testa
+293,tutto il passato,guadagno,6.0572,-0.17361,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se la curva dei guadagni è sopra la sua media di 200 giorni,semplici,testa
+297,tutto il passato,guadagno,5.9107,-0.00014287,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo dopo una giocata vinta,semplici,testa
+301,tutto il passato,guadagno,5.9107,0,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo dopo una giocata vinta,semplici,testa
+305,tutto il passato,guadagno,6.0972,0.14,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+309,tutto il passato,guadagno,6.2291,0.05674,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+313,tutto il passato,guadagno,6.2843,-0.0054902,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+317,tutto il passato,guadagno,6.2788,0.23071,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+321,tutto il passato,guadagno,6.4864,0.29902,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+325,tutto il passato,guadagno,6.748,-0.068839,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+329,tutto il passato,guadagno,6.6767,0.14629,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+333,tutto il passato,guadagno,6.8132,0.0052354,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+337,tutto il passato,guadagno,6.8185,-0.087043,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+341,tutto il passato,guadagno,6.7274,-0.034493,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+345,tutto il passato,guadagno,6.6923,-0.065713,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+349,tutto il passato,guadagno,6.6243,0.051173,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+353,tutto il passato,guadagno,6.6742,0.09431,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+357,tutto il passato,guadagno,6.7644,0.41539,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+361,tutto il passato,guadagno,7.1118,0.043439,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+365,tutto il passato,guadagno,7.1543,-0.14774,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+369,tutto il passato,guadagno,6.9944,0.047706,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+373,tutto il passato,guadagno,7.041,-0.10573,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+377,tutto il passato,guadagno,6.9293,-0.010292,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+381,tutto il passato,guadagno,6.9189,0.1643,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+385,tutto il passato,guadagno,7.0711,-0.0001334,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+389,tutto il passato,guadagno,7.0709,0.065686,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+393,tutto il passato,guadagno,7.1374,0.0060896,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+397,tutto il passato,guadagno,7.1466,-0.079511,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+401,tutto il passato,guadagno,7.069,-0.00042856,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+405,tutto il passato,guadagno,7.069,-0.020906,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+409,tutto il passato,guadagno,7.0508,0.20032,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+413,tutto il passato,guadagno,7.2353,-0.0074972,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],solo se ha vinto più di metà delle ultime giocate,semplici,testa
+261,tutto il passato,abilità,4.9669,0,[tono dei giornali di economia: sale in 14 giorni] d'accordo con [Supertrend 20/1.5 [6h]],"mediare al ribasso: un quarto, più un quarto ogni −3%",incroci,testa
+265,tutto il passato,abilità,4.9033,0.015068,fondi su natgas: sale in 7 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+269,tutto il passato,abilità,4.9166,-0.052006,fondi su natgas: sale in 7 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+273,tutto il passato,abilità,4.9757,-0.0038893,metrics_btcusdt_4h account_ls_ratio: sale in 0.333333 giorni [1d],"mediare al ribasso: un quarto, più un quarto ogni −3%",semplici,testa
+277,tutto il passato,abilità,4.955,-0.023825,metrics_btcusdt_4h account_ls_ratio: sale in 0.333333 giorni [1d],"mediare al ribasso: un quarto, più un quarto ogni −3%",semplici,testa
+281,tutto il passato,abilità,4.8642,-0.035659,fondi su natgas: sale in 7 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+285,tutto il passato,abilità,4.9082,-0.004283,metrics_btcusdt_4h account_ls_ratio: sale in 0.333333 giorni [1d],"mediare al ribasso: un quarto, più un quarto ogni −3%",semplici,testa
+289,tutto il passato,abilità,4.9259,0.0052042,metrics_btcusdt_4h account_ls_ratio: sopra la media di 200 giorni [1d],"più budget man mano che il metodo scende dal massimo, tutto a −20%",semplici,testa
+293,tutto il passato,abilità,4.945,-0.015552,metrics_btcusdt_4h account_ls_ratio: sopra la media di 200 giorni [1d],"più budget man mano che il metodo scende dal massimo, tutto a −20%",semplici,testa
+297,tutto il passato,abilità,4.9097,0.016017,metrics_btcusdt_4h account_ls_ratio: sopra la media di 200 giorni [1d],"più budget man mano che il metodo scende dal massimo, tutto a −20%",semplici,testa
+301,tutto il passato,abilità,4.9326,0.076805,metrics_btcusdt_4h account_ls_ratio: sopra la media di 200 giorni [1d],"più budget man mano che il metodo scende dal massimo, tutto a −20%",semplici,testa
+305,tutto il passato,abilità,4.9974,0.030654,metrics_btcusdt_4h account_ls_ratio: sopra la media di 200 giorni [1d],"più budget man mano che il metodo scende dal massimo, tutto a −20%",semplici,testa
+309,tutto il passato,abilità,5.0614,0.010424,metrics_btcusdt_4h account_ls_ratio: sopra la media di 200 giorni [1d],"più budget man mano che il metodo scende dal massimo, tutto a −20%",semplici,testa
+313,tutto il passato,abilità,5.0786,0.064734,metrics_btcusdt_4h account_ls_ratio: sopra la media di 200 giorni [1d],"più budget man mano che il metodo scende dal massimo, tutto a −20%",semplici,testa
+317,tutto il passato,abilità,4.9554,0.022663,metrics_btcusdt_4h account_ls_ratio: sopra la media di 200 giorni [1d],"più budget man mano che il metodo scende dal massimo, tutto a −20%",semplici,testa
+321,tutto il passato,abilità,5.0272,0.20532,fondi su natgas: sale in 7 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+325,tutto il passato,abilità,5.1065,-0.023847,metrics_btcusdt_4h account_ls_ratio: sopra la media di 200 giorni [1d],"più budget man mano che il metodo scende dal massimo, tutto a −20%",semplici,testa
+329,tutto il passato,abilità,5.0838,-0.0017048,NG_F: sale in 30 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+333,tutto il passato,abilità,5.0806,0,NG_F: sale in 30 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+337,tutto il passato,abilità,5.0837,-0.032867,NG_F: sale in 30 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+341,tutto il passato,abilità,5.0335,-0.034493,NG_F: sale in 30 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+345,tutto il passato,abilità,4.9515,-0.011864,fondi su natgas: sale in 7 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+349,tutto il passato,abilità,4.924,0.010795,fondi su natgas: sale in 7 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+353,tutto il passato,abilità,4.9354,0.0082165,"maggioranza di [triangolo_discendente, 48 candele [4h]], contrario di [4 candele uguali di fila, 3 candele [1d]], contrario di [sopra_sma50, 12 candele [1d]]",con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),combinazioni,testa
+357,tutto il passato,abilità,4.9507,0.18633,fondi su natgas: sale in 7 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+361,tutto il passato,abilità,5.0125,0.00098228,fondi su natgas: sale in 7 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+365,tutto il passato,abilità,4.9998,-0.097007,fondi su natgas: sale in 7 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+369,tutto il passato,abilità,4.9262,-0.058918,NG_F: sale in 30 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+373,tutto il passato,abilità,4.8972,-0.0090623,fondi su natgas: sale in 7 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+377,tutto il passato,abilità,4.8845,-0.010292,fondi su natgas: sale in 7 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+381,tutto il passato,abilità,4.914,-0.0027643,"alberi estremi su prezzo e calendario, a 1 giorni, tutto il passato: in proporzione allo scostamento dal solito, tutto a 10 punti (compra e vende)","più budget man mano che il metodo scende dal massimo, tutto a −20%",modelli,testa
+385,tutto il passato,abilità,4.9482,0.021191,"maggioranza di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], contrario di [triangolo_discendente, 48 candele [4h]], contrario di [mossa del 3% in 4 ore, 72 ore [1h]]",con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),combinazioni,testa
+389,tutto il passato,abilità,4.9545,0.12355,NG_F: sale in 30 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+393,tutto il passato,abilità,5.0108,0.0014695,NG_F: sale in 30 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+397,tutto il passato,abilità,4.9822,-0.061153,NG_F: sale in 30 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+401,tutto il passato,abilità,4.9158,0.039566,NG_F: sale in 30 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+405,tutto il passato,abilità,4.9307,-0.054492,NG_F: sale in 30 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+409,tutto il passato,abilità,4.9156,0.20261,NG_F: sale in 30 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+413,tutto il passato,abilità,5.0839,-0.0074972,NG_F: sale in 30 giorni [1d],con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),semplici,testa
+261,3 mesi,guadagno,0.809,-0.30488,"stocastico 14, da 20/80 fino all'opposto [8h]",fissa 100%,semplici,testa fissa
+265,3 mesi,guadagno,0.84738,0.048041,metrics_btcusdt_4h open_interest_usd: sale in 180 giorni [1d],fissa 100%,semplici,testa fissa
+269,3 mesi,guadagno,0.75606,-0.20996,bitcoin_10_lingue ru: sale in 60 giorni [1d],fissa 100%,semplici,testa fissa
+273,3 mesi,guadagno,1.0765,-0.11132,LQD: sale in 3 giorni [1d],fissa 100%,semplici,testa fissa
+277,3 mesi,guadagno,0.87487,0.01611,dealer su fed_funds: sale in 7 giorni [1d],fissa 100%,semplici,testa fissa
+281,3 mesi,guadagno,0.84312,0.032822,dealer su ust_5y: sopra la media di 30 giorni [1d],fissa 100%,semplici,testa fissa
+285,3 mesi,guadagno,0.62976,-0.14939,"maggioranza di [temi_inglese ethereum: sale in 30 giorni [1d]], [DI 21 con ADX sotto 40 [4h]], [EMA 400 che sale [1d]]",fissa 100%,combinazioni,testa fissa
+289,3 mesi,guadagno,0.6751,-0.0054977,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [temi_inglese ethereum: sale in 30 giorni [1d]], contrario di [DI 21 con ADX sotto 40 [4h]]",fissa 100%,combinazioni,testa fissa
+293,3 mesi,guadagno,0.56298,0.15191,"maggioranza di [SAR 0.02/0.2 [8h]], contrario di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], [fondi su gbp: sopra la media di 200 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+297,3 mesi,guadagno,0.61058,-0.011659,"twitter, si parla di Regulation/Politics: sale in 7 giorni",fissa 100%,notizie,testa fissa
+301,3 mesi,guadagno,0.52162,-0.20456,"maggioranza di [MACD 8-13-5 istogramma che cresce [6h]], contrario di [dopo la sessione europa, 12 ore [1h]], [Power Law: sopra la media di 365 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+305,3 mesi,guadagno,0.60216,-0.020584,"twitter, si parla di Prediction: alta (oltre il 50%) rispetto a 90 giorni",fissa 100%,notizie,testa fissa
+309,3 mesi,guadagno,0.66482,0.025619,parole buone meno cattive: sale in 90 giorni,fissa 100%,notizie,testa fissa
+313,3 mesi,guadagno,0.74286,0.091473,"reddit, si parla di Long term investing, media di 7 giorni: sopra la media di 90 giorni",fissa 100%,notizie,testa fissa
+317,3 mesi,guadagno,0.73058,0.1691,"maggioranza di [DI 21 con ADX sotto 40 [4h]], contrario di [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]], contrario di [c_saldo, 6 candele [4h]]",fissa 100%,combinazioni,testa fissa
+321,3 mesi,guadagno,0.75069,-0.18805,bitcoin_10_lingue ja: sale in 14 giorni [1d],fissa 100%,semplici,testa fissa
+325,3 mesi,guadagno,1.0419,0.079078,"maggioranza di [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]], contrario di [c_saldo, 6 candele [4h]], [WMA 21 sopra 30 [4h]]",fissa 100%,combinazioni,testa fissa
+329,3 mesi,guadagno,1.1706,0.1361,bitcoin_10_lingue de: sale in 1 giorni [1d],fissa 100%,semplici,testa fissa
+333,3 mesi,guadagno,1.2526,0.0098455,bookdepth_btcusdt_1h imbalance_5pct: sale in 0.333333 giorni [1d],fissa 100%,semplici,testa fissa
+337,3 mesi,guadagno,0.91246,-0.088694,"9984.T: Bitcoin contro la serie, sopra la media di 30 giorni [1d]",fissa 100%,semplici,testa fissa
+341,3 mesi,guadagno,0.6934,0.058773,prezzo oltre SMA 5 del 5% [8h],fissa 100%,semplici,testa fissa
+345,3 mesi,guadagno,0.89113,0.049755,prezzo oltre EMA 10 del 5% [8h],fissa 100%,semplici,testa fissa
+349,3 mesi,guadagno,0.94349,-0.13844,"lineare: zone di prezzo, ±20% in 90 giorni, dal 2017",fissa 100%,scommesse,testa fissa
+353,3 mesi,guadagno,0.98937,-0.09803,Ichimoku 20-60-120 Tenkan-Kijun [1d],fissa 100%,semplici,testa fissa
+357,3 mesi,guadagno,0.78936,-0.13368,"episodi: solo dati di allora, 45k o 55k, dal 2021",fissa 100%,scommesse,testa fissa
+361,3 mesi,guadagno,0.82865,0.0030364,"bitcointalk, si parla di ETF, media di 7 giorni: sopra la media di 30 giorni",fissa 100%,notizie,testa fissa
+365,3 mesi,guadagno,0.7609,-0.10309,DGS3: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+369,3 mesi,guadagno,0.96921,0.09944,acm_term_premium expected_rate_5y: sopra la media di 7 giorni [1d],fissa 100%,semplici,testa fissa
+373,3 mesi,guadagno,0.70366,0.17774,"maggioranza di [dopo la sessione europa, 12 ore [1h]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]], [bitcoin_10_lingue fr: sale in 14 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+377,3 mesi,guadagno,0.80663,-0.085907,prezzo oltre EMA 8 del 3% [2h],fissa 100%,semplici,testa fissa
+381,3 mesi,guadagno,0.92084,-0.21409,"maggioranza di [prezzo sopra WMA 8 [2h]], [Supertrend 14/5 [2h]], [Power Law: sopra la media di 365 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+385,3 mesi,guadagno,0.93503,0.007024,"maggioranza di [temi_inglese ethereum: sale in 30 giorni [1d]], [prezzo sopra WMA 8 [2h]], contrario di [c_saldo, 6 candele [4h]]",fissa 100%,combinazioni,testa fissa
+389,3 mesi,guadagno,0.75436,-0.10587,"bitcointalk, si parla di Leverage, media di 7 giorni: sale in 90 giorni",fissa 100%,notizie,testa fissa
+393,3 mesi,guadagno,0.61496,-0.060344,"maggioranza di [flow_BTC in 1 sedute: alta (oltre il 50%) rispetto a 90 giorni [1d]], [dollaro che sale in 28 giorni, 0 settimane prima [1d]], contrario di [prezzo sopra WMA 8 [2h]]",fissa 100%,combinazioni,testa fissa
+397,3 mesi,guadagno,0.45588,-0.11694,geopolitical_risk_daily GPRD_THREAT: sopra la media di 7 giorni [1d],fissa 100%,semplici,testa fissa
+401,3 mesi,guadagno,0.46847,-0.082764,mempool-size value_mean: sale in 7 giorni [1d],fissa 100%,semplici,testa fissa
+405,3 mesi,guadagno,0.52973,-0.14328,"maggioranza di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni [1d]], contrario di [mpt_summary rate_mean_q4: sale in 60 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+409,3 mesi,guadagno,0.63528,-0.12999,"twitter, si parla di Hacks, media di 7 giorni: sale in 7 giorni",fissa 100%,notizie,testa fissa
+413,3 mesi,guadagno,0.81212,-0.025687,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], [MACD 8-26-9 istogramma che cresce [1d]], contrario di [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+261,3 mesi,abilità,2.9167,0.1024,"DBC: sale in 7 giorni, secondo la correlazione [1d]",fissa 100%,semplici,testa fissa
+265,3 mesi,abilità,2.788,-0.0090696,"maggioranza di [CLVMNACSCAB1GQDE: sale in 30 giorni [1d]], [4 candele uguali di fila, 3 candele [1d]], [M2SL: alta (oltre il 90%) rispetto a 365 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+269,3 mesi,abilità,2.9293,0.077867,"maggioranza di [d_rsi_nascosta, 48 candele [4h]], [dopo la sequenza -- [1h]], contrario di [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+273,3 mesi,abilità,2.8492,-0.08194,"logistica prudente su calendario, a 7 giorni, tutto il passato: tutto sul lato più probabile (compra e vende, al contrario)",fissa 100%,modelli,testa fissa
+277,3 mesi,abilità,2.8267,-0.030409,[incertezza sui dazi: sale in 30 giorni] d'accordo con [SMA 21 sopra 55 [12h]],fissa 100%,incroci,testa fissa
+281,3 mesi,abilità,2.8538,0.054938,"gradient boosting su prezzo, mercati e macro, a 7 giorni, ultimi 2 anni: in proporzione: niente al 50%, tutto al 60% (compra e vende)",fissa 100%,modelli,testa fissa
+285,3 mesi,abilità,3.0169,-0.00053787,"yen30 + curva + spx_leva28, a 60 giorni, dal 2017: tutto sul lato più probabile (solo compra)",fissa 100%,indicatori,testa fissa
+289,3 mesi,abilità,2.9082,-0.020505,"maggioranza di [Ichimoku 9-26-52 nuvola [4h]], contrario di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [novembre-aprile [1d]]",fissa 100%,combinazioni,testa fissa
+293,3 mesi,abilità,2.9312,0.11674,"maggioranza di [presa di liquidità 100, 12 candele [1d]], contrario di [miner_1d hashprice_usd_ph_giorno: alta (oltre il 90%) rispetto a 730 giorni [1d]], contrario di [sussidi USA, da -48 a +0 ore [1h]]",fissa 100%,combinazioni,testa fissa
+297,3 mesi,abilità,3.1337,-0.0034458,"dd + z50 + gpr30, a 90 giorni, dal 2017: solo il 20% dei giorni più convinti dell'ultimo anno (compra e vende)",fissa 100%,indicatori,testa fissa
+301,3 mesi,abilità,3.1873,-3.3319e-05,"puell + yen30 + vix_leva, a 60 giorni, dal 2017: solo oltre il 52% (solo compra)",fissa 100%,indicatori,testa fissa
+305,3 mesi,abilità,2.6043,-0.022299,gestori su vix: sale in 60 giorni [1d],fissa 100%,semplici,testa fissa
+309,3 mesi,abilità,2.723,-0.0010228,"cot_leva28 + mom90 + spx_leva28, a 7 giorni, dal 2021: corretta con i risultati passati, in proporzione (compra e vende)",fissa 100%,indicatori,testa fissa
+313,3 mesi,abilità,2.9146,-0.16882,_SKEW: sopra la media di 30 giorni [1d],fissa 100%,semplici,testa fissa
+317,3 mesi,abilità,2.8346,0.018638,"maggioranza di [Keltner 20/1, fino alla media [2h]], [dal giorno 11 per 15 giorni [1d]], [MACD 8-26-9 istogramma che cresce [1d]]",fissa 100%,combinazioni,testa fissa
+321,3 mesi,abilità,3.0338,-0.12124,"reddit, si parla di Long term investing, media di 7 giorni: alta (oltre il 50%) rispetto a 90 giorni",fissa 100%,notizie,testa fissa
+325,3 mesi,abilità,3.0623,-0.026079,"maggioranza di [gap del CME oltre 0%, finché non si chiude [1h]], contrario di [dal giorno 11 per 15 giorni [1d]], contrario di [perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni [1h]]",fissa 100%,combinazioni,testa fissa
+329,3 mesi,abilità,2.9151,0.064088,"twitter, si parla di Dip, media di 7 giorni: sopra la media di 200 giorni",fissa 100%,notizie,testa fissa
+333,3 mesi,abilità,2.9319,0.0032419,"dgiu90 + cot_gestori + curva, a 7 giorni, dal 2021: corretta con i risultati passati, in proporzione (compra e vende)",fissa 100%,indicatori,testa fissa
+337,3 mesi,abilità,2.9413,-0.019303,"maggioranza di [d_rsi_nascosta, 48 candele [4h]], [TimesFM 2.5, a 2 candele da 1d [1d]], [rottura delle prime 6 ore dalle 08 UTC, per 23 ore [1h]]",fissa 100%,combinazioni,testa fissa
+341,3 mesi,abilità,2.913,-0.12169,"rete neurale piccola su solo notizie, a 3 giorni, tutto il passato: solo se si scosta dal solito di 5 punti (compra e vende)",fissa 100%,modelli,testa fissa
+345,3 mesi,abilità,2.9984,0.0098487,flow_BTCO in 20 sedute: sale in 7 giorni [1d],fissa 100%,semplici,testa fissa
+349,3 mesi,abilità,2.9943,-0.031112,"affollamento + g_ath + gpr30, a 14 giorni, dal 2017: in proporzione: niente al 50%, tutto al 60% (compra e vende)",fissa 100%,indicatori,testa fissa
+353,3 mesi,abilità,2.9402,-0.11401,"affollamento + fng30 + vix_leva28, a 14 giorni, dal 2021: solo oltre il 55% (compra e vende)",fissa 100%,indicatori,testa fissa
+357,3 mesi,abilità,2.8929,-0.25317,[RSI 5 che sale [1w]] d'accordo con [SMA 9 sopra 10 [8h]],fissa 100%,combinazioni,testa fissa
+361,3 mesi,abilità,2.8985,0.0035714,"bitcointalk, si parla di ETF, media di 7 giorni: sopra la media di 30 giorni",fissa 100%,notizie,testa fissa
+365,3 mesi,abilità,2.7715,-0.01677,h41_liquidita discount_window: sale in 3 giorni [1d],fissa 100%,semplici,testa fissa
+369,3 mesi,abilità,2.9393,-0.047132,"maggioranza di [candela di 1.5 ATR, 24 candele [1d]], [RSI 14 a 30/70, 1h, contrario, senza stop, obiettivo 8% [1h]], contrario di [DI 21 con ADX sotto 40 [4h]]",fissa 100%,combinazioni,testa fissa
+373,3 mesi,abilità,3.1043,-0.18018,"maggioranza di [mpt_summary rate_mean_q4: sale in 60 giorni [1d]], contrario di [ath_drawdown_1d drawdown_pct: sopra la media di 200 giorni [1d]], contrario di [mossa del 3% in 4 ore, 72 ore [1h]]",fissa 100%,combinazioni,testa fissa
+377,3 mesi,abilità,3.1463,0.0030649,"maggioranza di [candela di 1.5 ATR, 24 candele [1d]], [ath_drawdown_1d drawdown_pct: sopra la media di 200 giorni [1d]], contrario di [perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni [1h]]",fissa 100%,combinazioni,testa fissa
+381,3 mesi,abilità,2.933,-0.023057,"maggioranza di [mpt_summary prob_hike_q4: sale in 14 giorni [1d]], [presa di liquidità 20, 6 candele [8h]], [Supertrend 14/5 [2h]]",fissa 100%,combinazioni,testa fissa
+385,3 mesi,abilità,2.8702,-0.076073,"maggioranza di [Bollinger 20/2, fino alla media [1w]], [gap del CME oltre 0%, finché non si chiude [1h]], [Chronos-2, a 1 candele da 1d, solo se convinto [1d]]",fissa 100%,combinazioni,testa fissa
+389,3 mesi,abilità,2.85,-0.10663,"maggioranza di [Ichimoku 9-26-52 nuvola [4h]], contrario di [sussidi USA, direzione delle prime 24 ore per 168 ore [1h]], contrario di [volatilità 168 alta o bassa su 200, 0.9 [1d]]",fissa 100%,combinazioni,testa fissa
+393,3 mesi,abilità,2.9865,0.02797,"bitcointalk, entusiasti meno spaventati, media di 7 giorni: alta (oltre il 50%) rispetto a 365 giorni",fissa 100%,notizie,testa fissa
+397,3 mesi,abilità,2.8625,0.031622,"maggioranza di [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni [1d]], contrario di [gap del CME oltre 0%, finché non si chiude [1h]], contrario di [RSAFS crescita annua: sopra la media di 90 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+401,3 mesi,abilità,2.6902,0.065454,"maggioranza di [Donchian 200, esce a 100 [4h]], [Bollinger 100/3, fino alla media [8h]], [mpt_summary rate_mean_q4: sale in 60 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+405,3 mesi,abilità,2.8776,0.0098071,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni [1d]], [dal giorno 17 per 15 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+409,3 mesi,abilità,3.0778,-0.18352,"maggioranza di [CCI 20, da -100/100 fino a 0 [1d]], contrario di [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni [1d]], [dal giorno 17 per 15 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+413,3 mesi,abilità,3.0172,0.12776,"logistica su tutto e notizie, a 1 giorni, ultimi 2 anni: mezzo Kelly (compra e vende, al contrario)",fissa 100%,modelli,testa fissa
+261,6 mesi,guadagno,1.3047,-0.29418,SMA 20 sopra 21 [8h],fissa 100%,semplici,testa fissa
+265,6 mesi,guadagno,1.1514,0.17236,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], [fear_greed: sale in 1 giorni [1d]], contrario di [sopra la chiusura del mese prima [1h]]",fissa 100%,combinazioni,testa fissa
+269,6 mesi,guadagno,1.1212,0.22017,premio_coinbase_1h premio_media_24h_pct: sale in 3 giorni [1h],fissa 100%,semplici,testa fissa
+273,6 mesi,guadagno,1.2357,0.11199,NG_F: sopra la media di 30 giorni [1d],fissa 100%,semplici,testa fissa
+277,6 mesi,guadagno,1.3032,-0.06383,NG_F: sopra la media di 30 giorni [1d],fissa 100%,semplici,testa fissa
+281,6 mesi,guadagno,1.1524,-0.082947,"maggioranza di [dopo la sessione europa, 12 ore [1h]], [bitcoin_10_lingue fr: sale in 14 giorni [1d]], [rame che sale in 91 giorni, 0 settimane prima [1d]]",fissa 100%,combinazioni,testa fissa
+285,6 mesi,guadagno,1.1245,0.097539,TIP: sale in 7 giorni [1d],fissa 100%,semplici,testa fissa
+289,6 mesi,guadagno,1.0633,-0.084166,"ETH_F: Bitcoin contro la serie, sale in 7 giorni [1d]",fissa 100%,semplici,testa fissa
+293,6 mesi,guadagno,1.163,-0.11025,SOL-USD: sopra la media di 30 giorni [1d],fissa 100%,semplici,testa fissa
+297,6 mesi,guadagno,1.0449,-0.012481,"twitter, si parla di Regulation/Politics: sale in 7 giorni",fissa 100%,notizie,testa fissa
+301,6 mesi,guadagno,0.86966,0.040827,"twitter, si parla di Regulation/Politics: sale in 7 giorni",fissa 100%,notizie,testa fissa
+305,6 mesi,guadagno,0.90065,-0.020054,"twitter, si parla di Prediction: alta (oltre il 50%) rispetto a 90 giorni",fissa 100%,notizie,testa fissa
+309,6 mesi,guadagno,0.89056,0.024179,"media: tutto, ±20% in 90 giorni, dal 2021",fissa 100%,scommesse,testa fissa
+313,6 mesi,guadagno,0.89088,-0.21322,"maggioranza di [MACD 8-13-5 istogramma che cresce [6h]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], contrario di [griglia di 1 giorni, 1 gradini [1h]]",fissa 100%,combinazioni,testa fissa
+317,6 mesi,guadagno,0.98339,0.1304,USEPUINDXD: sale in 30 giorni [1d],fissa 100%,semplici,testa fissa
+321,6 mesi,guadagno,1.0768,-0.091192,"maggioranza di [temi_inglese ethereum: sale in 30 giorni [1d]], contrario di [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]], [bitcoin_10_lingue fr: sale in 14 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+325,6 mesi,guadagno,1.4458,-0.27634,"maggioranza di [bookdepth_btcusdt_1h imbalance_5pct: sale in 0.0416667 giorni [1h]], [MFI 21, sopra 50 [1h]], [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+329,6 mesi,guadagno,1.3477,0.018899,"maggioranza di [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni [1d]], contrario di [griglia di 1 giorni, 1 gradini [1h]], [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+333,6 mesi,guadagno,1.3391,0.094865,"maggioranza di [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]], contrario di [c_saldo, 6 candele [4h]], [WMA 21 sopra 30 [4h]]",fissa 100%,combinazioni,testa fissa
+337,6 mesi,guadagno,1.4772,-0.10013,"maggioranza di [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]], contrario di [c_saldo, 6 candele [4h]], [WMA 21 sopra 30 [4h]]",fissa 100%,combinazioni,testa fissa
+341,6 mesi,guadagno,1.5283,0.17044,bookdepth_btcusdt_1h imbalance_5pct: sale in 0.333333 giorni [1d],fissa 100%,semplici,testa fissa
+345,6 mesi,guadagno,1.6487,0.1742,bookdepth_btcusdt_1h imbalance_5pct: sale in 0.333333 giorni [1d],fissa 100%,semplici,testa fissa
+349,6 mesi,guadagno,1.5075,-0.22942,bookdepth_btcusdt_1h imbalance_5pct: sale in 0.333333 giorni [1d],fissa 100%,semplici,testa fissa
+353,6 mesi,guadagno,1.2189,-0.096556,"stocastico 100, da 30/70 fino all'opposto [12h]",fissa 100%,semplici,testa fissa
+357,6 mesi,guadagno,1.137,0.055697,avg-block-size: sopra la media di 30 giorni [1d],fissa 100%,semplici,testa fissa
+361,6 mesi,guadagno,1.1992,-0.17404,metrics_btcusdt_4h open_interest_btc: sale in 1 giorni [8h],fissa 100%,semplici,testa fissa
+365,6 mesi,guadagno,1.2087,0.012943,"luna, metà che comincia al giorno 2: sempre",fissa 100%,giudice,testa fissa
+369,6 mesi,guadagno,1.2947,-0.028286,"maggioranza di [SMA 21 sopra 55 [12h]], contrario di [dollaro che sale in 28 giorni, 0 settimane prima [1d]], [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3% [1d]]",fissa 100%,combinazioni,testa fissa
+373,6 mesi,guadagno,1.058,0.26167,"maggioranza di [50 finestre di 60 giorni più simili, a 1 giorni [1d]], contrario di [c_saldo, 6 candele [4h]], [RSAFS crescita annua: sopra la media di 90 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+377,6 mesi,guadagno,1.2441,0.0063992,"maggioranza di [Supertrend 14/5 [2h]], [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3% [1d]], contrario di [fondi su gbp: sopra la media di 200 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+381,6 mesi,guadagno,1.1883,-0.16236,"maggioranza di [MACD 8-13-5 istogramma che cresce [6h]], [bitcoin_10_lingue fr: sale in 14 giorni [1d]], contrario di [fondi su gbp: sopra la media di 200 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+385,6 mesi,guadagno,1.1566,-0.095974,"maggioranza di [MACD 8-13-5 istogramma che cresce [6h]], [temi_inglese ethereum: sale in 30 giorni [1d]], contrario di [c_saldo, 6 candele [4h]]",fissa 100%,combinazioni,testa fissa
+389,6 mesi,guadagno,1.1757,-0.10227,"maggioranza di [temi_inglese ethereum: sale in 30 giorni [1d]], [prezzo sopra WMA 8 [2h]], contrario di [c_saldo, 6 candele [4h]]",fissa 100%,combinazioni,testa fissa
+393,6 mesi,guadagno,0.99933,0.014129,"maggioranza di [temi_inglese ethereum: sale in 30 giorni [1d]], [prezzo sopra WMA 8 [2h]], contrario di [c_saldo, 6 candele [4h]]",fissa 100%,combinazioni,testa fissa
+397,6 mesi,guadagno,1.0253,-0.070065,ZN_F: sale in 90 giorni [1d],fissa 100%,semplici,testa fissa
+401,6 mesi,guadagno,0.92082,-0.13338,"maggioranza di [temi_inglese ethereum: sale in 30 giorni [1d]], contrario di [sussidi USA, direzione delle prime 24 ore per 168 ore [1h]], [prezzo sopra WMA 8 [2h]]",fissa 100%,combinazioni,testa fissa
+405,6 mesi,guadagno,0.83612,-0.032718,"maggioranza di [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni [1d]], contrario di [prezzo sopra WMA 8 [2h]], contrario di [fondi su gbp: sopra la media di 200 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+409,6 mesi,guadagno,0.78478,0.065437,"maggioranza di [MACD 8-13-5 istogramma che cresce [6h]], [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni [1d]], [MACD 8-26-9 istogramma che cresce [1d]]",fissa 100%,combinazioni,testa fissa
+413,6 mesi,guadagno,0.89836,-0.097094,DGS30: sopra la media di 7 giorni [1d],fissa 100%,semplici,testa fissa
+261,6 mesi,abilità,3.4555,-0.25376,[tono dei giornali di economia: sale in 14 giorni] d'accordo con [sopra l'apertura del settimana [1h]],fissa 100%,incroci,testa fissa
+265,6 mesi,abilità,3.2066,0.020302,"maggioranza di [sussidi USA, direzione delle prime 24 ore per 168 ore [1h]], [oltre pivot R1-S1 del settimana prima [1h]], contrario di [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+269,6 mesi,abilità,3.1505,0.49157,"maggioranza di [dominance stable_dom: sale in 14 giorni [1d]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]], [bitcoin_10_lingue fr: sale in 14 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+273,6 mesi,abilità,3.2769,0.0046623,dvol_btc_1h close: prezzo in 72 ore se la serie scende [1d],fissa 100%,semplici,testa fissa
+277,6 mesi,abilità,3.0109,-0.038666,dvol_btc_1h close: prezzo in 72 ore se la serie scende [1d],fissa 100%,semplici,testa fissa
+281,6 mesi,abilità,3.0216,-0.039439,"maggioranza di [CLVMNACSCAB1GQDE: sale in 30 giorni [1d]], [dopo la sequenza -- [1h]], contrario di [a_tutti, 48 candele [6h]]",fissa 100%,combinazioni,testa fissa
+285,6 mesi,abilità,3.0336,0.052428,"[reddit, si parla di Institutional money, media di 7 giorni: sale in 7 giorni] d'accordo con [presa di liquidità 20, 24 candele [2h]]",fissa 100%,incroci,testa fissa
+289,6 mesi,abilità,3.1444,-0.029543,"[reddit, si parla di Institutional money, media di 7 giorni: sale in 7 giorni] d'accordo con [presa di liquidità 20, 24 candele [2h]]",fissa 100%,incroci,testa fissa
+293,6 mesi,abilità,3.228,-0.11326,"maggioranza di [macd_incrocio, 12 candele [1w]], [RSI 21, da 30/70 fino all'opposto [12h]], [sopra la chiusura del mese prima [1h]]",fissa 100%,combinazioni,testa fissa
+297,6 mesi,abilità,3.1785,0.088992,"tono, media di 7 giorni: sopra la media di 90 giorni",fissa 100%,notizie,testa fissa
+301,6 mesi,abilità,3.1872,0.037394,"[Ichimoku 9-26-52 nuvola [4h]] contro [albero su macro e liquidità, a 1 giorni, tutto il passato, sempre [1d]]",fissa 100%,combinazioni,testa fissa
+305,6 mesi,abilità,3.2651,-0.012586,"[Donchian 5, sempre dentro [1d]] contro [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+309,6 mesi,abilità,3.4042,0.087216,"[fondi su gbp: sopra la media di 200 giorni [1d]] d'accordo con [rame che sale in 91 giorni, 22 settimane prima [1d]]",fissa 100%,combinazioni,testa fissa
+313,6 mesi,abilità,3.3395,-0.041139,"maggioranza di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], contrario di [logistica su mercati, a 3 giorni, tutto il passato, sempre [1d]], contrario di [entro il 3% dal massimo o minimo di 40 [12h]]",fissa 100%,combinazioni,testa fissa
+317,6 mesi,abilità,3.3409,0.20576,"reddit, si parla di Long term investing, media di 7 giorni: sopra la media di 90 giorni",fissa 100%,notizie,testa fissa
+321,6 mesi,abilità,3.6222,-0.12098,"reddit, si parla di Long term investing, media di 7 giorni: sopra la media di 90 giorni",fissa 100%,notizie,testa fissa
+325,6 mesi,abilità,3.5049,0.062819,"maggioranza di [MACD 8-13-5 istogramma che cresce [6h]], [triangolo_discendente, 48 candele [4h]], contrario di [gap del CME oltre 0%, finché non si chiude [1h]]",fissa 100%,combinazioni,testa fissa
+329,6 mesi,abilità,3.2804,0.078258,[slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]] contro [DI 14 con ADX sopra 25 [2h]],fissa 100%,combinazioni,testa fissa
+333,6 mesi,abilità,3.5373,0.067066,[dominance stable_dom: sale in 14 giorni [1d]] d'accordo con [DI 14 con ADX sopra 25 [2h]],fissa 100%,combinazioni,testa fissa
+337,6 mesi,abilità,3.4664,0.050467,[fondi su chf: alta (oltre il 50%) rispetto a 90 giorni [1d]] contro [DI 14 con ADX sopra 25 [2h]],fissa 100%,combinazioni,testa fissa
+341,6 mesi,abilità,3.4869,0.011222,"dsu90 + cot_leva28 + z50, a 60 giorni, dal 2021: corretta con i risultati passati, in proporzione (compra e vende)",fissa 100%,indicatori,testa fissa
+345,6 mesi,abilità,3.3959,0.019759,"dsu90 + cot_leva28 + z50, a 60 giorni, dal 2021: corretta con i risultati passati, in proporzione (compra e vende)",fissa 100%,indicatori,testa fissa
+349,6 mesi,abilità,3.2817,-0.014168,[OBV sopra la media 20 [12h]] contro [open interest di platinum: sale in 7 giorni [1d]],fissa 100%,combinazioni,testa fissa
+353,6 mesi,abilità,3.1489,0.036391,"[twitter, si parla di Mining, media di 7 giorni: prezzo in 1 giorni se la serie sale] contro [DI 21 con ADX sotto 40 [4h]]",fissa 100%,incroci,testa fissa
+357,6 mesi,abilità,3.1526,-0.31829,open interest di cme_ether: sopra la media di 30 giorni [1d],fissa 100%,semplici,testa fissa
+361,6 mesi,abilità,3.0836,-0.030228,m2_globale m2_usa_bn_usd: sale in 14 giorni [1d],fissa 100%,semplici,testa fissa
+365,6 mesi,abilità,3.1097,0.013271,"luna, metà che comincia al giorno 2: sempre",fissa 100%,giudice,testa fissa
+369,6 mesi,abilità,3.1376,-0.017938,"post di Trump, Cina, media di 7 giorni: prezzo in 3 giorni se la serie sale",fissa 100%,notizie,testa fissa
+373,6 mesi,abilità,3.2037,0.26266,"maggioranza di [50 finestre di 60 giorni più simili, a 1 giorni [1d]], contrario di [c_saldo, 6 candele [4h]], [RSAFS crescita annua: sopra la media di 90 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+377,6 mesi,abilità,3.3071,0.028057,fondi su dxy: sopra la media di 7 giorni [1d],fissa 100%,semplici,testa fissa
+381,6 mesi,abilità,3.3207,0.24815,"GBPUSD_X: sale in 30 giorni, secondo la correlazione [1d]",fissa 100%,semplici,testa fissa
+385,6 mesi,abilità,3.4686,0.016915,"GBPUSD_X: sale in 30 giorni, secondo la correlazione [1d]",fissa 100%,semplici,testa fissa
+389,6 mesi,abilità,3.2802,0.051141,"[post di Trump, Fed, media di 7 giorni: sale in 180 giorni] contro [Donchian 20, 4h, segui, senza stop, obiettivo 8% [1h]]",fissa 100%,incroci,testa fissa
+393,6 mesi,abilità,3.2579,0.017029,"maggioranza di [gap del CME oltre 0%, finché non si chiude [1h]], [dopo la sequenza -- [1h]], contrario di [volatilità 168 alta o bassa su 200, 0.9 [1d]]",fissa 100%,combinazioni,testa fissa
+397,6 mesi,abilità,3.3281,-0.049769,"maggioranza di [gap del CME oltre 0%, finché non si chiude [1h]], [miner_1d hashprice_usd_ph_giorno: alta (oltre il 90%) rispetto a 730 giorni [1d]], contrario di [a_tutti, 48 candele [6h]]",fissa 100%,combinazioni,testa fissa
+401,6 mesi,abilità,4.4024,-0.00028569,"mom90 + usd30 + reale, a 30 giorni, dal 2017: in proporzione allo scostamento dal solito, tutto a 10 punti (solo compra)",fissa 100%,indicatori,testa fissa
+405,6 mesi,abilità,3.345,0,gestori su ust_5y: sale in 7 giorni [1d],fissa 100%,semplici,testa fissa
+409,6 mesi,abilità,3.3821,-0.17675,"maggioranza di [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni [1d]], contrario di [dopo la sequenza -- [1h]], contrario di [4 candele uguali di fila, 3 candele [1d]]",fissa 100%,combinazioni,testa fissa
+413,6 mesi,abilità,3.1141,0.016451,"maggioranza di [CCI 20, da -100/100 fino a 0 [1d]], [dal giorno 11 per 15 giorni [1d]], [4 candele uguali di fila, 3 candele [1d]]",fissa 100%,combinazioni,testa fissa
+261,12 mesi,guadagno,2.1356,-0.24787,tono dei giornali di economia: sale in 14 giorni,fissa 100%,notizie,testa fissa
+265,12 mesi,guadagno,2.2525,0.16883,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [fear_greed: sale in 1 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+269,12 mesi,guadagno,2.1935,-0.17652,"maggioranza di [TimesFM 2.5, a 2 candele da 1d [1d]], contrario di [fear_greed: sale in 1 giorni [1d]], contrario di [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+273,12 mesi,guadagno,2.197,0.12691,SHY: sale in 7 giorni [1d],fissa 100%,semplici,testa fissa
+277,12 mesi,guadagno,2.2893,0.11693,yc_aaa_30Y: sopra la media di 7 giorni [1d],fissa 100%,semplici,testa fissa
+281,12 mesi,guadagno,1.9643,-0.080528,yc_aaa_30Y: sopra la media di 7 giorni [1d],fissa 100%,semplici,testa fissa
+285,12 mesi,guadagno,1.6436,0.015817,yc_aaa_30Y: sopra la media di 7 giorni [1d],fissa 100%,semplici,testa fissa
+289,12 mesi,guadagno,1.5573,-0.052018,yc_aaa_30Y: sale in 7 giorni [1d],fissa 100%,semplici,testa fissa
+293,12 mesi,guadagno,1.3959,0.13777,KRE: alta (oltre il 50%) rispetto a 90 giorni [1d],fissa 100%,semplici,testa fissa
+297,12 mesi,guadagno,1.4307,-0.11672,"maggioranza di [MACD 8-13-5 istogramma che cresce [6h]], [dominance stable_dom: sale in 14 giorni [1d]], contrario di [fondi su gbp: sopra la media di 200 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+301,12 mesi,guadagno,1.3639,0.082076,metrics_btcusdt_4h open_interest_usd: sale in 180 giorni [1d],fissa 100%,semplici,testa fissa
+305,12 mesi,guadagno,1.527,-0.12086,fondi su chf: sale in 60 giorni [1d],fissa 100%,semplici,testa fissa
+309,12 mesi,guadagno,1.4982,0.11701,UNRATE crescita annua: alta (oltre il 50%) rispetto a 90 giorni [1d],fissa 100%,semplici,testa fissa
+313,12 mesi,guadagno,1.6396,-0.097149,UNRATE crescita annua: alta (oltre il 50%) rispetto a 90 giorni [1d],fissa 100%,semplici,testa fissa
+317,12 mesi,guadagno,1.7571,0.14392,"maggioranza di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], contrario di [DI 21 con ADX sotto 40 [4h]], [MACD 8-26-9 istogramma che cresce [1d]]",fissa 100%,combinazioni,testa fissa
+321,12 mesi,guadagno,1.6871,-0.15318,"maggioranza di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], contrario di [DI 21 con ADX sotto 40 [4h]], [MACD 8-26-9 istogramma che cresce [1d]]",fissa 100%,combinazioni,testa fissa
+325,12 mesi,guadagno,1.5399,-0.096484,miner_1d hashrate_ehs: sopra la media di 90 giorni [1d],fissa 100%,semplici,testa fissa
+329,12 mesi,guadagno,1.5441,0.075914,"maggioranza di [Ichimoku 9-26-52 nuvola [4h]], contrario di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], contrario di [WMA 21 sopra 30 [4h]]",fissa 100%,combinazioni,testa fissa
+333,12 mesi,guadagno,1.6255,-0.05688,"maggioranza di [MACD 8-13-5 istogramma che cresce [6h]], contrario di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+337,12 mesi,guadagno,1.6967,-0.10039,"maggioranza di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], contrario di [c_saldo, 6 candele [4h]], [WMA 21 sopra 30 [4h]]",fissa 100%,combinazioni,testa fissa
+341,12 mesi,guadagno,1.7083,-0.31938,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], [bookdepth_btcusdt_1h imbalance_5pct: sale in 0.0416667 giorni [1h]], [sopra la chiusura del mese prima [1h]]",fissa 100%,combinazioni,testa fissa
+345,12 mesi,guadagno,1.7368,0.1739,bookdepth_btcusdt_1h imbalance_5pct: sale in 0.333333 giorni [1d],fissa 100%,semplici,testa fissa
+349,12 mesi,guadagno,1.857,-0.22942,bookdepth_btcusdt_1h imbalance_5pct: sale in 0.333333 giorni [1d],fissa 100%,semplici,testa fissa
+353,12 mesi,guadagno,2.0298,0.092748,"twitter, si parla di Ban, media di 7 giorni: alta (oltre il 50%) rispetto a 730 giorni",fissa 100%,notizie,testa fissa
+357,12 mesi,guadagno,1.8931,0.38785,"twitter, si parla di Ban, media di 7 giorni: alta (oltre il 50%) rispetto a 730 giorni",fissa 100%,notizie,testa fissa
+361,12 mesi,guadagno,2.0889,0.013183,"twitter, si parla di Ban, media di 7 giorni: alta (oltre il 50%) rispetto a 730 giorni",fissa 100%,notizie,testa fissa
+365,12 mesi,guadagno,1.9868,0.060715,"twitter, si parla di Ban, media di 7 giorni: alta (oltre il 50%) rispetto a 730 giorni",fissa 100%,notizie,testa fissa
+369,12 mesi,guadagno,1.8911,-0.14413,"twitter, si parla di Ban, media di 7 giorni: alta (oltre il 50%) rispetto a 730 giorni",fissa 100%,notizie,testa fissa
+373,12 mesi,guadagno,1.6353,0.037851,effr volume_bn: sopra la media di 90 giorni [1d],fissa 100%,semplici,testa fissa
+377,12 mesi,guadagno,1.518,0.023389,"maggioranza di [SMA 21 sopra 55 [12h]], contrario di [mpt_summary rate_mean_q4: sale in 60 giorni [1d]], contrario di [fondi su gbp: sopra la media di 200 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+381,12 mesi,guadagno,1.5028,-0.05634,"maggioranza di [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3% [1d]], contrario di [mpt_summary rate_mean_q4: sale in 60 giorni [1d]], [Power Law: sopra la media di 365 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+385,12 mesi,guadagno,1.7987,-0.087878,mpt_summary prob_hike_q1: sale in 3 giorni [1d],fissa 100%,semplici,testa fissa
+389,12 mesi,guadagno,1.6812,-0.0096043,mpt_summary prob_hike_q1: sale in 3 giorni [1d],fissa 100%,semplici,testa fissa
+393,12 mesi,guadagno,1.5567,-0.034011,"GBPUSD_X: sale in 30 giorni, secondo la correlazione [1d]",fissa 100%,semplici,testa fissa
+397,12 mesi,guadagno,1.5376,-0.22842,"GBPUSD_X: sale in 30 giorni, secondo la correlazione [1d]",fissa 100%,semplici,testa fissa
+401,12 mesi,guadagno,1.6066,-0.10035,"le 25 migliori fino a quel giorno, tre alla volta, ±10% in 30 giorni, dal 2021",fissa 100%,scommesse,testa fissa
+405,12 mesi,guadagno,1.4097,-0.10565,"maggioranza di [fib_rimbalzo, 24 candele [8h]], contrario di [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3% [1d]], contrario di [momento 3 oltre 1 sigma [6h]]",fissa 100%,combinazioni,testa fissa
+409,12 mesi,guadagno,1.3553,-0.00028569,open interest di soybeans: sopra la media di 30 giorni [1d],fissa 100%,semplici,testa fissa
+413,12 mesi,guadagno,1.3415,0.1076,"maggioranza di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], contrario di [50 finestre di 60 giorni più simili, a 1 giorni [1d]], [c_saldo, 6 candele [4h]]",fissa 100%,combinazioni,testa fissa
+261,12 mesi,abilità,4.2408,-0.083884,[tono dei giornali di economia: sale in 14 giorni] d'accordo con [sopra l'ultimo multiplo di 10000 attraversato [1h]],fissa 100%,incroci,testa fissa
+265,12 mesi,abilità,3.7977,-0.096439,[tono dei giornali di economia: sale in 14 giorni] d'accordo con [sopra l'ultimo multiplo di 10000 attraversato [1h]],fissa 100%,incroci,testa fissa
+269,12 mesi,abilità,3.6216,0.034373,"maggioranza di [c_closingmarubozu, 3 candele [1d]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]], contrario di [mossa del 3% in 4 ore, 72 ore [1h]]",fissa 100%,combinazioni,testa fissa
+273,12 mesi,abilità,3.9504,-0.13416,"maggioranza di [Donchian 200, esce a 100 [4h]], contrario di [50 finestre di 60 giorni più simili, a 1 giorni [1d]], [M2SL: alta (oltre il 90%) rispetto a 365 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+277,12 mesi,abilità,3.6985,-0.0040617,"[autoregressivo 20, 60 giorni [1d]] contro [Bollinger 10/2, fino alla media [1h]]",fissa 100%,combinazioni,testa fissa
+281,12 mesi,abilità,3.4941,0.058274,"maggioranza di [dominance stable_dom: sale in 14 giorni [1d]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]], [bitcoin_10_lingue fr: sale in 14 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+285,12 mesi,abilità,3.5032,-0.023761,"[bitcointalk, si parla di Whales, media di 7 giorni: sale in 7 giorni] contro [entro il 5% dal massimo o minimo di 55 [12h]]",fissa 100%,incroci,testa fissa
+289,12 mesi,abilità,3.2888,-0.024362,"[bitcointalk, si parla di Whales, media di 7 giorni: sale in 7 giorni] contro [entro il 5% dal massimo o minimo di 55 [12h]]",fissa 100%,incroci,testa fissa
+293,12 mesi,abilità,3.2332,-0.051729,"maggioranza di [dominance stable_dom: sale in 14 giorni [1d]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]], [bitcoin_10_lingue fr: sale in 14 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+297,12 mesi,abilità,3.2206,-0.091258,"maggioranza di [SAR 0.02/0.2 [8h]], contrario di [gap del CME oltre 0%, finché non si chiude [1h]], [M2SL: alta (oltre il 90%) rispetto a 365 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+301,12 mesi,abilità,3.1425,-0.049336,"maggioranza di [dominance stable_dom: sale in 14 giorni [1d]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]], [bitcoin_10_lingue fr: sale in 14 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+305,12 mesi,abilità,3.1882,-0.069477,"[twitter, si parla di Prediction: sopra la media di 90 giorni] contro [SMA 12 sopra 15 [8h]]",fissa 100%,incroci,testa fissa
+309,12 mesi,abilità,3.2473,-0.00042856,"[twitter, si parla di Prediction: sopra la media di 90 giorni] d'accordo con [lightning_network channel_count: alta (oltre il 80%) rispetto a 90 giorni [1d]]",fissa 100%,incroci,testa fissa
+313,12 mesi,abilità,3.3763,-0.0080343,"[volatilità 168 alta o bassa su 1000, 0.7 [1h]] d'accordo con [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+317,12 mesi,abilità,3.5925,-0.00028569,[UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]] contro [prezzo oltre EMA 13 del 3% [4h]],fissa 100%,combinazioni,testa fissa
+321,12 mesi,abilità,3.6751,-0.27129,"quante notizie, coindesk, media di 7 giorni: sale in 14 giorni",fissa 100%,notizie,testa fissa
+325,12 mesi,abilità,3.6656,0.072565,[slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]] contro [prezzo oltre SMA 5 del 3% [6h]],fissa 100%,combinazioni,testa fissa
+329,12 mesi,abilità,3.9724,0.059987,"[Donchian 5, sempre dentro [1d]] contro [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+333,12 mesi,abilità,4.1214,-0.017997,"[Donchian 5, sempre dentro [1d]] contro [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+337,12 mesi,abilità,4.1436,0.092407,"[Donchian 5, sempre dentro [1d]] contro [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+341,12 mesi,abilità,3.8052,-0.06539,"[Donchian 5, sempre dentro [1d]] contro [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+345,12 mesi,abilità,3.3805,-0.11297,[slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]] contro [DI 14 con ADX sopra 25 [2h]],fissa 100%,combinazioni,testa fissa
+349,12 mesi,abilità,3.368,-0.093315,"maggioranza di [MACD 8-13-5 istogramma che cresce [6h]], [candela di 1.5 ATR, 24 candele [1d]], contrario di [WMA 21 sopra 30 [4h]]",fissa 100%,combinazioni,testa fissa
+353,12 mesi,abilità,3.5811,-0.001046,"twitter, si parla di Ban, media di 7 giorni: sopra la media di 90 giorni",fissa 100%,notizie,testa fissa
+357,12 mesi,abilità,3.3283,-0.064972,[MACD 5-26-5 istogramma che cresce [1w]] contro [DI 14 con ADX sopra 25 [2h]],fissa 100%,combinazioni,testa fissa
+361,12 mesi,abilità,3.7327,0.012437,"Donchian 20, 4h, segui, stop 5%, obiettivo 1% [1h]",fissa 100%,semplici,testa fissa
+365,12 mesi,abilità,3.6331,0.020791,"Donchian 20, 4h, segui, stop 5%, obiettivo 1% [1h]",fissa 100%,semplici,testa fissa
+369,12 mesi,abilità,3.4675,0.029365,"Donchian 20, 4h, segui, stop 5%, obiettivo 1% [1h]",fissa 100%,semplici,testa fissa
+373,12 mesi,abilità,3.6379,-0.019846,"Donchian 20, 4h, segui, stop 5%, obiettivo 1% [1h]",fissa 100%,semplici,testa fissa
+377,12 mesi,abilità,3.5745,0.027848,[tono dei giornali di economia: prezzo in 7 giorni se la serie scende] d'accordo con [_FCHI: sale in 3 giorni [1d]],fissa 100%,incroci,testa fissa
+381,12 mesi,abilità,3.4099,0.062428,"maggioranza di [dal giorno 11 per 15 giorni [1d]], contrario di [RSI 21, da 30/70 fino all'opposto [12h]], [mpt_summary rate_mean_q4: sale in 60 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+385,12 mesi,abilità,3.3413,-0.087878,mpt_summary prob_hike_q1: sale in 3 giorni [1d],fissa 100%,semplici,testa fissa
+389,12 mesi,abilità,3.2659,-0.069778,"[Supertrend 7/1.5 [1w]] contro [volatilità 24 alta o bassa su 1000, 0.5 [1h]]",fissa 100%,combinazioni,testa fissa
+393,12 mesi,abilità,3.4538,-0.014943,"maggioranza di [dal giorno 11 per 15 giorni [1d]], contrario di [4 candele uguali di fila, 3 candele [1d]], contrario di [dal giorno 17 per 15 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+397,12 mesi,abilità,3.6792,0.069412,[dvol_btc_1h close: prezzo in 72 ore se la serie sale [8h]] d'accordo con [momento 150 oltre 1 sigma [1h]],fissa 100%,combinazioni,testa fissa
+401,12 mesi,abilità,3.6504,-0.008968,"RSI 7, da 30/70 fino a 50 [12h]",fissa 100%,semplici,testa fissa
+405,12 mesi,abilità,3.3711,0.0003897,"[Donchian 20, 4h, segui, senza stop, obiettivo 8% [1h]] contro [ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+409,12 mesi,abilità,3.3035,-0.039167,"bitcointalk, si parla di FUD theme, media di 7 giorni: alta (oltre il 50%) rispetto a 90 giorni",fissa 100%,notizie,testa fissa
+413,12 mesi,abilità,3.6622,0.00025439,"bitcointalk, si parla di FUD theme, media di 7 giorni: alta (oltre il 50%) rispetto a 90 giorni",fissa 100%,notizie,testa fissa
+261,24 mesi,guadagno,3.3548,-0.14494,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], contrario di [mossa di 1 sigma in 12 ore, 24 ore [1h]]",fissa 100%,combinazioni,testa fissa
+265,24 mesi,guadagno,3.2946,0.040236,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+269,24 mesi,guadagno,3.2104,-0.27547,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], contrario di [mossa di 1 sigma in 12 ore, 24 ore [1h]]",fissa 100%,combinazioni,testa fissa
+273,24 mesi,guadagno,3.292,0.055771,DGS5: sopra la media di 7 giorni [1d],fissa 100%,semplici,testa fissa
+277,24 mesi,guadagno,3.2796,0.10143,DGS5: sopra la media di 7 giorni [1d],fissa 100%,semplici,testa fissa
+281,24 mesi,guadagno,3.1688,-0.058922,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+285,24 mesi,guadagno,3.0344,0.18002,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+289,24 mesi,guadagno,3.2123,-0.079346,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+293,24 mesi,guadagno,2.9124,-0.011047,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+297,24 mesi,guadagno,2.7398,0.079962,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+301,24 mesi,guadagno,2.6451,0.25461,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+305,24 mesi,guadagno,2.7795,0.14108,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+309,24 mesi,guadagno,2.5703,0.076544,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+313,24 mesi,guadagno,2.4575,-0.0054902,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+317,24 mesi,guadagno,2.3405,-0.14372,yc_aaa_30Y: sopra la media di 7 giorni [1d],fissa 100%,semplici,testa fissa
+321,24 mesi,guadagno,2.5075,-0.27612,fondi su nasdaq_mini: sale in 180 giorni [1d],fissa 100%,semplici,testa fissa
+325,24 mesi,guadagno,2.6944,-0.035132,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], [CAN: Bitcoin contro la serie, sopra la media di 200 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+329,24 mesi,guadagno,2.5538,0.018299,"maggioranza di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], [sofr p1: alta (oltre il 50%) rispetto a 730 giorni [1d]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+333,24 mesi,guadagno,2.5657,-0.011234,h41_liquidita on_rrp: sale in 7 giorni [1d],fissa 100%,semplici,testa fissa
+337,24 mesi,guadagno,2.2614,0.11973,h41_liquidita on_rrp: sale in 7 giorni [1d],fissa 100%,semplici,testa fissa
+341,24 mesi,guadagno,2.3085,0.048943,h41_liquidita on_rrp: sale in 7 giorni [1d],fissa 100%,semplici,testa fissa
+345,24 mesi,guadagno,2.2745,-0.065027,h41_liquidita on_rrp: sale in 7 giorni [1d],fissa 100%,semplici,testa fissa
+349,24 mesi,guadagno,2.3763,-0.13764,fondi su vix: sale in 90 giorni [1d],fissa 100%,semplici,testa fissa
+353,24 mesi,guadagno,2.3608,-0.09803,"componenti principali su calendario, a 1 giorni, tutto il passato, sempre [1d]",fissa 100%,semplici,testa fissa
+357,24 mesi,guadagno,2.388,0.079,h41_liquidita on_rrp: sale in 7 giorni [1d],fissa 100%,semplici,testa fissa
+361,24 mesi,guadagno,2.5016,0.011221,"twitter, si parla di Ban, media di 7 giorni: alta (oltre il 50%) rispetto a 730 giorni",fissa 100%,notizie,testa fissa
+365,24 mesi,guadagno,2.5283,0.060715,"twitter, si parla di Ban, media di 7 giorni: alta (oltre il 50%) rispetto a 730 giorni",fissa 100%,notizie,testa fissa
+369,24 mesi,guadagno,2.6837,-0.046154,"maggioranza di [Ichimoku 9-26-52 nuvola [4h]], contrario di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], contrario di [WMA 21 sopra 30 [4h]]",fissa 100%,combinazioni,testa fissa
+373,24 mesi,guadagno,2.4529,0.021704,"maggioranza di [Ichimoku 9-26-52 nuvola [4h]], contrario di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], contrario di [WMA 21 sopra 30 [4h]]",fissa 100%,combinazioni,testa fissa
+377,24 mesi,guadagno,2.1468,0.088011,h41_liquidita on_rrp: sopra la media di 7 giorni [1d],fissa 100%,semplici,testa fissa
+381,24 mesi,guadagno,2.182,0.23148,"maggioranza di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], contrario di [DI 21 con ADX sotto 40 [4h]], [c_saldo, 6 candele [4h]]",fissa 100%,combinazioni,testa fissa
+385,24 mesi,guadagno,2.3119,-0.12608,"maggioranza di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], contrario di [DI 21 con ADX sotto 40 [4h]], [c_saldo, 6 candele [4h]]",fissa 100%,combinazioni,testa fissa
+389,24 mesi,guadagno,2.3097,-0.045515,h41_liquidita on_rrp: sopra la media di 7 giorni [1d],fissa 100%,semplici,testa fissa
+393,24 mesi,guadagno,2.1575,-0.010803,h41_liquidita on_rrp: sopra la media di 7 giorni [1d],fissa 100%,semplici,testa fissa
+397,24 mesi,guadagno,2.2252,-0.221,"maggioranza di [SAR 0.02/0.2 [8h]], [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni [1d]], contrario di [MACD 8-26-9 istogramma che cresce [1d]]",fissa 100%,combinazioni,testa fissa
+401,24 mesi,guadagno,2.4012,0.11353,"twitter, si parla di Ban, media di 7 giorni: alta (oltre il 50%) rispetto a 730 giorni",fissa 100%,notizie,testa fissa
+405,24 mesi,guadagno,2.5441,0.12867,"twitter, si parla di Ban, media di 7 giorni: alta (oltre il 50%) rispetto a 730 giorni",fissa 100%,notizie,testa fissa
+409,24 mesi,guadagno,2.4383,-0.083009,"twitter, si parla di Ban, media di 7 giorni: alta (oltre il 50%) rispetto a 730 giorni",fissa 100%,notizie,testa fissa
+413,24 mesi,guadagno,2.2197,-0.0074972,"twitter, si parla di Ban, media di 7 giorni: alta (oltre il 50%) rispetto a 730 giorni",fissa 100%,notizie,testa fissa
+261,24 mesi,abilità,3.7555,-0.063574,"maggioranza di [fib_rimbalzo, 6 candele [1h]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+265,24 mesi,abilità,3.956,0.063749,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [mossa di 1 sigma in 12 ore, 24 ore [1h]], [Ichimoku 10-30-60 Tenkan-Kijun [2h]]",fissa 100%,combinazioni,testa fissa
+269,24 mesi,abilità,3.9342,-0.00014287,"maggioranza di [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni [1d]], [macd_incrocio, 12 candele [1w]], contrario di [DI 21 con ADX sotto 40 [4h]]",fissa 100%,combinazioni,testa fissa
+273,24 mesi,abilità,3.8192,0.00043011,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+277,24 mesi,abilità,3.7353,-0.0764,"[ARS_X: sale in 7 giorni, secondo la correlazione [1d]] d'accordo con [usdt_usd_1h close: sopra la media di 30 giorni [1h]]",fissa 100%,combinazioni,testa fissa
+281,24 mesi,abilità,3.9459,0.022978,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+285,24 mesi,abilità,4.019,-0.062963,"maggioranza di [fib_rimbalzo, 6 candele [1h]], contrario di [SMA 21 sopra 55 [12h]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+289,24 mesi,abilità,4.1464,-0.024854,"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione [1d]], contrario di [50 finestre di 20 giorni più simili, a 7 giorni [1d]], [50 finestre di 60 giorni più simili, a 1 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+293,24 mesi,abilità,4.1533,-0.16133,"maggioranza di [Donchian 200, esce a 100 [4h]], contrario di [50 finestre di 60 giorni più simili, a 1 giorni [1d]], contrario di [perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni [1h]]",fissa 100%,combinazioni,testa fissa
+297,24 mesi,abilità,3.914,0.080796,"maggioranza di [Ichimoku 9-26-52 nuvola [4h]], contrario di [50 finestre di 60 giorni più simili, a 1 giorni [1d]], [bandiera, 48 candele [6h]]",fissa 100%,combinazioni,testa fissa
+301,24 mesi,abilità,4.0256,0,"maggioranza di [Ichimoku 9-26-52 nuvola [4h]], contrario di [50 finestre di 60 giorni più simili, a 1 giorni [1d]], [bandiera, 48 candele [6h]]",fissa 100%,combinazioni,testa fissa
+305,24 mesi,abilità,4.0195,-0.13749,"maggioranza di [Donchian 200, esce a 100 [4h]], contrario di [50 finestre di 60 giorni più simili, a 1 giorni [1d]], [M2SL: alta (oltre il 90%) rispetto a 365 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+309,24 mesi,abilità,3.7616,0.056565,"g_ath + liq28 + ndx_leva, a 7 giorni, dal 2017: in proporzione al posto nell'ultimo anno (compra e vende)",fissa 100%,indicatori,testa fissa
+313,24 mesi,abilità,3.8099,0.012963,"g_ath + liq28 + ndx_leva, a 7 giorni, dal 2017: in proporzione al posto nell'ultimo anno (compra e vende)",fissa 100%,indicatori,testa fissa
+317,24 mesi,abilità,3.6913,0.067271,"g_ath + liq28 + ndx_leva, a 7 giorni, dal 2017: in proporzione al posto nell'ultimo anno (compra e vende)",fissa 100%,indicatori,testa fissa
+321,24 mesi,abilità,3.8304,0.074882,"g_ath + liq28 + ndx_leva, a 7 giorni, dal 2017: in proporzione al posto nell'ultimo anno (compra e vende)",fissa 100%,indicatori,testa fissa
+325,24 mesi,abilità,3.8648,-0.030625,"[Chronos-2, a 2 candele da 1d [1d]] d'accordo con [prezzo oltre EMA 8 del 1% [6h]]",fissa 100%,combinazioni,testa fissa
+329,24 mesi,abilità,3.7238,0.095431,"[Chronos-2, a 2 candele da 1d [1d]] d'accordo con [prezzo oltre EMA 8 del 1% [6h]]",fissa 100%,combinazioni,testa fissa
+333,24 mesi,abilità,3.6374,-0.021927,"[prezzo sopra SMA 200, 1h, contrario, stop 8%, obiettivo 5% [1h]] contro [mossa del 7% in 168 ore, 72 ore [1h]]",fissa 100%,combinazioni,testa fissa
+337,24 mesi,abilità,3.6025,0.059974,bookdepth_btcusdt_1h imbalance_5pct: alta (oltre il 95%) rispetto a 30 giorni [1d],fissa 100%,semplici,testa fissa
+341,24 mesi,abilità,3.7559,-0.035467,bookdepth_btcusdt_1h imbalance_5pct: alta (oltre il 95%) rispetto a 30 giorni [1d],fissa 100%,semplici,testa fissa
+345,24 mesi,abilità,3.4989,0.029779,bookdepth_btcusdt_1h imbalance_5pct: alta (oltre il 95%) rispetto a 30 giorni [1d],fissa 100%,semplici,testa fissa
+349,24 mesi,abilità,3.6026,-0.085938,bookdepth_btcusdt_1h imbalance_5pct: alta (oltre il 95%) rispetto a 30 giorni [1d],fissa 100%,semplici,testa fissa
+353,24 mesi,abilità,3.3461,0.020516,"[fine mese, direzione delle prime 1 ore per 168 ore [1h]] d'accordo con [M2 area euro sopra la media di 365 giorni, 10 settimane prima [1d]]",fissa 100%,combinazioni,testa fissa
+357,24 mesi,abilità,3.5071,-0.10351,"[fine mese, direzione delle prime 1 ore per 168 ore [1h]] d'accordo con [M2 area euro sopra la media di 365 giorni, 10 settimane prima [1d]]",fissa 100%,combinazioni,testa fissa
+361,24 mesi,abilità,3.6022,0,[slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]] contro [RIOT: sale in 365 giorni [1d]],fissa 100%,combinazioni,testa fissa
+365,24 mesi,abilità,3.6808,-0.068965,[usdt_usd_1h close: sopra la media di 30 giorni [1h]] d'accordo con [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]],fissa 100%,combinazioni,testa fissa
+369,24 mesi,abilità,3.4753,-0.0062537,"[4 candele uguali di fila, 3 candele [12h]] d'accordo con [bitcoin_10_lingue ru: alta (oltre il 50%) rispetto a 90 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+373,24 mesi,abilità,3.7445,0.1463,[tono dei giornali di economia: prezzo in 7 giorni se la serie scende] contro [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]],fissa 100%,incroci,testa fissa
+377,24 mesi,abilità,3.596,0.012096,"[Donchian 5, sempre dentro [1d]] contro [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+381,24 mesi,abilità,3.7248,0,"[Donchian 5, sempre dentro [1d]] contro [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+385,24 mesi,abilità,3.7006,0.073993,"[Donchian 5, sempre dentro [1d]] contro [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]]",fissa 100%,combinazioni,testa fissa
+389,24 mesi,abilità,3.8803,-0.096151,"twitter, si parla di Prediction, media di 7 giorni: sopra la media di 200 giorni",fissa 100%,notizie,testa fissa
+393,24 mesi,abilità,3.5889,0.031057,"twitter, si parla di Prediction, media di 7 giorni: sopra la media di 200 giorni",fissa 100%,notizie,testa fissa
+397,24 mesi,abilità,3.5225,0.051588,[RSI 5 che sale [1w]] contro [DI 14 con ADX sopra 25 [2h]],fissa 100%,combinazioni,testa fissa
+401,24 mesi,abilità,3.6579,-0.00068974,"g_ath + spx_leva + spx_leva28, a 30 giorni, dal 2017: solo il 20% dei giorni più convinti dell'ultimo anno (compra e vende)",fissa 100%,indicatori,testa fissa
+405,24 mesi,abilità,3.7051,0.021575,"g_ath + spx_leva + spx_leva28, a 30 giorni, dal 2017: solo il 20% dei giorni più convinti dell'ultimo anno (compra e vende)",fissa 100%,indicatori,testa fissa
+409,24 mesi,abilità,3.5142,0.035434,[RSI 5 che sale [1w]] contro [DI 14 con ADX sopra 25 [2h]],fissa 100%,combinazioni,testa fissa
+413,24 mesi,abilità,3.5313,-0.011496,[RSI 5 che sale [1w]] contro [DI 14 con ADX sopra 25 [2h]],fissa 100%,combinazioni,testa fissa
+261,tutto il passato,guadagno,5.4325,-0.31372,yc_aaa_5Y: sale in 365 giorni [1d],fissa 100%,semplici,testa fissa
+265,tutto il passato,guadagno,5.0571,-0.013431,yc_aaa_5Y: sale in 365 giorni [1d],fissa 100%,semplici,testa fissa
+269,tutto il passato,guadagno,5.0436,-0.19048,yc_aaa_5Y: sale in 365 giorni [1d],fissa 100%,semplici,testa fissa
+273,tutto il passato,guadagno,5.4283,-0.016527,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+277,tutto il passato,guadagno,5.4136,-0.030657,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+281,tutto il passato,guadagno,5.3825,-0.011927,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+285,tutto il passato,guadagno,5.3705,0.14856,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+289,tutto il passato,guadagno,5.509,-0.03203,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+293,tutto il passato,guadagno,5.4764,-0.11161,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+297,tutto il passato,guadagno,5.3581,0.015538,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+301,tutto il passato,guadagno,5.3735,0.25461,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+305,tutto il passato,guadagno,5.6003,0.14108,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+309,tutto il passato,guadagno,5.7323,0.05674,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+313,tutto il passato,guadagno,5.7875,-0.0054902,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+317,tutto il passato,guadagno,5.782,0.23071,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+321,tutto il passato,guadagno,5.9896,0.29902,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+325,tutto il passato,guadagno,6.2512,-0.068839,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+329,tutto il passato,guadagno,6.1799,0.14629,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+333,tutto il passato,guadagno,6.3164,0.0052354,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+337,tutto il passato,guadagno,6.3216,-0.087043,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+341,tutto il passato,guadagno,6.2306,-0.034493,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+345,tutto il passato,guadagno,6.1955,-0.065713,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+349,tutto il passato,guadagno,6.1275,0.051173,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+353,tutto il passato,guadagno,6.1774,0.09431,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+357,tutto il passato,guadagno,6.2675,0.41539,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+361,tutto il passato,guadagno,6.6149,0.043439,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+365,tutto il passato,guadagno,6.6574,-0.14774,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+369,tutto il passato,guadagno,6.4976,0.047706,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+373,tutto il passato,guadagno,6.5442,-0.10573,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+377,tutto il passato,guadagno,6.4324,-0.010292,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+381,tutto il passato,guadagno,6.4221,0.1643,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+385,tutto il passato,guadagno,6.5742,-0.0001334,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+389,tutto il passato,guadagno,6.5741,0.065686,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+393,tutto il passato,guadagno,6.6377,0.012164,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+397,tutto il passato,guadagno,6.6498,-0.078308,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+401,tutto il passato,guadagno,6.5682,-0.10596,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+405,tutto il passato,guadagno,6.4562,0.10268,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+409,tutto il passato,guadagno,6.554,0.20261,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+413,tutto il passato,guadagno,6.7385,-0.0074972,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+261,tutto il passato,abilità,4.4399,0,[Mayer: sale in 90 giorni [1d]] d'accordo con [open interest di corn: alta (oltre il 80%) rispetto a 730 giorni [1d]],fissa 100%,combinazioni,testa fissa
+265,tutto il passato,abilità,4.3872,0,[Mayer: sale in 90 giorni [1d]] d'accordo con [open interest di corn: alta (oltre il 80%) rispetto a 730 giorni [1d]],fissa 100%,combinazioni,testa fissa
+269,tutto il passato,abilità,4.3915,0,[Mayer: sale in 90 giorni [1d]] d'accordo con [open interest di corn: alta (oltre il 80%) rispetto a 730 giorni [1d]],fissa 100%,combinazioni,testa fissa
+273,tutto il passato,abilità,4.3667,0,[Mayer: sale in 90 giorni [1d]] d'accordo con [open interest di corn: alta (oltre il 80%) rispetto a 730 giorni [1d]],fissa 100%,combinazioni,testa fissa
+277,tutto il passato,abilità,4.3728,0.0079901,[Mayer: sale in 90 giorni [1d]] d'accordo con [open interest di corn: alta (oltre il 80%) rispetto a 730 giorni [1d]],fissa 100%,combinazioni,testa fissa
+281,tutto il passato,abilità,4.3901,0.022494,[Mayer: sale in 90 giorni [1d]] d'accordo con [open interest di corn: alta (oltre il 80%) rispetto a 730 giorni [1d]],fissa 100%,combinazioni,testa fissa
+285,tutto il passato,abilità,4.4076,0.14856,[Mayer: sale in 90 giorni [1d]] d'accordo con [open interest di corn: alta (oltre il 80%) rispetto a 730 giorni [1d]],fissa 100%,combinazioni,testa fissa
+289,tutto il passato,abilità,4.3791,-0.044512,[Mayer: sale in 90 giorni [1d]] d'accordo con [open interest di corn: alta (oltre il 80%) rispetto a 730 giorni [1d]],fissa 100%,combinazioni,testa fissa
+293,tutto il passato,abilità,4.2103,-0.11087,[Mayer: sale in 90 giorni [1d]] d'accordo con [open interest di corn: alta (oltre il 80%) rispetto a 730 giorni [1d]],fissa 100%,combinazioni,testa fissa
+297,tutto il passato,abilità,4.0444,-0.00099999,"[presa di liquidità 100, 12 candele [1d]] contro [Bollinger 30/3, fino alla media [1h]]",fissa 100%,combinazioni,testa fissa
+301,tutto il passato,abilità,4.0458,-0.0077475,"[presa di liquidità 100, 12 candele [1d]] contro [Bollinger 30/3, fino alla media [1h]]",fissa 100%,combinazioni,testa fissa
+305,tutto il passato,abilità,4.0612,0.13954,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+309,tutto il passato,abilità,4.1153,0.05674,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+313,tutto il passato,abilità,4.1217,-0.0054902,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+317,tutto il passato,abilità,4.0977,0.23071,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+321,tutto il passato,abilità,4.1833,0.29902,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+325,tutto il passato,abilità,4.2792,-0.068839,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+329,tutto il passato,abilità,4.2189,-0.0026867,"fase + g_ath + spx_leva28, a 90 giorni, dal 2017: solo il 20% dei giorni più convinti dell'ultimo anno (compra e vende)",fissa 100%,indicatori,testa fissa
+333,tutto il passato,abilità,4.2998,0.0041437,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+337,tutto il passato,abilità,4.2807,-0.087043,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni [1d],fissa 100%,semplici,testa fissa
+341,tutto il passato,abilità,4.2141,-0.00099999,"fase + g_ath + spx_leva28, a 90 giorni, dal 2017: solo il 20% dei giorni più convinti dell'ultimo anno (compra e vende)",fissa 100%,indicatori,testa fissa
+345,tutto il passato,abilità,4.3649,-0.081985,[usdt_usd_1h close: sopra la media di 30 giorni [1h]] d'accordo con [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]],fissa 100%,combinazioni,testa fissa
+349,tutto il passato,abilità,4.2221,-0.0015777,"fase + g_ath + spx_leva28, a 90 giorni, dal 2017: solo il 20% dei giorni più convinti dell'ultimo anno (compra e vende)",fissa 100%,indicatori,testa fissa
+353,tutto il passato,abilità,4.2156,-0.0010622,"fase + g_ath + spx_leva28, a 90 giorni, dal 2017: solo il 20% dei giorni più convinti dell'ultimo anno (compra e vende)",fissa 100%,indicatori,testa fissa
+357,tutto il passato,abilità,4.2119,-0.0038583,"fase + g_ath + spx_leva28, a 90 giorni, dal 2017: solo il 20% dei giorni più convinti dell'ultimo anno (compra e vende)",fissa 100%,indicatori,testa fissa
+361,tutto il passato,abilità,4.4083,0.13325,[usdt_usd_1h close: sopra la media di 30 giorni [1h]] d'accordo con [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]],fissa 100%,combinazioni,testa fissa
+365,tutto il passato,abilità,4.5429,-0.068265,[usdt_usd_1h close: sopra la media di 30 giorni [1h]] d'accordo con [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]],fissa 100%,combinazioni,testa fissa
+369,tutto il passato,abilità,4.4534,-0.061716,[usdt_usd_1h close: sopra la media di 30 giorni [1h]] d'accordo con [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]],fissa 100%,combinazioni,testa fissa
+373,tutto il passato,abilità,4.3708,-0.10246,[usdt_usd_1h close: sopra la media di 30 giorni [1h]] d'accordo con [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]],fissa 100%,combinazioni,testa fissa
+377,tutto il passato,abilità,4.2364,-0.081999,[usdt_usd_1h close: sopra la media di 30 giorni [1h]] d'accordo con [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]],fissa 100%,combinazioni,testa fissa
+381,tutto il passato,abilità,4.202,-0.00085711,[momento 3 oltre 1 sigma [6h]] contro [media di 2 anni: alta (oltre il 90%) rispetto a 90 giorni [1d]],fissa 100%,combinazioni,testa fissa
+385,tutto il passato,abilità,4.2569,0.063872,[usdt_usd_1h close: sopra la media di 30 giorni [1h]] d'accordo con [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]],fissa 100%,combinazioni,testa fissa
+389,tutto il passato,abilità,4.3235,-0.067775,[usdt_usd_1h close: sopra la media di 30 giorni [1h]] d'accordo con [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]],fissa 100%,combinazioni,testa fissa
+393,tutto il passato,abilità,4.2596,0.043409,[usdt_usd_1h close: sopra la media di 30 giorni [1h]] d'accordo con [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]],fissa 100%,combinazioni,testa fissa
+397,tutto il passato,abilità,4.3066,-0.076779,[usdt_usd_1h close: sopra la media di 30 giorni [1h]] d'accordo con [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]],fissa 100%,combinazioni,testa fissa
+401,tutto il passato,abilità,4.1916,-0.015276,"fase + g_ath + spx_leva28, a 90 giorni, dal 2017: solo il 20% dei giorni più convinti dell'ultimo anno (compra e vende)",fissa 100%,indicatori,testa fissa
+405,tutto il passato,abilità,4.2118,-0.10182,[usdt_usd_1h close: sopra la media di 30 giorni [1h]] d'accordo con [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni [1d]],fissa 100%,combinazioni,testa fissa
+409,tutto il passato,abilità,4.23,0.11723,"fase + g_ath + spx_leva28, a 90 giorni, dal 2017: solo il 20% dei giorni più convinti dell'ultimo anno (compra e vende)",fissa 100%,indicatori,testa fissa
+413,tutto il passato,abilità,4.4032,-0.006068,"fase + g_ath + spx_leva28, a 90 giorni, dal 2017: solo il 20% dei giorni più convinti dell'ultimo anno (compra e vende)",fissa 100%,indicatori,testa fissa

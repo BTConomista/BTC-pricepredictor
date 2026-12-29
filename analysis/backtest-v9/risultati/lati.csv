@@ -1,0 +1,43 @@
+chi,lato,periodo,metodi,in_positivo_budget_100,in_positivo_budget_25,in_positivo_media_regole
+metodi veri,solo compra,2018-22,2025590,0.38993,0.54151,0.43041
+metodi veri,solo compra,2018-23,2053749,0.49173,0.64186,0.50282
+metodi veri,solo compra,dal 2023,2080645,0.77186,0.81106,0.6497
+metodi veri,solo compra,dal 2024,2067939,0.63536,0.69126,0.5436
+metodi veri,solo compra,dall'elezione di Trump,2043483,0.43164,0.4842,0.39187
+metodi veri,solo compra,da Trump in carica,2035804,0.29214,0.32932,0.27776
+metodi veri,solo compra,otto anni,2092397,0.52788,0.67852,0.52305
+metodi veri,compra e vende allo scoperto,2018-22,1953550,0.15808,0.27832,0.22771
+metodi veri,compra e vende allo scoperto,2018-23,1977234,0.15264,0.26224,0.22039
+metodi veri,compra e vende allo scoperto,dal 2023,2010192,0.21337,0.27191,0.23203
+metodi veri,compra e vende allo scoperto,dal 2024,2009588,0.22315,0.28576,0.2348
+metodi veri,compra e vende allo scoperto,dall'elezione di Trump,2006454,0.24625,0.29801,0.24399
+metodi veri,compra e vende allo scoperto,da Trump in carica,2003400,0.27133,0.31707,0.24699
+metodi veri,compra e vende allo scoperto,otto anni,2010584,0.13843,0.24161,0.19962
+metodi veri,solo vende allo scoperto,2018-22,2025590,0.081258,0.13321,0.15462
+metodi veri,solo vende allo scoperto,2018-23,2053749,0.049691,0.077387,0.10648
+metodi veri,solo vende allo scoperto,dal 2023,2080645,0.040433,0.04638,0.064845
+metodi veri,solo vende allo scoperto,dal 2024,2067939,0.072581,0.085547,0.10687
+metodi veri,solo vende allo scoperto,dall'elezione di Trump,2043484,0.17101,0.20057,0.18852
+metodi veri,solo vende allo scoperto,da Trump in carica,2035805,0.31346,0.35354,0.26734
+metodi veri,solo vende allo scoperto,otto anni,2092397,0.038462,0.055665,0.086079
+segnali tirati a caso,solo compra,2018-22,8075,0.46885,0.71307,0.52744
+segnali tirati a caso,solo compra,2018-23,8075,0.65907,0.86155,0.64755
+segnali tirati a caso,solo compra,dal 2023,8075,0.96805,0.98204,0.84383
+segnali tirati a caso,solo compra,dal 2024,8075,0.8348,0.89053,0.71174
+segnali tirati a caso,solo compra,dall'elezione di Trump,8075,0.55802,0.63245,0.4948
+segnali tirati a caso,solo compra,da Trump in carica,8075,0.32768,0.38687,0.3082
+segnali tirati a caso,solo compra,otto anni,8075,0.76,0.92681,0.71359
+segnali tirati a caso,compra e vende allo scoperto,2018-22,8030,0.15753,0.35355,0.2483
+segnali tirati a caso,compra e vende allo scoperto,2018-23,8030,0.14595,0.34471,0.24454
+segnali tirati a caso,compra e vende allo scoperto,dal 2023,8030,0.27696,0.3863,0.28126
+segnali tirati a caso,compra e vende allo scoperto,dal 2024,8030,0.31096,0.40361,0.28504
+segnali tirati a caso,compra e vende allo scoperto,dall'elezione di Trump,8030,0.34483,0.41856,0.30005
+segnali tirati a caso,compra e vende allo scoperto,da Trump in carica,8030,0.35517,0.42179,0.29893
+segnali tirati a caso,compra e vende allo scoperto,otto anni,8030,0.12192,0.32329,0.21815
+segnali tirati a caso,solo vende allo scoperto,2018-22,8075,0.02774,0.093003,0.13754
+segnali tirati a caso,solo vende allo scoperto,2018-23,8075,0.006192,0.029474,0.084033
+segnali tirati a caso,solo vende allo scoperto,dal 2023,8075,0.0021053,0.003839,0.026891
+segnali tirati a caso,solo vende allo scoperto,dal 2024,8075,0.025511,0.044582,0.073205
+segnali tirati a caso,solo vende allo scoperto,dall'elezione di Trump,8075,0.17424,0.22452,0.19214
+segnali tirati a caso,solo vende allo scoperto,da Trump in carica,8075,0.3891,0.4556,0.30645
+segnali tirati a caso,solo vende allo scoperto,otto anni,8075,0.0017337,0.01065,0.061275

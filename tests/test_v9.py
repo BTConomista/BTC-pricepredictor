@@ -739,6 +739,47 @@ def test_fortuna_delle_regole(tmp_path):
     assert rapporto.per_caso(c, np.nan) == 1 and rapporto.per_caso(c, 1e9) == 1 / 1001 and rapporto.per_caso(c, 500) == 501 / 1001
 
 
+def test_controllo_in_piu(prova, tmp_path):
+    """Senza l'halving chi sceglie tra le regole non lo può usare; con tutte le coppie di mesi, 18 e 30 è proprio la regola pubblicata; la tabella conta giusto."""
+    import caso_esatto as K
+    R = prova["R"]
+    halving = R.index[R["nome"].str.contains("halving")][0]
+    g = {"R": R, "contesto": prova["contesto"]}
+    for quali, quante in (("halving", 1), ("halving e modelli", 6), ("mercato, notizie e modelli", 44)):
+        h = K.senza(g, quali)
+        for prima, dopo in zip(g["contesto"], h["contesto"]):
+            tolte = (dopo == 1).all(0)
+            assert tolte.sum() == quante and tolte[R.loc[halving, "j1"]] and np.array_equal(prima[:, ~tolte], dopo[:, ~tolte]) and not (prima == 1).all(0).any()
+    m = K.altri_mesi(g)
+    assert len(m["R"]) == 1 + len(K.MESI) == 57 and m["contesto"][0].shape == (G.T, len(K.MESI)) and m["R"]["nome"].is_unique
+    dentro = pd.Series(m["contesto"][0][:, K.MESI.index((18, 30))], pd.date_range(B.DA, periods=G.T, freq="D"))
+    assert dentro["2023-01-02":"2025-10-19"].all() and not dentro["2025-10-20":].any() and not dentro["2022-01-01":"2022-11-11"].any() and np.array_equal(m["contesto"][0] + m["contesto"][1], np.ones((G.T, len(K.MESI))))
+
+    caso, n, regole = np.random.default_rng(12), 201, len(R)
+    fonti = ["semplici"] * 6 + ["caso_giorni"]
+    v = caso.normal(0, 0.1, (1, n, 4, regole, len(rapporto.P))) + np.zeros((7, 1, 1, 1, 1))
+    mese, ferma = R.index[R["nome"] == "ogni mese la regola che finora ha reso di più su questo metodo"][0], R.index[R["nome"] == "media delle regole: ultimi risultati"][0]
+    v[:, 0, 1, [halving, mese]] = 0.6                                            # tutte e due sembrano aiutare
+    np.savez(tmp_path / "caso_esatto.npz", valori=v, stati=np.array(K.STATI))
+    pd.DataFrame({"fonte": fonti}).to_csv(tmp_path / "caso_esatto_famiglie.csv", index=False)
+    i = np.array([ferma, mese])
+    for k in range(len(K.SENZA)):
+        w = v[:, :, :, i].copy()
+        w[:, 0, 1, 1] = 0.0                                                      # ma la seconda, senza l'halving, non aggiunge niente
+        np.savez(tmp_path / f"caso_esatto_senza_{k}.npz", valori=w, regole=i)
+    w = caso.normal(0, 0.1, (1, n, 4, 57, len(rapporto.P))) + np.zeros((7, 1, 1, 1, 1))
+    w[:, :, 1, 1 + K.MESI.index((18, 30))] = v[:, :, 1, halving]
+    np.savez(tmp_path / "caso_esatto_mesi.npz", valori=w)
+    o = rapporto.controllo_in_piu(tmp_path, R).set_index(["controllo", "periodo"])
+    q = o.xs("otto anni", level="periodo")
+    assert q.loc["ogni mese la regola migliore finora: tutte le regole", "p_contando_tutto"] < 0.05 and q.filter(like="senza", axis=0)["p_da_sola"].between(0.3, 0.7).all()
+    assert q.filter(like="coppie di mesi", axis=0)["p_contando_tutto"].iloc[0] >= q.loc["halving, mesi 18 e 30: tutte le regole", "p_contando_tutto"]
+    w[:, :, 1, 1 + K.MESI.index((18, 30))] += 0.01
+    np.savez(tmp_path / "caso_esatto_mesi.npz", valori=w)
+    with pytest.raises(ValueError, match="non è la stessa"):
+        rapporto.controllo_in_piu(tmp_path, R)
+
+
 def test_elenco_dei_famosi():
     nomi = [x[0] for x in (*famosi.FAMOSI, *famosi.NOTIZIE)]
     assert len(set(nomi)) == len(nomi) == 46 + 13

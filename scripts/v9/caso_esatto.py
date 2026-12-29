@@ -14,6 +14,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import conto as M
+import contesto as X
 import giorni as G
 import numpy as np
 import pandas as pd
@@ -54,14 +55,46 @@ def _famiglia(k: int):
     return out
 
 
+SENZA = {"halving": lambda R: R["nome"].str.contains("halving"), "halving e modelli": lambda R: R["nome"].str.contains("halving") | (R["gruppo"] == "probabilità dei modelli"), "mercato, notizie e modelli": lambda R: R["gruppo"].isin(["mercato", "notizie e sentiment", "probabilità dei modelli"])}
+
+
+def senza(g: dict, quali: str) -> dict:
+    """Le regole di contesto indicate diventano «tutto il budget, sempre»: chi sceglie tra le regole non le può più usare."""
+    R = g["R"]
+    via = R.loc[(R["tipo"] == M.TIPI.index("contesto")) & SENZA[quali](R), "j1"].to_numpy()
+    su, giu = (np.array(c, copy=True) for c in g["contesto"])
+    su[:, via], giu[:, via] = 1, 1
+    return {**g, "contesto": (su, giu)}
+
+
+MESI = [(v, c) for v in (12, 14, 16, 17, 18, 19, 20, 22, 24) for c in (24, 26, 28, 30, 32, 34, 36) if c - v >= 6]
+
+
+def altri_mesi(g: dict) -> dict:
+    """Solo la regola dell'halving, con tutte le coppie di mesi provate (vende al mese v, ricompra al mese c). I mesi 18 e 30 li ha scelti chi conosceva già i cicli: qui si contano tutte le scelte possibili."""
+    R = g["R"]
+    t = pd.date_range(B.DA, periods=T, freq="D").as_unit("ns")
+    mesi = X.leggi(t, "eventi/giorni_dal_halving.csv", "days_since_halving").to_numpy(float) / 30.44
+    su = np.stack([(mesi < v) | (mesi >= c) for v, c in MESI], 1).astype(F)
+    riga = R[R["nome"].str.contains("halving")].iloc[0]
+    regole = pd.concat([R.iloc[:1], pd.DataFrame([{**riga, "nome": f"halving: vende al mese {v}, ricompra al mese {c}", "j1": j} for j, (v, c) in enumerate(MESI)])], ignore_index=True).astype(R.dtypes)
+    return {**g, "R": regole, "contesto": (su, 1 - su)}
+
+
 def main() -> None:
     a = argparse.ArgumentParser()
+    a.add_argument("--mesi", action="store_true", help="controllo in più: la regola dell'halving con tutte le coppie di mesi")
+    a.add_argument("--senza", choices=list(SENZA), help="controllo in più: rifà il conto senza queste regole, e tiene solo quelle che mettono insieme tutte le altre")
     a.add_argument("--v8", type=Path, required=True)
     a.add_argument("--lavoro", type=Path, required=True)
     a.add_argument("--processi", type=int, default=4)
     x = a.parse_args()
     b = B.Banco(B.C.orario())
     g, caso = E.impianto(b, x.lavoro), np.random.default_rng([B.SEME, 9])
+    if x.senza:
+        g = senza(g, x.senza)
+    if x.mesi:
+        g = altri_mesi(g)
     dati, nomi = [], []
     for fonte in FONTI:
         f = E.apri(fonte, b, x.v8, x.lavoro)
@@ -77,6 +110,13 @@ def main() -> None:
     M.libreria()
     with ProcessPoolExecutor(x.processi, mp_context=multiprocessing.get_context("fork")) as ex:
         o = np.stack(list(ex.map(_famiglia, range(len(dati)))))
+    if x.mesi:
+        np.savez_compressed(x.lavoro / "caso_esatto_mesi.npz", valori=o)
+        return print("fatto mesi", o.shape, flush=True)
+    if x.senza:
+        i = np.flatnonzero(g["R"]["tipo"].isin([M.TIPI.index("migliore"), M.TIPI.index("media")]))
+        np.savez_compressed(x.lavoro / f"caso_esatto_senza_{list(SENZA).index(x.senza)}.npz", valori=o[:, :, :, i], regole=i)
+        return print("fatto senza", x.senza, o.shape, flush=True)
     np.savez_compressed(x.lavoro / "caso_esatto.npz", valori=o, periodi=np.array(list(E.PERIODI)), stati=np.array(STATI))
     pd.DataFrame(nomi, columns=["fonte", "famiglia", "metodi"]).to_csv(x.lavoro / "caso_esatto_famiglie.csv", index=False)
     print("fatto", o.shape, flush=True)

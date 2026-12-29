@@ -1,0 +1,13 @@
+tra,scelta per,chi,famiglie,budget pieno dal 2023,regola scelta dal 2023,famiglie che migliorano dal 2023,budget pieno dal 2024,regola scelta dal 2024,famiglie che migliorano dal 2024,regola più scelta,scelta da
+tutte le regole,più metodi in guadagno,metodi veri,80,0.35511,0.66037,0.95,0.33265,0.63013,0.95,con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),74
+tutte le regole,più metodi in guadagno,segnali tirati a caso,2,0.41579,0.9055,1,0.39062,0.85333,1,con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),2
+tutte le regole,più abilità,metodi veri,80,0.35511,0.61898,0.825,0.33265,0.58901,0.825,con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),66
+tutte le regole,più abilità,segnali tirati a caso,2,0.41579,0.9055,1,0.39062,0.85333,1,con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),2
+tutte meno l'halving,più metodi in guadagno,metodi veri,80,0.35511,0.37248,0.6125,0.33265,0.3309,0.3625,"modelli di apprendimento automatico, tutto a 5 punti dal solito",65
+tutte meno l'halving,più metodi in guadagno,segnali tirati a caso,2,0.41579,0.42733,1,0.39062,0.35254,0,"modelli di apprendimento automatico, tutto a 5 punti dal solito",2
+tutte meno l'halving,più abilità,metodi veri,80,0.35511,0.34264,0.4875,0.33265,0.3027,0.2125,"modelli di apprendimento automatico, tutto a 5 punti dal solito",61
+tutte meno l'halving,più abilità,segnali tirati a caso,2,0.41579,0.42733,1,0.39062,0.35254,0,"modelli di apprendimento automatico, tutto a 5 punti dal solito",2
+solo quelle che guardano il metodo,più metodi in guadagno,metodi veri,80,0.35511,0.34371,0.5625,0.33265,0.34145,0.6,"martingala: raddoppia dopo ogni perdita, da un trentaduesimo",35
+solo quelle che guardano il metodo,più metodi in guadagno,segnali tirati a caso,2,0.41579,0.38417,0.5,0.39062,0.34217,0,"in proporzione alla probabilità (0 al 50%, tutto al 60%), 90 giorni",1
+solo quelle che guardano il metodo,più abilità,metodi veri,80,0.35511,0.27611,0.3625,0.33265,0.26471,0.275,"tutto se il guadagno passato è sicuro al 95%, tutto il passato",18
+solo quelle che guardano il metodo,più abilità,segnali tirati a caso,2,0.41579,0.42379,1,0.39062,0.36283,0,solo se la curva dei guadagni è sopra la sua media di 30 giorni,1
