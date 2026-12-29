@@ -1,0 +1,564 @@
+{
+  "target_utc": "2026-12-28",
+  "entity_count": 424,
+  "path_count": 1285,
+  "evidence_lookback_utc": [
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-27"
+  ],
+  "directly_checked_in_lookback": 186,
+  "never_directly_checked_in_lookback": 238,
+  "families": {
+    "alternative_me": 1,
+    "altri": 6,
+    "binance": 2,
+    "blockchain_com": 14,
+    "btc": 10,
+    "bundesbank": 1,
+    "cftc": 24,
+    "cmc_global": 1,
+    "coinmetrics": 17,
+    "defillama": 4,
+    "diagnostic": 2,
+    "ecb": 4,
+    "ecb_bsi": 1,
+    "eia_861m": 1,
+    "eventi": 4,
+    "fed_board": 32,
+    "macro": 133,
+    "market": 138,
+    "mcap": 10,
+    "mof_japan": 4,
+    "noaa": 1,
+    "nyfed_sce": 7,
+    "placebo": 2,
+    "tic": 3,
+    "treasury": 1,
+    "treasurydirect": 1
+  },
+  "core_targets": [
+    {
+      "entity": "data/external/alternative_me/fear_greed.csv",
+      "label": "fear_greed",
+      "paths": 3,
+      "family": "alternative_me",
+      "last_successful_direct_check": "2026-12-27",
+      "last_attempt_day": "2026-12-27",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "btc:bitstamp_btcusd",
+      "label": "bitstamp_btcusd_1M",
+      "paths": 5,
+      "family": "btc",
+      "last_successful_direct_check": "2026-12-27",
+      "last_attempt_day": "2026-12-27",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:_NDX",
+      "label": "^NDX",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-27",
+      "last_attempt_day": "2026-12-27",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "macro:NASDAQCOM",
+      "label": "NASDAQCOM",
+      "paths": 3,
+      "family": "macro",
+      "last_successful_direct_check": "2026-12-27",
+      "last_attempt_day": "2026-12-27",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:_GSPC",
+      "label": "^GSPC",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-27",
+      "last_attempt_day": "2026-12-27",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:NQ_F",
+      "label": "NQ=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-27",
+      "last_attempt_day": "2026-12-27",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:GC_F",
+      "label": "GC=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-27",
+      "last_attempt_day": "2026-12-27",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "ticker_file:SI_F",
+      "label": "SI=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-27",
+      "last_attempt_day": "2026-12-27",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "ticker_file:EURUSD_X",
+      "label": "EURUSD=X",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-27",
+      "last_attempt_day": "2026-12-27",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:JPY_X",
+      "label": "JPY=X",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-27",
+      "last_attempt_day": "2026-12-27",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:BZ_F",
+      "label": "BZ=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-27",
+      "last_attempt_day": "2026-12-27",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "ticker_file:CL_F",
+      "label": "CL=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-27",
+      "last_attempt_day": "2026-12-27",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "ticker_file:NG_F",
+      "label": "NG=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-27",
+      "last_attempt_day": "2026-12-27",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "macro:CPIAUCSL",
+      "label": "CPIAUCSL_first_release",
+      "paths": 3,
+      "family": "macro",
+      "last_successful_direct_check": "2026-12-27",
+      "last_attempt_day": "2026-12-27",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "macro:PAYEMS",
+      "label": "PAYEMS_first_release",
+      "paths": 3,
+      "family": "macro",
+      "last_successful_direct_check": "2026-12-27",
+      "last_attempt_day": "2026-12-27",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "macro:M2SL",
+      "label": "M2SL_first_release",
+      "paths": 3,
+      "family": "macro",
+      "last_successful_direct_check": "2026-12-27",
+      "last_attempt_day": "2026-12-27",
+      "last_attempt_state": "checked_no_signal"
+    }
+  ],
+  "rotation_research_targets": [
+    {
+      "entity": "data/external/coinmetrics/eth_CapMrktCurUSD.csv",
+      "label": "eth_CapMrktCurUSD",
+      "paths": 3,
+      "family": "coinmetrics",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "macro:CLVMNACSCAB1GQEA19",
+      "label": "CLVMNACSCAB1GQEA19",
+      "paths": 1,
+      "family": "macro",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "ticker_file:BABA",
+      "label": "BABA",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/blockchain_com/cost-per-transaction.csv",
+      "label": "cost-per-transaction",
+      "paths": 3,
+      "family": "blockchain_com",
+      "last_successful_direct_check": null,
+      "last_attempt_day": "2026-12-19",
+      "last_attempt_state": "source_unavailable"
+    },
+    {
+      "entity": "btc:coinmarketcap_btcusd",
+      "label": "coinmarketcap_btcusd_1M",
+      "paths": 5,
+      "family": "btc",
+      "last_successful_direct_check": null,
+      "last_attempt_day": "2026-12-22",
+      "last_attempt_state": "source_unavailable"
+    },
+    {
+      "entity": "data/external/defillama/stablecoin_USDT.csv",
+      "label": "stablecoin_USDT",
+      "paths": 3,
+      "family": "defillama",
+      "last_successful_direct_check": null,
+      "last_attempt_day": "2026-12-25",
+      "last_attempt_state": "source_unavailable"
+    },
+    {
+      "entity": "data/external/binance/funding_btcusdt.csv",
+      "label": "funding_btcusdt",
+      "paths": 4,
+      "family": "binance",
+      "last_successful_direct_check": null,
+      "last_attempt_day": "2026-12-26",
+      "last_attempt_state": "source_unavailable"
+    },
+    {
+      "entity": "data/external/cmc_global/dominance.csv",
+      "label": "dominance",
+      "paths": 3,
+      "family": "cmc_global",
+      "last_successful_direct_check": null,
+      "last_attempt_day": "2026-12-26",
+      "last_attempt_state": "source_unavailable"
+    },
+    {
+      "entity": "data/external/ecb/yc_aaa_5Y.csv",
+      "label": "yc_aaa_5Y",
+      "paths": 3,
+      "family": "ecb",
+      "last_successful_direct_check": null,
+      "last_attempt_day": "2026-12-26",
+      "last_attempt_state": "source_unavailable"
+    },
+    {
+      "entity": "data/external/mcap/MSFT.csv",
+      "label": "MSFT",
+      "paths": 3,
+      "family": "mcap",
+      "last_successful_direct_check": null,
+      "last_attempt_day": "2026-12-26",
+      "last_attempt_state": "source_unavailable"
+    },
+    {
+      "entity": "data/external/altri/geopolitical_risk_daily.csv",
+      "label": "geopolitical_risk_daily",
+      "paths": 3,
+      "family": "altri",
+      "last_successful_direct_check": "2026-12-17",
+      "last_attempt_day": "2026-12-26",
+      "last_attempt_state": "source_unavailable"
+    },
+    {
+      "entity": "data/external/mof_japan/jgb_2Y.csv",
+      "label": "jgb_2Y",
+      "paths": 3,
+      "family": "mof_japan",
+      "last_successful_direct_check": "2026-12-17",
+      "last_attempt_day": "2026-12-26",
+      "last_attempt_state": "source_unavailable"
+    },
+    {
+      "entity": "data/external/fed_board/h10_JRXWTFO_N_M.csv",
+      "label": "h10_JRXWTFO_N_M",
+      "paths": 1,
+      "family": "fed_board",
+      "last_successful_direct_check": "2026-12-21",
+      "last_attempt_day": "2026-12-21",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/nyfed_sce/infl_1y.csv",
+      "label": "infl_1y",
+      "paths": 1,
+      "family": "nyfed_sce",
+      "last_successful_direct_check": "2026-12-21",
+      "last_attempt_day": "2026-12-21",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/cftc/cot_cme_micro_bitcoin.csv",
+      "label": "cot_cme_micro_bitcoin",
+      "paths": 2,
+      "family": "cftc",
+      "last_successful_direct_check": "2026-12-23",
+      "last_attempt_day": "2026-12-23",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "data/external/eventi/calendario_btc.csv",
+      "label": "calendario_btc",
+      "paths": 1,
+      "family": "eventi",
+      "last_successful_direct_check": "2026-12-24",
+      "last_attempt_day": "2026-12-24",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/tic/slt_totale.csv",
+      "label": "slt_totale",
+      "paths": 1,
+      "family": "tic",
+      "last_successful_direct_check": "2026-12-25",
+      "last_attempt_day": "2026-12-25",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/placebo/moon_phase.csv",
+      "label": "moon_phase",
+      "paths": 1,
+      "family": "placebo",
+      "last_successful_direct_check": "2026-12-26",
+      "last_attempt_day": "2026-12-26",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/bundesbank/bund_10y.csv",
+      "label": "bund_10y",
+      "paths": 3,
+      "family": "bundesbank",
+      "last_successful_direct_check": "2026-12-27",
+      "last_attempt_day": "2026-12-27",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/ecb_bsi/m2_area_euro.csv",
+      "label": "m2_area_euro",
+      "paths": 1,
+      "family": "ecb_bsi",
+      "last_successful_direct_check": "2026-12-27",
+      "last_attempt_day": "2026-12-27",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/eia_861m/texas_electricity_price.csv",
+      "label": "texas_electricity_price",
+      "paths": 1,
+      "family": "eia_861m",
+      "last_successful_direct_check": "2026-12-27",
+      "last_attempt_day": "2026-12-27",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/treasury/debt_to_penny.csv",
+      "label": "debt_to_penny",
+      "paths": 3,
+      "family": "treasury",
+      "last_successful_direct_check": "2026-12-27",
+      "last_attempt_day": "2026-12-27",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/treasurydirect/auctions.csv",
+      "label": "auctions",
+      "paths": 1,
+      "family": "treasurydirect",
+      "last_successful_direct_check": "2026-12-27",
+      "last_attempt_day": "2026-12-27",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/coinmetrics/volume_reported_spot_usd_1d.csv",
+      "label": "volume_reported_spot_usd_1d",
+      "paths": 3,
+      "family": "coinmetrics",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    }
+  ],
+  "omitted_diagnostic_targets": 2,
+  "notice": "Research targets only. Selection does not constitute a source check; a shared theme does not count as direct evidence.",
+  "supplemental_research_targets": [
+    {
+      "entity": "macro:DGS1MO",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Treasury official BC_1MONTH observation 28 Dec: 4.36%; cattura del 29, ora effettiva di prima pubblicazione non provata; nessun nuovo segnale point-in-time. Verifica economica, non CSV FRED. https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612"
+    },
+    {
+      "entity": "macro:DGS3MO",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Treasury official BC_3MONTH observation 28 Dec: 4.50%; cattura del 29, ora effettiva di prima pubblicazione non provata; nessun nuovo segnale point-in-time. Verifica economica, non CSV FRED. https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612"
+    },
+    {
+      "entity": "macro:DGS6MO",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Treasury official BC_6MONTH observation 28 Dec: 4.64%; cattura del 29, ora effettiva di prima pubblicazione non provata; nessun nuovo segnale point-in-time. Verifica economica, non CSV FRED. https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612"
+    },
+    {
+      "entity": "macro:DGS1",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Treasury official BC_1YEAR observation 28 Dec: 4.75%; cattura del 29, ora effettiva di prima pubblicazione non provata; nessun nuovo segnale point-in-time. Verifica economica, non CSV FRED. https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612"
+    },
+    {
+      "entity": "macro:DGS2",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Treasury official BC_2YEAR observation 28 Dec: 4.85%; cattura del 29, ora effettiva di prima pubblicazione non provata; nessun nuovo segnale point-in-time. Verifica economica, non CSV FRED. https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612"
+    },
+    {
+      "entity": "macro:DGS3",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Treasury official BC_3YEAR observation 28 Dec: 4.85%; cattura del 29, ora effettiva di prima pubblicazione non provata; nessun nuovo segnale point-in-time. Verifica economica, non CSV FRED. https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612"
+    },
+    {
+      "entity": "macro:DGS5",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Treasury official BC_5YEAR observation 28 Dec: 4.87%; cattura del 29, ora effettiva di prima pubblicazione non provata; nessun nuovo segnale point-in-time. Verifica economica, non CSV FRED. https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612"
+    },
+    {
+      "entity": "macro:DGS7",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Treasury official BC_7YEAR observation 28 Dec: 4.94%; cattura del 29, ora effettiva di prima pubblicazione non provata; nessun nuovo segnale point-in-time. Verifica economica, non CSV FRED. https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612"
+    },
+    {
+      "entity": "macro:DGS10",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Treasury official BC_10YEAR observation 28 Dec: 5.04%; cattura del 29, ora effettiva di prima pubblicazione non provata; nessun nuovo segnale point-in-time. Verifica economica, non CSV FRED. https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612"
+    },
+    {
+      "entity": "macro:DGS20",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Treasury official BC_20YEAR observation 28 Dec: 5.47%; cattura del 29, ora effettiva di prima pubblicazione non provata; nessun nuovo segnale point-in-time. Verifica economica, non CSV FRED. https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612"
+    },
+    {
+      "entity": "macro:DGS30",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Treasury official BC_30YEAR observation 28 Dec: 5.44%; cattura del 29, ora effettiva di prima pubblicazione non provata; nessun nuovo segnale point-in-time. Verifica economica, non CSV FRED. https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612"
+    },
+    {
+      "entity": "macro:DFII5",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Treasury official TC_5YEAR observation 28 Dec: 2.70%; cattura del 29, ora effettiva di prima pubblicazione non provata; nessun nuovo segnale point-in-time. Verifica economica, non CSV FRED. https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve&field_tdr_date_value_month=202612"
+    },
+    {
+      "entity": "macro:DFII10",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Treasury official TC_10YEAR observation 28 Dec: 2.87%; cattura del 29, ora effettiva di prima pubblicazione non provata; nessun nuovo segnale point-in-time. Verifica economica, non CSV FRED. https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve&field_tdr_date_value_month=202612"
+    },
+    {
+      "entity": "macro:DEXBZUS",
+      "prior_direct_check": null,
+      "status": "checked_with_signal",
+      "method": "Fonte verificata: Federal Reserve Board; https://www.federalreserve.gov/releases/h10/20261228/"
+    },
+    {
+      "entity": "macro:DEXINUS",
+      "prior_direct_check": null,
+      "status": "checked_with_signal",
+      "method": "Fonte verificata: Federal Reserve Board; https://www.federalreserve.gov/releases/h10/20261228/"
+    },
+    {
+      "entity": "macro:DEXKOUS",
+      "prior_direct_check": null,
+      "status": "checked_with_signal",
+      "method": "Fonte verificata: Federal Reserve Board; https://www.federalreserve.gov/releases/h10/20261228/"
+    },
+    {
+      "entity": "macro:DEXMXUS",
+      "prior_direct_check": null,
+      "status": "checked_with_signal",
+      "method": "Fonte verificata: Federal Reserve Board; https://www.federalreserve.gov/releases/h10/20261228/"
+    },
+    {
+      "entity": "macro:DEXSZUS",
+      "prior_direct_check": null,
+      "status": "checked_with_signal",
+      "method": "Fonte verificata: Federal Reserve Board; https://www.federalreserve.gov/releases/h10/20261228/"
+    },
+    {
+      "entity": "macro:DEXUSUK",
+      "prior_direct_check": null,
+      "status": "checked_with_signal",
+      "method": "Fonte verificata: Federal Reserve Board; https://www.federalreserve.gov/releases/h10/20261228/"
+    },
+    {
+      "entity": "macro:DTWEXBGS",
+      "prior_direct_check": null,
+      "status": "checked_with_signal",
+      "method": "Fonte verificata: Federal Reserve Board; https://www.federalreserve.gov/releases/h10/20261228/"
+    },
+    {
+      "entity": "macro:WRESBAL",
+      "prior_direct_check": null,
+      "status": "checked_with_signal",
+      "method": "Fonte verificata: Federal Reserve Board; https://www.federalreserve.gov/releases/h41/20261228/"
+    },
+    {
+      "entity": "macro:WTREGEN",
+      "prior_direct_check": null,
+      "status": "checked_with_signal",
+      "method": "Fonte verificata: Federal Reserve Board; https://www.federalreserve.gov/releases/h41/20261228/"
+    },
+    {
+      "entity": "ticker_file:HOOD",
+      "prior_direct_check": null,
+      "status": "checked_with_signal",
+      "method": "Fonte verificata: Reuters; https://www.reuters.com/business/us-stock-futures-fall-cuba-strikes-looming-chip-curbs-sap-risk-appetite-2026-12-28/"
+    },
+    {
+      "entity": "ticker_file:GOOGL",
+      "prior_direct_check": null,
+      "status": "checked_with_signal",
+      "method": "Fonte verificata: TheStreet; https://pro.thestreet.com/stock-market-today/2026-12-28"
+    }
+  ],
+  "supplemental_research_notice": "24 ulteriori entità mai controllate direttamente nel lookback, selezionate fra misure ufficiali e titoli coperti da cronaca specifica. Nei riferimenti macro il controllo economico non autorizza aggiornamento della serie FRED, e data di osservazione non è ora di disponibilità."
+}
