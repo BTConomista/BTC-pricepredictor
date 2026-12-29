@@ -659,6 +659,10 @@ def test_media_delle_regole():
     assert o.loc["metà", "guadagno otto anni"] == pytest.approx(o.loc["metà", "quota fissa uguale, guadagno otto anni"]) and o.loc["metà", "caduta otto anni"] == pytest.approx(o.loc["metà", "quota fissa uguale, caduta otto anni"])
     assert o.loc["sa il futuro", "p contando anche le 164 regole otto anni"] < 0.01 and o.loc["sa il futuro", "guadagno otto anni"] > o.loc["sa il futuro", "quota fissa uguale, guadagno otto anni"]
     assert o.loc["sa il futuro", "caduta otto anni"] > o.loc["metà", "caduta otto anni"]
+    F_ = np.random.default_rng(12).random((4, G.T))
+    np.testing.assert_allclose(altre_idee.abilita(F_, r), rapporto.spostando(F_, d, r)[0][0])
+    pescate = altre_idee.a_sorte(su, r, 3, 30)
+    assert pescate.shape == (30, len(rapporto.P)) and np.isfinite(pescate).all() and abs(altre_idee.a_sorte(np.ones((G.T, 5)), r, 2, 3)).max() < 1e-12
 
 
 def test_fortuna_delle_regole(tmp_path):

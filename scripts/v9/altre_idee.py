@@ -204,7 +204,10 @@ def medie(nomi: list[str], su: np.ndarray) -> dict[str, np.ndarray]:
     su, vere = su.astype(float), gruppo != "a caso"
     o = {f"media di tutte le {vere.sum()} regole su mercato, notizie e modelli": su[:, vere].mean(1)}
     o["la stessa, più decisa (tre volte più lontana da metà)"] = np.clip(0.5 + 3 * (su[:, vere].mean(1) - 0.5), 0, 1)
+    senza = vere & (nome != LETTE[0]) & (gruppo != "probabilità dei modelli")
     o["la stessa, senza il ciclo dell'halving"] = su[:, vere & (nome != LETTE[0])].mean(1)
+    o["la stessa, senza halving e senza modelli"] = su[:, senza].mean(1)                                     # le due cose che sapevano già come sono andati questi anni
+    o["senza halving e senza modelli, più decisa"] = np.clip(0.5 + 3 * (su[:, senza].mean(1) - 0.5), 0, 1)
     for g, n in (("mercato", "sul mercato"), ("notizie e sentiment", "su notizie e sentiment"), ("probabilità dei modelli", "sui modelli")):
         o[f"media delle {(gruppo == g).sum()} regole {n}"] = su[:, gruppo == g].mean(1)
     return o | {f"media delle {len(LETTE)} regole lette ogni giorno (scelte a risultati già visti)": su[:, np.isin(nome, LETTE)].mean(1)}
@@ -234,6 +237,25 @@ def contro_quota_fissa(Q: dict[str, np.ndarray], quote: np.ndarray, d: dict, r: 
     return righe
 
 
+def a_sorte(su: np.ndarray, r: np.ndarray, quante: int, prove: int = 2000) -> np.ndarray:
+    """Abilità in più di chi tiene Bitcoin con la media di `quante` regole pescate a sorte: (prove, periodi). Serve a vedere quanto conta averle scelte a risultati già visti."""
+    g, uno = np.random.default_rng([B.SEME, 93]), np.ones(G.T)
+    F = np.array([su[:, g.choice(su.shape[1], quante, replace=False)].mean(1) for _ in range(prove)])
+    return abilita(F, r) - abilita(uno[None], r)
+
+
+def abilita(F: np.ndarray, r: np.ndarray) -> np.ndarray:
+    """Chi tiene Bitcoin con ogni riga di F come budget: abilità in ogni periodo, la stessa di rapporto.spostando."""
+    cambi = np.abs(np.diff(F, axis=1, prepend=0))
+    settimane = lambda x: x.reshape(len(F), -1, 7)  # noqa: E731
+    A, Be, K, o = settimane(1 + F * r - E.COSTO * cambi).prod(2) - 1, settimane(F).sum(2), settimane(cambi).sum(2), []
+    for p in rapporto.P:
+        z = E.settimane(p)
+        e = A[:, z] - r[z.start * 7:z.stop * 7].mean() * Be[:, z]
+        o.append(e.sum(1) / np.sqrt(((e + E.COSTO * K[:, z]) ** 2).sum(1)))
+    return np.array(o).T
+
+
 def media_delle_regole(b: B.Banco, lavoro: Path) -> pd.DataFrame:
     """Per chi tiene Bitcoin e per il modello a ore di V8."""
     g, r, uno = E.impianto(b, lavoro), b.r["1d"].astype(float), np.ones(G.T)
@@ -244,7 +266,12 @@ def media_delle_regole(b: B.Banco, lavoro: Path) -> pd.DataFrame:
         d, quote = {k: np.asarray(v, float) for k, v in d.items()}, np.empty((len(g["R"]), G.T, 1), np.float32)
         M.corri({k: v[:, None].astype(np.float32) for k, v in d.items()}, g["R"], g["contesto"], g["calendario"], g["climi"], E.COSTO, np.ones(1), g["tratto"], None, quote)
         righe += [{"metodo": chi} | x for x in contro_quota_fissa(medie(nomi, su), quote[:, :, 0], d, r)]
-    return pd.DataFrame(righe)
+    o = pd.DataFrame(righe)
+    lette = np.flatnonzero((o["metodo"] == "tenere Bitcoin") & o["budget"].str.contains("lette ogni giorno"))[0]
+    altre = a_sorte(su[:, [not n.startswith("a caso") for n in nomi]].astype(float), r, len(LETTE))
+    for j, p in enumerate(rapporto.P):
+        o.loc[lette, f"dozzine a sorte che fanno altrettanto {p}"] = (altre[:, j] >= o.loc[lette, f"abilità in più {p}"]).mean()
+    return o
 
 
 if __name__ == "__main__":
