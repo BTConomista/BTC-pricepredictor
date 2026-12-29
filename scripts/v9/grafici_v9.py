@@ -124,6 +124,53 @@ def famiglie(R: Path, dove: Path) -> None:
     _fine(fig, dove, "famiglie.png", "Scegliere il budget guardando solo fino al 2023: quanti vanno in positivo dopo", "Se una regola fa salire anche i segnali «a caso», non migliora il metodo: aggiunge una sua previsione sul mercato", 1 - 0.95 / fig.get_figheight())
 
 
+CORTI = {"Prezzo sopra la media a 200 giorni": "Media 200", "MACD 12-26-9 giornaliero": "MACD", "RSI 14 giornaliero": "RSI", "Supertrend 10/3 giornaliero": "Supertrend", "Nasdaq sopra la media a 200 giorni": "Nasdaq forte", "Dollaro sotto la media a 200 giorni": "dollaro debole",
+         "M2 globale in crescita 12 settimane prima": "M2", "Stessa fase dei cicli dell'halving, 90 giorni": "fase dell'halving", "Notizie: titoli più buoni del solito": "notizie buone", "Compra la paura (Fear & Greed basso)": "paura", "MVRV basso rispetto agli ultimi 2 anni": "MVRV basso",
+         "VIX in calo da 30 giorni": "VIX in calo", "Twitter più rialzista del solito": "Twitter rialzista"}
+
+
+def famosi(R: Path, dove: Path) -> None:
+    """I metodi più conosciuti, uno per riga: dal 2023 con budget fisso e con la regola scelta guardando solo il 2018-22."""
+    d = pd.read_csv(R / "famosi.csv")
+    tenere = d.loc[d["metodo"] == "Comprare e tenere", "fisso dal 2023"].iloc[0]
+    voci = (("fisso dal 2023", "budget fisso al 100%", GRIGIO), ("scelta solo metodo dal 2023", "regola scelta sul 2018-22 tra quelle che guardano solo il metodo", BLU), ("scelta tutte dal 2023", "regola scelta sul 2018-22 tra tutte", ARANCIO))
+    d = d[d["tipo"] != "riferimenti"]
+    fig, ax = plt.subplots(figsize=(9, 0.205 * (len(d) + 3 * d["tipo"].nunique()) + 1.6))
+    posto, nomi = 0.0, []
+    for tipo, x in d.groupby("tipo", sort=False):
+        ax.text(-0.012, posto, tipo[0].upper() + tipo[1:], transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=9.5, fontweight="bold")
+        for _, q in x.sort_values("fisso dal 2023", ascending=False).iterrows():
+            posto -= 1
+            v = np.array([1 + q[c] for c, _, _ in voci])
+            ax.hlines(posto, v.min(), v.max(), color=GRIGLIA, lw=2.5, zorder=1)
+            for w, (_, _, colore), largo in zip(v, voci, (7, 9, 5)):              # se due punti coincidono, quello sotto resta visibile come un anello
+                ax.plot(w, posto, "o", color=colore, ms=largo, mec="white", mew=0.8, zorder=3)
+            nome = q["metodo"]
+            if tipo == "combinazioni classiche":
+                for a, b in CORTI.items():
+                    nome = nome.replace(a, b)
+                nome = nome[0].upper() + nome[1:]
+            nomi.append((posto, nome))
+        posto -= 2
+    for _, nome, colore in voci:
+        ax.plot([], [], "o", color=colore, ms=7, label=nome)
+    ax.axvline(1, color=GRIGIO, lw=1)
+    ax.axvline(1 + tenere, color=INCHIOSTRO, lw=1.5)
+    ax.text(1 + tenere, 0.9, f"tenere +{numero(100 * tenere)}%", fontsize=9, ha="center", va="bottom")
+    ax.set_xscale("log")
+    passi = (0.25, 0.5, 1, 2, 4, 7)
+    ax.set_xticks(passi, [("+" if q > 1 else "") + numero(100 * (q - 1)) + "%" for q in passi])
+    ax.xaxis.minorticks_off()
+    ax.set_yticks([p for p, _ in nomi], [n for _, n in nomi], fontsize=8)
+    ax.set_ylim(posto + 1.3, 0.8)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("Guadagno dal 2023 al 7 dicembre 2025, dopo i costi")
+    H = fig.get_figheight()
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.01, 1 - 0.55 / H), ncol=1, frameon=False, fontsize=9)
+    peggio = int((d["scelta solo metodo dal 2023"] < d["fisso dal 2023"] - 1e-6).sum())
+    _fine(fig, dove, "famosi.png", f"La regola di budget scelta sul passato peggiora {peggio} metodi su {len(d)}", "Metodi conosciuti, sempre «dentro o fuori»: comprati quando il metodo lo dice, altrimenti senza Bitcoin", 1 - 1.15 / H)
+
+
 def uso_reale(R: Path, dove: Path) -> None:
     """Seguire chi era in testa: guadagno dal 2023, contro tenere Bitcoin."""
     d = pd.read_csv(R / "uso_reale.csv")
@@ -193,6 +240,6 @@ if __name__ == "__main__":
     a.add_argument("--risultati", type=Path, default=BASE / "risultati")
     a.add_argument("--dove", type=Path, default=BASE)
     x = a.parse_args()
-    for f in (positivi, abilita, famiglie, uso_reale, modello_a_ore, fortuna):
+    for f in (positivi, abilita, famiglie, famosi, uso_reale, modello_a_ore, fortuna):
         f(x.risultati, x.dove)
         print(f.__name__, flush=True)
