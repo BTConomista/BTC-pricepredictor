@@ -641,6 +641,9 @@ def test_fortuna_delle_regole(tmp_path):
     np.testing.assert_allclose(o["dt"][7], 0.0, atol=1e-12)
     assert (o["p"][5] < 0.01).all() and (o["p_tutte"][5] < 0.01).all() and (o["p_tutte"][7] > 0.3).all()
     assert (o["p_tutte"] >= o["p"] - 0.02).all()
+    # il migliore: chi non ha un'abilità da misurare (sempre fermo) non è raro, è 100%
+    c = np.arange(1000.0)
+    assert rapporto.per_caso(c, np.nan) == 1 and rapporto.per_caso(c, 1e9) == 1 / 1001 and rapporto.per_caso(c, 500) == 501 / 1001
 
 
 def test_elenco_dei_famosi():

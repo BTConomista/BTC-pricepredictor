@@ -242,6 +242,11 @@ def misura(A: np.ndarray, Be: np.ndarray, K: np.ndarray, r: np.ndarray) -> dict[
     return q
 
 
+def per_caso(finti: np.ndarray, vero: float) -> float:
+    """Quanto spesso il caso fa almeno altrettanto. Chi resta sempre fermo non ha un'abilità da misurare: per lui vale 100%."""
+    return (1 + (finti >= vero).sum()) / (len(finti) + 1) if np.isfinite(vero) else 1.0
+
+
 def migliori(D: dict, b, v8: Path, lavoro: Path, g: dict, processi: int, quanti: int = 5) -> pd.DataFrame:
     """I primi per famiglia, periodo e criterio, con la probabilità che siano fortuna contando i tentativi della famiglia, tutte le famiglie (Holm) e tutti i tentativi insieme."""
     veri = {(f, k): c for f, d in D.items() if f not in CASO for k, c in d["famiglie"].items()}
@@ -257,8 +262,8 @@ def migliori(D: dict, b, v8: Path, lavoro: Path, g: dict, processi: int, quanti:
     d = pd.concat([d, q], axis=1)
     j = {p: i for i, p in enumerate(E.PROVE)}
     t = d.apply(lambda x: x[f"abilità {x['periodo']}"], axis=1).to_numpy(float)
-    d["p_da_sola_famiglia"] = [(1 + (veri[f, k].caso[j[p]] >= y).sum()) / 1001 for f, k, p, y in zip(d["fonte"], d["famiglia"], d["periodo"], t)]
-    d["p_tutti_i_tentativi"] = [(1 + (tutti[j[p]] >= y).sum()) / 1001 for p, y in zip(d["periodo"], t)]
+    d["p_da_sola_famiglia"] = [per_caso(veri[f, k].caso[j[p]], y) for f, k, p, y in zip(d["fonte"], d["famiglia"], d["periodo"], t)]
+    d["p_tutti_i_tentativi"] = [per_caso(tutti[j[p]], y) for p, y in zip(d["periodo"], t)]
     # Holm: la p migliore di ogni famiglia, corretta per quante famiglie si sono guardate
     d["p_holm"] = 1.0
     for p in E.PROVE:
@@ -298,7 +303,7 @@ def uso_reale(d: dict, b) -> tuple[pd.DataFrame, pd.DataFrame]:
             z = slice(E.settimane(p).start - n0, None)
             w = np.cumprod(1 + y[z])
             x |= {f"guadagno {p}": w[-1] - 1, f"tenere {p}": np.prod(1 + mercato[z]) * (1 - E.COSTO) - 1, f"caduta {p}": (w / np.maximum(1, np.maximum.accumulate(w)) - 1).min()}
-        righe.append(x | {"p_da_solo": (1 + (finto[:, i] >= vero[i]).sum()) / 4001, "p_contando_tutti_i_modi": (1 + (finto.max(1) >= vero[i]).sum()) / 4001})
+        righe.append(x | {"p_da_solo": per_caso(finto[:, i], vero[i]), "p_contando_tutti_i_modi": per_caso(finto.max(1), vero[i])})
     return pd.DataFrame(righe), pd.concat([x["scelti"].assign(scelta=k) for k, x in d.items()], ignore_index=True)
 
 
