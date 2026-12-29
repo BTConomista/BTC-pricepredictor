@@ -495,6 +495,20 @@ def test_leva_come_il_conto_ora_per_ora(tmp_path):
         assert np.isclose(np.log1p(d.loc[(chi, k), "guadagno otto anni"]), np.log(soldi), atol=0.02)
 
 
+def test_due_salvadanai_fatti_a_mano():
+    """Metà tiene, metà segue un modello che entra solo la seconda ora; dopo quattro ore le due metà si rimettono pari, e lo spostamento si paga."""
+    r, q = np.array([0.10, 0.20, 0.0, -0.10, 0.0, 0.0, 0.0, 0.0]), np.array([0, 1.0, 0, 0, 0, 0, 0, 0])
+    vale, dentro = I.due_salvadanai(r, q, 0.5, 0 * r, ogni=4)
+    tiene, segue = 0.5 * 1.1 * 1.2 * 0.9, 0.5 * 1.2 * (1 - COSTO) * (1 - COSTO)         # il modello paga quando entra e quando esce
+    assert vale[1] == pytest.approx(0.5 * 1.1 * 1.2 + 0.5 * 1.2 * (1 - COSTO)) and vale[3] == pytest.approx(tiene + segue)
+    assert dentro[0] == 0.5 and dentro[1] == pytest.approx((0.55 + 0.5) / 1.05)
+    assert vale[4] == pytest.approx(tiene + segue - COSTO * abs(tiene - (tiene + segue) / 2))
+    solo, _ = I.due_salvadanai(r, 0 * r, 1.0, 0 * r, ogni=4)
+    assert solo[-1] == pytest.approx(np.prod(1 + r))                                 # chi tiene e basta non paga niente
+    fermo, _ = I.due_salvadanai(0 * r, 0 * r, 0.0, np.full(8, 0.001), ogni=4)
+    assert fermo[-1] == pytest.approx(1.001 ** 8)
+
+
 def test_elenco_dei_famosi():
     nomi = [x[0] for x in (*famosi.FAMOSI, *famosi.NOTIZIE)]
     assert len(set(nomi)) == len(nomi) == 46 + 13

@@ -1,7 +1,8 @@
-"""Backtest V9: due modi in più di ragionare sul budget, aggiunti dopo il protocollo.
+"""Backtest V9: tre modi in più di ragionare sul budget, aggiunti dopo il protocollo.
 
 Accumulo: 100 euro il primo di ogni mese. Quanti metterne subito in Bitcoin e quanti tenerne da parte lo dicono le stesse regole su mercato, ciclo, modelli, notizie e sentiment di contesto.py; quello che si è comprato non si vende più. Così ogni regola spende gli stessi soldi e si confronta con il versamento fisso.
 Leva: usare più del 100% del capitale quando il metodo è convinto, con gli interessi sulla parte presa in prestito.
+Due salvadanai: una parte del capitale compra Bitcoin e lo tiene, il resto segue il modello a ore di V8. Ogni quattro settimane si rimettono nelle proporzioni di partenza.
 
     python scripts/v9/altre_idee.py --v8 CARTELLA --lavoro CARTELLA
 """
@@ -20,6 +21,7 @@ import tutti_i_budget as E
 B, G1 = G.B, pd.Timedelta(days=1)
 INIZI = {"2018": "2018-01-01", "2023": "2023-01-01", "2024": "2024-01-01", "dopo l'elezione di Trump": "2024-12-01", "con Trump in carica": "2025-02-01"}
 FINESTRA = 36                                                                  # mesi: quanto dura ogni accumulo nella prova su partenze diverse
+PARTI = (0, 0.10, 0.25, 0.50, 0.75, 1)                                         # due salvadanai: quanto capitale tiene Bitcoin e basta
 LEVE, PRESTITO = (1, 1.5, 2, 3, 5), 0.10                                       # quante volte la posizione del metodo; interesse annuo sulla parte presa in prestito
 
 
@@ -111,6 +113,42 @@ def leva(b: B.Banco, v8: Path) -> pd.DataFrame:
     return pd.DataFrame(righe)
 
 
+def due_salvadanai(r: np.ndarray, q: np.ndarray, parte: float, cassa: np.ndarray, ogni: int = 4 * 168) -> tuple[np.ndarray, np.ndarray]:
+    """r: guadagno di Bitcoin ora per ora; q: quota del modello, 0-1; cassa: rendimento orario del denaro fermo. Valore del capitale ora per ora, e quanta parte è in Bitcoin."""
+    n = 1 + q * r + (1 - q) * cassa
+    dopo = np.r_[0, (q * (1 + r) / n)[:-1]]
+    n = n * (1 - E.COSTO * np.abs(q - dopo))
+    vale, dentro, capitale = np.empty(len(r)), np.empty(len(r)), 1.0
+    for a in range(0, len(r), ogni):
+        z = slice(a, a + ogni)
+        tiene, segue = parte * np.cumprod(1 + r[z]), (1 - parte) * np.cumprod(n[z])
+        tot = tiene + segue
+        vale[z] = capitale * tot
+        dentro[z] = (np.r_[parte, tiene[:-1]] + np.r_[1 - parte, segue[:-1]] * q[z]) / np.r_[1, tot[:-1]]
+        capitale *= tot[-1] - E.COSTO * abs(tiene[-1] - parte * tot[-1])          # rimettere le proporzioni costa sulla parte spostata
+    return vale, dentro
+
+
+def salvadanai(b: B.Banco, v8: Path) -> pd.DataFrame:
+    """Ogni divisione tra tenere e modello a ore, con il denaro fermo a zero o in titoli di Stato, accanto a chi tiene sempre la stessa quantità media di Bitcoin e niente altro."""
+    r, q = b.r["1h"].astype(float), np.load(v8 / "media_vivo.npy").astype(float)
+    titoli, righe = np.repeat((1 + E.cassa()) ** (1 / 168) - 1, 168), []
+    for parte in PARTI:
+        for fermo, c in (("a zero", 0 * r), ("in titoli di Stato", titoli)):
+            vale, dentro = due_salvadanai(r, q, parte, c)
+            y = {"tiene Bitcoin": parte, "segue il modello": 1 - parte, "denaro fermo": fermo, "in Bitcoin in media": dentro.mean()}
+            for p in E.PERIODI:
+                z = E.settimane(p)
+                s = slice(z.start * 168, z.stop * 168)
+                w = vale[s] / (vale[s.start - 1] if s.start else 1)
+                e = dentro[s].mean()
+                f = np.cumprod(1 + e * (np.prod(1 + r[s].reshape(-1, 24), axis=1) - 1) + (1 - e) * (np.prod(1 + c[s].reshape(-1, 24), axis=1) - 1))
+                cade = lambda x: (x / np.maximum(1, np.maximum.accumulate(x)) - 1).min()  # noqa: E731
+                y |= {f"guadagno {p}": w[-1] - 1, f"caduta {p}": cade(w), f"investito {p}": e, f"quota fissa uguale, guadagno {p}": f[-1] - 1, f"quota fissa uguale, caduta {p}": cade(f)}
+            righe.append(y)
+    return pd.DataFrame(righe)
+
+
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("--v8", type=Path, required=True)
@@ -119,6 +157,6 @@ if __name__ == "__main__":
     x = a.parse_args()
     x.risultati.mkdir(parents=True, exist_ok=True)
     banco = B.Banco(B.C.orario())
-    for nome, d in (("accumulo", accumulo(banco, x.lavoro)), ("leva", leva(banco, x.v8))):
+    for nome, d in (("accumulo", accumulo(banco, x.lavoro)), ("leva", leva(banco, x.v8)), ("due_salvadanai", salvadanai(banco, x.v8))):
         d.to_csv(x.risultati / f"{nome}.csv", index=False, float_format="%.5g")
         print(nome, d.shape, flush=True)
