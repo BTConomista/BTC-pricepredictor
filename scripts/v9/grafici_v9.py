@@ -8,6 +8,7 @@ from pathlib import Path
 
 import giorni as G  # noqa: F401  (imposta i percorsi)
 import grafici as G2  # stile e colori di V2
+import matplotlib.colors
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -124,6 +125,38 @@ def famiglie(R: Path, dove: Path) -> None:
     ax.set_xlabel("Metodi in guadagno da gennaio 2024 al 7 dicembre 2025, dopo i costi")
     fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.01, 1 - 0.55 / fig.get_figheight()), ncol=3, frameon=False, fontsize=8.5)
     _fine(fig, dove, "famiglie.png", "Scegliere il budget guardando solo fino al 2023: quanti vanno in positivo dopo", "Se una regola fa salire anche i segnali «a caso», non migliora il metodo: aggiunge una sua previsione sul mercato", 1 - 0.95 / fig.get_figheight())
+
+
+COLONNE = {"tutto, sempre": "tutto il\nbudget,\nsempre", "fissa": "quota\nfissa", "probabilità": "probabi-\nlità", "ultimi risultati": "ultimi\nrisultati", "rischio": "rischio", "giocata": "stop e\nobiettivi", "climi": "climi\nadatti", "mercato": "mercato", "probabilità dei modelli": "modelli",
+           "notizie e sentiment": "notizie", "due insieme": "due\nregole", "meno cambi": "meno\ncambi", "tutte insieme": "tutte le\nregole\ninsieme"}
+SCALA = ("#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e")      # una tinta sola, dal chiaro allo scuro
+
+
+def matrice(R: Path, dove: Path) -> None:
+    """Ogni tipo di metodo con ogni tipo di budget: quanti in guadagno dal 2023, media tra le famiglie e tra le regole del gruppo."""
+    d = pd.read_csv(R / "famiglie_e_regole.csv")
+    d = d[d["famiglia"] != "luna"]
+    d["gruppo"] = d["regola"].map(pd.read_csv(R / "regole.csv").drop_duplicates("regola").set_index("regola")["gruppo"])
+    q = d.pivot_table(index="fonte", columns="gruppo", values="in_positivo dal 2023")
+    q["tutto, sempre"] = d[d["regola"] == "fissa 100%"].groupby("fonte")["in_positivo dal 2023"].mean()
+    q = q[list(COLONNE)].sort_values("tutto, sempre", ascending=False) * 100
+    q = pd.concat([q.drop(index="a caso"), q.loc[["a caso"]]])
+    y, x = np.arange(len(q)) + np.r_[np.zeros(len(q) - 1), 0.25], np.arange(q.shape[1]) + np.r_[0, np.full(q.shape[1] - 1, 0.15)]      # staccati i segnali a caso e il budget pieno
+    colore = matplotlib.colors.LinearSegmentedColormap.from_list("blu", SCALA)
+    fig, ax = plt.subplots(figsize=(9, 0.4 * len(q) + 2.0))
+    for i, riga in enumerate(q.to_numpy()):
+        for j, v in enumerate(riga):
+            ax.add_patch(plt.Rectangle((x[j] - 0.48, y[i] - 0.46), 0.96, 0.92, color=colore(v / 100), lw=0))
+            ax.text(x[j], y[i], numero(v), ha="center", va="center", fontsize=9, color="white" if v > 58 else INCHIOSTRO)
+    ax.set_xlim(-0.5, x[-1] + 0.5)
+    ax.set_ylim(y[-1] + 0.5, -0.5)
+    ax.set_yticks(y, ["Segnali tirati a caso" if k == "a caso" else k[0].upper() + k[1:] for k in q.index])
+    ax.set_xticks(x, [COLONNE[k] for k in q.columns], fontsize=8, linespacing=1.05, va="baseline")
+    ax.xaxis.tick_top()
+    ax.tick_params(length=0)
+    ax.grid(visible=False)
+    ax.spines[:].set_visible(False)
+    _fine(fig, dove, "matrice.png", "Ogni tipo di metodo con ogni tipo di budget: quanti vanno in guadagno", "Su 100 metodi, dal 2023 al 7 dicembre 2025, dopo i costi. Chi resta sempre fermo non conta tra i guadagni", 1 - 0.62 / fig.get_figheight())
 
 
 CORTI = {"Prezzo sopra la media a 200 giorni": "Media 200", "MACD 12-26-9 giornaliero": "MACD", "RSI 14 giornaliero": "RSI", "Supertrend 10/3 giornaliero": "Supertrend", "Nasdaq sopra la media a 200 giorni": "Nasdaq forte", "Dollaro sotto la media a 200 giorni": "dollaro debole",
@@ -245,6 +278,6 @@ if __name__ == "__main__":
     a.add_argument("--risultati", type=Path, default=BASE / "risultati")
     a.add_argument("--dove", type=Path, default=BASE)
     x = a.parse_args()
-    for f in (positivi, abilita, famiglie, famosi, uso_reale, modello_a_ore, fortuna):
+    for f in (positivi, abilita, famiglie, matrice, famosi, uso_reale, modello_a_ore, fortuna):
         f(x.risultati, x.dove)
         print(f.__name__, flush=True)
