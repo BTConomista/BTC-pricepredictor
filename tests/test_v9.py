@@ -654,6 +654,28 @@ def test_da_ogni_partenza():
             np.testing.assert_allclose(y[:, k], np.prod(1 + w[:, k:k + n], axis=1) - 1)
 
 
+def test_in_guadagno_in_tutti_i_periodi():
+    """Serve un guadagno in ognuno dei cinque periodi: chi ne sbaglia uno, o non investe mai, non conta."""
+    import altre_idee
+    A = np.zeros((1, B.SETTIMANE, 4), np.float32)
+    A[0, :, 0] = 0.001                                                          # sempre in guadagno
+    A[0, :, 1] = 0.001
+    A[0, E.settimane("da Trump in carica"), 1] = -0.0001                        # perde solo nell'ultimo periodo
+    A[0, E.settimane("dal 2023"), 2] = 0.01                                     # fermo fino al 2022
+    assert altre_idee.sempre_in_guadagno(A).tolist() == [[True, False, False, False]]
+
+
+def test_segnali_spostati():
+    """Si spostano le posizioni, non i guadagni: ogni giorno guadagna il rendimento vero di quel giorno."""
+    import altre_idee
+    caso = np.random.default_rng(3)
+    x, r = caso.integers(0, 2, (G.T, 3)).astype(np.float32), caso.normal(0, 0.03, G.T).astype(np.float32)
+    q = altre_idee.segnali_spostati({"g": x * r[:, None], "x": x, "u": 0 * x, "s": x, "e": x}, r, 10)
+    np.testing.assert_array_equal(q["s"][70:], x[:-70])
+    np.testing.assert_array_equal(q["s"][:70], x[-70:])
+    np.testing.assert_allclose(q["g"], q["s"] * r[:, None])
+
+
 def test_che_cosa_succede_dopo():
     """Il guadagno dopo g giorni parte dal giorno segnato, i giorni senza ancora un esito non contano, un buco lungo apre un altro episodio."""
     import altre_idee

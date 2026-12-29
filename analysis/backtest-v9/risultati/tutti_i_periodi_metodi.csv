@@ -1,0 +1,74 @@
+tipo,metodo,in guadagno in tutti i periodi a budget pieno,spostando i segnali,con quante regole,"con quante regole, spostando i segnali",p,p contando tutti i metodi
+metodi famosi,Incrocio d'oro: media 50 giorni sopra la 200,False,0.14528,2,24.981,0.81643,1
+metodi famosi,Prezzo sopra la media a 200 giorni,False,0.1477,5,25.736,0.62802,1
+metodi famosi,Prezzo sopra la media a 20 settimane,False,0.1816,12,27.496,0.47343,1
+metodi famosi,Prezzo sopra la media a 50 giorni,True,0.16949,85,26.484,0.11111,0.98309
+metodi famosi,MACD 12-26-9 giornaliero,False,0.17191,12,25.404,0.47101,1
+metodi famosi,"RSI 14 giornaliero: compra sotto 30, vendi sopra 70",False,0.22034,35,29.971,0.29952,1
+metodi famosi,"RSI 14 a 4 ore: compra sotto 30, vendi sopra 70",False,0.15738,14,24.683,0.44928,1
+metodi famosi,Bollinger 20/2 giornaliero: compra sotto la banda bassa,False,0.1937,5,27.678,0.63285,1
+metodi famosi,Bollinger 20/2 giornaliero: compra sopra la banda alta,False,0.16707,11,25.799,0.47101,1
+metodi famosi,Supertrend 10/3 giornaliero,False,0.16465,0,28.593,1,1
+metodi famosi,Supertrend 10/3 a 4 ore,False,0.13559,45,20.441,0.16908,0.99517
+metodi famosi,Rottura dei massimi di 20 giorni (Tartarughe),False,0.1816,9,27.659,0.53382,1
+metodi famosi,Ichimoku giornaliero: prezzo sopra la nuvola,True,0.15254,107,24.625,0.062802,0.92512
+metodi famosi,Momento: Bitcoin su negli ultimi 30 giorni,True,0.14286,78,23.91,0.096618,0.98309
+metodi famosi,Struttura del mercato a 4 ore (Smart Money),True,0.15738,98,23.959,0.050725,0.91304
+metodi famosi,Ritorno sull'order block a 4 ore (Smart Money),False,0.058111,41,10.857,0.074879,0.99275
+metodi famosi,"Compra il ribasso: dopo -5% in 24 ore, per 3 giorni",False,0.084746,25,12.678,0.1401,0.99758
+metodi famosi,Rimbalzo di Fibonacci giornaliero,True,0.17676,96,23.46,0.091787,0.95652
+metodi famosi,Solo il lunedì,False,0,8,10,1,1
+metodi famosi,Solo il fine settimana,False,0,4,4,1,1
+metodi famosi,Solo nelle ore della borsa USA,False,0,0,0,1,1
+metodi famosi,Solo dalle 21 alle 23 UTC,False,0,0,0,1,1
+metodi famosi,Solo a cavallo del cambio di mese,False,0.12107,5,18.591,0.53865,1
+metodi famosi,Solo da novembre ad aprile,False,0.27119,1,30.048,0.92271,1
+metodi famosi,Il gap del CME si chiude,False,0.14286,4,19.252,0.57729,1
+metodi famosi,Compra la paura (Fear & Greed basso),False,0.13559,7,20.482,0.43478,1
+metodi famosi,Compra quando il funding è negativo,False,0.065375,13,10.477,0.19082,1
+metodi famosi,Compra quando gli ETF comprano (5 sedute),False,0.0048426,0,1.5666,1,1
+metodi famosi,Compra quando il premio Coinbase è positivo,False,0.11864,15,20.414,0.3744,1
+metodi famosi,Compra quando la folla è corta (conti long/short bassi),True,0.094431,109,14.269,0.038647,0.62319
+metodi famosi,M2 globale in crescita 12 settimane prima,False,0.16223,1,25.506,0.93961,1
+metodi famosi,Nasdaq sopra la media a 200 giorni,False,0.13075,7,23.547,0.70048,1
+metodi famosi,Dollaro sotto la media a 200 giorni,True,0.12833,102,21.799,0.050725,0.9058
+metodi famosi,VIX in calo da 30 giorni,False,0.11622,26,20.099,0.25845,1
+metodi famosi,MVRV basso rispetto agli ultimi 2 anni,False,0.16465,1,21.4,0.54348,1
+metodi famosi,Prezzo sotto la Power Law,True,0.18886,95,26.995,0.1256,0.97826
+metodi famosi,"Stessa fase dei cicli dell'halving, 90 giorni",True,0.1477,97,24.366,0.082126,0.94203
+metodi famosi,"Le 25 situazioni passate più simili, a 7 giorni",True,0.18886,139,27.182,0.019324,0.68599
+metodi famosi,Griglia: compra i ribassi e vendi i rialzi del mese,False,0.024213,1,3.9952,0.50725,1
+metodi famosi,Meno Bitcoin quando si muove troppo,False,0.067797,10,17.63,0.6256,1
+metodi famosi,Voto di tutti i segnali di tendenza,False,0.014528,2,4.0896,0.41546,1
+metodi famosi,"Gradient boosting su tutti i dati, a 7 giorni",False,0.21792,25,28.901,0.33816,1
+metodi famosi,"Rete neurale su tutti i dati, a 1 giorno",True,0.048426,116,11.109,0.014493,0.1087
+metodi famosi,"Gradient boosting sulle ore, a 24 ore",True,0.033898,91,5.7845,0.012077,0.05314
+metodi famosi,"Chronos-2 (Amazon), a 1 giorno",False,0.079903,7,15.138,0.4372,1
+metodi famosi,"TimesFM (Google), a 1 giorno",False,0.067797,3,13.831,0.65217,1
+notizie e sentiment,Notizie: titoli più buoni del solito,True,0.12349,67,21.719,0.11111,0.98792
+notizie e sentiment,Notizie: titoli più cattivi del solito,False,0.14528,6,23.034,0.63043,1
+notizie e sentiment,Notizie: il tono migliora da 30 giorni,False,0.14528,21,23.84,0.35024,1
+notizie e sentiment,Notizie: si parla di crolli molto più del solito,False,0.15496,9,22.528,0.44444,1
+notizie e sentiment,Twitter più rialzista del solito,False,0.15496,14,24.01,0.41304,1
+notizie e sentiment,Reddit più rialzista del solito,False,0.14044,50,23.799,0.18116,0.99517
+notizie e sentiment,Giornali di economia: il tono migliora da 30 giorni,False,0.16707,25,27.228,0.3285,1
+notizie e sentiment,Paura in borsa (Fear & Greed delle azioni basso),False,0.17918,4,23.613,0.61594,1
+notizie e sentiment,Piccoli investitori pessimisti (AAII),False,0.17918,24,25.494,0.31159,1
+notizie e sentiment,Paura nelle opzioni USA (put/call alto),False,0.084746,1,14.722,0.85024,1
+notizie e sentiment,Incertezza sui dazi in calo da 30 giorni,False,0.14528,17,23.102,0.36957,1
+notizie e sentiment,Trump scrive di dazi meno del solito,False,0.026634,2,6.293,0.37198,1
+notizie e sentiment,Trump scrive di cripto più del solito,False,0.062954,0,7.8765,1,1
+combinazioni classiche,Prezzo sopra la media a 200 giorni + MACD 12-26-9 giornaliero,False,0.13801,3,21.38,0.6715,1
+combinazioni classiche,Prezzo sopra la media a 200 giorni + RSI 14 giornaliero,False,0.14044,0,18.584,1,1
+combinazioni classiche,Prezzo sopra la media a 200 giorni + Supertrend 10/3 giornaliero,False,0.17433,1,26.421,0.79952,1
+combinazioni classiche,Prezzo sopra la media a 200 giorni + Nasdaq sopra la media a 200 giorni,False,0.16465,5,25.717,0.60628,1
+combinazioni classiche,Prezzo sopra la media a 200 giorni + Dollaro sotto la media a 200 giorni,False,0.09201,49,16.981,0.10628,0.99275
+combinazioni classiche,Prezzo sopra la media a 200 giorni + M2 globale in crescita 12 settimane prima,False,0.15981,1,22.775,0.77295,1
+combinazioni classiche,"Prezzo sopra la media a 200 giorni + Stessa fase dei cicli dell'halving, 90 giorni",False,0.15738,22,24.973,0.2971,1
+combinazioni classiche,Prezzo sopra la media a 200 giorni + Notizie: titoli più buoni del solito,True,0.15254,85,22.332,0.086957,0.96377
+combinazioni classiche,Prezzo sopra la media a 200 giorni + Compra la paura (Fear & Greed basso),False,0.10654,2,15.322,0.44928,1
+combinazioni classiche,Incrocio d'oro + MACD 12-26-9 giornaliero,False,0.15981,1,22.949,0.84541,1
+combinazioni classiche,Momento + Twitter più rialzista del solito,True,0.16465,63,23.772,0.13527,0.99275
+combinazioni classiche,Compra la paura (Fear & Greed basso) + MVRV basso rispetto agli ultimi 2 anni,False,0.1138,0,14.47,1,1
+combinazioni classiche,Nasdaq sopra la media a 200 giorni + Dollaro sotto la media a 200 giorni + VIX in calo da 30 giorni,True,0.10169,93,16.356,0.048309,0.82126
+combinazioni classiche,Prezzo sopra la media a 200 giorni + MACD 12-26-9 giornaliero + Nasdaq sopra la media a 200 giorni + Dollaro sotto la media a 200 giorni + M2 globale in crescita 12 settimane prima,True,0.12107,134,16.838,0.0072464,0.26087

@@ -7,6 +7,7 @@ Anno per anno: i metodi conosciuti con tutto il budget, e con tutte le regole ch
 Halving e tendenza: che cosa ha fatto il prezzo dopo i giorni in cui le due regole erano d'accordo o in disaccordo.
 Media delle regole: invece di sceglierne una, il budget medio di tutte quelle che guardano mercato, notizie e modelli.
 Partenze: quante volte si è in guadagno dopo 6 mesi, 1, 2 e 3 anni cominciando in una settimana qualunque, non solo nel 2023 o nel 2024.
+Tutti i periodi: quanti metodi conosciuti sono in guadagno in ognuno dei cinque periodi, con ogni regola di budget, e quanti lo sarebbero con i segnali spostati nel tempo.
 
     python scripts/v9/altre_idee.py --v8 CARTELLA --lavoro CARTELLA
 """
@@ -31,6 +32,7 @@ FINESTRA = 36                                                                  #
 PARTI = (0, 0.10, 0.25, 0.50, 0.75, 1)                                         # due salvadanai: quanto capitale tiene Bitcoin e basta
 LETTE = ("con il ciclo dell'halving (compra nei mesi 0-18 e 30-48)", "con la tendenza dei 50 giorni", "con la tendenza dei 200 giorni", "contro la tendenza dei 200 giorni", "oscillazioni di Bitcoin al 40% l'anno", "oscillazioni di Bitcoin al 20% l'anno", "meno budget quando la borsa ha paura (15 diviso VIX)", "solo con VIX sopra 20",
          "Fear & Greed: contro la folla", "Fear & Greed: con la folla", "Fear & Greed: compra solo sotto 25, vendi solo sopra 75", "giornali di economia: con il tono")                                       # quelle che oggi_budget.py legge ogni giorno, scelte a risultati già visti
+OGNUNO = ("2018-22", "dal 2023", "dal 2024", "dall'elezione di Trump", "da Trump in carica")
 DURATE = {"6 mesi": 26, "1 anno": 52, "2 anni": 104, "3 anni": 156}           # settimane
 DOPO, PAUSA = (7, 30, 90, 180), 30                                             # giorni guardati dopo; con un buco più lungo di così è un altro episodio
 LEVE, PRESTITO = (1, 1.5, 2, 3, 5), 0.10                                       # quante volte la posizione del metodo; interesse annuo sulla parte presa in prestito
@@ -242,6 +244,34 @@ def partenze(b: B.Banco, v8: Path, lavoro: Path) -> pd.DataFrame:
     return pd.DataFrame(righe)
 
 
+def sempre_in_guadagno(A: np.ndarray) -> np.ndarray:
+    """A: guadagni regole x settimane x metodi. Vero se il metodo, con quella regola, è in guadagno in ognuno dei cinque periodi. Chi non ha mai investito non conta."""
+    L = np.log1p(np.asarray(A, float))
+    return np.stack([L[:, E.settimane(p)].sum(1) > 1e-6 for p in OGNUNO]).all(0)
+
+
+def segnali_spostati(d: dict, r: np.ndarray, settimane: int) -> dict[str, np.ndarray]:
+    """Le posizioni di `settimane` settimane prima, girando in tondo, ma con i rendimenti veri del giorno."""
+    q = {k: np.roll(d[k], 7 * settimane, axis=0) for k in "xuse"}
+    return q | {"g": q["x"] * r[:, None]}
+
+
+def tutti_i_periodi(b: B.Banco, v8: Path, lavoro: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """La fortuna: gli stessi segnali spostati nel tempo da 1 a 413 settimane, girando in tondo, con i budget ricalcolati. I metodi che operano dentro la giornata, quando si spostano, usano la loro posizione media di ogni giorno."""
+    g, r = E.impianto(b, lavoro), b.r["1d"].astype(np.float32)
+    T, d = famosi.metodi(b, v8, lavoro)
+    noti = (T["tipo"] != "riferimenti").to_numpy()
+    T, d = T[noti].reset_index(drop=True), {k: np.asarray(v, np.float32)[:, noti] for k, v in d.items()}
+    corri = lambda x: sempre_in_guadagno(M.corri({k: np.ascontiguousarray(v) for k, v in x.items()}, g["R"], g["contesto"], g["calendario"], g["climi"], E.COSTO, np.ones(len(T), np.float32), g["tratto"])[0])  # noqa: E731
+    vero, finti = corri(d), np.stack([corri(segnali_spostati(d, r, w)) for w in range(1, B.SETTIMANE)])      # spostamenti x regole x metodi
+    n, caso = vero.sum(1), finti.sum(2)
+    quante, per_caso = vero.sum(0), finti.sum(1)
+    (da_sola, con_tutte), (da_solo, con_tutti) = (rapporto._rarita(v[:, None].astype(float), c[:, :, None].astype(float)) for v, c in ((n, caso), (quante, per_caso)))
+    regole = pd.DataFrame({"gruppo": g["R"]["gruppo"], "regola": g["R"]["nome"], "metodi": len(T), "in guadagno in tutti i periodi": n, "spostando i segnali, in media": caso.mean(0), "spostando i segnali, 95%": np.quantile(caso, 0.95, axis=0), "p": da_sola[:, 0], "p contando tutte le regole": con_tutte[:, 0]})
+    metodi = T.assign(**{"in guadagno in tutti i periodi a budget pieno": vero[0], "spostando i segnali": finti[:, 0].mean(0), "con quante regole": quante, "con quante regole, spostando i segnali": per_caso.mean(0), "p": da_solo[:, 0], "p contando tutti i metodi": con_tutti[:, 0]})
+    return regole, metodi
+
+
 def caduta(f: np.ndarray, d: dict, z: slice) -> float:
     """La caduta peggiore dal massimo, a fine settimana, usando ogni giorno la quota f del metodo d."""
     cambi = np.abs(f * d["s"] - np.r_[0, f[:-1] * d["e"][:-1]]) + f * d["u"]
@@ -313,9 +343,10 @@ if __name__ == "__main__":
     x.risultati.mkdir(parents=True, exist_ok=True)
     banco = B.Banco(B.C.orario())
     for nome, f in (("accumulo", lambda: accumulo(banco, x.lavoro)), ("leva", lambda: leva(banco, x.v8)), ("due_salvadanai", lambda: salvadanai(banco, x.v8)), ("anno_per_anno", lambda: anno_per_anno(banco, x.v8, x.lavoro)), ("halving_e_tendenza", lambda: halving_e_tendenza(banco, x.lavoro)),
-                    ("media_delle_regole", lambda: media_delle_regole(banco, x.lavoro)), ("partenze", lambda: partenze(banco, x.v8, x.lavoro))):
+                    ("media_delle_regole", lambda: media_delle_regole(banco, x.lavoro)), ("partenze", lambda: partenze(banco, x.v8, x.lavoro)), ("tutti_i_periodi", lambda: tutti_i_periodi(banco, x.v8, x.lavoro))):
         if x.solo not in (None, nome):
             continue
         d = f()
-        d.to_csv(x.risultati / f"{nome}.csv", index=False, float_format="%.5g")
-        print(nome, d.shape, flush=True)
+        for fine, t in (("", d),) if isinstance(d, pd.DataFrame) else zip(("", "_metodi"), d):
+            t.to_csv(x.risultati / f"{nome}{fine}.csv", index=False, float_format="%.5g")
+            print(nome + fine, t.shape, flush=True)

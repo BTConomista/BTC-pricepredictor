@@ -1,0 +1,165 @@
+gruppo,regola,metodi,in guadagno in tutti i periodi,"spostando i segnali, in media","spostando i segnali, 95%",p,p contando tutte le regole
+fissa,fissa 100%,73,17,9.201,18,0.072464,0.70048
+fissa,fissa 50%,73,20,12.811,21.4,0.091787,0.81159
+fissa,fissa 25%,73,22,14.666,24,0.099034,0.82609
+fissa,fissa 10%,73,22,15.77,25.4,0.14493,0.88647
+fissa,"importo fisso, rivisto a gennaio",73,18,9.7772,19,0.070048,0.68357
+fissa,"importo fisso del 25%, rivisto a gennaio",73,23,14.971,24.4,0.084541,0.76812
+probabilità,"tutto se ha azzeccato più del 50% dei giorni, 90 giorni",73,13,7.7385,15,0.1087,0.83092
+probabilità,"in proporzione alla probabilità (0 al 50%, tutto al 60%), 90 giorni",73,9,9.2203,17,0.5314,1
+probabilità,"tutto se ha azzeccato più del 50% dei giorni, un anno",73,13,6.6077,12.4,0.05314,0.6401
+probabilità,"in proporzione alla probabilità (0 al 50%, tutto al 60%), un anno",73,4,4.247,10,0.54589,1
+probabilità,"tutto se ha azzeccato più del 50% dei giorni, tutto il passato",73,15,8.3051,15.4,0.077295,0.72947
+probabilità,"in proporzione alla probabilità (0 al 50%, tutto al 60%), tutto il passato",73,14,8.1429,16,0.10628,0.83575
+probabilità,"tutto se ha azzeccato più del 53%, un anno",73,5,3.2131,7,0.22222,0.96135
+probabilità,"tutto se ha azzeccato più del 55%, un anno",73,1,1.1429,3,0.65942,1
+probabilità,"Kelly intero, un anno",73,14,7.3947,15,0.07971,0.69807
+probabilità,"mezzo Kelly, un anno",73,11,6.109,13,0.10386,0.83092
+probabilità,"un quarto di Kelly, un anno",73,7,5.0533,11,0.25362,0.98068
+probabilità,"Kelly intero, tutto il passato",73,13,6.1041,13.4,0.060386,0.69807
+probabilità,"mezzo Kelly, tutto il passato",73,13,6.0775,13,0.065217,0.69565
+probabilità,"un quarto di Kelly, tutto il passato",73,13,7.0944,15,0.091787,0.8285
+probabilità,"un decimo di Kelly, tutto il passato",73,16,7.8547,15.4,0.05314,0.63768
+probabilità,Kelly intero sulle giocate,73,16,6.8765,14.4,0.036232,0.5
+probabilità,un quarto di Kelly sulle giocate,73,15,5.9976,13,0.033816,0.44928
+probabilità,"in proporzione a quanto è sicuro il guadagno passato, 90 giorni",73,16,9.6247,17,0.10145,0.75845
+probabilità,"in proporzione a quanto è sicuro il guadagno passato, un anno",73,6,5.23,12,0.39614,0.99517
+probabilità,"in proporzione a quanto è sicuro il guadagno passato, tutto il passato",73,10,5.2058,12,0.11594,0.85024
+probabilità,"tutto se il guadagno passato è sicuro all'80%, un anno",73,7,5.8499,11.4,0.36715,0.99517
+probabilità,"tutto se il guadagno passato è sicuro al 90%, tutto il passato",73,9,2.7651,8,0.050725,0.60145
+probabilità,"tutto se il guadagno passato è sicuro al 95%, tutto il passato",73,6,1.7676,6,0.057971,0.74879
+ultimi risultati,solo se è in guadagno negli ultimi 7 giorni,73,14,5.7119,12,0.036232,0.45894
+ultimi risultati,solo se è in guadagno negli ultimi 14 giorni,73,17,9.8378,18,0.077295,0.70048
+ultimi risultati,solo se è in guadagno negli ultimi 30 giorni,73,26,13.416,23,0.016908,0.35266
+ultimi risultati,solo se è in guadagno negli ultimi 60 giorni,73,20,9.937,18.4,0.041063,0.47343
+ultimi risultati,solo se è in guadagno negli ultimi 90 giorni,73,20,9.7748,17,0.031401,0.39855
+ultimi risultati,solo se è in guadagno in 6 mesi,73,18,8.9201,16,0.048309,0.55072
+ultimi risultati,solo se è in guadagno in un anno,73,15,8.569,17,0.099034,0.75604
+ultimi risultati,solo se è in perdita negli ultimi 7 giorni,73,9,5.8959,14,0.18357,0.96135
+ultimi risultati,solo se è in perdita negli ultimi 30 giorni,73,5,4.8015,10,0.44686,1
+ultimi risultati,solo se è in perdita negli ultimi 90 giorni,73,12,7.4092,15,0.14251,0.8744
+ultimi risultati,solo se è in perdita in un anno,73,7,8.4358,14,0.71014,1
+ultimi risultati,"tutto se è in guadagno in 90 giorni, altrimenti un quarto",73,16,8.9249,17.4,0.084541,0.72947
+ultimi risultati,solo se la curva dei guadagni è sopra la sua media di 30 giorni,73,19,8.1816,15.4,0.028986,0.31884
+ultimi risultati,solo se la curva dei guadagni è sopra la sua media di 90 giorni,73,24,10.38,19,0.014493,0.24396
+ultimi risultati,solo se la curva dei guadagni è sopra la sua media di 200 giorni,73,13,8.4552,16.4,0.157,0.9058
+ultimi risultati,solo se la curva dei guadagni è sotto la sua media di 90 giorni,73,7,4.6489,10,0.20531,0.96135
+ultimi risultati,"fermo dopo 2 giocate perse di fila, finché non ne azzecca una",73,13,8.8257,16,0.16908,0.91787
+ultimi risultati,"fermo dopo 3 giocate perse di fila, finché non ne azzecca una",73,14,8.8039,17,0.1401,0.8744
+ultimi risultati,"fermo dopo 5 giocate perse di fila, finché non ne azzecca una",73,14,9.1138,17.4,0.14251,0.9058
+ultimi risultati,solo dopo una giocata vinta,73,15,9.3971,17,0.11111,0.78986
+ultimi risultati,solo dopo una giocata persa,73,8,8.9128,15,0.63768,1
+ultimi risultati,solo se ha vinto più di metà delle ultime giocate,73,8,7.8402,14,0.51691,1
+ultimi risultati,"martingala: raddoppia dopo ogni perdita, da un ottavo",73,21,16.08,25,0.18599,0.91546
+ultimi risultati,"martingala: raddoppia dopo ogni perdita, da un trentaduesimo",73,28,20.913,29,0.11836,0.79227
+ultimi risultati,"antimartingala: raddoppia dopo ogni vincita, da un ottavo",73,14,10.385,18,0.21014,0.93478
+ultimi risultati,"d'Alembert: +10 punti dopo una perdita, −10 dopo una vincita",73,19,15.508,24.4,0.26812,0.9686
+ultimi risultati,"d'Alembert al contrario: +10 punti dopo una vincita, −10 dopo una perdita",73,10,9.1889,18,0.40821,0.99517
+ultimi risultati,"meno budget man mano che il metodo scende dal massimo, zero a −10%",73,2,2.523,8,0.57971,1
+ultimi risultati,"meno budget man mano che il metodo scende dal massimo, zero a −20%",73,4,3.0605,8,0.31643,0.99517
+ultimi risultati,"meno budget man mano che il metodo scende dal massimo, zero a −40%",73,11,4.4165,10,0.043478,0.61111
+ultimi risultati,"più budget man mano che il metodo scende dal massimo, tutto a −20%",73,23,13.828,24,0.077295,0.70048
+rischio,"budget per avere oscillazioni del 20% l'anno, dagli ultimi 30 giorni del metodo",73,21,10.625,18.4,0.031401,0.42512
+rischio,"budget per avere oscillazioni del 40% l'anno, dagli ultimi 30 giorni del metodo",73,17,9.4504,17,0.065217,0.69565
+rischio,"budget per avere oscillazioni del 20% l'anno, dagli ultimi 90 giorni del metodo",73,15,10.075,18,0.14493,0.8913
+rischio,"budget per avere oscillazioni del 40% l'anno, dagli ultimi 90 giorni del metodo",73,16,9.3584,17,0.086957,0.75604
+rischio,fermo fino a fine mese dopo −5%,73,20,9.1453,16,0.02657,0.33575
+rischio,fermo fino a fine mese dopo −10%,73,15,9.5351,17.4,0.11594,0.85024
+rischio,fermo fino a fine mese dopo +10%,73,22,10.828,20,0.033816,0.47585
+rischio,fermo fino a fine mese dopo −5% o +10%,73,29,14.571,23.4,0.014493,0.27295
+rischio,"si salva l'80% del capitale di gennaio (CPPI, 3 volte il cuscino)",73,12,6.3995,14,0.077295,0.78019
+rischio,"si salva l'80% del massimo raggiunto (TIPP, 3 volte il cuscino)",73,10,3.0121,7,0.028986,0.3744
+rischio,"si salva il 90% del massimo raggiunto (TIPP, 5 volte il cuscino)",73,2,1.1913,3,0.29469,0.99034
+giocata,stop alla giocata a −3%,73,16,6.3923,13.4,0.012077,0.24879
+giocata,stop alla giocata a −5%,73,16,7.1332,14,0.024155,0.35749
+giocata,stop alla giocata a −10%,73,13,8.6973,15.4,0.14251,0.90338
+giocata,obiettivo della giocata a +5%,73,10,9.7458,17,0.47343,1
+giocata,obiettivo della giocata a +10%,73,9,9.1961,16,0.49758,1
+giocata,stop a −5% e obiettivo a +10%,73,12,7.6901,14,0.13043,0.86957
+giocata,"mediare al ribasso: un quarto, più un quarto ogni −3%",73,24,15.007,26,0.10386,0.76087
+giocata,"aggiungere quando va bene: un quarto, più un quarto ogni +3%",73,23,10.211,19.4,0.024155,0.2971
+giocata,entrare un quinto al giorno,73,19,9.8596,18,0.050725,0.62802
+giocata,entrare un ventesimo al giorno,73,21,11.16,20,0.045894,0.5942
+giocata,solo i primi 3 giorni di ogni giocata,73,5,7.3341,13,0.79469,1
+giocata,solo i primi 10 giorni di ogni giocata,73,10,8.5085,15,0.35507,0.99034
+giocata,solo dopo 3 giorni che il segnale regge,73,18,9.8838,18,0.065217,0.70048
+climi,solo nel clima in cui finora ha guadagnato: tendenza e volatilità,73,10,6.0533,12,0.13768,0.9058
+climi,in proporzione a quanto è sicuro il guadagno passato nello stesso clima: tendenza e volatilità,73,10,3.8257,8,0.038647,0.54106
+climi,solo nel clima in cui finora ha guadagnato: Fear & Greed,73,17,6.8692,15,0.036232,0.42512
+climi,in proporzione a quanto è sicuro il guadagno passato nello stesso clima: Fear & Greed,73,3,4.1913,10,0.66908,1
+climi,solo nel clima in cui finora ha guadagnato: tono delle notizie,73,10,6.6901,14,0.19082,0.94686
+climi,in proporzione a quanto è sicuro il guadagno passato nello stesso clima: tono delle notizie,73,8,4.1864,10,0.11353,0.88889
+climi,solo nel clima in cui finora ha guadagnato: giorno della settimana,73,5,5.4431,12,0.53865,1
+climi,in proporzione a quanto è sicuro il guadagno passato nello stesso clima: giorno della settimana,73,5,3.5981,9,0.26087,0.98792
+probabilità,"la quota fissa che finora avrebbe reso di più (0, 25, 50, 75 o 100%)",73,13,6.0508,13,0.057971,0.69082
+mercato,con la tendenza dei 50 giorni,73,31,21.056,32,0.07971,0.66908
+mercato,con la tendenza dei 200 giorni,73,10,5.6247,12,0.1087,0.85024
+mercato,contro la tendenza dei 200 giorni,73,12,14.523,28,0.59903,1
+mercato,oscillazioni di Bitcoin al 20% l'anno,73,17,13.01,21.4,0.24879,0.95652
+mercato,oscillazioni di Bitcoin al 40% l'anno,73,19,10.232,19,0.060386,0.62802
+mercato,oscillazioni di Bitcoin al 60% l'anno,73,18,9.4286,17.4,0.05314,0.61836
+mercato,"oscillazioni al 40% l'anno, con la volatilità prevista",73,19,12.162,21,0.11594,0.83816
+mercato,solo quando Bitcoin è calmo,73,15,6.2615,13.4,0.033816,0.4686
+mercato,solo quando Bitcoin è agitato,73,14,11.443,19.4,0.28986,0.98068
+mercato,meno budget quando la borsa ha paura (15 diviso VIX),73,11,6.5303,13,0.12802,0.85024
+mercato,solo con VIX sotto 20,73,6,4.0969,8,0.21981,0.95894
+mercato,solo con VIX sopra 20,73,27,21.659,33.4,0.26329,0.95652
+mercato,meno budget quando le opzioni si aspettano scosse,73,20,11.38,20,0.065217,0.67874
+mercato,più acquisti lontano dal massimo storico (tutto a −50%),73,20,15.91,27.4,0.25845,0.97343
+mercato,mai nel fine settimana,73,10,5.6852,13,0.14734,0.89372
+mercato,solo nel fine settimana,73,3,4.632,11,0.74396,1
+mercato,"fermo nei giorni di Fed, inflazione e lavoro",73,9,5.0048,11,0.11836,0.88647
+mercato,"solo nei giorni di Fed, inflazione e lavoro",73,13,9.8015,18,0.27053,0.9686
+mercato,contro la folla dei futures (funding),73,24,17.692,27,0.157,0.88647
+mercato,con la liquidità della Fed,73,11,9.5448,17,0.3744,0.99275
+mercato,con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),73,32,27.162,37,0.21498,0.93961
+mercato,con i soldi degli ETF,73,25,15.489,25.4,0.065217,0.66908
+probabilità dei modelli,in proporzione al modello a ore,73,17,14.438,24,0.34541,0.98792
+probabilità dei modelli,in proporzione alla media dei modelli di apprendimento automatico,73,12,8.3608,16,0.18841,0.93961
+probabilità dei modelli,"modelli di apprendimento automatico, tutto a 5 punti dal solito",73,13,8.4939,16,0.17391,0.90338
+probabilità dei modelli,con il consenso dei segnali tecnici,73,19,6.6925,14.4,0.012077,0.1715
+probabilità dei modelli,contro il consenso dei segnali tecnici,73,7,6.7337,15.4,0.41304,1
+notizie e sentiment,Fear & Greed: con la folla,73,20,12.397,21,0.086957,0.72947
+notizie e sentiment,Fear & Greed: contro la folla,73,11,7.3874,16,0.18841,0.93961
+notizie e sentiment,"Fear & Greed: compra solo sotto 25, vendi solo sopra 75",73,12,9.7215,21,0.29227,0.98792
+notizie e sentiment,titoli delle notizie: con il tono,73,12,7.5642,15,0.13043,0.85024
+notizie e sentiment,titoli delle notizie: contro il tono,73,14,10.571,20,0.22222,0.9686
+notizie e sentiment,social: con l'umore,73,12,10.046,19,0.2971,0.98792
+notizie e sentiment,social: contro l'umore,73,10,5.9879,13,0.14251,0.91787
+notizie e sentiment,giornali di economia: con il tono,73,13,8.4504,16,0.15217,0.88647
+notizie e sentiment,solo quando si parla poco di Bitcoin,73,13,8.615,18,0.17391,0.92754
+notizie e sentiment,solo quando si parla molto di Bitcoin,73,2,2.1138,5,0.57246,1
+notizie e sentiment,"meno budget con politica, guerre e dazi incerti",73,13,6.7506,14,0.084541,0.7029
+notizie e sentiment,"più budget con politica, guerre e dazi incerti",73,21,14.68,25,0.16425,0.88647
+notizie e sentiment,fermo quando i dazi sono in prima pagina,73,14,10.763,20,0.26329,0.97343
+notizie e sentiment,fermo per 3 giorni quando Trump scrive di dazi,73,8,3.7893,9.4,0.11111,0.8285
+notizie e sentiment,contro i piccoli investitori (AAII),73,18,11.564,21,0.14493,0.84783
+notizie e sentiment,con la paura delle opzioni (put/call di Chicago),73,14,8.54,17.4,0.1256,0.85024
+notizie e sentiment,Fear & Greed delle azioni: contro la folla,73,10,9.1961,18,0.38647,0.99517
+a caso,"budget a caso ogni settimana, 1",73,6,5.2663,13,0.38164,0.99517
+a caso,"budget a caso ogni settimana, 2",73,7,7.1792,14,0.49517,1
+a caso,"budget a caso ogni settimana, 3",73,18,8.3002,15,0.033816,0.3913
+a caso,"budget a caso ogni settimana, 4",73,19,9.3898,18.4,0.05314,0.57729
+a caso,"budget a caso ogni settimana, 5",73,12,5.6005,12,0.062802,0.64976
+due insieme,"mezzo Kelly, tutto il passato × oscillazioni di Bitcoin al 40% l'anno",73,13,5.5351,12,0.045894,0.60386
+due insieme,solo se è in guadagno in un anno × oscillazioni di Bitcoin al 40% l'anno,73,17,9.1186,17,0.067633,0.62802
+due insieme,solo se è in guadagno in un anno × con la tendenza dei 200 giorni,73,9,5.184,11,0.13043,0.87923
+due insieme,solo se è in guadagno in un anno × in proporzione al modello a ore,73,16,11.961,21,0.22947,0.93961
+due insieme,"in proporzione a quanto è sicuro il guadagno passato, tutto il passato × con la tendenza dei 200 giorni",73,8,3.4383,8,0.060386,0.73188
+due insieme,in proporzione al modello a ore × oscillazioni di Bitcoin al 40% l'anno,73,16,12.37,21.4,0.27295,0.9686
+due insieme,con la tendenza dei 200 giorni × oscillazioni di Bitcoin al 40% l'anno,73,15,9.3051,17,0.099034,0.82609
+due insieme,"meno budget man mano che il metodo scende dal massimo, zero a −20% × oscillazioni di Bitcoin al 40% l'anno",73,4,3.2107,8,0.33333,0.99517
+due insieme,con la tendenza dei 200 giorni × titoli delle notizie: con il tono,73,11,8.339,15,0.22705,0.96377
+due insieme,solo se è in guadagno in un anno × titoli delle notizie: con il tono,73,10,7.1768,13,0.21256,0.94203
+due insieme,"si salva l'80% del massimo raggiunto (TIPP, 3 volte il cuscino) × oscillazioni di Bitcoin al 40% l'anno",73,7,2.9782,7,0.067633,0.78019
+meno cambi,"oscillazioni di Bitcoin al 40% l'anno, solo spostamenti di oltre 20 punti",73,17,9.7312,17,0.065217,0.73188
+meno cambi,"in proporzione al modello a ore, solo spostamenti di oltre 20 punti",73,13,11.324,21,0.37923,0.99517
+meno cambi,"in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",73,10,5.3535,12.4,0.11594,0.87923
+meno cambi,"mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",73,12,5.9806,13,0.077295,0.78744
+meno cambi,"titoli delle notizie: con il tono, solo spostamenti di oltre 20 punti",73,14,10.269,19,0.22222,0.93961
+tutte insieme,media delle regole: probabilità,73,12,8.7046,16,0.23188,0.96135
+tutte insieme,media delle regole: ultimi risultati,73,20,11.341,20,0.062802,0.64976
+tutte insieme,media delle regole: notizie e sentiment,73,18,11.765,21,0.11836,0.85024
+tutte insieme,media di tutte le regole,73,19,11.874,20.4,0.096618,0.78986
+tutte insieme,ogni mese la regola che finora ha reso di più su questo metodo,73,16,14.061,23.4,0.33816,0.99034
+tutte insieme,ogni mese la regola che ha reso di più negli ultimi 12 mesi su questo metodo,73,8,6.2324,13,0.27778,0.98551
