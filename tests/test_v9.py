@@ -532,6 +532,28 @@ def test_seguire_il_migliore_tra_i_famosi():
     assert (x.loc[:301, ["metodo", "regola"]] == y.loc[:301, ["metodo", "regola"]]).all(axis=None) and x.loc[301, "dopo"] != y.loc[301, "dopo"]
 
 
+def test_registro_dal_vivo(tmp_path):
+    """I budget di ogni giorno si aggiungono e basta, uno al giorno; il conto torna con quello fatto a mano; una fonte che manca lascia il budget di prima."""
+    f, t = tmp_path / "vivo.csv", pd.Timestamp("2026-12-29 09:46", tz="UTC")
+    chiusure = pd.Series(np.linspace(60000, 50000, 230), pd.date_range(end=t.floor("D"), periods=230))
+    x = {"prezzo": 50000.0, "ora": t, "chiusure": chiusure, "modello": 0.2, "vix": 15.0, "vix del": t, "paura": 20, "paura del": t}
+    assert oggi.dal_vivo(f) is None
+    oggi.registra(t, x, f)
+    prima = f.read_text()
+    oggi.registra(t + pd.Timedelta(hours=5), x | {"prezzo": 1.0}, f)
+    assert f.read_text() == prima                                              # stesso giorno: niente
+    oggi.registra(t + pd.Timedelta(days=1), {k: v for k, v in x.items() if k != "paura"} | {"prezzo": 55000.0, "modello": 0.0}, f)
+    assert f.read_text().startswith(prima)
+    da, v = oggi.dal_vivo(f, 44000.0)
+    assert da == "2026-12-29T09:46:00Z"
+    assert v["fissa 100%"] == pytest.approx((1.1 - COSTO) * 0.8 - 1) and v["fissa 50%"] == pytest.approx((1.05 - COSTO / 2) * 0.9 - 1)
+    assert v["modello a ore di V8"] == pytest.approx((1.02 - COSTO * 0.2) * (1 - COSTO * 0.2) - 1)
+    assert v["Fear & Greed: contro la folla"] == pytest.approx((1.08 - COSTO * 0.8) * (1 - 0.8 * 0.2) - 1)
+    testo = oggi.pagina(t, x, pd.DataFrame({"regola": PUBBLICATE["nome"], "guadagno dal 2023": 0.1, "guadagno dal 2024": -0.2}), (da, v))
+    righe = [r for r in testo.splitlines() if r.startswith("|")]
+    assert len({r.count("|") for r in righe}) == 1 and "Dal vivo, dal 29/12/2026" in righe[0] and "−12,1%" in righe[-1]
+
+
 def test_modelli_uno_per_uno(tmp_path):
     """Ogni riga dell'elenco è davvero quel modello, letto «tutto sul lato più probabile»: i conti tornano con quelli fatti a mano."""
     g = np.random.default_rng(22)

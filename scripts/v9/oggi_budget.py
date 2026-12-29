@@ -1,7 +1,7 @@
 """Backtest V9: quanto Bitcoin direbbero di tenere oggi le regole di budget più semplici, per chi Bitcoin lo tiene e basta. È solo una lettura: nessuna regola è stata scelta guardando questi prezzi.
 
     python scripts/v9/oggi_budget.py                                           # stampa
-    python scripts/v9/oggi_budget.py --salva                                   # scrive analysis/backtest-v9/OGGI.md
+    python scripts/v9/oggi_budget.py --salva                                   # scrive analysis/backtest-v9/OGGI.md e aggiunge i budget di oggi a dal_vivo.csv
 
 Dati di adesso: candele Bitstamp degli ultimi 231 giorni (quelli messi da parte non si scaricano), Fear & Greed di alternative.me, VIX del Cboe, tono dei giornali di economia della Fed di San Francisco.
 """
@@ -24,7 +24,8 @@ import previsione as V7
 G1, ORA = pd.Timedelta(days=1), pd.Timedelta(hours=1)
 HALVING = pd.Timestamp("2024-04-20", tz="UTC")
 TENERE = G.BASE / "risultati" / "tenere_bitcoin.csv"
-PAGINA = G.BASE / "OGGI.md"
+PAGINA, REGISTRO = G.BASE / "OGGI.md", G.BASE / "dal_vivo.csv"
+COSTO = 0.001                                                                  # come nel backtest, per ogni cambio
 FONTI = {"paura": "https://api.alternative.me/fng/?limit=3", "vix": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv", "giornali": "https://www.frbsf.org/wp-content/uploads/news_sentiment_data.xlsx"}
 
 
@@ -116,17 +117,40 @@ def quote(x: dict, adesso: pd.Timestamp) -> list[tuple[str, float, str]]:
     return o
 
 
-def pagina(adesso: pd.Timestamp, x: dict, storia: pd.DataFrame) -> str:
+def registra(adesso: pd.Timestamp, x: dict, file=REGISTRO) -> None:
+    """Aggiunge i budget di oggi, al prezzo di adesso. Una volta al giorno; le righe già scritte non cambiano mai."""
+    nuovo = not file.exists()
+    if not nuovo and pd.read_csv(file)["letto_il"].str[:10].eq(f"{adesso:%Y-%m-%d}").any():
+        return
+    q = [(n, v) for n, v, _ in quote(x, adesso)] + [("modello a ore di V8", x["modello"]), ("metà Bitcoin, metà modello a ore di V8", 0.5 + x["modello"] / 2), ("fissa 100%", 1.0), ("fissa 50%", 0.5)]
+    with open(file, "a", encoding="utf-8") as f:
+        f.writelines((["letto_il,prezzo,regola,budget\n"] if nuovo else []) + [f'{adesso:%Y-%m-%dT%H:%M:%SZ},{x["prezzo"]:.2f},"{n}",{v:.4f}\n' for n, v in q])
+
+
+def dal_vivo(file=REGISTRO, prezzo: float | None = None) -> tuple[str, pd.Series] | None:
+    """Quanto ha reso ogni regola da quando si registra: tra una lettura e l'altra il budget resta quello scritto, ogni cambio costa. Se un giorno manca una fonte, resta il budget di prima. `prezzo`: quello di adesso."""
+    if not file.exists():
+        return None
+    d = pd.read_csv(file)
+    b = d.pivot(index="letto_il", columns="regola", values="budget").sort_index().ffill()
+    c = d.groupby("letto_il")["prezzo"].first().sort_index()
+    r = c.shift(-1).fillna(prezzo or c.iloc[-1]) / c - 1
+    return b.index[0], (1 + b.fillna(0).mul(r, axis=0) - COSTO * b.fillna(0).diff().fillna(b.fillna(0)).abs()).prod() - 1
+
+
+def pagina(adesso: pd.Timestamp, x: dict, storia: pd.DataFrame, vivo: tuple[str, pd.Series] | None = None) -> str:
     s = storia.set_index("regola")
     pct = lambda v: f"{100 * v:+.0f}%".replace("-", "−")  # noqa: E731
     intero = lambda v: f"{v:,.0f}".replace(",", ".")  # noqa: E731
     righe = ["# Che cosa dicono oggi le regole di budget", "", f"Letto il {adesso:%d/%m/%Y alle %H:%M} UTC, con Bitcoin a {intero(x['prezzo'])} $. Quanta parte del capitale terrebbe in Bitcoin chi segue ogni regola, e quanto avrebbe reso in passato (fino al 07/12/2025, costi dello 0,10% per ogni cambio).", "",
-             "| Regola | Oggi in Bitcoin | Perché | Dal 2023 | Dal 2024 |", "|---|---|---|---|---|"]
+             "| Regola | Oggi in Bitcoin | Perché | Dal 2023 | Dal 2024 |" + (f" Dal vivo, dal {pd.Timestamp(vivo[0]):%d/%m/%Y} |" if vivo else ""), "|---|---|---|---|---|" + "---|" * bool(vivo)]
+    ora = lambda n: f" {100 * vivo[1].get(n, np.nan):+.1f}% |".replace("-", "−").replace(".", ",").replace("+nan%", "—") if vivo else ""  # noqa: E731
     for n, q, perche in sorted(quote(x, adesso), key=lambda r: -r[1]):
-        righe.append(f"| {n[0].upper() + n[1:]} | **{100 * q:.0f}%** | {perche} | {pct(s.loc[n, 'guadagno dal 2023'])} | {pct(s.loc[n, 'guadagno dal 2024'])} |")
+        righe.append(f"| {n[0].upper() + n[1:]} | **{100 * q:.0f}%** | {perche} | {pct(s.loc[n, 'guadagno dal 2023'])} | {pct(s.loc[n, 'guadagno dal 2024'])} |{ora(n)}")
     t = s.loc["fissa 100%"]
-    righe += [f"| Tenere sempre tutto | 100% | | {pct(t['guadagno dal 2023'])} | {pct(t['guadagno dal 2024'])} |", "", f"- **Il modello a ore di V8** adesso tiene in Bitcoin il {100 * x['modello']:.0f}% del capitale.",
+    righe += [f"| Tenere sempre tutto | 100% | | {pct(t['guadagno dal 2023'])} | {pct(t['guadagno dal 2024'])} |{ora('fissa 100%')}", "", f"- **Il modello a ore di V8** adesso tiene in Bitcoin il {100 * x['modello']:.0f}% del capitale.",
               "- **Nessuna di queste regole ha battuto chi tiene in modo distinguibile dalla fortuna.** Quando non sono d'accordo tra loro, il passato non dice a chi credere.",
+              *(["- **Dal vivo:** i budget di ogni giorno si scrivono in [`dal_vivo.csv`](dal_vivo.csv) e non si cambiano più. Per dire qualcosa serve almeno un anno."] if vivo else []),
               *[f"- Dati: {letti}." for letti in [", ".join(f"{NOMI[n]} {'fino al' if n == 'giornali' else 'del'} {x[f'{n} del']:%d/%m}" for n in NOMI if n in x)] if letti], *[f"- **Non letto oggi:** {NOMI[n]}. Le sue regole mancano." for n in x.get("mancano", [])], "", "Come sono state provate: [`README.md`](README.md). È ricerca, non un consiglio di investimento.", ""]
     return "\n".join(righe)
 
@@ -135,7 +159,10 @@ if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("--salva", action="store_true", help="scrive anche analysis/backtest-v9/OGGI.md")
     salva, ora = a.parse_args().salva, pd.Timestamp.now(tz="UTC")
-    testo = pagina(ora, segnali(ora), pd.read_csv(TENERE))
+    x = segnali(ora)
+    if salva:
+        registra(ora, x)
+    testo = pagina(ora, x, pd.read_csv(TENERE), dal_vivo(prezzo=x["prezzo"]))
     if salva:
         PAGINA.write_text(testo, encoding="utf-8")
     print(testo)
