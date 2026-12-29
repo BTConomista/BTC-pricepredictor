@@ -283,6 +283,37 @@ class Probabilita(Fonte):
         return f"{self.scheda['nome'].iloc[j]}: {Q.MODI[modo]} ({B.VERSIONI[v]}{'' if z == 0 else ', al contrario'})"
 
 
+class Unione(Fonte):
+    """Alcuni metodi presi da più fonti: [(fonte, numeri)]."""
+
+    def __init__(self, parti: list[tuple[Fonte, np.ndarray]]):
+        self.parti = parti
+        self.quale = np.repeat(np.arange(len(parti)), [len(i) for _, i in parti])
+        self.numero = np.concatenate([i for _, i in parti])
+        nomi = list(dict.fromkeys(f.famiglie[k] for f, i in parti for k in f.fam[i]))
+        self.famiglie, self.fam = nomi, np.concatenate([np.array([nomi.index(f.famiglie[k]) for k in f.fam[i]]) for f, i in parti]).astype(np.int16)
+        self.tipi, self.tipo = ["tutti"], np.zeros(len(self.fam), np.int8)
+
+    def prepara(self, i):
+        for k, (f, _) in enumerate(self.parti):
+            j = self.numero[i[self.quale[i] == k]]
+            if len(j):
+                f.prepara(j)
+
+    def blocco(self, i):
+        d, lato = {c: np.empty((T, len(i)), F) for c in CAMPI}, np.empty(len(i), F)
+        for k, (f, _) in enumerate(self.parti):
+            m = np.flatnonzero(self.quale[i] == k)
+            if len(m):
+                x, lato[m] = f.blocco(self.numero[i[m]])
+                for c in CAMPI:
+                    d[c][:, m] = x[c]
+        return d, lato
+
+    def nome(self, i):
+        return self.parti[self.quale[i]][0].nome(self.numero[i])
+
+
 class Pesati(Fonte):
     """I metodi di un'altra fonte, con una quota di budget già decisa giorno per giorno (F: giorni x metodi)."""
 

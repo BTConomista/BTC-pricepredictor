@@ -189,12 +189,18 @@ class Testa:
         s[g[ultimo]] = np.maximum(s[g[ultimo]], v[ultimo])
         self.chi, self.v, self.nuovi = c[posto < IN_TESTA], v[posto < IN_TESTA], []
 
+    def svuota(self) -> tuple[np.ndarray, np.ndarray]:
+        self.stringi()
+        chi, v = self.chi, self.v
+        self.chi, self.v = chi[:0], v[:0]
+        return chi, v
+
 
 def lavora(arg):
     fam, ids = arg
     g, f = _g, _g["fonte"]
     o = Conto(len(g["R"]), len(f.tipi))
-    testa = g.setdefault("testa", Testa())
+    teste = g.setdefault("teste", (Testa(), Testa()))                          # con tutte le regole; con il solo budget fisso
     f.prepara(ids)
     q = None
     for a in range(0, len(ids), f.pacco):
@@ -204,11 +210,9 @@ def lavora(arg):
         A, Be, K, C = q
         o.aggiungi(i, f.tipo[i], M.tratti(A, Be, K, PEZZI, COSTO, RISPARMI), C, g)
         g["caso"].massimi(A, Be, o.caso)
-        testa.guarda(A, Be, K, i, g)
-    testa.stringi()
-    chi, v = testa.chi, testa.v
-    testa.chi, testa.v = chi[:0], v[:0]
-    return fam, o, chi, v
+        teste[0].guarda(A, Be, K, i, g)
+        teste[1].guarda(A[:1], Be[:1], K[:1], i, g)
+    return fam, o, [t.svuota() for t in teste]
 
 
 def conta(fonte: FO.Fonte, g: dict, processi: int = 4, lavoro: int = 8, limite: int | None = None, dico=print) -> dict:
@@ -218,20 +222,21 @@ def conta(fonte: FO.Fonte, g: dict, processi: int = 4, lavoro: int = 8, limite: 
     n = fonte.pacco * lavoro
     lavori = [(k, np.sort(i)[a:a + n]) for k, i in fonte.gruppi().items() for a in range(0, len(i) if limite is None else min(len(i), limite), n)]
     fam: dict[str, Conto] = {}
-    testa, ora, fatti, tot = Testa(), time.time(), 0, sum(len(i) for _, i in lavori)
+    teste, ora, fatti, tot = (Testa(), Testa()), time.time(), 0, sum(len(i) for _, i in lavori)
     M.libreria()
     with ProcessPoolExecutor(processi, mp_context=multiprocessing.get_context("fork")) as ex:
-        for k, (nome, o, chi, v) in enumerate(ex.map(lavora, lavori)):
+        for k, (nome, o, trovati) in enumerate(ex.map(lavora, lavori)):
             if nome in fam:
                 fam[nome].unisci(o)
             else:
                 fam[nome] = o
-            testa.nuovi.append((chi, v))
-            testa.stringi()
+            for t, x in zip(teste, trovati):
+                t.nuovi.append(x)
+                t.stringi()
             fatti += o.metodi
             if k % max(1, len(lavori) // 20) == 0:
                 dico(f"[{time.time() - ora:.0f}s] {fatti} di {tot}", flush=True)
-    return {"famiglie": fam, "testa": (testa.chi, testa.v), "tipi": list(fonte.tipi)}
+    return {"famiglie": fam, "testa": (teste[0].chi, teste[0].v), "testa fissa": (teste[1].chi, teste[1].v), "tipi": list(fonte.tipi)}
 
 
 # ---------------------------------------------------------------- le fonti
@@ -260,10 +265,14 @@ def apri(nome: str, b: B.Banco, v8: Path, lavoro: Path) -> FO.Fonte:
         return FO.Incroci(zk, list(q["nome"].iloc[k]), s, [f"{n} [{x}]" for n, x in zip(L.base["nome"].iloc[i], L.base["passo"].iloc[i])], b.r["1d"], "notizie insieme ai metodi di V8")
     if nome in ("ore", "scommesse", "caso_ore"):
         return FO.Dentro({c: np.load(lavoro / f"{nome}_{c}.npy", mmap_mode="r") for c in FO.CAMPI}, pd.read_pickle(lavoro / f"{nome}_scheda.pkl"))
+    if nome == "giudice":
+        import giudice
+        U = giudice.scelti(b, v8, lavoro)
+        return FO.Pesati(U, np.arange(len(U)), np.load(lavoro / "giudice_quote.npy", mmap_mode="r"), pd.read_pickle(lavoro / "giudice_scheda.pkl"))
     if nome == "caso_giorni":
         return FO.Stati(np.load(lavoro / "caso_giorni_stati.npy", mmap_mode="r"), pd.read_pickle(lavoro / "caso_giorni_scheda.pkl"), b.r["1d"])
     if nome == "portafogli":
-        return FO.Stati(np.load(lavoro / "portafogli_stati.npy", mmap_mode="r"), pd.read_pickle(lavoro / "portafogli_scheda.pkl"), b.r["1d"], versioni=(0,), verso=(0,))
+        return FO.Stati(np.load(lavoro / "portafogli_stati.npy", mmap_mode="r"), pd.read_pickle(lavoro / "portafogli_scheda.pkl"), b.r["1d"], verso=(0,))
     raise ValueError(nome)
 
 

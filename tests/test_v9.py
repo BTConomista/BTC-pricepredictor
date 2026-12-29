@@ -1,0 +1,284 @@
+"""V9: il conto del budget è giusto, nessuna regola guarda avanti, la fortuna si misura come dichiarato."""
+
+import itertools
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts" / "v9"))
+import giorni as G  # noqa: E402  (imposta i percorsi)
+import budget  # noqa: E402
+import conto as M  # noqa: E402
+import contesto as X  # noqa: E402
+import fonti as FO  # noqa: E402
+import giudice as J  # noqa: E402
+import notizie as N  # noqa: E402
+import portafogli as PF  # noqa: E402
+import pronostici as Q  # noqa: E402
+import scommesse as W  # noqa: E402
+import tutti_i_budget as E  # noqa: E402
+import uso_reale as U  # noqa: E402
+
+B, F, COSTO = G.B, np.float32, 0.001
+PUBBLICATE = pd.read_csv(G.BASE / "regole_budget.csv")
+GIORNI = 7 * 120                                                               # storia corta: basta a provare tutto
+
+
+def contesti() -> list[str]:
+    q = PUBBLICATE[PUBBLICATE["tipo"] == "contesto"].sort_values("j1")
+    return [f"{g}: {n}" for g, n in zip(q["gruppo"], q["nome"])]
+
+
+@pytest.fixture(scope="module")
+def prova():
+    """Mercato, contesto e metodi inventati: chi compra e vende, chi solo compra, chi lavora anche dentro la giornata, chi ha posizioni a metà."""
+    g = np.random.default_rng(5)
+    t = pd.date_range("2020-06-01", periods=GIORNI, freq="D", tz="UTC")
+    r = 0.035 * g.standard_t(4, GIORNI) / 1.4 + 0.001
+    s = np.stack([np.repeat(g.choice([-1, 0, 1], GIORNI // 5 + 1), 5)[:GIORNI], (g.random(GIORNI) < 0.6) * 1.0, np.repeat(g.uniform(-1, 1, GIORNI // 9 + 1), 9)[:GIORNI], g.choice([-1, 1], GIORNI)], 1)
+    d = {"g": s * r[:, None], "x": s.copy(), "u": np.zeros_like(s), "s": s.copy(), "e": s.copy()}
+    dentro = g.random(GIORNI) < 0.3                                            # l'ultimo metodo a volte chiude durante la giornata
+    d["g"][dentro, 3] *= 0.4
+    d["x"][dentro, 3] *= 0.5
+    d["u"][dentro, 3], d["e"][dentro, 3] = 1, 0
+    R = budget.elenco(contesti())
+    J_ = len(contesti())
+    return {"d": {k: v.astype(F) for k, v in d.items()}, "R": R, "contesto": (g.random((GIORNI, J_)).astype(F), g.random((GIORNI, J_)).astype(F)), "calendario": X.calendario(t),
+            "climi": np.column_stack([g.integers(0, 4, GIORNI), g.integers(0, 3, GIORNI), g.integers(0, 3, GIORNI), np.arange(GIORNI) % 7]).astype(np.int32), "lato": np.array([0, 1, 0, 0], F)}
+
+
+def corri(p, d=None, **k):
+    return M.corri(p["d"] if d is None else d, p["R"], k.get("contesto", p["contesto"]), p["calendario"], k.get("climi", p["climi"]), COSTO, p["lato"], k.get("tratto"))
+
+
+def test_le_regole_sono_quelle_pubblicate():
+    R = budget.elenco(contesti())
+    budget.controlla(R, len(contesti()))
+    assert len(R) == len(PUBBLICATE) == 164 and list(R["nome"]) == list(PUBBLICATE["nome"])
+    assert [M.TIPI[k] for k in R["tipo"]] == list(PUBBLICATE["tipo"])
+    np.testing.assert_allclose(R[["a", "b", "k", "j1", "j2"]], PUBBLICATE[["a", "b", "k", "j1", "j2"]])
+
+
+@pytest.mark.parametrize("m", range(4))
+def test_il_motore_fa_gli_stessi_conti_della_versione_lenta(prova, m):
+    A, Be, K, _ = corri(prova)
+    a, b, k = M.semplice({c: v[:, m] for c, v in prova["d"].items()}, prova["R"], prova["contesto"], prova["calendario"], prova["climi"], COSTO, float(prova["lato"][m]))
+    for nome, veloce, lento in (("guadagno", A, a), ("esposizione", Be, b), ("cambi", K, k)):
+        scarto = np.abs(veloce[:, :, m] - lento).max(1)
+        assert scarto.max() < 2e-3, (nome, prova["R"]["nome"].iloc[int(scarto.argmax())], scarto.max())
+
+
+def test_un_conto_fatto_a_mano():
+    """10.000 euro, budget fisso del 25%, compra e tiene: +10% il primo giorno, −10% il secondo, poi fermo."""
+    T = 28
+    r = np.zeros(T)
+    r[:2] = 0.10, -0.10
+    s = np.zeros((T, 1))
+    s[:3] = 1
+    d = {"g": s * r[:, None], "x": s, "u": 0 * s, "s": s, "e": s}
+    R = budget.elenco(contesti())
+    z = np.zeros((T, len(contesti())), F)
+    A, _, K, C = M.corri(d, R, (z, z), (np.zeros(T, np.uint8), np.zeros(T, np.uint8)), np.zeros((T, 4), np.int32), COSTO)
+    i = list(R["nome"]).index("fissa 25%")
+    atteso = (1 + 0.25 * 0.10 - COSTO * 0.25) * (1 - 0.25 * 0.10) * (1 - COSTO * 0.25) - 1
+    assert A[i, 0, 0] == pytest.approx(atteso, abs=1e-6) and np.abs(A[i, 1:]).max() == 0
+    assert K[i, 0, 0] == pytest.approx(0.5) and C[i, 0, 0] == pytest.approx(0.75)
+
+
+def test_nessuna_regola_guarda_avanti(prova):
+    """Se cambia il futuro (metodi, contesto e climi dalla settimana 70), le settimane prima restano identiche. E dopo cambiano: la prova sa accorgersene."""
+    q, g = 70, np.random.default_rng(6)
+    vero = corri(prova)[:3]
+    d = {k: v.copy() for k, v in prova["d"].items()}
+    c = [v.copy() for v in prova["contesto"]]
+    climi = prova["climi"].copy()
+    for v in (*d.values(), *c, climi):
+        v[q * 7:] = v[q * 7:][g.permutation(GIORNI - q * 7)]
+    falso = corri(prova, d, contesto=tuple(c), climi=climi)[:3]
+    for x, y in zip(vero, falso):
+        np.testing.assert_array_equal(x[:, :q], y[:, :q])
+        assert np.abs(x[:, q:] - y[:, q:]).max() > 1e-3
+
+
+def test_se_una_regola_barasse_si_vedrebbe(prova):
+    """Errore messo apposta: se il contesto di oggi conoscesse il segno di oggi, il guadagno esploderebbe."""
+    r = prova["d"]["g"][:, 1] / np.where(prova["d"]["s"][:, 1] == 0, 1, prova["d"]["s"][:, 1])
+    i = int(np.flatnonzero(prova["R"]["tipo"] == M.TIPI.index("contesto"))[0])
+    spia = tuple(np.repeat(((r > 0) if k == 0 else (r < 0)).astype(F)[:, None], len(contesti()), 1) for k in range(2))
+    onesto, baro = (np.log1p(corri(prova, contesto=c)[0][i, :, 1]).sum() for c in (prova["contesto"], spia))
+    assert baro > onesto + 3
+
+
+def test_periodi_e_punteggi(prova):
+    A, Be, K, C = corri(prova, tratto=np.repeat([0, 1, 2], [40 * 7, 50 * 7, 30 * 7]))
+    pezzi, mu = [(0, 40), (40, 90), (90, 120)], 0.0007
+    o = M.periodo(M.tratti(A, Be, K, pezzi, COSTO, (0.0, COSTO)), slice(1, 3), mu, COSTO)
+    a, b, k = (v[:, 40:].astype(float) for v in (A, Be, K))
+    w = np.cumprod(1 + a, axis=1)
+    np.testing.assert_allclose(o["cresce"][0], w[:, -1], rtol=1e-3)
+    np.testing.assert_allclose(o["cresce"][1], np.prod(1 + a + COSTO * k, axis=1), rtol=1e-3)                                # senza costi
+    np.testing.assert_allclose(o["caduta"], (w / np.maximum(1, np.maximum.accumulate(w, axis=1)) - 1).min(1).clip(max=0), atol=2e-3)
+    e = a + COSTO * k - mu * b
+    q = (e ** 2).sum(1)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        t = np.where(q > 2e-8, (e.sum(1) - COSTO * k.sum(1)) / np.sqrt(q), 0)      # con budget quasi nulli il punteggio non ha senso: vale zero
+    np.testing.assert_allclose(np.where(q > 2e-8, np.nan_to_num(o["t"]), 0), t, atol=5e-3)
+    x = np.abs(prova["d"]["x"])
+    assert C[0].sum(0) == pytest.approx(x.sum(0), rel=1e-4)                                                                    # regola 0: budget fisso al 100%
+
+
+def test_mercati_a_segni_casuali(prova):
+    A, Be, K, _ = corri(prova)
+    caso = M.Caso([(0, 120), (33, 101)], [0.001, 0.0004], 120, mondi=40)
+    for j, (a, z, mu) in enumerate(((0, 120, 0.001), (33, 101, 0.0004))):
+        e = (A - mu * Be)[:, a:z].astype(float)
+        q = (e ** 2).sum(1)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            t = np.where(q > 1e-8, np.einsum("wt,rtm->wrm", caso.segni[:, a:z], e) / np.sqrt(q), 0)
+        np.testing.assert_allclose(caso.massimi(A, Be)[j], t.max((1, 2)), atol=2e-3)
+
+
+def test_chi_era_in_testa(prova):
+    A, Be, K, _ = corri(prova)
+    fin, mu = np.array([[0, 60], [47, 73]]), np.array([0.001, -0.0002])
+    chi, v = M.scorri(A, Be, K, fin, mu, COSTO, np.array([[0.1, 0.8], [0.05, 1.0]], F))
+    attesi = 0
+    for f, (a, z) in enumerate(fin):
+        l, e = np.log1p(A[:, a:z].astype(float)).sum(1), (A + COSTO * K - mu[f] * Be)[:, a:z].astype(float)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            t = np.nan_to_num((e.sum(1) - COSTO * K[:, a:z].sum(1)) / np.sqrt((e ** 2).sum(1)), nan=-99)
+        for c, (x, s) in enumerate(((l, (0.1, 0.05)[f]), (t, (0.8, 1.0)[f]))):
+            q = (chi[:, 0] == f) & (chi[:, 1] == c)
+            np.testing.assert_allclose(v[q], x[chi[q, 2], chi[q, 3]], atol=2e-3)
+            attesi += int((x > s + 2e-3).sum())
+    assert len(v) >= attesi > 0
+
+
+def test_le_probabilita_diventano_posizioni_senza_guardare_avanti():
+    g = np.random.default_rng(8)
+    n, h, taglio = 900, 7, 600
+    c = 100 * np.exp(np.cumsum(np.r_[0, 0.03 * g.standard_normal(n)]))
+    P = np.clip(0.5 + 0.1 * g.standard_normal((n, 3)), 0.02, 0.98)
+    S, vol = np.full((n, 3), 0.52), np.full(n, 0.03)
+    P2, c2 = P.copy(), c.copy()
+    P2[taglio:] = 1 - P2[taglio:]
+    c2[taglio + 1:] = c2[taglio + 1:][::-1]
+    uno, due = (dict(Q.modi(p, S, h, vol, k)) for p, k in ((P, c), (P2, c2)))
+    assert list(uno) == list(Q.MODI) and len(uno) == 16
+    for k in uno:
+        np.testing.assert_allclose(uno[k][:taglio], due[k][:taglio], atol=1e-6)
+        assert np.abs(uno[k]).max() <= 1
+    x = np.where(P[:, 0] > 0.5, 1, -1)                                         # ogni giorno si decide su un settimo del budget e lo si tiene sette giorni
+    assert uno[Q.MODI[0]][50, 0] == pytest.approx(x[44:51].mean(), abs=1e-6)
+
+
+def test_le_scommesse_ora_per_ora():
+    g = np.random.default_rng(9)
+    t = pd.date_range(B.DA, B.FINE, freq="h").as_unit("ns")
+    c = 20000 * np.exp(np.cumsum(0.012 * g.standard_normal(len(t))))
+    o = np.r_[c[0], c[:-1]] * np.where(g.random(len(t)) < 0.01, np.exp(0.05 * g.standard_normal(len(t))), 1)                # ogni tanto un buco tra una candela e l'altra
+    ore = pd.DataFrame({"open": o, "high": np.maximum(o, c) * 1.01, "low": np.minimum(o, c) / 1.01, "close": c}, t)
+
+    class Finto:
+        pass
+    b = Finto()
+    b.ore = ore
+    giu, su, giorni = -0.06, 0.09, 20
+    q = np.where(g.random(G.T) < 0.5, g.choice([-1, 1, 0.5], G.T), 0).astype(F)
+    x = W.simula(q, W.Uscite(b, giu, su, giorni))
+    H, L, O, C = (ore[k].to_numpy() for k in ("high", "low", "open", "close"))
+    y = {k: np.zeros(G.T) for k in "gxuse"}
+    d = 0
+    while d < G.T:
+        if q[d] == 0:
+            d += 1
+            continue
+        v, alto, basso, k, chiusa = float(q[d]), C[d * 24] * (1 + su), C[d * 24] * (1 + giu), 0, False
+        while not chiusa and d + k < G.T and k < giorni:
+            j = d + k
+            y["s"][j] = v
+            for i in range(24):
+                n = j * 24 + 1 + i
+                a, z = H[n] >= alto, L[n] <= basso
+                if a or z:
+                    p = (basso if v > 0 else alto) if a and z else alto if a else basso
+                    p = max(p, O[n]) if p == alto and O[n] > alto else min(p, O[n]) if p == basso and O[n] < basso else p
+                    y["g"][j], y["x"][j], y["u"][j], chiusa = v * (p / C[j * 24] - 1), v * (i + 0.5) / 24, abs(v), True
+                    break
+            else:
+                y["g"][j], y["x"][j], y["e"][j] = v * (C[(j + 1) * 24] / C[j * 24] - 1), v, v
+            k += 1
+        d += k
+    for k in y:
+        np.testing.assert_allclose(x[k], y[k], atol=1e-5)
+
+
+def test_vantaggio_e_kelly():
+    a, b = 0.10, 0.20                                                          # il caso dice 1/3
+    p = np.array([1 / 3, 0.40, 0.28])
+    x = W.letture(p, np.full(3, 0.35), -a, b)
+    assert x["qualunque vantaggio"].tolist() == [0, 1, -1] or abs(p[0] - a / (a + b)) < 1e-12
+    assert x["vantaggio oltre 5 punti"][1:].tolist() == [1, -1]
+    assert x["un quarto di Kelly"][1] == pytest.approx((0.40 / a - 0.60 / b) / 4) and x["un quarto di Kelly"][2] == pytest.approx((0.28 / a - 0.72 / b) / 4)
+    assert x["rispetto al solito"].tolist() == [-1, 1, -1]
+
+
+def test_le_notizie_valgono_da_quando_si_leggono(tmp_path):
+    assert N.giorno(pd.Series(pd.to_datetime(["2024-03-01 22:59", "2024-03-01 23:01"], utc=True))).dt.day.tolist() == [1, 2]      # dopo le 23:00 conta per il giorno dopo
+    d = pd.DataFrame({"voce": [1.0, 2.0, 3.0]}, index=pd.date_range("2024-03-01", periods=3, freq="D"))
+    N.scrivi(d, N.G1, tmp_path, "x.csv")
+    z = pd.read_csv(tmp_path / "x.csv")
+    assert z["available_at"].tolist() == ["2024-03-02T00:00:00Z", "2024-03-03T00:00:00Z", "2024-03-04T00:00:00Z"]
+    t = pd.date_range("2024-02-29", periods=6, freq="D", tz="UTC").as_unit("ns")
+    v = N.X.nota(q := N.X.tabella("x.csv", tmp_path), q["voce"], t, 21 * N.G1)
+    assert np.isnan(v[:2]).all() and v[2:5].tolist() == [1, 2, 3]
+
+
+def test_portafogli_e_giudice_guardano_solo_il_passato():
+    g = np.random.default_rng(10)
+    S = np.repeat(g.choice([-1, 0, 1], (G.T // 7, 150)), 7, axis=0).astype(F)
+    r = (0.03 * g.standard_normal(G.T)).astype(F)
+    taglio = PF.PRIMA + 40 * PF.OGNI
+    r2 = r.copy()
+    r2[taglio:] = -r2[taglio:]
+    w = PF.pesi(PF.netti(S, r)[:400].astype(float))
+    assert all(x.min() >= 0 and (abs(x.sum() - 1) < 1e-6 or x.sum() == 0) for x in w.values()) and np.count_nonzero(w["i primi 10"]) <= 10
+    vecchie, PF.MEMORIE = PF.MEMORIE, {"90 giorni": 90}
+    try:
+        (_, uno), (_, due) = (PF._portafogli(("prova", S, x)) for x in (r, r2))
+    finally:
+        PF.MEMORIE = vecchie
+    for k in uno:
+        np.testing.assert_allclose(uno[k][:taglio], due[k][:taglio], atol=1e-6)
+    assert any(np.abs(uno[k][taglio + 60:] - due[k][taglio + 60:]).max() > 0.01 for k in uno)
+    a, b = (J.passato({"g": S * x[:, None], "x": S, "u": 0 * S, "s": S, "e": S}) for x in (r, r2))
+    for k in a:
+        np.testing.assert_allclose(a[k][:taglio + 1], b[k][:taglio + 1], atol=1e-5)
+
+
+def test_niente_sosia_e_chi_si_segue():
+    g = np.random.default_rng(11)
+    x = g.standard_normal((3, 60))
+    X_ = np.stack([x[0], x[0] + 0.1 * x[1], x[1], x[2]])
+    assert U.diversi(X_, 3) == [0, 2, 3]
+
+
+def test_versioni_e_versi():
+    S = np.array([[100, 50, -100], [-100, 0, 0]] * 3, np.int8)
+    f = FO.Stati(S, pd.DataFrame({"famiglia": ["a", "a", "b"], "nome": ["uno", "due", "tre"]}), np.array([0.1, -0.1] * 3))
+    chi = [(f.nome(i), int(f.v[i]), int(f.z[i])) for i in range(len(f))]
+    assert chi == [("uno", v, z) for v, z in itertools.product(range(3), range(2))] + [("due", 1, 0), ("due", 1, 1), ("tre", 2, 0), ("tre", 2, 1)]      # chi non vende mai ha una versione sola
+    d, lato = f.blocco(np.arange(len(f)))
+    assert d["s"][:2, 0].tolist() == [1, -1] and d["s"][:2, 1].tolist() == [-1, 1] and d["s"][:2, 2].tolist() == [1, 0]
+    np.testing.assert_allclose(d["g"][:, 1], -d["g"][:, 0])
+    assert lato.tolist() == [0, 0, 1, -1, -1, 1, 1, -1, -1, 1]
+
+
+def test_periodi_dichiarati():
+    t = pd.date_range(B.DA, periods=G.T, freq="D")
+    inizio = {k: t[E.settimane(k).start * 7].strftime("%Y-%m-%d") for k in E.PERIODI}
+    assert inizio["dal 2023"] == "2023-01-02" and inizio["dal 2024"] == "2024-01-01" and inizio["dall'elezione di Trump"] == "2024-11-11" and inizio["da Trump in carica"] == "2025-01-20"
+    assert t[-1] == pd.Timestamp("2025-12-07", tz="UTC") and all(E.settimane(k).stop == B.SETTIMANE for k in ("dal 2023", "dal 2024", "da Trump in carica", "otto anni"))

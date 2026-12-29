@@ -159,18 +159,26 @@ def ore(b: B.Banco, v8: Path, v7: Path, processi: int) -> tuple[dict[str, np.nda
 
 
 # ---------------------------------------------------------------- V6: insiemi di tutti gli indicatori
+def _nome6(k: str, tipo: str, q, arena: str) -> str:
+    return k if tipo == "tocco" else f"{k}, a {q} giorni, {arena}" if tipo == "direzione" else f"{k}, {q}, {arena}"
+
+
 def _insieme(arg):
-    """Le previsioni salvate da V6 si fermano h giorni prima della fine, dove l'esito non c'e' ancora. Gli ultimi giorni si aggiungono qui, rifacendo solo le ultime ristime con lo stesso codice."""
+    """Le previsioni salvate da V6 si fermano h giorni prima della fine, dove l'esito non c'e' ancora. Gli ultimi giorni si aggiungono qui, rifacendo solo le ultime ristime con lo stesso codice.
+    arg: cartella di V6, tipo (direzione, gara, tocco), che cosa, da quando."""
     import bersagli as BE
+    import esegui_v6 as E6
     import insieme as I6
     import tutti as T6
-    f, h, arena = arg
+    f, *quale = arg
+    tipo, q, arena = quale
     with open(f / "preparato.pkl", "rb") as x:
         P = pickle.load(x)
-    c = next(c for c in (pickle.loads(g.read_bytes()) for g in sorted(f.glob("cella_*.pkl"))) if c["cella"] == ("direzione", h, arena))
+    c = next(c for c in (pickle.loads(g.read_bytes()) for g in sorted(f.glob("cella_*.pkl"))) if c["cella"] == (tipo, q, arena))
     d, X, S = P["d"], P["X"], P["S"]
+    Y, h, peso, prima = E6.bersaglio({k: v[:, :1] for k, v in P["m"].items()}, P["errori"][..., :1], tipo, q)
     # come in esegui_v6: la fase del ciclo insieme agli altri indicatori, poi si tolgono i doppioni guardando solo gli indicatori
-    X = T6.con_fase(X, d, h)[["fase", *X]]
+    X = T6.con_fase(X, d, peso)[["fase", *X]]
     S = pd.concat([pd.DataFrame([{"indicatore": "fase", "famiglia": "ciclo", "file": "V3", "di_allora": True, "blocco": "ciclo e modelli di prezzo"}]), S], ignore_index=True)
     S = S.set_index("indicatore")
     uno = c["combinazioni"]
@@ -179,12 +187,11 @@ def _insieme(arg):
     if len(nomi) != len(usati):
         raise ValueError("Indicatori di V6 non ritrovati")
     gruppi = {k: v for k in T6.BLOCCHI if len(v := np.flatnonzero(S.loc[nomi, "blocco"].to_numpy() == k))}
-    Y = BE.direzione({"close": np.log(d["close"].to_numpy(float))[:, None]}, h)
     i, p = (BE.riga(d.index, x) for x in BE.ARENE[arena])
     n, tutte = len(d), I6.M.ristime
     try:
         I6.M.ristime = lambda *a: (g := np.asarray(tutte(*a)))[max(0, np.searchsorted(g, n - h, side="right") - 2):]
-        o, media, a0 = I6.prevedi(X[nomi].to_numpy(float), Y, gruppi, p, i, h, h, BE.riga(d.index, BE.DA), S.loc[nomi, "di_allora"].to_numpy(bool))
+        o, media, a0 = I6.prevedi(X[nomi].to_numpy(float), Y, gruppi, p, i, h, peso, max(BE.riga(d.index, BE.DA), prima), S.loc[nomi, "di_allora"].to_numpy(bool))
     finally:
         I6.M.ristime = tutte
     o |= {f"media: {g}": np.mean(v, axis=0) for g in ("tutto", "solo dati di allora") if (v := [v for k, v in o.items() if k.endswith(f": {g}")])}
@@ -193,23 +200,21 @@ def _insieme(arg):
         vecchia, nuova = np.asarray(c["previsioni insieme"][k], float), media[:, 0] + v[:, 0]
         scarto = max(scarto, np.abs(nuova[:n - h - a0] - vecchia[a0 - i:]).max())
         y = np.r_[vecchia[:a0 - i], nuova]
-        righe.append(((f"{k}, a {h} giorni, {arena}", h), pd.Series(y, d.index[i:]), pd.Series(np.r_[c["base"][:a0 - i], media[:, 0]], d.index[i:])))
-    print(f"insiemi a {h} giorni, {arena}: {len(o)} modelli, {n - h - a0} giorni in comune, scarto massimo {scarto:.5f}", flush=True)
+        righe.append(((_nome6(k, tipo, q, arena), h), pd.Series(y, d.index[i:]), pd.Series(np.r_[c["base"][:a0 - i], media[:, 0]], d.index[i:])))
+    print(f"insiemi: {tipo} {q}, {arena}: {len(o)} modelli, {n - h - a0} giorni in comune, scarto massimo {scarto:.5f}", flush=True)
     if scarto > 0.002:
         raise ValueError("Le previsioni rifatte non coincidono con quelle di V6")
     return righe
 
 
-def _scelte(arg):
+def _scelte_di(arg):
     """Le medie delle 25 migliori combinazioni, scelte da V6 ogni volta sul passato. Negli ultimi h giorni non ci sono: lì il metodo sta fermo."""
-    f, n, inizio = arg
+    f, inizio = arg
     with open(f, "rb") as x:
         c = pickle.load(x)
-    tipo, h, arena = c["cella"]
-    if tipo != "direzione":
-        return []
+    tipo, q, arena = c["cella"]
     t = pd.date_range(pd.Timestamp(inizio[arena], tz="UTC"), periods=len(c["base"]), freq="D")
-    return [((f"{k}, a {h} giorni, {arena}", h), pd.Series(v, t), pd.Series(c["base"], t)) for k, v in c["previsioni scelte"].items()]
+    return c["cella"], [((_nome6(k, tipo, q, arena), q if tipo == "direzione" else 0), pd.Series(v, t), pd.Series(c["base"], t)) for k, v in c["previsioni scelte"].items()]
 
 
 def unisci(righe, famiglia: str, griglia: pd.DatetimeIndex) -> tuple[np.ndarray, np.ndarray, pd.DataFrame]:
@@ -356,9 +361,9 @@ def main() -> None:
         print("ore", len(scheda), flush=True)
     elif x.cosa == "insiemi":
         import bersagli as BE
-        salva(x.lavoro, "insiemi", *unisci(corri(_insieme, [(x.v6, h, k) for h in ORIZZONTI_V6 for k in BE.ARENE]), "insieme di tutti gli indicatori", griglia))
+        salva(x.lavoro, "insiemi", *unisci(corri(_insieme, [(x.v6, "direzione", h, k) for h in ORIZZONTI_V6 for k in BE.ARENE]), "insieme di tutti gli indicatori", griglia))
         inizio = {k: v[0] for k, v in BE.ARENE.items()}
-        salva(x.lavoro, "scelte", *unisci(corri(_scelte, [(f, N, inizio) for f in sorted(x.v6.glob("cella_*.pkl"))]), "le migliori combinazioni di V6", griglia))
+        salva(x.lavoro, "scelte", *unisci([y for f in sorted(x.v6.glob("cella_*.pkl")) for z in [_scelte_di((f, inizio))] if z[0][0] == "direzione" for y in z[1]], "le migliori combinazioni di V6", griglia))
     elif x.cosa == "combinazioni":
         with ProcessPoolExecutor(x.processi) as ex:
             for h, arena, P, S, s in ex.map(_combinazioni, [(x.v6, h, k) for k in ("dal 2017", "dal 2021") for h in ORIZZONTI_V6]):
