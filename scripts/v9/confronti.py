@@ -105,6 +105,28 @@ def notizie(b: B.Banco, lavoro: Path) -> pd.DataFrame:
     return pd.DataFrame(righe)
 
 
+def notizie_per_modello(b: B.Banco, lavoro: Path) -> pd.DataFrame:
+    """Lo stesso confronto, un algoritmo alla volta: Brier con e senza notizie, tutti e due contro la frequenza solita dei rialzi. Sotto zero è meglio della frequenza solita."""
+    P0, S0, s0 = Q.carica(lavoro / "p", "ml")
+    P1, _, s1 = Q.carica(lavoro / "p", "ml_notizie")
+    c = b.ore["close"].reindex(pd.date_range(B.DA, B.FINE, freq="D")).to_numpy(float)
+    dove, righe = {n: i for i, n in enumerate(s0["nome"])}, []
+    for senza, con in COPPIE:
+        for i in np.flatnonzero(s1["nome"].str.contains(f" su {con}, ", regex=False)):
+            nome, h = s1["nome"].iloc[i], int(s1["h"].iloc[i])
+            j = dove[nome.replace(f" su {con}, ", f" su {senza}, ")]
+            y = (c[h:] > c[:-h]).astype(float)
+            n = len(y)
+            solita, prima, dopo = ((np.asarray(x[:n, k], float) - y) ** 2 for x, k in ((S0, j), (P0, j), (P1, i)))
+            r = {"algoritmo": nome.split(" su ")[0], "senza": senza, "con": con, "giorni_avanti": h, "memoria": nome.split(" giorni, ")[1]}
+            for p in PEZZI:
+                z = E.settimane(p)
+                q = slice(z.start * 7, min(z.stop * 7, n))
+                r |= {f"senza_notizie {p}": float(np.nanmean(prima[q] - solita[q])), f"con_notizie {p}": float(np.nanmean(dopo[q] - solita[q]))}
+            righe.append(r)
+    return pd.DataFrame(righe)
+
+
 def _abilita(x: dict[str, np.ndarray], b: B.Banco, p: str) -> tuple[np.ndarray, np.ndarray]:
     """Abilità netta e guadagno a budget pieno."""
     z = E.settimane(p)
@@ -156,7 +178,7 @@ if __name__ == "__main__":
     M.libreria()
     x.risultati.mkdir(parents=True, exist_ok=True)
     banco = B.Banco(B.C.orario())
-    for nome, f in (("sicurezza", lambda: sicurezza(banco, x.lavoro)), ("confronto_notizie", lambda: notizie(banco, x.lavoro)), ("confronto_giudice", lambda: giudice(banco, x.v8, x.lavoro))):
+    for nome, f in (("sicurezza", lambda: sicurezza(banco, x.lavoro)), ("confronto_notizie", lambda: notizie(banco, x.lavoro)), ("confronto_notizie_per_modello", lambda: notizie_per_modello(banco, x.lavoro)), ("confronto_giudice", lambda: giudice(banco, x.v8, x.lavoro))):
         d = f()
         d.to_csv(x.risultati / f"{nome}.csv", index=False, float_format="%.5g")
         print(nome, d.shape, flush=True)
