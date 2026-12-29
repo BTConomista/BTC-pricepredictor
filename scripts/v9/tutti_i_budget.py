@@ -220,7 +220,7 @@ def conta(fonte: FO.Fonte, g: dict, processi: int = 4, lavoro: int = 8, limite: 
     _g.clear()
     _g.update(g, fonte=fonte)
     n = fonte.pacco * lavoro
-    lavori = [(k, np.sort(i)[a:a + n]) for k, i in fonte.gruppi().items() for a in range(0, len(i) if limite is None else min(len(i), limite), n)]
+    lavori = [(k, i[a:a + n].copy()) for k, i in ((k, np.sort(i)) for k, i in fonte.gruppi().items()) for a in range(0, len(i) if limite is None else min(len(i), limite), n)]      # copie: una vista terrebbe in memoria tutto l'elenco
     fam: dict[str, Conto] = {}
     teste, ora, fatti, tot = (Testa(), Testa()), time.time(), 0, sum(len(i) for _, i in lavori)
     M.libreria()
@@ -297,4 +297,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import tutti_i_budget as io                                                # così gli oggetti salvati portano il nome del modulo e si riaprono da qualunque parte
+    io.main()

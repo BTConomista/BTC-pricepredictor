@@ -277,6 +277,31 @@ def test_versioni_e_versi():
     assert lato.tolist() == [0, 0, 1, -1, -1, 1, 1, -1, -1, 1]
 
 
+def test_ogni_metodo_si_conta_una_volta_sola(monkeypatch):
+    """I lavori coprono tutti i metodi, senza ripeterne, e non si portano dietro l'elenco intero."""
+    f = FO.Fonte()
+    f.fam, f.tipo, f.famiglie = np.repeat([0, 1], [5000, 300]).astype(np.int16), np.zeros(5300, np.int8), ["una", "due"]
+    visti = []
+
+    class Finta:
+        def __init__(self, *a, **k):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def map(self, _, lavori):
+            visti.extend(lavori)
+            return []
+    monkeypatch.setattr(E, "ProcessPoolExecutor", Finta)
+    E.conta(f, {}, dico=lambda *a, **k: None)
+    assert sorted(np.concatenate([i for _, i in visti]).tolist()) == list(range(5300))
+    assert all(i.base is None for _, i in visti) and {k for k, _ in visti} == {"una", "due"}
+
+
 def test_periodi_dichiarati():
     t = pd.date_range(B.DA, periods=G.T, freq="D")
     inizio = {k: t[E.settimane(k).start * 7].strftime("%Y-%m-%d") for k in E.PERIODI}

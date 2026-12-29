@@ -1,0 +1,162 @@
+"""Backtest V9: tre domande a parte. Quando un modello è più sicuro ha ragione più spesso? Le notizie aggiungono qualcosa agli stessi modelli? Un modello che giudica i metodi sceglie davvero quelli giusti?
+
+    python scripts/v9/confronti.py --v8 CARTELLA --lavoro CARTELLA
+"""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+import conto as M
+import fonti as FO
+import giorni as G
+import numpy as np
+import pandas as pd
+import pronostici as Q
+import tutti_i_budget as E
+
+B, F = G.B, np.float32
+COPPIE = (("prezzo", "prezzo e notizie"), ("tutto", "tutto e notizie"))
+PEZZI = ("2018-22", "dal 2023", "dal 2024", "otto anni")
+
+
+def blocchi(D: np.ndarray, giri: int = 2000, lungo: int = 13) -> tuple[float, float, float]:
+    """Media e intervallo al 95% di una serie settimanale, ricampionando blocchi di 13 settimane."""
+    g = np.random.default_rng([B.SEME, 13])
+    n = len(D)
+    i = (g.integers(0, n, (giri, -(-n // lungo)))[:, :, None] + np.arange(lungo)).reshape(giri, -1)[:, :n] % n
+    m = D[i].mean(1)
+    return float(D.mean()), *(float(x) for x in np.quantile(m, (0.025, 0.975)))
+
+
+GRUPPI = {"ml": "apprendimento automatico", "ml_notizie": "apprendimento automatico con le notizie", "insiemi": "tutti gli indicatori insieme (V6)", "scelte": "le migliori combinazioni di V6", "regole3": "regole di V3", "modelli3": "modelli di V3", "logistiche4": "logistiche di V4",
+          "oracoli": "modelli già addestrati", "combinazioni_2017_7": "combinazioni di indicatori (V5), a 7 giorni", "combinazioni_2017_30": "combinazioni di indicatori (V5), a 30 giorni", "combinazioni_2017_90": "combinazioni di indicatori (V5), a 90 giorni"}
+BORDI = (0, 0.025, 0.05, 0.10, 0.15, 0.20, 0.50001)
+
+
+def sicurezza(b: B.Banco, lavoro: Path) -> pd.DataFrame:
+    """Per fascia di sicurezza (distanza dal 50%): quante volte il lato più probabile è uscito davvero, quante sarebbe uscito dicendo sempre «su», e quanto ha reso in media ogni previsione."""
+    t = pd.date_range(B.DA, B.FINE, freq="D")
+    c = b.ore["close"].reindex(t).to_numpy(float)
+    righe = []
+    for g, nome in GRUPPI.items():
+        P, _, s = Q.carica(lavoro / "p", g)
+        somme = {p: np.zeros((len(BORDI) - 1, 4)) for p in PEZZI}
+        for h, q in s.groupby("h"):
+            h, n = int(h), len(c) - 1 - int(h) + 1
+            r = c[h:] / c[:-h] - 1
+            X = np.asarray(P[:, q.index], float)[:n]
+            for p in PEZZI:
+                z = E.settimane(p)
+                f = slice(z.start * 7, min(z.stop * 7, n))
+                x, y = X[f], r[f][:, None]
+                ok = np.isfinite(x) & (x != 0.5)
+                k = np.digitize(np.abs(x - 0.5), BORDI) - 1
+                su = x > 0.5
+                for j, v in enumerate((np.ones_like(x), su == (y > 0), np.broadcast_to(y > 0, x.shape), np.where(su, y, -y))):
+                    somme[p][:, j] += np.bincount(k[ok], v[ok].astype(float), len(BORDI) - 1)
+        for p, m in somme.items():
+            for i, (n, giuste, sempre, resa) in enumerate(m):
+                if n:
+                    righe.append({"gruppo": nome, "periodo": p, "sicurezza_da": 0.5 + BORDI[i], "sicurezza_a": min(1.0, 0.5 + BORDI[i + 1]), "previsioni": int(n), "quota": n / m[:, 0].sum(), "azzeccate": giuste / n, "sempre_su": sempre / n, "resa_media": resa / n})
+    return pd.DataFrame(righe)
+
+
+def notizie(b: B.Banco, lavoro: Path) -> pd.DataFrame:
+    """Gli stessi algoritmi, orizzonti e memorie, con e senza le serie di notizie e sentiment. Brier: più basso è meglio."""
+    P0, S0, s0 = Q.carica(lavoro / "p", "ml")
+    P1, _, s1 = Q.carica(lavoro / "p", "ml_notizie")
+    t = pd.date_range(B.DA, B.FINE, freq="D")
+    c = b.ore["close"].reindex(t).to_numpy(float)
+    dove = {n: i for i, n in enumerate(s0["nome"])}
+    f = FO.Probabilita(lavoro / "p", ["ml", "ml_notizie"], b, varianti=[(0, 0)])
+    righe = []
+    for senza, con in (*COPPIE, (None, "solo notizie")):
+        i1 = np.flatnonzero(s1["nome"].str.contains(f" su {con}, ", regex=False))
+        i0 = np.array([dove[s1["nome"].iloc[i].replace(f" su {con}, ", f" su {senza}, ")] for i in i1]) if senza else None
+        h = s1["h"].to_numpy()[i1]
+        e1, e0 = np.full((len(t) - 1, len(i1)), np.nan), np.full((len(t) - 1, len(i1)), np.nan)
+        for k, (a, o) in enumerate(zip(i1, h)):
+            y = (c[o:] > c[:-o]).astype(float)
+            n = len(y)
+            e1[:n, k] = (P1[:n, a] - y) ** 2
+            e0[:n, k] = ((P0[:n, i0[k]] if senza else S0[:n, 0]) - y) ** 2      # senza un modello gemello il confronto è con la frequenza solita
+        d = np.nanmean(e1 - e0, axis=1)
+        ab = []
+        for modo in (0, 1):
+            m = (np.r_[i1 + len(s0), i0] if senza else i1 + len(s0)) * len(Q.MODI) + modo
+            f.prepara(m)
+            x = f.blocco(m)[0]
+            ab.append({p: _abilita(x, b, p) for p in PEZZI})
+        for p in PEZZI:
+            z = E.settimane(p)
+            w = d[z.start * 7:z.stop * 7]
+            w = np.nanmean(w[:len(w) // 7 * 7].reshape(-1, 7), axis=1)
+            w = w[np.isfinite(w)]
+            v, basso, alto = blocchi(w)
+            r = {"senza": senza or "frequenza solita", "con": con, "periodo": p, "modelli": len(i1), "brier_in_piu": v, "brier_basso": basso, "brier_alto": alto, "quota_migliorati": float(np.mean(np.nanmean((e1 - e0)[z.start * 7:z.stop * 7], axis=0) < 0))}
+            for modo, a in zip(("lato_piu_probabile", "rispetto_al_solito"), ab):
+                n = len(i1)
+                r |= {f"abilita_con_{modo}": a[p][0][:n].mean(), f"positivi_con_{modo}": (a[p][1][:n] > 0).mean()}
+                if senza:
+                    r |= {f"abilita_senza_{modo}": a[p][0][n:].mean(), f"positivi_senza_{modo}": (a[p][1][n:] > 0).mean()}
+            righe.append(r)
+    return pd.DataFrame(righe)
+
+
+def _abilita(x: dict[str, np.ndarray], b: B.Banco, p: str) -> tuple[np.ndarray, np.ndarray]:
+    """Abilità netta e guadagno a budget pieno."""
+    z = E.settimane(p)
+    r = b.r["1d"]
+    prima = np.vstack([np.zeros((1, x["s"].shape[1]), F), x["e"][:-1]])
+    n = x["g"] - E.COSTO * (np.abs(x["s"] - prima) + x["u"])
+    s = slice(z.start * 7, z.stop * 7)
+    e = (n - r[s].mean() * x["x"])[s].reshape(z.stop - z.start, 7, -1).sum(1)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return np.nan_to_num(e.sum(0) / np.sqrt((e ** 2).sum(0))), np.log(np.maximum(0.05, 1 + n[s])).sum(0)
+
+
+def giudice(b: B.Banco, v8: Path, lavoro: Path) -> pd.DataFrame:
+    """Per ogni giudice e lettura: tutti i 2.200 metodi insieme, in parti uguali. Abilità dell'insieme, e probabilità che la differenza rispetto a non avere il giudice sia fortuna (4.000 mercati a segni casuali)."""
+    f = E.apri("giudice", b, v8, lavoro)
+    r, W = b.r["1d"], B.SETTIMANE
+    n = len(f.quali)
+    netto, espo = (np.zeros((len(f.scheda), G.T)) for _ in range(2))
+    for a in range(0, n, 256):
+        j = np.arange(a, min(n, a + 256))
+        d, _ = f.base.blocco(f.quali[j])
+        for m in range(len(f.scheda)):
+            q = np.asarray(f.quote[m][:, j], F)
+            x = {k: v * q for k, v in d.items()}
+            prima = np.vstack([np.zeros((1, len(j)), F), x["e"][:-1]])
+            netto[m] += (x["g"] - E.COSTO * (np.abs(x["s"] - prima) + x["u"])).sum(1) / n
+            espo[m] += x["x"].sum(1) / n
+    segni, righe = np.random.default_rng([B.SEME, 14]).choice([-1.0, 1.0], (4000, W)), []
+    base = len(f.scheda) - 1                                                   # l'ultima riga: senza giudice
+    for p in PEZZI:
+        z = E.settimane(p)
+        s = slice(z.start * 7, z.stop * 7)
+        e = (netto - r[s].mean() * espo)[:, s].reshape(len(netto), -1, 7).sum(2)
+        t = lambda v: v.sum(-1) / np.sqrt((v ** 2).sum(-1))  # noqa: E731
+        D = e - e[base]
+        for m in range(len(netto)):
+            caso = t(D[m] * segni[:, z]) if m != base else np.zeros(1)
+            righe.append({"giudice": f.scheda["famiglia"].iloc[m], "lettura": f.scheda["nome"].iloc[m], "periodo": p, "guadagno": np.prod(1 + netto[m, s]) - 1, "investito": np.abs(espo[m, s]).mean(), "abilita": t(e[m]),
+                          "abilita_in_piu": t(D[m]) if m != base else 0.0, "p_fortuna": (1 + (caso >= t(D[m])).sum()) / 4001 if m != base else np.nan})
+    return pd.DataFrame(righe)
+
+
+if __name__ == "__main__":
+    a = argparse.ArgumentParser()
+    a.add_argument("--v8", type=Path, required=True)
+    a.add_argument("--lavoro", type=Path, required=True)
+    a.add_argument("--risultati", type=Path, default=G.BASE / "risultati")
+    x = a.parse_args()
+    M.libreria()
+    x.risultati.mkdir(parents=True, exist_ok=True)
+    banco = B.Banco(B.C.orario())
+    for nome, f in (("sicurezza", lambda: sicurezza(banco, x.lavoro)), ("confronto_notizie", lambda: notizie(banco, x.lavoro)), ("confronto_giudice", lambda: giudice(banco, x.v8, x.lavoro))):
+        d = f()
+        d.to_csv(x.risultati / f"{nome}.csv", index=False, float_format="%.5g")
+        print(nome, d.shape, flush=True)

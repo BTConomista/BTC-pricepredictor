@@ -1,0 +1,277 @@
+"""Backtest V9: dalle somme alle tabelle da pubblicare. Solo quote, medie e guadagni in percento: nessun prezzo e nessuna serie grezza.
+
+    python scripts/v9/rapporto.py --v8 CARTELLA --lavoro CARTELLA [--risultati CARTELLA]
+"""
+
+from __future__ import annotations
+
+import argparse
+import pickle
+from pathlib import Path
+
+import conto as M
+import giorni as G
+import numpy as np
+import pandas as pd
+import tutti_i_budget as E
+import uso_reale as U
+
+B = G.B
+CASO = ("caso_giorni", "caso_ore")
+FONTI = (*U.FONTI, *CASO)
+P = list(E.PERIODI)
+DERIVATE = ("giudice",)                                                        # sono già regole di budget su metodi contati altrove
+SETTORI = {"semplici": "regole semplici di V8", "combinazioni": "coppie e terne di V8", "modelli": "modelli di probabilità", "indicatori": "combinazioni di indicatori di V5", "notizie": "notizie e sentiment", "incroci": "notizie insieme ai metodi di V8", "ore": "modelli a ore",
+           "scommesse": "scommesse a due livelli", "giudice": "un modello giudica i metodi", "portafogli": "budget diviso tra metodi", "caso_giorni": "a caso", "caso_ore": "a caso"}
+
+
+def leggi(lavoro: Path) -> dict[str, dict]:
+    o = {}
+    for n in FONTI:
+        with open(lavoro / "conti" / f"{n}.pkl", "rb") as f:
+            o[n] = pickle.load(f)
+    return o
+
+
+def quota(a, b):
+    with np.errstate(divide="ignore", invalid="ignore"):
+        return np.where(np.asarray(b) > 0, np.asarray(a, float) / b, np.nan)
+
+
+def famiglie(D: dict, R: pd.DataFrame) -> pd.DataFrame:
+    """Una riga per famiglia e periodo."""
+    righe, vere = [], (R["gruppo"] != "a caso").to_numpy()
+    for fonte, d in D.items():
+        for nome, c in d["famiglie"].items():
+            for p, periodo in enumerate(P):
+                n = c.n[p]
+                if not n:
+                    continue
+                su = quota(c.su[0, :, p], n)
+                meglio = int(np.where(vere, su, -1).argmax())
+                r = {"fonte": SETTORI[fonte], "famiglia": nome, "periodo": periodo, "metodi": int(n), "tentativi": int(n) * len(R), "in_positivo_budget_100": su[0], "in_positivo_budget_25": su[2], "in_positivo_media_regole": su[vere].mean(),
+                     "regola_con_piu_positivi": R["nome"].iloc[meglio], "in_positivo_quella_regola": su[meglio], "guadagno_tipico_budget_100": np.expm1(c.somme["log"][0, p] / n), "battono_tenere_budget_100": quota(c.batte[0, p], n),
+                     "abilita_budget_100": c.somme["t"][0, p] / n}
+                for j, (_, dopo) in enumerate(E.SCELTE):
+                    if periodo == dopo:
+                        q = c.scelte["n"][j, 0]
+                        r |= {"scelta_prima_per_guadagno_in_positivo": quota(c.scelte["su"][j, 1], q), "scelta_prima_per_abilita_in_positivo": quota(c.scelte["su"][j, 2], q), "scelta_prima_per_guadagno_meglio_del_100": quota(c.scelte["meglio"][j, 1], q),
+                              "scelta_prima_per_abilita_meglio_del_100": quota(c.scelte["meglio"][j, 2], q), "col_senno_di_poi_almeno_una_regola": quota(c.con_senno[j], q)}
+                righe.append(r)
+    return pd.DataFrame(righe)
+
+
+def famiglie_e_regole(D: dict, R: pd.DataFrame) -> pd.DataFrame:
+    """Ogni famiglia di metodi con ogni regola di budget: la tabella intera."""
+    o, j = [], {p: P.index(p) for p in ("2018-22", "dal 2023", "dal 2024", "otto anni")}
+    for fonte, d in D.items():
+        for nome, c in d["famiglie"].items():
+            q = pd.DataFrame({"fonte": SETTORI[fonte], "famiglia": nome, "regola": R["nome"].to_numpy()})
+            for p, k in j.items():
+                q[f"in_positivo {p}"] = quota(c.su[0, :, k], c.n[k])
+            for p, k in j.items():
+                q[f"abilita_in_piu {p}"] = quota(c.somme["dt"][:, k], c.n[k])
+            q["guadagno_tipico dal 2023"] = np.expm1(quota(c.somme["log"][:, j["dal 2023"]], c.n[j["dal 2023"]]))
+            o.append(q)
+    return pd.concat(o, ignore_index=True)
+
+
+def _per_famiglia(D: dict, escluse=(*CASO, *DERIVATE)) -> dict[str, list]:
+    """Le famiglie vere e quelle a caso (senza la luna)."""
+    return {"vere": [c for f, d in D.items() if f not in escluse for c in d["famiglie"].values()], "caso": [c for f in CASO for k, c in D[f]["famiglie"].items() if k != "luna"]}
+
+
+def media(C: list, f) -> np.ndarray:
+    """Media tra le famiglie, ognuna con lo stesso peso; f(conto) dà regole x periodi."""
+    with np.errstate(invalid="ignore"):
+        return np.nanmean(np.stack([f(c) for c in C]), axis=0)
+
+
+def fortuna(lavoro: Path) -> dict[str, np.ndarray]:
+    """Dai mercati finti, conto rifatto: per ogni regola e periodo la p da sola e quella che conta tutte le 164 regole."""
+    z = np.load(lavoro / "caso_esatto.npz")
+    v = z["valori"]                                                            # famiglie x mercati x statistiche x regole x periodi
+    s = list(z["stati"])
+    dt = v[:, :, s.index("dt")].mean(0)                                        # media tra le famiglie: mercati x regole x periodi
+    vero, finti = dt[0], dt[1:]
+    sd = finti.std(0) + 1e-9
+    zeta, zf = (vero - finti.mean(0)) / sd, (finti - finti.mean(0)) / sd
+    massimo = zf.max(1)                                                        # mercati x periodi
+    n = len(finti) + 1
+    su = v[:, :, s.index("su")].mean(0)
+    return {"dt": vero, "p": (1 + (finti >= vero).sum(0)) / n, "p_tutte": (1 + (massimo[:, None] >= zeta).sum(0)) / n, "basso": np.quantile(finti, 0.025, axis=0), "alto": np.quantile(finti, 0.975, axis=0), "su": su[0], "su_finti": su[1:].mean(0)}
+
+
+def regole(D: dict, R: pd.DataFrame, caso: dict | None) -> pd.DataFrame:
+    """Una riga per regola e periodo: medie tra le famiglie vere, e le stesse per i segnali tirati a caso."""
+    F = _per_famiglia(D)
+    f = {"in_positivo": lambda c: quota(c.su[0], c.n), "in_positivo_costi_005": lambda c: quota(c.su[1], c.n), "in_positivo_senza_costi": lambda c: quota(c.su[2], c.n), "battono_tenere": lambda c: quota(c.batte, c.n), "guadagno_tipico": lambda c: np.expm1(quota(c.somme["log"], c.n)),
+         "abilita": lambda c: quota(c.somme["t"], c.n), "abilita_in_piu": lambda c: quota(c.somme["dt"], c.n), "capitale_in_gioco": lambda c: quota(c.somme["capitale"], c.n), "cambi_all_anno": lambda c: quota(c.somme["cambi"], c.n),
+         "caduta_peggiore": lambda c: quota(c.somme["caduta"], c.n)}
+    V = {k: (media(F["vere"], g), media(F["caso"], g)) for k, g in f.items()}
+    o = []
+    for p, periodo in enumerate(P):
+        d = pd.DataFrame({"n": np.arange(len(R)), "gruppo": R["gruppo"].to_numpy(), "regola": R["nome"].to_numpy(), "periodo": periodo})
+        for k, (v, c) in V.items():
+            d[k] = v[:, p]
+            if k in ("in_positivo", "abilita_in_piu", "guadagno_tipico"):
+                d[f"{k}_a_caso"] = c[:, p]
+        if caso:
+            for k in ("p", "p_tutte"):
+                d[f"{k}_fortuna"] = caso[k][:, p]
+        o.append(d)
+    o = pd.concat(o, ignore_index=True)
+    if caso:
+        t = o.pivot(index="n", columns="periodo", values="abilita_in_piu")
+        ok = (t["2018-22"] > 0) & (t["dal 2023"] > 0) & (o[o["periodo"] == "otto anni"].set_index("n")["p_tutte_fortuna"] < 0.05)
+        o["serve"] = o["n"].map(ok & (R["gruppo"] != "a caso"))
+    return o
+
+
+def modi(D: dict, R: pd.DataFrame) -> pd.DataFrame:
+    """Per i modelli: come si legge la probabilità. Per gli altri: verso e versione. Al budget fisso del 100% e in media su tutte le regole."""
+    vere, righe = (R["gruppo"] != "a caso").to_numpy(), []
+    for fonte, d in D.items():
+        C = list(d["famiglie"].values())
+        tn, su, tt, dt = (sum(getattr(c, k) for c in C) for k in ("tn", "tsu", "tt", "tdt"))
+        for i, t in enumerate(d["tipi"]):
+            for p, periodo in enumerate(P):
+                if tn[i, p]:
+                    righe.append({"fonte": SETTORI[fonte], "come": t, "periodo": periodo, "metodi": int(tn[i, p]), "in_positivo_budget_100": su[i, 0, p] / tn[i, p], "in_positivo_media_regole": su[i, vere, p].mean() / tn[i, p], "abilita_budget_100": tt[i, 0, p] / tn[i, p],
+                                  "abilita_media_regole": tt[i, vere, p].mean() / tn[i, p]})
+    return pd.DataFrame(righe)
+
+
+def distribuzione(D: dict) -> pd.DataFrame:
+    """Quanti metodi per fascia di guadagno, budget fisso al 100%: veri e a caso."""
+    F, righe = _per_famiglia(D), []
+    for p, periodo in enumerate(P):
+        for chi, C in F.items():
+            q = np.mean([c.casse[0, p] / max(1, c.n[p]) for c in C], axis=0)
+            righe += [{"periodo": periodo, "metodi": chi, "guadagno_da": np.expm1(E.FONDO + i * E.LARGO), "quota": x} for i, x in enumerate(q) if x > 0]
+    return pd.DataFrame(righe)
+
+
+# ---------------------------------------------------------------- i migliori, e quanto è probabile che sia fortuna
+def misura(A: np.ndarray, Be: np.ndarray, K: np.ndarray, r: np.ndarray) -> dict[str, np.ndarray]:
+    """Guadagno, abilità e caduta di ogni periodo, da settimane già calcolate: (coppie, settimane)."""
+    o = M.tratti(A.T[None].copy(), Be.T[None].copy(), K.T[None].copy(), E.PEZZI, E.COSTO)
+    q = {}
+    for nome, s in E.PERIODI.items():
+        z = E.settimane(nome)
+        x = M.periodo(o, s, float(r[z.start * 7:z.stop * 7].mean()), E.COSTO)
+        q |= {f"guadagno {nome}": x["cresce"][0][0] - 1, f"abilità {nome}": x["t"][0], f"caduta {nome}": x["caduta"][0], f"investito {nome}": x["espo"][0] / (7 * (z.stop - z.start))}
+    return q
+
+
+def migliori(D: dict, b, v8: Path, lavoro: Path, g: dict, processi: int, quanti: int = 5) -> pd.DataFrame:
+    """I primi per famiglia, periodo e criterio, con la probabilità che siano fortuna contando i tentativi della famiglia, tutte le famiglie (Holm) e tutti i tentativi insieme."""
+    veri = {(f, k): c for f, d in D.items() if f not in CASO for k, c in d["famiglie"].items()}
+    tutti = np.max([c.caso for c in veri.values()], axis=0)                     # periodi x mercati: il migliore di tutti i tentativi in ogni mercato finto
+    righe = []
+    for (f, k), c in veri.items():
+        for (p, criterio), v in c.cima.items():
+            for posto, (x, i, r, _) in enumerate(v[:quanti]):
+                righe.append((U.FONTI.index(f), int(i), int(r), f, k, p, criterio, posto + 1, x))
+    d = pd.DataFrame(righe, columns=["fonte_n", "metodo_n", "regola_n", "fonte", "famiglia", "periodo", "criterio", "posto", "valore"])
+    coppie, dove = np.unique(d[["fonte_n", "metodo_n", "regola_n"]].to_numpy(), axis=0, return_inverse=True)
+    q = pd.DataFrame(misura(*U.settimane(coppie, b, v8, lavoro, g, processi), b.r["1d"])).iloc[dove.ravel()].reset_index(drop=True)
+    d = pd.concat([d, q], axis=1)
+    j = {p: i for i, p in enumerate(E.PROVE)}
+    t = d.apply(lambda x: x[f"abilità {x['periodo']}"], axis=1).to_numpy(float)
+    d["p_da_sola_famiglia"] = [(1 + (veri[f, k].caso[j[p]] >= y).sum()) / 1001 for f, k, p, y in zip(d["fonte"], d["famiglia"], d["periodo"], t)]
+    d["p_tutti_i_tentativi"] = [(1 + (tutti[j[p]] >= y).sum()) / 1001 for p, y in zip(d["periodo"], t)]
+    # Holm: la p migliore di ogni famiglia, corretta per quante famiglie si sono guardate
+    d["p_holm"] = 1.0
+    for p in E.PROVE:
+        s = d[(d["periodo"] == p) & (d["criterio"] == "abilità") & (d["posto"] == 1)].sort_values("p_da_sola_famiglia")
+        h = np.minimum(1, np.maximum.accumulate(s["p_da_sola_famiglia"].to_numpy() * np.arange(len(s), 0, -1)))
+        m = dict(zip(zip(s["fonte"], s["famiglia"]), h))
+        q = d["periodo"] == p
+        d.loc[q, "p_holm"] = np.maximum([m[x] for x in zip(d.loc[q, "fonte"], d.loc[q, "famiglia"])], np.minimum(1, d.loc[q, "p_da_sola_famiglia"] * len(s)))
+    prima = {"dal 2023": ["guadagno 2018-22"], "dal 2024": ["guadagno 2018-23"], "otto anni": ["guadagno 2018-22", "guadagno dal 2023"]}
+    d["in_positivo_anche_prima"] = [all(x[c] > 0 for c in prima[x["periodo"]]) for _, x in d.iterrows()]
+    d["giudizio"] = np.where((d["p_tutti_i_tentativi"] < 0.05) & d["in_positivo_anche_prima"], "non è fortuna", np.where((d["p_holm"] < 0.05) & d["in_positivo_anche_prima"], "interessante", "coincidenza fino a prova contraria"))
+    nomi = {}
+    for f in d["fonte"].unique():
+        s = E.apri(f, b, v8, lavoro)
+        q = d[d["fonte"] == f]
+        nomi |= {(f, i): (s.nome(int(i)), s.tipi[int(s.tipo[int(i)])]) for i in q["metodo_n"].unique()}
+    d["metodo"] = [nomi[x][0] for x in zip(d["fonte"], d["metodo_n"])]
+    d["come"] = [nomi[x][1] for x in zip(d["fonte"], d["metodo_n"])]
+    d["regola"] = g["R"]["nome"].to_numpy()[d["regola_n"]]
+    d["fonte"] = d["fonte"].map(SETTORI)
+    return d.drop(columns=["fonte_n", "regola_n", "valore"])
+
+
+# ---------------------------------------------------------------- uso reale
+def uso_reale(lavoro: Path, b) -> tuple[pd.DataFrame, pd.DataFrame]:
+    with open(lavoro / "uso_reale.pkl", "rb") as f:
+        d = pickle.load(f)
+    r, n0 = b.r["1d"], E.GIRI[0]
+    mercato = np.array([np.prod(1 + r[t * 7:t * 7 + 7]) - 1 for t in range(n0, B.SETTIMANE)])
+    segni = np.random.default_rng([B.SEME, 5]).choice([-1.0, 1.0], (4000, B.SETTIMANE - n0))
+    righe, modi = [], [(k, m, c, q, y) for k, x in d.items() for (m, c, q), y in x["settimane"].items()]
+    E_ = np.stack([y - np.cov(y, mercato)[0, 1] / mercato.var(ddof=1) * mercato for *_, y in modi])      # tolto quello che viene dal solo salire o scendere del mercato
+    t = lambda Z: Z.sum(-1) / np.sqrt((Z ** 2).sum(-1))  # noqa: E731
+    vero, finto = t(E_), np.stack([t(E_ * s) for s in segni])
+    for i, (k, m, c, q, y) in enumerate(modi):
+        x = {"scelta": "metodo e regola di budget" if k == "testa" else "solo il metodo, budget fisso", "guarda": m, "criterio": c, "quanti": q}
+        for p in ("dal 2023", "dal 2024", "dall'elezione di Trump", "da Trump in carica"):
+            z = slice(E.settimane(p).start - n0, None)
+            w = np.cumprod(1 + y[z])
+            x |= {f"guadagno {p}": w[-1] - 1, f"tenere {p}": np.prod(1 + mercato[z]) * (1 - E.COSTO) - 1, f"caduta {p}": (w / np.maximum(1, np.maximum.accumulate(w)) - 1).min()}
+        righe.append(x | {"p_da_solo": (1 + (finto[:, i] >= vero[i]).sum()) / 4001, "p_contando_tutti_i_modi": (1 + (finto.max(1) >= vero[i]).sum()) / 4001})
+    return pd.DataFrame(righe), pd.concat([x["scelti"].assign(scelta=k) for k, x in d.items()], ignore_index=True)
+
+
+# ---------------------------------------------------------------- un metodo alla volta, con tutte le regole
+def tutte_le_regole(b, g: dict, S: np.ndarray | dict, lato: float = 1.0) -> pd.DataFrame:
+    """Un metodo solo (posizioni alle 00:00, o i cinque numeri del giorno) con le 164 regole."""
+    d = S if isinstance(S, dict) else {k: v for k, v in zip("gxuse", (S * b.r["1d"], S, 0 * S, S, S))}
+    d = {k: np.asarray(v, np.float32).reshape(-1, 1) for k, v in d.items()}
+    A, Be, K, C = M.corri(d, g["R"], g["contesto"], g["calendario"], g["climi"], E.COSTO, np.array([lato]), g["tratto"])
+    o = pd.DataFrame(misura(A[:, :, 0], Be[:, :, 0], K[:, :, 0], b.r["1d"]))
+    o.insert(0, "regola", g["R"]["nome"].to_numpy())
+    o.insert(0, "gruppo", g["R"]["gruppo"].to_numpy())
+    o["capitale in gioco"] = C[:, :, 0].sum(1) / len(d["g"])
+    o["cambi all'anno"] = K[:, :, 0].sum(1) / 8
+    return o
+
+
+def main() -> None:
+    a = argparse.ArgumentParser()
+    a.add_argument("--v8", type=Path, required=True)
+    a.add_argument("--lavoro", type=Path, required=True)
+    a.add_argument("--risultati", type=Path, default=G.BASE / "risultati")
+    a.add_argument("--processi", type=int, default=4)
+    x = a.parse_args()
+    x.risultati.mkdir(parents=True, exist_ok=True)
+    b = B.Banco(B.C.orario())
+    g = E.impianto(b, x.lavoro)
+    D = leggi(x.lavoro)
+    out = lambda d, n: (d.to_csv(x.risultati / f"{n}.csv", index=False, float_format="%.5g"), print(n, d.shape, flush=True))  # noqa: E731
+    out(famiglie(D, g["R"]), "famiglie")
+    out(famiglie_e_regole(D, g["R"]).round(4), "famiglie_e_regole")
+    out(regole(D, g["R"], fortuna(x.lavoro)), "regole")
+    out(modi(D, g["R"]), "modi")
+    out(distribuzione(D), "distribuzione")
+    out(migliori(D, b, x.v8, x.lavoro, g, x.processi), "migliori")
+    u, scelti = uso_reale(x.lavoro, b)
+    out(u, "uso_reale")
+    out(scelti, "uso_reale_scelti")
+    # il modello a ore di V8, l'unico che non era fortuna, e tenere Bitcoin: con tutte le regole
+    s = pd.read_pickle(x.lavoro / "ore_scheda.pkl")
+    i = int(np.flatnonzero(s["nome"] == "modello a ore di V8")[0])
+    d = {k: np.load(x.lavoro / f"ore_{k}.npy", mmap_mode="r") for k in "gxuse"}
+    vivo = {k: d[k][:, :, i].sum(0) for k in "gxu"} | {k: d[k][:, i] / 100 for k in "se"}
+    out(tutte_le_regole(b, g, vivo), "modello_a_ore")
+    out(tutte_le_regole(b, g, np.ones(G.T)), "tenere_bitcoin")
+    out(pd.read_csv(x.lavoro / "giudice_pagella.csv"), "giudice")
+    tot = sum(c.metodi for f, q in D.items() for c in q["famiglie"].values())
+    veri = sum(c.metodi for f, q in D.items() if f not in CASO for c in q["famiglie"].values())
+    out(pd.DataFrame([{"metodi": veri, "regole": len(g["R"]), "tentativi": veri * len(g["R"]), "metodi_a_caso": tot - veri, **{f"tenere {p}": v - 1 for p, v in g["tenere"].items()}}]), "totale")
+
+
+if __name__ == "__main__":
+    main()

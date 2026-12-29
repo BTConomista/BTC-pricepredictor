@@ -159,6 +159,9 @@ def ore(b: B.Banco, v8: Path, v7: Path, processi: int) -> tuple[dict[str, np.nda
 
 
 # ---------------------------------------------------------------- V6: insiemi di tutti gli indicatori
+PESO_GARA = 30                                                                 # il peso usato quando V6 fu eseguito (portato a 90 dopo, con i risultati già pubblicati)
+
+
 def _nome6(k: str, tipo: str, q, arena: str) -> str:
     return k if tipo == "tocco" else f"{k}, a {q} giorni, {arena}" if tipo == "direzione" else f"{k}, {q}, {arena}"
 
@@ -177,6 +180,9 @@ def _insieme(arg):
     c = next(c for c in (pickle.loads(g.read_bytes()) for g in sorted(f.glob("cella_*.pkl"))) if c["cella"] == (tipo, q, arena))
     d, X, S = P["d"], P["X"], P["S"]
     Y, h, peso, prima = E6.bersaglio({k: v[:, :1] for k, v in P["m"].items()}, P["errori"][..., :1], tipo, q)
+    peso = PESO_GARA if tipo == "gara" else peso
+    if c["comune"]["indipendenti"] != c["comune"]["giorni"] // peso:
+        raise ValueError("Non è il peso usato allora")
     # come in esegui_v6: la fase del ciclo insieme agli altri indicatori, poi si tolgono i doppioni guardando solo gli indicatori
     X = T6.con_fase(X, d, peso)[["fase", *X]]
     S = pd.concat([pd.DataFrame([{"indicatore": "fase", "famiglia": "ciclo", "file": "V3", "di_allora": True, "blocco": "ciclo e modelli di prezzo"}]), S], ignore_index=True)
@@ -224,6 +230,7 @@ def unisci(righe, famiglia: str, griglia: pd.DatetimeIndex) -> tuple[np.ndarray,
 
 # ---------------------------------------------------------------- V5: tutte le combinazioni di uno, due, tre indicatori
 def _combinazioni(arg):
+    import bersagli  # noqa: F401  (mette V5 tra i percorsi)
     import combina as C5
     import indicatori as I5
     f, h, arena = arg

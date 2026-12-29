@@ -27,14 +27,33 @@ CRITERI = ("guadagno", "abilità")
 _d: dict = {}
 
 
-def _settimane(arg) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Guadagno netto ed esposizione settimanali delle coppie (metodo, regola) chieste. arg: numeri dei metodi, e per ogni coppia posto del metodo e regola."""
+def _settimane(arg) -> tuple[np.ndarray, ...]:
+    """arg: posto in cui scrivere, numeri dei metodi, e per ogni coppia posto del metodo e regola."""
     quali, i, dove, regola = arg
     g, f = _d["g"], _d["fonte"]
     f.prepara(i)
     d, lato = f.blocco(i)
-    A, Be, _, _ = M.corri(d, g["R"], g["contesto"], g["calendario"], g["climi"], E.COSTO, lato, g["tratto"])
-    return quali, A[regola, :, dove], Be[regola, :, dove]
+    A, Be, K, _ = M.corri(d, g["R"], g["contesto"], g["calendario"], g["climi"], E.COSTO, lato, g["tratto"])
+    return quali, A[regola, :, dove], Be[regola, :, dove], K[regola, :, dove]
+
+
+def settimane(coppie: np.ndarray, b, v8: Path, lavoro: Path, g: dict, processi: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Guadagno netto, esposizione e cambi, settimana per settimana, di ogni tripla (fonte, metodo, regola)."""
+    out = tuple(np.zeros((len(coppie), B.SETTIMANE), F) for _ in range(3))
+    M.libreria()
+    for k, n in enumerate(FONTI):
+        p = np.flatnonzero(coppie[:, 0] == k)
+        if not len(p):
+            continue
+        _d.update(g=g, fonte=E.apri(n, b, v8, lavoro))
+        metodi, posto = np.unique(coppie[p, 1], return_inverse=True)
+        lavori = [(p[m], metodi[a:a + 256], posto[m] - a, coppie[p[m], 2]) for a in range(0, len(metodi), 256) for m in [np.flatnonzero((posto >= a) & (posto < a + 256))]]
+        with ProcessPoolExecutor(processi, mp_context=multiprocessing.get_context("fork")) as ex:
+            for j, *x in ex.map(_settimane, lavori):
+                for o, y in zip(out, x):
+                    o[j] = y
+        print(n, len(metodi), "metodi", flush=True)
+    return out
 
 
 def raccogli(b, v8: Path, lavoro: Path, chiave: str, processi: int):
@@ -55,20 +74,8 @@ def raccogli(b, v8: Path, lavoro: Path, chiave: str, processi: int):
     q = posto < E.IN_TESTA
     chi, v, fonte, gruppo = chi[q], v[q], fonte[q], gruppo[q]
     coppie, dove = np.unique(np.column_stack([fonte, chi[:, 3], chi[:, 2]]), axis=0, return_inverse=True)      # fonte, metodo, regola
-    A, Be = (np.zeros((len(coppie), B.SETTIMANE), F) for _ in range(2))
-    M.libreria()
     g = E.impianto(b, lavoro)
-    for k, n in enumerate(FONTI):
-        p = np.flatnonzero(coppie[:, 0] == k)
-        if not len(p):
-            continue
-        _d.update(g=g, fonte=E.apri(n, b, v8, lavoro))
-        metodi, posto = np.unique(coppie[p, 1], return_inverse=True)
-        lavori = [(p[m], metodi[a:a + 256], posto[m] - a, coppie[p[m], 2]) for a in range(0, len(metodi), 256) for m in [np.flatnonzero((posto >= a) & (posto < a + 256))]]
-        with ProcessPoolExecutor(processi, mp_context=multiprocessing.get_context("fork")) as ex:
-            for j, x, y in ex.map(_settimane, lavori):
-                A[j], Be[j] = x, y
-        print(n, len(metodi), "metodi", flush=True)
+    A, Be, _ = settimane(coppie, b, v8, lavoro, g, processi)
     return coppie, dove.ravel(), v, gruppo, A, Be, g
 
 
