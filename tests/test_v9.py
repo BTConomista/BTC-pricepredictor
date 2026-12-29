@@ -625,6 +625,17 @@ def test_anno_per_anno():
     np.testing.assert_allclose(1 + a["2023"], np.prod(1 + w[:, da_2023:da_2024], axis=1))
 
 
+def test_da_ogni_partenza():
+    """Partendo da ogni settimana, il guadagno è quello delle n settimane dopo, composto; nessuna partenza va oltre la fine."""
+    import altre_idee
+    w = np.random.default_rng(14).normal(0.002, 0.06, (2, B.SETTIMANE))
+    for n in altre_idee.DURATE.values():
+        y = altre_idee.da_ogni_partenza(w, n)
+        assert y.shape == (2, B.SETTIMANE - n + 1)
+        for k in (0, 100, B.SETTIMANE - n):
+            np.testing.assert_allclose(y[:, k], np.prod(1 + w[:, k:k + n], axis=1) - 1)
+
+
 def test_che_cosa_succede_dopo():
     """Il guadagno dopo g giorni parte dal giorno segnato, i giorni senza ancora un esito non contano, un buco lungo apre un altro episodio."""
     import altre_idee

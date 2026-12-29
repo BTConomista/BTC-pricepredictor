@@ -6,6 +6,7 @@ Due salvadanai: una parte del capitale compra Bitcoin e lo tiene, il resto segue
 Anno per anno: i metodi conosciuti con tutto il budget, e con tutte le regole chi tiene e il modello a ore. Una settimana conta nell'anno in cui comincia.
 Halving e tendenza: che cosa ha fatto il prezzo dopo i giorni in cui le due regole erano d'accordo o in disaccordo.
 Media delle regole: invece di sceglierne una, il budget medio di tutte quelle che guardano mercato, notizie e modelli.
+Partenze: quante volte si è in guadagno dopo 6 mesi, 1, 2 e 3 anni cominciando in una settimana qualunque, non solo nel 2023 o nel 2024.
 
     python scripts/v9/altre_idee.py --v8 CARTELLA --lavoro CARTELLA
 """
@@ -30,6 +31,7 @@ FINESTRA = 36                                                                  #
 PARTI = (0, 0.10, 0.25, 0.50, 0.75, 1)                                         # due salvadanai: quanto capitale tiene Bitcoin e basta
 LETTE = ("con il ciclo dell'halving (compra nei mesi 0-18 e 30-48)", "con la tendenza dei 50 giorni", "con la tendenza dei 200 giorni", "contro la tendenza dei 200 giorni", "oscillazioni di Bitcoin al 40% l'anno", "oscillazioni di Bitcoin al 20% l'anno", "meno budget quando la borsa ha paura (15 diviso VIX)", "solo con VIX sopra 20",
          "Fear & Greed: contro la folla", "Fear & Greed: con la folla", "Fear & Greed: compra solo sotto 25, vendi solo sopra 75", "giornali di economia: con il tono")                                       # quelle che oggi_budget.py legge ogni giorno, scelte a risultati già visti
+DURATE = {"6 mesi": 26, "1 anno": 52, "2 anni": 104, "3 anni": 156}           # settimane
 DOPO, PAUSA = (7, 30, 90, 180), 30                                             # giorni guardati dopo; con un buco più lungo di così è un altro episodio
 LEVE, PRESTITO = (1, 1.5, 2, 3, 5), 0.10                                       # quante volte la posizione del metodo; interesse annuo sulla parte presa in prestito
 
@@ -213,6 +215,33 @@ def medie(nomi: list[str], su: np.ndarray) -> dict[str, np.ndarray]:
     return o | {f"media delle {len(LETTE)} regole lette ogni giorno (scelte a risultati già visti)": su[:, np.isin(nome, LETTE)].mean(1)}
 
 
+def da_ogni_partenza(w: np.ndarray, n: int) -> np.ndarray:
+    """Guadagni settimanali (settimane in fondo) -> guadagno dopo n settimane, cominciando da ognuna."""
+    c = np.concatenate([np.zeros((*w.shape[:-1], 1)), np.cumsum(np.log1p(w), axis=-1)], axis=-1)
+    return np.expm1(c[..., n:] - c[..., :-n])
+
+
+def partenze(b: B.Banco, v8: Path, lavoro: Path) -> pd.DataFrame:
+    g, cassa = E.impianto(b, lavoro), E.cassa()
+    T, d = famosi.metodi(b, v8, lavoro)
+    A, Be = (np.moveaxis(np.asarray(v, float), 1, 2) for v in M.corri(d, g["R"], g["contesto"], g["calendario"], g["climi"], E.COSTO, np.ones(len(T), np.float32), g["tratto"])[:2])      # regole x metodi x settimane
+    regola = {n: i for i, n in enumerate(g["R"]["nome"])}
+    tiene, ore = (int(np.flatnonzero(T["metodo"] == n)[0]) for n in ("Comprare e tenere", "Modello a ore di V8"))
+    in_titoli = lambda r, m: A[regola[r], m] + (1 - Be[regola[r], m] / 7) * cassa  # noqa: E731
+    vale, _ = due_salvadanai(b.r["1h"].astype(float), np.load(v8 / "media_vivo.npy").astype(float), 0.5, np.repeat((1 + cassa) ** (1 / 168) - 1, 168))
+    w = vale[167::168]
+    noti = (T["tipo"] != "riferimenti").to_numpy()
+    casi = {"tenere Bitcoin": A[regola["fissa 100%"], tiene], "metà Bitcoin, metà titoli di Stato": in_titoli("fissa 50%", tiene), "un quarto Bitcoin, il resto titoli di Stato": in_titoli("fissa 25%", tiene),
+            "modello a ore di V8, il fermo in titoli di Stato": in_titoli("fissa 100%", ore), "metà Bitcoin, metà modello a ore, il fermo in titoli di Stato": w / np.r_[1, w[:-1]] - 1,
+            "Bitcoin solo sopra la media di 50 giorni": A[regola["con la tendenza dei 50 giorni"], tiene], "Bitcoin con il ciclo dell'halving": A[regola[LETTE[0]], tiene], f"i {noti.sum()} metodi conosciuti, tutto il budget": A[regola["fissa 100%"], noti], "solo titoli di Stato": cassa}
+    righe = []
+    for nome, x in casi.items():
+        for durata, n in DURATE.items():
+            y = da_ogni_partenza(np.atleast_2d(x), n)
+            righe.append({"che cosa": nome, "dopo": durata, "partenze": y.shape[1], "in guadagno": (y > 0).mean(), "guadagno tipico": np.median(y), "una volta su dieci peggio di": np.quantile(y, 0.1), "la peggiore": y.min(), "perde più del 20%": (y < -0.2).mean()})
+    return pd.DataFrame(righe)
+
+
 def caduta(f: np.ndarray, d: dict, z: slice) -> float:
     """La caduta peggiore dal massimo, a fine settimana, usando ogni giorno la quota f del metodo d."""
     cambi = np.abs(f * d["s"] - np.r_[0, f[:-1] * d["e"][:-1]]) + f * d["u"]
@@ -284,7 +313,7 @@ if __name__ == "__main__":
     x.risultati.mkdir(parents=True, exist_ok=True)
     banco = B.Banco(B.C.orario())
     for nome, f in (("accumulo", lambda: accumulo(banco, x.lavoro)), ("leva", lambda: leva(banco, x.v8)), ("due_salvadanai", lambda: salvadanai(banco, x.v8)), ("anno_per_anno", lambda: anno_per_anno(banco, x.v8, x.lavoro)), ("halving_e_tendenza", lambda: halving_e_tendenza(banco, x.lavoro)),
-                    ("media_delle_regole", lambda: media_delle_regole(banco, x.lavoro))):
+                    ("media_delle_regole", lambda: media_delle_regole(banco, x.lavoro)), ("partenze", lambda: partenze(banco, x.v8, x.lavoro))):
         if x.solo not in (None, nome):
             continue
         d = f()
