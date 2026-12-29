@@ -35,27 +35,32 @@ def _fine(fig, dove: Path, nome: str, t: str, s: str, alto: float, fonte: str = 
 
 
 def positivi(R: Path, dove: Path) -> None:
-    """Quota di metodi in positivo dal 2023, per gruppo di regole: metodi veri e segnali tirati a caso."""
+    """Dal 2023, per gruppo di regole: quanti metodi sono in guadagno, fermi, in perdita. La lineetta: i segnali tirati a caso in guadagno."""
     d = pd.read_csv(R / "regole.csv")
-    d = d[d["periodo"] == "dal 2023"].groupby("gruppo")[["in_positivo", "in_positivo_a_caso"]].mean() * 100
+    d = d[d["periodo"] == "dal 2023"].groupby("gruppo")[["in_positivo", "fermi", "in_positivo_a_caso"]].mean() * 100
+    d["in_perdita"] = 100 - d["in_positivo"] - d["fermi"]
     d = d.sort_values("in_positivo")
     y = np.arange(len(d))
-    fig, ax = plt.subplots(figsize=(9, 0.36 * len(d) + 1.9))
-    ax.hlines(y, d.min(axis=1), d.max(axis=1), color=GRIGLIA, lw=3)
-    ax.plot(d["in_positivo_a_caso"], y, "o", color=ARANCIO, ms=9, mec="white", mew=1.5, label="segnali tirati a caso")
-    ax.plot(d["in_positivo"], y, "o", color=BLU, ms=9, mec="white", mew=1.5, label="metodi veri")
-    for k, (a, b) in enumerate(zip(d["in_positivo"], d["in_positivo_a_caso"])):
-        destra = a >= b
-        ax.text(a + (0.5 if destra else -0.5), k, numero(a) + "%", va="center", ha="left" if destra else "right", fontsize=9)
+    fig, ax = plt.subplots(figsize=(9, 0.38 * len(d) + 1.9))
+    da = np.zeros(len(d))
+    for k, (c, nome, colore) in enumerate((("in_positivo", "in guadagno", BLU), ("fermi", "mai investiti nel periodo", GRIGLIA), ("in_perdita", "in perdita", ARANCIO))):
+        ax.barh(y, d[c], 0.66, left=da, color=colore, edgecolor="white", linewidth=1.5, label=nome)
+        for q, (x, v, lineetta) in enumerate(zip(da, d[c], d["in_positivo_a_caso"])):
+            pezzi = [(x, v)] if not (k == 1 and x < lineetta < x + v) else [(x, lineetta - x), (lineetta, x + v - lineetta)]      # la scritta sta dove la lineetta non la copre
+            z, largo = max(pezzi, key=lambda t: t[1])
+            if largo >= 5:
+                ax.text(z + 1 if k == 0 else z + largo - 1 if k == 2 else z + largo / 2, q, numero(v) + "%", ha=("left", "center", "right")[k], va="center", fontsize=8.5, color="white" if k == 0 else INCHIOSTRO, fontweight="bold" if k == 0 else None)
+        da = da + d[c].to_numpy()
+    ax.vlines(d["in_positivo_a_caso"], y - 0.42, y + 0.42, color=INCHIOSTRO, lw=2, label="segnali tirati a caso in guadagno")
     ax.set_yticks(y, [GRUPPI[k] for k in d.index])
-    ax.grid(axis="y", visible=False)
-    ax.set_xlabel("Metodi in guadagno dal 2023 al 7 dicembre 2025, dopo i costi")
-    ax.xaxis.set_major_formatter(lambda v, _: numero(v) + "%")
-    ax.margins(x=0.08)
-    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.01, 1 - 0.55 / fig.get_figheight()), ncol=2, frameon=False, fontsize=9)
-    meglio = (d["in_positivo"] > d["in_positivo_a_caso"]).sum()
-    t = "Quanto spesso si va in positivo con ogni tipo di budget"
-    _fine(fig, dove, "positivi.png", t, f"I metodi veri battono i segnali tirati a caso in {meglio} tipi di regole su {len(d)}", 1 - 0.85 / fig.get_figheight())
+    ax.set_xlim(0, 100)
+    ax.set_ylim(-0.6, len(d) - 0.4)
+    ax.grid(visible=False)
+    ax.spines["bottom"].set_visible(False)
+    ax.set_xticks([])
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.01, 1 - 0.55 / fig.get_figheight()), ncol=4, frameon=False, fontsize=9)
+    meglio = int((d["in_positivo"] > d["in_positivo_a_caso"]).sum())
+    _fine(fig, dove, "positivi.png", "Quanto spesso si va in positivo con ogni tipo di budget", f"Dal 2023 al 7 dicembre 2025, dopo i costi. Meglio dei segnali tirati a caso in {meglio} tipi di regole su {len(d)}", 1 - 0.85 / fig.get_figheight())
 
 
 def abilita(R: Path, dove: Path) -> None:
@@ -95,26 +100,28 @@ def abilita(R: Path, dove: Path) -> None:
 
 
 def famiglie(R: Path, dove: Path) -> None:
-    """Per tipo di metodo: in positivo dal 2024 con budget fisso e con la regola scelta sul solo passato."""
+    """Per tipo di metodo: in positivo dal 2024 con budget fisso e con la regola scelta sul solo passato, tra quelle che guardano solo il metodo e tra tutte."""
     d = pd.read_csv(R / "famiglie.csv")
-    d = d[d["periodo"] == "dal 2024"].groupby("fonte")[["in_positivo_budget_100", "scelta_prima_per_abilita_in_positivo"]].mean() * 100
+    voci = {"in_positivo_budget_100": ("budget fisso al 100%", GRIGIO, "fisso"), "scelta_prima_solo_metodo_per_guadagno_in_positivo": ("regola scelta tra quelle che guardano solo il metodo", BLU, "solo\nmetodo"),
+            "scelta_prima_per_guadagno_in_positivo": ("regola scelta tra tutte, anche halving e notizie", ARANCIO, "tutte")}
+    d = d[d["periodo"] == "dal 2024"].groupby("fonte")[list(voci)].mean() * 100
     d = d.sort_values("in_positivo_budget_100")
     y = np.arange(len(d))
-    fig, ax = plt.subplots(figsize=(9, 0.4 * len(d) + 1.9))
-    a, b = d.iloc[:, 0], d.iloc[:, 1]
+    fig, ax = plt.subplots(figsize=(9, 0.42 * len(d) + 2.2))
     ax.hlines(y, d.min(axis=1), d.max(axis=1), color=GRIGLIA, lw=3)
-    ax.plot(a, y, "o", color=GRIGIO, ms=9, mec="white", mew=1.5, label="budget fisso, 100%")
-    ax.plot(b, y, "o", color=BLU, ms=9, mec="white", mew=1.5, label="regola di budget scelta guardando solo fino al 2023")
-    for k, (u, v) in enumerate(zip(a, b)):
-        ax.text(max(u, v) + 1.2, k, f"{numero(u)}% → {numero(v)}%", va="center", fontsize=9)
+    for k, (c, (nome, colore, corto)) in enumerate(voci.items()):
+        ax.plot(d[c], y, "o", color=colore, ms=9, mec="white", mew=1.5, label=nome)
+        x = 1.05 + 0.085 * k                                                    # i numeri in colonna, di fianco
+        ax.text(x, len(d) - 0.35, corto, transform=ax.get_yaxis_transform(), ha="center", va="bottom", fontsize=8.5, color=GRIGIO, linespacing=1.1)
+        for q, v in enumerate(d[c]):
+            ax.text(x, q, numero(v) + "%", transform=ax.get_yaxis_transform(), ha="center", va="center", fontsize=9)
     ax.set_yticks(y, [x[0].upper() + x[1:] for x in d.index])
     ax.grid(axis="y", visible=False)
-    ax.set_xlim(right=max(a.max(), b.max()) + 16)
     ax.set_ylim(-0.6, len(d) - 0.4)
     ax.xaxis.set_major_formatter(lambda v, _: numero(v) + "%")
     ax.set_xlabel("Metodi in guadagno da gennaio 2024 al 7 dicembre 2025, dopo i costi")
-    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.01, 1 - 0.55 / fig.get_figheight()), ncol=2, frameon=False, fontsize=9)
-    _fine(fig, dove, "famiglie.png", "In positivo dal 2024: budget fisso e budget scelto sul passato", "Media tra le famiglie di metodi di ogni tipo. «A caso» sono segnali tirati a sorte", 1 - 0.85 / fig.get_figheight())
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.01, 1 - 0.55 / fig.get_figheight()), ncol=3, frameon=False, fontsize=8.5)
+    _fine(fig, dove, "famiglie.png", "Scegliere il budget guardando solo fino al 2023: quanti vanno in positivo dopo", "Se una regola fa salire anche i segnali «a caso», non migliora il metodo: aggiunge una sua previsione sul mercato", 1 - 0.95 / fig.get_figheight())
 
 
 def uso_reale(R: Path, dove: Path) -> None:
