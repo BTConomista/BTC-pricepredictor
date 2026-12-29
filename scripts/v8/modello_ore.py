@@ -8,6 +8,10 @@ A ogni ora chiusa dice quanta parte del capitale tenere in Bitcoin, da 0 a 1; il
 
 from __future__ import annotations
 
+# Audit 29/12/2026: blocco prima delle dipendenze/letture reali.
+if __name__ == "__main__":
+    raise SystemExit('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
+
 import argparse
 import json
 from pathlib import Path
@@ -71,6 +75,8 @@ def giorni(chiusure: pd.Series, P: pd.Series, da: pd.Timestamp) -> pd.DataFrame:
 
 def registra(nuovi: pd.DataFrame, f: Path) -> pd.DataFrame:
     """Aggiunge solo giorni mai scritti."""
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     vecchi = pd.read_csv(f) if f.exists() else nuovi.iloc[:0]
     tutti = pd.concat([vecchi, nuovi[~nuovi["giorno"].isin(vecchi["giorno"])]], ignore_index=True) if len(vecchi) else nuovi
     if len(tutti) > len(vecchi):
@@ -91,6 +97,8 @@ def pagina(adesso: pd.Timestamp, p: pd.Series, reg: pd.DataFrame, s: dict) -> st
 
 
 def congela(cartella: Path = CARTELLA) -> None:
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     if (cartella / SPEC.name).exists():
         raise SystemExit("Già congelato: non si rifà")
     ore = B.C.orario()
@@ -116,6 +124,8 @@ def carica(cartella: Path = CARTELLA) -> dict:
 
 
 def main() -> None:
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     k, adesso = carica(), pd.Timestamp.now(tz="UTC")
     ore = V7.scarica(adesso)
     chiuse = ore[ore.index <= adesso]

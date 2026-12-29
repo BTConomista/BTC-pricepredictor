@@ -8,6 +8,10 @@ Si lavora a blocchi: di ogni blocco restano le somme per famiglia e per regola, 
 
 from __future__ import annotations
 
+# Audit 29/12/2026: blocco prima delle dipendenze/letture reali.
+if __name__ == "__main__":
+    raise SystemExit('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
+
 import argparse
 import multiprocessing
 import pickle
@@ -66,6 +70,8 @@ def finestre() -> np.ndarray:
 
 def impianto(b: B.Banco, lavoro: Path) -> dict:
     """Tutto quello che non dipende dal metodo."""
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     nomi, su, giu, climi = X.carica(lavoro)
     R = budget.elenco(nomi)
     budget.controlla(R, len(nomi))
@@ -260,6 +266,8 @@ def conta(fonte: FO.Fonte, g: dict, processi: int = 4, lavoro: int = 8, limite: 
 # ---------------------------------------------------------------- le fonti
 def apri(nome: str, b: B.Banco, v8: Path, lavoro: Path) -> FO.Fonte:
     """Le stesse fonti, negli stessi numeri, per chiunque le riapra."""
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     lib = lambda: G.Libreria(v8, lavoro / "giorni", b)  # noqa: E731
     p = lavoro / "p"
     if nome == "semplici":
@@ -295,6 +303,8 @@ def apri(nome: str, b: B.Banco, v8: Path, lavoro: Path) -> FO.Fonte:
 
 
 def main() -> None:
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     a = argparse.ArgumentParser()
     a.add_argument("fonte")
     a.add_argument("--v8", type=Path, required=True)

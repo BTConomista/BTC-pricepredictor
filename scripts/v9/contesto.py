@@ -170,10 +170,14 @@ def prevista(b: B.Banco) -> pd.Series:
 
 
 def salva(lavoro: Path, v8: Path, b: B.Banco, L: G.Libreria, modelli: np.ndarray | None) -> None:
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     nomi, su, giu, climi = tutto(b, L, v8, modelli, prevista(b))
     np.savez_compressed(lavoro / "contesto.npz", nomi=np.array(nomi), su=su, giu=giu, climi=climi)
 
 
 def carica(lavoro: Path) -> tuple[list[str], np.ndarray, np.ndarray, np.ndarray]:
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     z = np.load(lavoro / "contesto.npz")
     return [str(x) for x in z["nomi"]], z["su"], z["giu"], z["climi"]

@@ -8,6 +8,10 @@ Per chi decide alle 00:00 basta la posizione. Per chi decide dentro la giornata 
 
 from __future__ import annotations
 
+# Audit 29/12/2026: blocco prima delle dipendenze/letture reali.
+if __name__ == "__main__":
+    raise SystemExit('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
+
 import argparse
 import multiprocessing
 import pickle
@@ -89,6 +93,8 @@ def _lavoro(arg):
 
 
 def salva(v8: Path, out: Path, quali: list[str] | None = None, processi: int = 4) -> None:
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     lavori = [("prezzi", p, v8, out) for p in ("1h", "2h", "4h", "6h", "8h", "12h")] + [(k, None, v8, out) for k in ("gestione", "posizioni", "apprendimento_ore", "orologio", "serie", "oracoli")]
     lavori = [x for x in lavori if quali is None or x[0] in quali]
     with ProcessPoolExecutor(processi, mp_context=multiprocessing.get_context("spawn")) as ex:
@@ -101,6 +107,8 @@ class Libreria:
     """Le regole semplici di V8, nello stesso ordine e nelle stesse versioni, un blocco alla volta."""
 
     def __init__(self, v8: Path, lavoro: Path, b: B.Banco | None = None):
+        # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+        raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
         import orologio as R
         self.b = b or B.Banco(B.C.orario())
         self.r = self.b.r["1d"].astype(F)

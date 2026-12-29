@@ -1,0 +1,536 @@
+{
+  "schema": "v7-v9-quarantine-v1",
+  "base_commit": "4403098ab2946799cd8d5f1241f0c0df6a967db0",
+  "base_tree": "b09ef2c113affd60476a22efeeb7c3b727dea3f8",
+  "approval": "owner_confirmed_external_finish",
+  "promotion": "none",
+  "holdout_accessed": false,
+  "existing_outputs_modified": false,
+  "modified_sources": {
+    "scripts/v9/giudice.py": {
+      "old": "bd2167b4179a0d3507f356da6e024a51acf7bd4d",
+      "new": "6ea97c1a73b566449c09ad0414112f735cb35d44",
+      "cli": true,
+      "direct": []
+    },
+    "scripts/v9/oggi_budget.py": {
+      "old": "ceadc644deffe218c9874a6f918e53716d493d01",
+      "new": "4a6f897ebed5bc8cb980f53da0c2c7668bf33ea4",
+      "cli": true,
+      "direct": [
+        "leggi",
+        "ore",
+        "segnali",
+        "registra"
+      ]
+    },
+    "scripts/v9/lettura.py": {
+      "old": "4d9a468c96b9a77ca7974b20d7dd09e614f7aba4",
+      "new": "a5e907c0a70a7e663a39c1a8ab34359dee18dcec",
+      "cli": true,
+      "direct": []
+    },
+    "scripts/v9/caso_esatto.py": {
+      "old": "e34149315efc19e63f1001d9830be3d246c6fab6",
+      "new": "6bb7a99f9fc6be101daac4f9902f39ae7380a1a9",
+      "cli": true,
+      "direct": []
+    },
+    "scripts/v9/rapporto.py": {
+      "old": "ad812dceb5eef945963630a3db91e08fb1cd45dd",
+      "new": "dfacdf8afcd7aa43afcd18107e5cf3f410d9287a",
+      "cli": true,
+      "direct": [
+        "leggi",
+        "main"
+      ]
+    },
+    "scripts/v9/portafogli.py": {
+      "old": "da2203a8531c06a94f282486fa2d6181c9ddf428",
+      "new": "5e39f5bc09b3f0b1b9e0673bbdecbbd674cd4f1a",
+      "cli": true,
+      "direct": []
+    },
+    "scripts/v9/giorni.py": {
+      "old": "926c65808fc4560a297c9ece82c36fbfd12acbac",
+      "new": "466eacb5e5263343206c5a03ce5d34d0be9a7a13",
+      "cli": true,
+      "direct": [
+        "salva",
+        "Libreria.__init__"
+      ]
+    },
+    "scripts/v9/prepara.py": {
+      "old": "8ce3e5f41bc0437433e2f67a7d9bb4061d1eaf11",
+      "new": "d6495940b0680097bea2e3fcaed9f5230912f1f6",
+      "cli": true,
+      "direct": []
+    },
+    "scripts/v9/confronti.py": {
+      "old": "1531ff0b49befecbcb5fcf29fb52e72c2785828d",
+      "new": "dbecfb04a27eecf23301a53ce70a50a91b5c912f",
+      "cli": true,
+      "direct": []
+    },
+    "scripts/v9/contesto.py": {
+      "old": "6d0dc9a6518a994df60ff60af4c6c294f947a777",
+      "new": "9b1989995fbffb4ebcc265d116fda1c2ea511447",
+      "cli": false,
+      "direct": [
+        "salva",
+        "carica"
+      ]
+    },
+    "scripts/v9/altre_idee.py": {
+      "old": "c6ba13a163eb4eb65bc6069f2f0888bb33f85958",
+      "new": "e52a9212ed812b253619be4184281bb41679cb09",
+      "cli": true,
+      "direct": []
+    },
+    "scripts/v9/pronostici.py": {
+      "old": "17d0ffb76fb3f738a7e31a9822778cc8662cce8c",
+      "new": "496574274274133ee73ba4e6b69fc16395db3d46",
+      "cli": true,
+      "direct": [
+        "carica",
+        "ore"
+      ]
+    },
+    "scripts/v9/notizie.py": {
+      "old": "ee097dca35416483bf554bb27e1526366acdbda1",
+      "new": "8efdd9cf9c2f76cb6d27a53a64845776ed3e243f",
+      "cli": true,
+      "direct": [
+        "titoli",
+        "trump",
+        "social",
+        "altre",
+        "serie",
+        "tabella",
+        "main"
+      ]
+    },
+    "scripts/v9/famosi.py": {
+      "old": "74c463a37996710ee2cc6862c195e976681017fe",
+      "new": "be9364e8f56fc8f29811373062773bb4769880f9",
+      "cli": true,
+      "direct": []
+    },
+    "scripts/v9/uno_per_uno.py": {
+      "old": "c5922b12705e9fc1d95c27e485e659c9a07563af",
+      "new": "740248e9750918b680cf8cbf97ad1755f0303daa",
+      "cli": true,
+      "direct": []
+    },
+    "scripts/v9/a_mano.py": {
+      "old": "38d74c46ca4240410c7bebeff88c7046bb409415",
+      "new": "2bd99d3a5c95eb3ddd2bdbffc5bb298d94aea073",
+      "cli": true,
+      "direct": []
+    },
+    "scripts/v9/tutti_i_budget.py": {
+      "old": "f6466eb7d3288b378886d7e6a5c1e0977f02d350",
+      "new": "23550c1259e11ac3f235798012f474bc304ab856",
+      "cli": true,
+      "direct": [
+        "impianto",
+        "apri",
+        "main"
+      ]
+    },
+    "scripts/v9/uso_reale.py": {
+      "old": "6543e3eb3c1ad4109bd4e0327a22deb6e1cc1824",
+      "new": "9f4501710e20bf98c9c4bfed1983ad6c72664202",
+      "cli": true,
+      "direct": []
+    },
+    "scripts/v9/scommesse.py": {
+      "old": "010032bdb35e5f92314d818e18fd8e19dfcc232a",
+      "new": "8deb82c5d99cd3f90d814363f3d2114f5f38b3a0",
+      "cli": true,
+      "direct": []
+    },
+    "scripts/v8/notte.py": {
+      "old": "a00e93e06e473364d0f55df46dd34b676c1337c4",
+      "new": "0f9c782b9dde7e7e3f10d4dad7bdeaaa36768d35",
+      "cli": true,
+      "direct": []
+    },
+    "scripts/v8/superstiti.py": {
+      "old": "dbe0bf7a7ef617b9df67f6d0eee6623197b95936",
+      "new": "48aaadf863cc4ec565e1641aec3b147f405b5842",
+      "cli": true,
+      "direct": []
+    },
+    "scripts/v8/conferma.py": {
+      "old": "660c5ed143d559c798261f31efc2f2c55b6b64f7",
+      "new": "391e07ddda9b92f2ab31e9834476d85d27aca4fb",
+      "cli": true,
+      "direct": [
+        "main"
+      ]
+    },
+    "scripts/v8/esegui_v8.py": {
+      "old": "7fe91830529c9811e317c1db13733a2df14aee2c",
+      "new": "f9008fb6002d2b7a4919fce3b85d3396e4847f43",
+      "cli": true,
+      "direct": [
+        "calcola"
+      ]
+    },
+    "scripts/v8/otto_anni.py": {
+      "old": "920b04d2024c95d78c8f75fbf88f6fd34bb81983",
+      "new": "436ee7c31879145feebeaa94edbef0e7792d8078",
+      "cli": true,
+      "direct": []
+    },
+    "scripts/v8/modello_ore.py": {
+      "old": "6b3739a3c539452d044bae652c6f5e8d1538b44c",
+      "new": "6785dc977b2709a1e873c500f8246103dec17840",
+      "cli": true,
+      "direct": [
+        "registra",
+        "congela",
+        "main"
+      ]
+    },
+    "scripts/v8/giudizio.py": {
+      "old": "7664dfd4eac816603a0a6100a7ffbe2b38f73e3b",
+      "new": "0a6f0d37dbb3211be4eb2f7c66d46872ac63282a",
+      "cli": true,
+      "direct": [
+        "carica",
+        "ritrova",
+        "main"
+      ]
+    },
+    "scripts/v8/grafici_v8.py": {
+      "old": "dbee3a7d1107a4db7aaf5eedd02d46401a8302f2",
+      "new": "81eaaa3389fe556474bb673291c59eb5582646a5",
+      "cli": true,
+      "direct": []
+    },
+    "scripts/v8/oggi.py": {
+      "old": "b6ee464a35e5677cd3ed72c895e26ffef3c5f11f",
+      "new": "bc867e7b81d04f058de9ba46ebb5691963b13764",
+      "cli": true,
+      "direct": [
+        "main"
+      ]
+    },
+    "scripts/v8/gruppo.py": {
+      "old": "221c820682174c0b316e4f4f8d07d5149c56a02c",
+      "new": "c5a5e4e600580dee978f3f3daa4ec4147f477d02",
+      "cli": true,
+      "direct": []
+    },
+    "scripts/v8/esterni.py": {
+      "old": "7f381de3a0de79453b41f9b00a934ae8ff73c425",
+      "new": "f3af109600bb8134ec3ab57f67302e9469ef6388",
+      "cli": false,
+      "direct": [
+        "tabella"
+      ]
+    },
+    "scripts/v8/oracoli.py": {
+      "old": "d7c39a7170f0417876268691e73b6305dae5a207",
+      "new": "676c6919ab8b3f68631a97fe9cf4d1da8a8585f4",
+      "cli": true,
+      "direct": []
+    },
+    "scripts/v7/prova_simulatore.py": {
+      "old": "1a3c40cc62cc972977e210faf026a0ee3f277ab3",
+      "new": "6b0aad2dab99971300e5244224eba29acf825dc7",
+      "cli": true,
+      "direct": []
+    },
+    "scripts/v7/secolo.py": {
+      "old": "0b4db8da499530a77678ee5d57d57b547bfe02b4",
+      "new": "6fa1752ba8c3012447783771b104c67bbe796243",
+      "cli": true,
+      "direct": [
+        "borsa"
+      ]
+    },
+    "scripts/v7/comune.py": {
+      "old": "d1ef46e36d174fa9fcbddcdc8a81f6886d304bb7",
+      "new": "e4d8b30d3f2a991d78819668bed68e87252b669f",
+      "cli": false,
+      "direct": [
+        "leggi"
+      ]
+    },
+    "scripts/v7/fasce_ore.py": {
+      "old": "991169940b7651d642326ebac31a426f8effd8e0",
+      "new": "c3cc4b7a2faf49706b10a5a2d5a5f2980c328837",
+      "cli": true,
+      "direct": []
+    },
+    "scripts/v7/esegui_v7.py": {
+      "old": "e1d27ef965a6ae7548be70468f362cceda587ada",
+      "new": "034ccd53a469655b0847ba509040ecd395c32deb",
+      "cli": true,
+      "direct": [
+        "main"
+      ]
+    },
+    "scripts/v7/ore.py": {
+      "old": "c5f73a379704e6ebbb0e77dfd594823b4d0471c9",
+      "new": "90e1c0833d1ac07ccd527f1f42cf3a753825050f",
+      "cli": true,
+      "direct": []
+    },
+    "scripts/v7/mercati.py": {
+      "old": "5a0818b5c58f3d66345760d5d881d7ec521f0266",
+      "new": "59a48ff5c8122d3088d4f8e25200897716904e88",
+      "cli": true,
+      "direct": []
+    },
+    "scripts/v7/previsione.py": {
+      "old": "9afa8ce871a07a4b776a9f2ff66abd85a115078b",
+      "new": "4f32d8a5ddca2153e83cc3dd215869e7ccc91ed6",
+      "cli": true,
+      "direct": [
+        "scarica",
+        "congela",
+        "passo",
+        "main"
+      ]
+    },
+    "scripts/v7/controlli.py": {
+      "old": "7ca6ecc9cccb06337b09438346e1bdd1fe36f446",
+      "new": "353cdfd9e1a44dec7f8a779bb4c38371f0e0ccb5",
+      "cli": true,
+      "direct": []
+    }
+  },
+  "candidate_sources": {
+    "scripts/v9/live_budget_guard.py": {
+      "old": null,
+      "new": "b1f8d826e5fe2d2c274d3d6b706e77145cca6618",
+      "cli": false,
+      "direct": []
+    },
+    "tests/test_v9_live_budget_guard.py": {
+      "old": null,
+      "new": "88efc305d2a37fae08bd54e29894bcb755552dfb",
+      "cli": false,
+      "direct": []
+    }
+  },
+  "legacy_record_annotations": [
+    {
+      "path": "analysis/backtest-v7/prospettico/previsioni/2026-12-28.json",
+      "blob": "56667725d2f3c13794453c24ba02b25f7fe48d46",
+      "kind": "forecast_declared_before_window",
+      "eligible_for_touch_v1_score": false,
+      "reason": "Remote observation before start, but no independently captured input/receipt; partial-hour reference, unmodelled gap and noncomparable race categories."
+    },
+    {
+      "path": "analysis/backtest-v7/prospettico/previsioni/2026-12-29.json",
+      "blob": "7bc5c574ddbfb819eab8e6f3337876f6af78d4ed",
+      "kind": "forecast_declared_before_window",
+      "eligible_for_touch_v1_score": false,
+      "reason": "Remote observation before start, but no independently captured input/receipt; partial-hour reference, unmodelled gap and noncomparable race categories."
+    },
+    {
+      "path": "analysis/backtest-v9/dal_vivo.csv",
+      "blob": "f4a485449b5eb3d515510bc737cdbf359570121f",
+      "kind": "budget_not_price_probability",
+      "eligible_for_touch_v1_score": false,
+      "reason": "23 declared rows, no source provenance/receipt; not a validated prior carry-forward."
+    },
+    {
+      "path": "analysis/backtest-v8/prospettico/ULTIMA.md",
+      "blob": "98b4c04adedeee3f5b749a2d14f7988a9cf1b750",
+      "kind": "report_not_immutable_forecast",
+      "eligible_for_touch_v1_score": false,
+      "reason": "Report and frozen tree hash exist; historical hourly reconstruction is not evidence of prospective issuance."
+    }
+  ],
+  "archive_preserved": {
+    "analysis/backtest-v7/README.md": "218fc125c12cf40102a79393b9d6775d00a1a2ac",
+    "analysis/backtest-v7/attivita_pianificata.md": "fe8f6b62a7b70b1a37e1f501a54f2f099428bfd8",
+    "analysis/backtest-v7/fibonacci.png": "7725e35741837cc68450258201b90d0ac7202930",
+    "analysis/backtest-v7/ore.png": "80ef6eabf8c853169447cc15ab7f02f199ad9175",
+    "analysis/backtest-v7/previsione_2026-12-28.png": "1243fa8c274265208ec06d6042f649b695601855",
+    "analysis/backtest-v7/prospettico/ULTIMA.md": "72b9915c9d2244bb417d29d2161aea59b39863fc",
+    "analysis/backtest-v7/prospettico/alberi_v7.0.csv": "8ad797f40438eec61cba43216a92b1dc43ab6dd1",
+    "analysis/backtest-v7/prospettico/forme_v7.0.csv": "2a1e71bd0d67744eeb581001e24b29e50705846e",
+    "analysis/backtest-v7/prospettico/previsioni/2026-12-28.json": "56667725d2f3c13794453c24ba02b25f7fe48d46",
+    "analysis/backtest-v7/prospettico/previsioni/2026-12-29.json": "7bc5c574ddbfb819eab8e6f3337876f6af78d4ed",
+    "analysis/backtest-v7/prospettico/specifica_v7.0.json": "bfbe05f97c1b5288b432721adda1e50b57d6810e",
+    "analysis/backtest-v7/protocollo.md": "42a90d876afe24a1d0bbbd3038176a90dd191cb6",
+    "analysis/backtest-v7/risultati/controllo_alberi.csv": "21cb3f933eb1a80a29d505dcfa69bbc7bc517797",
+    "analysis/backtest-v7/risultati/controllo_convinzione.csv": "e1a3697c88c8ee77839df59456439750788923f0",
+    "analysis/backtest-v7/risultati/controllo_costi.csv": "f5a91a8f5dd203d2943e6693176f58c3c13bb029",
+    "analysis/backtest-v7/risultati/controllo_disaccordo.csv": "cdb37621524fb12a2fec480752121990055b849a",
+    "analysis/backtest-v7/risultati/controllo_fasce.csv": "6d028308c1712cfd201e09b439c9464802c77c9d",
+    "analysis/backtest-v7/risultati/controllo_fasce_ore.csv": "ad5e41badd493d31e143029e0e4d2699b879fc34",
+    "analysis/backtest-v7/risultati/controllo_gare.csv": "0738e722e92d7509bf7626f8f219143dc29339a5",
+    "analysis/backtest-v7/risultati/controllo_senza_cambi.csv": "9588fd009b00894d4266693fcb91a690c792da02",
+    "analysis/backtest-v7/risultati/controllo_tipi_di_mercato.csv": "617389774e829c86294d8a9f619bbb78e629fec9",
+    "analysis/backtest-v7/risultati/controllo_tocchi.csv": "2749eb74d94e988a4ad5e2d80821475da5eec190",
+    "analysis/backtest-v7/risultati/controllo_tocchi_confronti.csv": "9de0025b27a569b8683f7e9aea05bc4aed4688d1",
+    "analysis/backtest-v7/risultati/fibonacci.csv": "ac33982324bbef14224025c2b71fcbfa1cd8aca3",
+    "analysis/backtest-v7/risultati/fonti.json": "c960708bf693a9668f1ba25158dd27c787ba942b",
+    "analysis/backtest-v7/risultati/halving_litecoin.csv": "2063869ce0643cf1cd10fbc22ea7667c1eada2b6",
+    "analysis/backtest-v7/risultati/mercati_segnali.csv": "b19756d48e073836282c0d2b5be867b386a454c8",
+    "analysis/backtest-v7/risultati/mercati_somiglianza.csv": "d1091228fb93933333bd6f1d2e498d73d3091055",
+    "analysis/backtest-v7/risultati/numeri_tondi.csv": "c9c0270ff231baaac47de8e3a5a1ae9760fb5ab3",
+    "analysis/backtest-v7/risultati/ore_alberi.csv": "823607bf7f8fc29f3a385ce9bb7045a9143e74dc",
+    "analysis/backtest-v7/risultati/ore_segnali.csv": "4d51083d85d43de327852ff789cea689692f4307",
+    "analysis/backtest-v7/risultati/secolo_28_dicembre.csv": "e3e4c97544a7de8b573a71d94e9afe42cda4e36f",
+    "analysis/backtest-v7/risultati/secolo_bitcoin.csv": "91823edfe99b63474d8b1c2080a08ecc7f1d2f90",
+    "analysis/backtest-v7/risultati/secolo_cicli.csv": "d88be3606054981713fda9e57a1321aee9aafee0",
+    "analysis/backtest-v7/risultati/secolo_elezioni.csv": "c0b442580e90a10e3d4f2f77533352ea483ff706",
+    "analysis/backtest-v7/risultati/secolo_fasi.csv": "50e1aea7a2f7c41ef9301b9e532de987d1effa44",
+    "analysis/backtest-v7/risultati/simulatore_affidabilita.csv": "d73ee134f775a07556b882828d0686885de46df8",
+    "analysis/backtest-v7/risultati/simulatore_bersagli.csv": "3ccedfb40847b81fde3492ecf1e3b6ae87f590de",
+    "analysis/backtest-v7/risultati/simulatore_esiti_gare.csv": "a89992bc97739d73855ad3481abedd4ccc209ba4",
+    "analysis/backtest-v7/risultati/simulatore_intervalli.csv": "a94bed112a9c6388e515867e79cf67a1a8f2f733",
+    "analysis/backtest-v7/risultati/simulatore_lungo.csv": "95d8c2d7b7f145feef5f6759fafd3ff2df82d32b",
+    "analysis/backtest-v7/risultati/simulatore_opzioni.csv": "5cee0dd8868ce0e9e32e5daae8b620e085403278",
+    "analysis/backtest-v7/risultati/simulatore_spinte.csv": "a77b1c3536e8e83ae5e3dc2ca60c1dc4870857ef",
+    "analysis/backtest-v7/risultati/simulatore_tocchi.csv": "c361ccdfab8c1ba1ac53a961a588107c685f67d1",
+    "analysis/backtest-v7/risultati/simulatore_volatilita.csv": "db29d9eeea08f860f167ee8bed167e9378eb1d50",
+    "analysis/backtest-v7/secolo.png": "bb18366f2999227f579637d3248b72715f2346c4",
+    "analysis/backtest-v8/README.md": "76e62e6c06a5e93a3585e8c445a48ea9ba57e031",
+    "analysis/backtest-v8/altri_anni.png": "f82645c5b0c5d4d7b6b1964cdd38857d66f3b934",
+    "analysis/backtest-v8/caso.png": "3da89d7d34fe66fe8b92dee5623c791e1ec52905",
+    "analysis/backtest-v8/famosi.png": "ca7d4a74d0d1de062725d7faacbd61cb0c8affc5",
+    "analysis/backtest-v8/modello.png": "5b9fd4ed1f096f9b09de27a62cb6a195e698de7c",
+    "analysis/backtest-v8/otto_anni.png": "fe6e9529687073d5438c90e8cd5fe7ab37e0af0d",
+    "analysis/backtest-v8/prospettico/ULTIMA.md": "98b4c04adedeee3f5b749a2d14f7988a9cf1b750",
+    "analysis/backtest-v8/prospettico/alberi_v8.0.csv": "72501d1c4bd733cc170e5be145f111fadfb09fe7",
+    "analysis/backtest-v8/prospettico/specifica_v8.0.json": "c408bcb20c6b083f44da09d3b1c876445661b8bf",
+    "analysis/backtest-v8/protocollo.md": "3a42f739bb67a0b98b31a01ab70876ade4141504",
+    "analysis/backtest-v8/protocollo_conferma.md": "1f89158d20ced0ad82e81148afb7ecc7d55bfc5c",
+    "analysis/backtest-v8/risultati/battere_tenere.csv": "5bca0d1c9fa92a22e0232e8ec69cc3b40f5da540",
+    "analysis/backtest-v8/risultati/controlli_finti.csv": "8bc81aba20885cc8c317d3f422af4bc079fcb88c",
+    "analysis/backtest-v8/risultati/costi.csv": "9007b90eb56186bc3ad07c8e4a211fe1c7fd52a7",
+    "analysis/backtest-v8/risultati/famiglie.csv": "45cbefdef635ed4430b7a258cdf6427461629c9b",
+    "analysis/backtest-v8/risultati/famosi.csv": "44d0a45d12bc9f0d407498b1e72b17ee114fcc27",
+    "analysis/backtest-v8/risultati/finalisti.csv": "45e335dccc91bc283035d2a6272d724fbc6d5b5d",
+    "analysis/backtest-v8/risultati/gioco_ripetuto.csv": "c9d15f834132e69eb1a3d3bd8a0e3b503938d975",
+    "analysis/backtest-v8/risultati/gruppo.csv": "5cb070c459fc2621e82bde76c2791e80c838de31",
+    "analysis/backtest-v8/risultati/gruppo_scelti.csv": "ae9f46fd0f13f031ff96af93c3cf87c6cd6467c0",
+    "analysis/backtest-v8/risultati/indovini.csv": "e3ed62036299e8a393bb0b6039f50b5a15ecf2c8",
+    "analysis/backtest-v8/risultati/notte.csv": "fd06a0a8eb7e50c0e0a8134e895039a3746a2ad6",
+    "analysis/backtest-v8/risultati/notte_ore.csv": "515efdd04dc8e340128a3f8d6e7d0dcff195ef3b",
+    "analysis/backtest-v8/risultati/oggi_lenti.csv": "a0d9ef9f6e7a4ac36aa51f98e0467c91bc6ed57c",
+    "analysis/backtest-v8/risultati/otto_anni.csv": "2e847d2221a4a2d946d785de36e763e5ab88dc2c",
+    "analysis/backtest-v8/risultati/otto_anni.json": "dd8d6b9263d0c97084bb06ff0790e8e42b800a1c",
+    "analysis/backtest-v8/risultati/otto_anni_famiglie.csv": "8833a23fe01844c33e10bebbfc2856f40d2ace4d",
+    "analysis/backtest-v8/risultati/otto_anni_primi.csv": "d9d03632779a4a76e2e3cac060f7a1879af52f27",
+    "analysis/backtest-v8/risultati/otto_anni_quota_falsi.csv": "a8456ffed4da68ac8de06c15d85ba45a191f00e6",
+    "analysis/backtest-v8/risultati/primi_1000.csv": "9a187cb7b592467d81ad6c0a4678deebef89a569",
+    "analysis/backtest-v8/risultati/primi_per_guadagno.csv": "decad592a0249191be8f4c48513c4738b4f2b3ab",
+    "analysis/backtest-v8/risultati/quota_falsi.csv": "207336390b133683f161dc65aae859dba3ab04ea",
+    "analysis/backtest-v8/risultati/riassunto.json": "272ea5a7b595612245979c65504236915586aba6",
+    "analysis/backtest-v8/risultati/rotazione.csv": "71609904465dcaacd80be6f364873e6fb21fe6d4",
+    "analysis/backtest-v8/risultati/se_niente_fosse_vero.csv": "9130ebad7ebfb824812703f0708a9cc4109b4bbd",
+    "analysis/backtest-v8/risultati/superstiti.csv": "791587487534a4cd1b8f4abc043a219de2ae293b",
+    "analysis/backtest-v8/risultati/superstiti_anni.csv": "77fc03e0cacebf9bf79e12ac3f9ee7c0885752bb",
+    "analysis/backtest-v8/risultati/superstiti_media.csv": "17d9760619528bb1e552d1c2fa5944b66f5c63a3",
+    "analysis/backtest-v8/risultati/superstiti_media_vivo.csv": "e312a39c10cf0e0a713062d4470d0a842c731056",
+    "analysis/backtest-v8/risultati/superstiti_probabilita.csv": "210262cbe0c9960fe293101656194924d2214714",
+    "analysis/backtest-v8/risultati/superstiti_spostati.csv": "3a5e05a80f5ea205c6969393b91953c48e131a9d",
+    "analysis/backtest-v8/risultati/superstiti_spostati_quanti.csv": "f000ad32b7ff041320e9bbff722a7af43ff878d3",
+    "analysis/backtest-v8/risultati/superstiti_vicini.csv": "a3e2e2d06f2fdd888982f9985f356a1bd4be15dd",
+    "analysis/backtest-v8/risultati/superstiti_vivo.csv": "89fe785d223b2135e923fca5f07337cc6edf4ce5",
+    "analysis/backtest-v9/OGGI.md": "d22015b22ffac5d624c7f85c1608c04d70dc7d4f",
+    "analysis/backtest-v9/README.md": "fb16fccb45d3201dc7b61d566026200e434abd35",
+    "analysis/backtest-v9/abilita.png": "7206dbda866d140e35288eec1a2a8c725b61122f",
+    "analysis/backtest-v9/dal_vivo.csv": "f4a485449b5eb3d515510bc737cdbf359570121f",
+    "analysis/backtest-v9/famiglie.png": "c76524839815f2e8d210f0fe70717a2befd6978b",
+    "analysis/backtest-v9/famosi.png": "8f2d728381b886f1e4f6b0a9a3252e5de03c7070",
+    "analysis/backtest-v9/fortuna.png": "16df568648edcc2200b00fb93e6b4415e672c1e6",
+    "analysis/backtest-v9/matrice.png": "9bf57d1984da22a33320bbfa3105c930951fa029",
+    "analysis/backtest-v9/modello_a_ore.png": "85eee5a9d4fc9ae19b1055573938e849690e94ec",
+    "analysis/backtest-v9/partenze.png": "32bf06446b4284f5291d02df61d0c66a64ef1c7e",
+    "analysis/backtest-v9/positivi.png": "e58dfa37b1660771f8158e600f9959914bccd295",
+    "analysis/backtest-v9/protocollo.md": "8f6ef0de3abcdd88b3cf0322c16680609f5e2b28",
+    "analysis/backtest-v9/protocollo_dal_vivo.md": "a6604ebb8b46f06936c5e2f86509684b28a99aad",
+    "analysis/backtest-v9/regole_budget.csv": "938b3966397e8fa0025d47e955f39716dfcb5dc6",
+    "analysis/backtest-v9/risultati/accumulo.csv": "9cc21bc6df0bd8504569a4c9b4772db217e88391",
+    "analysis/backtest-v9/risultati/anno_per_anno.csv": "5180f1679e6edc3eb778ce506734eeb02492881b",
+    "analysis/backtest-v9/risultati/cambi_e_regole.csv": "19ef5af18fcd78c4bc05d7593a306fe7a0ebd776",
+    "analysis/backtest-v9/risultati/confronto_giudice.csv": "cc6b4a2548b6e6310d27614cbcaeb285e5333a34",
+    "analysis/backtest-v9/risultati/confronto_notizie.csv": "0461d230103e71eadee9576473345489911b8c64",
+    "analysis/backtest-v9/risultati/confronto_notizie_per_modello.csv": "eba42d0986b753060b3ed6ba761031e1f77cbf56",
+    "analysis/backtest-v9/risultati/controllo_in_piu.csv": "10effa91889d94a45c56a68cf40232b30b29448c",
+    "analysis/backtest-v9/risultati/distribuzione.csv": "9f8c6ab0f697a6a5774247c3fa7eba8ae9e208b0",
+    "analysis/backtest-v9/risultati/due_salvadanai.csv": "e80669df998dca314c22c397310a3ae241704e30",
+    "analysis/backtest-v9/risultati/famiglie.csv": "eeeef4a8fab282cb7f6420c05e891546ab655ea3",
+    "analysis/backtest-v9/risultati/famiglie_e_regole.csv": "eee2ccd050e0750091c3151c412effe3805b1b2b",
+    "analysis/backtest-v9/risultati/famosi.csv": "12d0e05f1476888abc9b4c74d517c545a91a63e3",
+    "analysis/backtest-v9/risultati/famosi_uso_reale.csv": "4f4bd5014cfa2942277beaf0586f1df57b7f6eb8",
+    "analysis/backtest-v9/risultati/famosi_uso_reale_scelti.csv": "e9b524f8427cf6a0054f3921a2630ca28561bb51",
+    "analysis/backtest-v9/risultati/giudice.csv": "0d029532556446b5850e97af90c5b7fa22f91cdd",
+    "analysis/backtest-v9/risultati/halving.csv": "ce5ef78a6d0c8531f9acde7601231ff602aaf271",
+    "analysis/backtest-v9/risultati/halving_altri_mesi.csv": "7010b485d27e0c521c896242571d109e40a3a969",
+    "analysis/backtest-v9/risultati/halving_e_tendenza.csv": "9948e5feeef5ed2dbfc4ab2b445474960566579d",
+    "analysis/backtest-v9/risultati/halving_rientri.csv": "b6b6ab73b8f40f6ade7dc262ce426357626555cf",
+    "analysis/backtest-v9/risultati/in_testa.csv": "d5b37d4b622a4e8984aa5562edd7facab6f1071c",
+    "analysis/backtest-v9/risultati/lati.csv": "c75ddd8aafb0b723483cbbc7707fa8914cbb3906",
+    "analysis/backtest-v9/risultati/leva.csv": "eacda21874dac5ab9e45ff69c484e339c5b4a11b",
+    "analysis/backtest-v9/risultati/media_delle_regole.csv": "f34d70bcf43cc4727a170e2cee5b588e97087513",
+    "analysis/backtest-v9/risultati/migliori.csv": "72ca1842e736196cd1eccab0269d91981b550862",
+    "analysis/backtest-v9/risultati/modelli_uno_per_uno.csv": "472edeb0d624f440f8bdc5ef61408315b37b5937",
+    "analysis/backtest-v9/risultati/modello_a_ore.csv": "c246dc3329f78cdc7f51b05ee16bb4d2be734664",
+    "analysis/backtest-v9/risultati/modi.csv": "8198b8b0be851ddbca4e9ef1b9740630a55b1eec",
+    "analysis/backtest-v9/risultati/partenze.csv": "dcb50bb5eb4d07d841fc8e5569c6cd25fc9ccbce",
+    "analysis/backtest-v9/risultati/portafogli.csv": "15e61d9ff4fc5099209cadd1e0b691c3dbed42ca",
+    "analysis/backtest-v9/risultati/regola_per_famiglia.csv": "0b7e8d23457ece4b8e7ef4de8f1e93b5eab70903",
+    "analysis/backtest-v9/risultati/regole.csv": "8d6d7861032d1cd64197f2a2c70408ed381c083a",
+    "analysis/backtest-v9/risultati/regole_spostate.csv": "fa0380e182c91d2a38555af3405b3fd9e7f75dda",
+    "analysis/backtest-v9/risultati/riepilogo.csv": "cb8ecb5088b2bc5616abac2bcc40f9785c138cda",
+    "analysis/backtest-v9/risultati/ritardo.csv": "1184d31126258c51b1daa38ece8b6d580c0d102b",
+    "analysis/backtest-v9/risultati/scelte_sul_passato.csv": "3aa9492f613afdca95e7f820c5b1dab5ff8f93e1",
+    "analysis/backtest-v9/risultati/sicurezza.csv": "8e4ccd44a465621f34e851f3b68219b2dc50a172",
+    "analysis/backtest-v9/risultati/tenere_bitcoin.csv": "d6ab309f81557f5f6e8029eab0aa1b0fb1b9666f",
+    "analysis/backtest-v9/risultati/totale.csv": "cff08887f895ceeb642499efaabe6edf568e3ea4",
+    "analysis/backtest-v9/risultati/tutti_i_periodi.csv": "738b3edb21f6bf4243ce3753fb84f8fd4b53bcdb",
+    "analysis/backtest-v9/risultati/tutti_i_periodi_metodi.csv": "0ff971c1cf35735fd2b88299cb4ed881c7988134",
+    "analysis/backtest-v9/risultati/uso_reale.csv": "f783ff9740cdee70dca6e7bda3aa077dd71a2eed",
+    "analysis/backtest-v9/risultati/uso_reale_scelti.csv": "30214481af8f6417c05fa85aa3be163387e3f455",
+    "analysis/backtest-v9/uso_reale.png": "3aa14f186d90776e862d50058b7deb1003e03b76",
+    "analysis/live-touch/README.md": "a7a422794c1289421b0120deaa7c9bbf94948de7",
+    "analysis/live-touch/archive-manifests/touch-v1.0/2026-12-27.json": "20d1b09b2a984ea712c3ee215ff98869e31748a1",
+    "analysis/live-touch/archive-manifests/touch-v1.0/2026-12-28.json": "230920b86bd6321fea278301370c7816009d08a3",
+    "analysis/live-touch/archive-manifests/touch-v1.0/2026-12-29.json": "c71fbcc1a180c77255ab1dfbd928f7a2f3ccb64b",
+    "analysis/live-touch/archive.md": "f99b946ac3eb58268eea6f2435e2c83cb1605b59",
+    "analysis/live-touch/captures/touch-v1.0/2026-12-26.json": "c5cef1d9528423a1f1b1098e492969640c7fa639",
+    "analysis/live-touch/captures/touch-v1.0/2026-12-27.json": "195764608ac337400ecf9bfffd0619e841c05d90",
+    "analysis/live-touch/captures/touch-v1.0/2026-12-28.json": "480bc1d7727fa47d14663ce0647a55aa56782202",
+    "analysis/live-touch/captures/touch-v1.0/2026-12-29.json": "260205636ff74374f590b79b0ba2abd07897f44b",
+    "analysis/live-touch/coverage.md": "c16e2b38bf556b37032c9b3b43fae81184ccd370",
+    "analysis/live-touch/coverage/2026-12-26.json": "33cc5771c542127bfb7bbf3489fb4aeb8ebf5b0c",
+    "analysis/live-touch/coverage/2026-12-27.json": "0920a15e3ebd6ff00c8c90f841634f7362568b18",
+    "analysis/live-touch/coverage/2026-12-28.json": "da60f0a75318ee676866be0adedc93ff554b8ae0",
+    "analysis/live-touch/evaluation-captures/touch-v1.0/abfb75a076ca9d281b6474fc11b224ba70a4248c759cd2338441b1c433b34f4c.json": "205494ebce28e8d358155a1eb62f7ce151ea6356",
+    "analysis/live-touch/evaluation-captures/touch-v1.0/d504b30ad1217c15e7db25a220bebec75f57e7c1b3fc461a09940bc6a81d9348.json": "68e89df79c314b262d95f11a7456e261b1303716",
+    "analysis/live-touch/forecasts/touch-v1.0/2026-12-26.json": "e17c370ebf9a43e2e94a443da7b00b4b7ef49da5",
+    "analysis/live-touch/forecasts/touch-v1.0/2026-12-27.json.gz": "6c28bd39ce76fe6b9228701e007cf0042cf81a73",
+    "analysis/live-touch/forecasts/touch-v1.0/2026-12-28.json.gz": "f6b10e644f51381e9739854e7c298c96ca205933",
+    "analysis/live-touch/forecasts/touch-v1.0/2026-12-29.json.gz": "bb7979c1d43e2a2e96e5948b8871fabc3018f612",
+    "analysis/live-touch/integrity.md": "ca9ad900443e2c2bd1817b4e80de04106da9e944",
+    "analysis/live-touch/outcomes/touch-v1.0/012d35848d392db2f46310362a60c3903728b5e2bb34ec324da53c145f5edc5c-h01.json": "b6fd361c8985dbbee74d8a174e2c974d9c7cb1d3",
+    "analysis/live-touch/outcomes/touch-v1.0/184ce6134192b4ec85c771538191de910940dfa29616d10d53bb437683cc5332-h01.json": "2fcf63a5f9dca4d85ae96ff9ecf240590878471a",
+    "analysis/live-touch/publication-receipts/touch-v1.0/2026-12-26.json": "fe265dc1b9b0e4d625afa95b7d27e67ac9524a33",
+    "analysis/live-touch/publication-receipts/touch-v1.0/2026-12-27.json": "6b9d5a17d1228d300decc69f3ccb9c2216e5b4b0",
+    "analysis/live-touch/publication-receipts/touch-v1.0/2026-12-28.json": "9004303359b5a166296c7d92fa55cffe5b9c3322",
+    "analysis/live-touch/publication-receipts/touch-v1.0/2026-12-29.json": "f08e7534c81d6197f71d1cb0243a9b9f9ad426ba",
+    "analysis/live-touch/reports/2026-12-27.json": "4039e74519c9bcf1c52f24e911b33409dd41c501",
+    "analysis/live-touch/scorecard.md": "392c14b0e60b1f2e5cf096b44c9fcfdf8dc78f2c",
+    "analysis/live-touch/scorecards/2026-12-27.json": "80bf455c59ba8c9d6f7449a0ccdbed8b1afde45c",
+    "analysis/live-touch/spec-v1.0.json": "5caba45830ce9b83a97735ebc0ee04e0b7bc86af",
+    "analysis/live-touch/summaries/touch-v1.0/2026-12-26.md": "53e2fa201eeb1eee20ece499539ab4beaa2670fd",
+    "analysis/live-touch/summaries/touch-v1.0/2026-12-27.md": "1c8489a1480cf6eabcc182282468f0919103e320",
+    "analysis/live-touch/summaries/touch-v1.0/2026-12-28.md": "cfb0114d90bfebd0726474df7a5fb286de24c296",
+    "analysis/live-touch/summaries/touch-v1.0/2026-12-29.md": "88643eb00072c0ca49ddfa0bdfb1738a49cc9851",
+    "analysis/live-touch/training-manifest.json": "9c08a1623894b8c380d0046b419c5f39fa6afa9c"
+  },
+  "scope": "Fail closed on legacy real-data CLI and explicitly listed direct entry points; candidate guard is offline-only, not a general sandbox. No change to touch-v1.0 or former records."
+}

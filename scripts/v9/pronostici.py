@@ -8,6 +8,10 @@ S = quella «solita», cioè la frequenza nel passato su cui il modello ha impar
 
 from __future__ import annotations
 
+# Audit 29/12/2026: blocco prima delle dipendenze/letture reali.
+if __name__ == "__main__":
+    raise SystemExit('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
+
 import argparse
 import pickle
 import warnings
@@ -36,6 +40,8 @@ def salva(out: Path, nome: str, P: np.ndarray, S: np.ndarray, scheda: pd.DataFra
 
 
 def carica(out: Path, nome: str) -> tuple[np.ndarray, np.ndarray, pd.DataFrame]:
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     s = pd.read_pickle(out / f"p_{nome}.pkl")
     if (out / f"p_{nome}.npz").exists():
         z = np.load(out / f"p_{nome}.npz")
@@ -135,6 +141,8 @@ def _a_giorni(arg):
 
 def ore(b: B.Banco, v8: Path, v7: Path, processi: int) -> tuple[dict[str, np.ndarray], pd.DataFrame]:
     """I 25 modelli a ore di V8, i due di V7 e il modello a ore che V8 ha congelato, con le posizioni decise ogni ora."""
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     T = pd.read_pickle(v8 / "indizi_ore.pkl").loc["2013-06-01":]
     c = b.ore["close"].reindex(T.index).to_numpy(float)
     Z = T.fillna(0.0).to_numpy(F)

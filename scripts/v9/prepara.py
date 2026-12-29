@@ -7,6 +7,10 @@ notizie: le regole su notizie, sentiment e politica. caso: i 4.000 segnali tirat
 
 from __future__ import annotations
 
+# Audit 29/12/2026: blocco prima delle dipendenze/letture reali.
+if __name__ == "__main__":
+    raise SystemExit('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
+
 import argparse
 from pathlib import Path
 

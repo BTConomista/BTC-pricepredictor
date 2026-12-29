@@ -8,6 +8,10 @@ Ogni previsione parte dal prezzo di adesso e vale dalla prima ora intera success
 
 from __future__ import annotations
 
+# Audit 29/12/2026: blocco prima delle dipendenze/letture reali.
+if __name__ == "__main__":
+    raise SystemExit('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
+
 import argparse
 import hashlib
 import json
@@ -54,6 +58,8 @@ def codice() -> str:
 # ---------------------------------------------------------------- prezzi
 def scarica(adesso: pd.Timestamp) -> pd.DataFrame:
     """Candele orarie Bitstamp degli ultimi 231 giorni. L'ultima è quella in corso: la sua chiusura è il prezzo di adesso."""
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     da, righe = adesso.floor("D") - GIORNI_LETTI * GIORNO, []
     if da < MAI_PRIMA:
         raise ValueError("La finestra comprende prezzi messi da parte")
@@ -78,6 +84,8 @@ def candele(x: pd.DataFrame, adesso: pd.Timestamp) -> pd.DataFrame:
 # ---------------------------------------------------------------- congelamento
 def congela(d: pd.DataFrame, ore: pd.DataFrame, storico: dict, adesso: pd.Timestamp, cartella: Path = CARTELLA) -> dict:
     """Tutti i numeri che servono a emettere, stimati una volta sola sui prezzi fino al 07/12/2025."""
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     cartella.mkdir(parents=True, exist_ok=True)
     s = S.Stato(d, "orario", ore)
     i = len(d) - 1
@@ -286,6 +294,8 @@ def pagina(k: dict, cartella: Path) -> str:
 
 # ---------------------------------------------------------------- ogni giorno
 def passo(ore: pd.DataFrame, k: dict, adesso: pd.Timestamp, commit: str, cartella: Path = CARTELLA, emessa: pd.Timestamp | None = None) -> list[str]:
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     note, chiuse = [], ore[ore.index <= adesso]
     f = cartella / "previsioni" / f"{adesso:%Y-%m-%d}.json"
     if f.exists():
@@ -332,6 +342,8 @@ def storico(risultati: Path) -> dict:
 
 
 def main() -> None:
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     a = argparse.ArgumentParser()
     a.add_argument("--congela", action="store_true")
     a.add_argument("--dati", type=Path)

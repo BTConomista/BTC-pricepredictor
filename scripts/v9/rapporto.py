@@ -5,6 +5,10 @@
 
 from __future__ import annotations
 
+# Audit 29/12/2026: blocco prima delle dipendenze/letture reali.
+if __name__ == "__main__":
+    raise SystemExit('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
+
 import argparse
 import pickle
 from pathlib import Path
@@ -32,6 +36,8 @@ SCELTE = (("", "guadagno"), ("", "abilita"), ("_solo_metodo", "guadagno"), ("_so
 
 
 def leggi(lavoro: Path) -> dict[str, dict]:
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     o = {}
     for n in FONTI:
         with open(lavoro / "conti" / f"{n}.pkl", "rb") as f:
@@ -497,6 +503,8 @@ def rientri(chiusure: pd.Series, volte=("2012-11-28", "2016-07-09", "2020-05-11"
 
 
 def main() -> None:
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     a = argparse.ArgumentParser()
     a.add_argument("--v8", type=Path, required=True)
     a.add_argument("--lavoro", type=Path, required=True)

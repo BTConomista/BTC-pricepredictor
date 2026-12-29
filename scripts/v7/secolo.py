@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+# Audit 29/12/2026: blocco prima delle dipendenze/letture reali.
+if __name__ == "__main__":
+    raise SystemExit('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
+
 import argparse
 import io
 import urllib.request
@@ -19,6 +23,8 @@ HALVING = {"Bitcoin": ("2012-11-28", "2016-07-09", "2020-05-11", "2024-04-20"), 
 
 def borsa(zip_grezzo: bytes | None = None) -> pd.Series:
     """Logaritmo del rendimento totale della borsa USA (Mkt-RF + RF), un valore per seduta. Dati: Kenneth R. French Data Library."""
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     if zip_grezzo is None:
         with urllib.request.urlopen(urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0"}), timeout=60) as r:
             zip_grezzo = r.read()

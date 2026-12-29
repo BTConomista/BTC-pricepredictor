@@ -7,6 +7,10 @@ Per ogni segnale: la posizione che segue dall'ultimo dato già uscito, e da quan
 
 from __future__ import annotations
 
+# Audit 29/12/2026: blocco prima delle dipendenze/letture reali.
+if __name__ == "__main__":
+    raise SystemExit('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
+
 import argparse
 import sys
 from pathlib import Path
@@ -43,6 +47,8 @@ def lenti(adesso: pd.Timestamp) -> pd.DataFrame:
 
 
 def main(out: Path) -> None:
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     adesso = pd.Timestamp.now(tz="UTC")
     q = lenti(adesso)
     print(q.to_string())

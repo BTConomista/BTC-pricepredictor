@@ -40,6 +40,8 @@ G1 = pd.Timedelta(days=1)
 
 # ---------------------------------------------------------------- lettura
 def tabella(f: str, radice: Path = EXTERNAL) -> pd.DataFrame:
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     d = B.C.leggi(radice / f, "date")
     if "available_at" not in d:
         d["available_at"] = pit.available_at(f, d["date"])[0]

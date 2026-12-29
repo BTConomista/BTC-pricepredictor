@@ -9,6 +9,10 @@ I testi e le serie grezze restano fuori dal repository: si pubblicano solo i ris
 
 from __future__ import annotations
 
+# Audit 29/12/2026: blocco prima delle dipendenze/letture reali.
+if __name__ == "__main__":
+    raise SystemExit('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
+
 import argparse
 import html
 import json
@@ -54,6 +58,8 @@ def scrivi(d: pd.DataFrame, disponibile: pd.Timedelta, out: Path, nome: str) -> 
 
 def titoli(grezzi: Path, out: Path) -> None:
     """Il campione: al massimo 40 titoli al giorno per archivio. Tono: probabilità che un titolo sia buono meno probabilità che sia cattivo (FinBERT)."""
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     d = pd.read_pickle(grezzi / "titoli.pkl")
     u = pd.read_csv(grezzi / "da_valutare.csv", keep_default_na=False)
     u["tono"] = np.load(grezzi / "punti_finbert.npy")
@@ -77,6 +83,8 @@ def titoli(grezzi: Path, out: Path) -> None:
 
 
 def trump(grezzi: Path, out: Path) -> None:
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     d = pd.read_csv(grezzi / "truth" / "archivio.csv", dtype=str)
     d["t"] = pd.to_datetime(d["created_at"], utc=True)
     c = d["content"].fillna("").map(lambda x: html.unescape(re.sub(r"<[^>]+>", " ", x)))
@@ -93,6 +101,8 @@ def trump(grezzi: Path, out: Path) -> None:
 
 def social(grezzi: Path, out: Path) -> None:
     """Augmento: quante volte ogni argomento compare. Letto con un giorno di ritardo."""
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     temi = [x for _, x in sorted(((int(k), v) for k, v in json.loads((grezzi / "augmento" / "topics.json").read_text()).items()))]
     o = {}
     for f in ("twitter", "reddit", "bitcointalk"):
@@ -112,6 +122,8 @@ def social(grezzi: Path, out: Path) -> None:
 
 
 def altre(grezzi: Path, out: Path) -> None:
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     d = pd.read_excel(grezzi / "tpu" / "tpu.xlsx", sheet_name="TPU_DAILY").dropna(subset=["DATE"])
     scrivi(pd.DataFrame({"incertezza sui dazi": d["TPUD_index"].to_numpy(float), "incertezza sui dazi, media di 7 giorni": d["TPUD_index_MA7"].to_numpy(float)}, index=pd.to_datetime(d["DATE"])), 2 * G1, out, "dazi.csv")
     d = pd.read_excel(grezzi / "sf_fed" / "news.xlsx", sheet_name="Data").dropna()
@@ -143,6 +155,8 @@ FILE = ("titoli.csv", "titoli_ia.csv", "social.csv", "trump.csv", "dazi.csv", "g
 
 def serie(cartella: Path = X.PRIVATI / CARTELLA):
     """Nome, tabella, valori, rivista? I giornalieri molto rumorosi valgono anche come media di 7 giorni."""
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     for f in FILE:
         d = X.tabella(f, cartella)
         for c in d.columns:
@@ -154,6 +168,8 @@ def serie(cartella: Path = X.PRIVATI / CARTELLA):
 
 
 def tabella(t: pd.DatetimeIndex, cartella: Path = X.PRIVATI / CARTELLA) -> tuple[pd.DataFrame, dict[str, bool]]:
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     o, riv = {}, {}
     for nome, d, v, r in serie(cartella):
         o[nome], riv[nome] = X.nota(d, v, t, 21 * G1), r
@@ -183,6 +199,8 @@ def regole(b: B.Banco, cartella: Path = X.PRIVATI / CARTELLA):
 
 
 def main(grezzi: Path) -> None:
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     out = X.PRIVATI / CARTELLA
     out.mkdir(parents=True, exist_ok=True)
     for f in (altre, social, trump, titoli):

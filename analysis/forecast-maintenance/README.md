@@ -23,3 +23,8 @@ La taratura V6 osserva 19 falsi segnali tecnici su 80 confronti (due domande sui
 Suite sintetica V2–V6, integrità e touch-v1.0: 161 test superati (scikit-learn 1.8.0, TA-Lib 0.8.4, NumPy 2.3.5, pandas 2.2.3), rete bloccata. Ulteriore suite integrità dati/ALFRED e guardie: 23 superati (alcuni test in comune). Controllato formato monetario con decimali estesi e intero grande: eliminato l'arrotondamento indiscriminato a 10 cifre significative; lettura round-trip dei float. Per precisione decimale esatta e interi oltre 2^53 occorrono stringhe/Decimal dalla fonte, non si recuperano cifre già perse. Ripristinate quarantene nella rigenerazione dei timeframe, comprese le candele orarie Yahoo. I metadati storici rimangono; i messaggi di freshness ora distinguono dati non verificati da ritardo effettivo. 
 
 Verifica finale integrata della copia solo-codice e metadati di catalogo: **440 test superati, 24 esclusi esplicitamente perché dipendono da fixture storiche non autorizzate, 10 avvisi**, rete bloccata. Comando: `python -m pytest -q tests models/test*.py market-scenarios/test*.py sentiment/test*.py --disable-warnings`. Nessun backtest reale V5/V6 rieseguito. Ripetuto indipendentemente il congelamento touch-v1.0: SHA-256 della specifica identico byte per byte (`1b812812e33c0750fcc31ea13b094d00a76a379e5aedd2dfb448af3ddf9455b5`). La previsione reale sarà emessa solo dopo la verifica del commit del codice e mantenuta in un commit distinto.
+
+
+## Revisione V7–V9 (29 dicembre 2026)
+
+[Audit, correzioni operative e piano di riattivazione](v7-v9-audit.md). I vecchi runner reali V7–V9 sono sospesi finché fonti, procedure e versioni non sono verificati. Tutti gli originali e touch-v1.0 sono preservati; nessuna promozione.

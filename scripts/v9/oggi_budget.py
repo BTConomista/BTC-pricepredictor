@@ -8,6 +8,10 @@ Dati di adesso: candele Bitstamp degli ultimi 231 giorni (quelli messi da parte 
 
 from __future__ import annotations
 
+# Audit 29/12/2026: blocco prima delle dipendenze/letture reali.
+if __name__ == "__main__":
+    raise SystemExit('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
+
 import argparse
 import io
 import json
@@ -37,6 +41,8 @@ VECCHIO = 30 * G1                                                              #
 
 
 def leggi(url: str) -> bytes:
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     q = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; research-client/1.0)"})
     with urllib.request.urlopen(q, timeout=60) as r:
         return r.read()
@@ -44,6 +50,8 @@ def leggi(url: str) -> bytes:
 
 def ore(adesso: pd.Timestamp) -> pd.DataFrame:
     """Le candele orarie chiuse, dalla stessa finestra della previsione V7: comincia dopo i prezzi messi da parte."""
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     da, righe = adesso.floor("D") - V7.GIORNI_LETTI * G1, []
     if da < V7.MAI_PRIMA:
         raise ValueError("La finestra comprende prezzi messi da parte")
@@ -76,6 +84,8 @@ def giornali(adesso: pd.Timestamp) -> tuple[float, pd.Timestamp]:
 
 def segnali(adesso: pd.Timestamp) -> dict:
     """I prezzi servono per forza; se manca una delle altre fonti, si va avanti senza le sue regole e la pagina lo dice."""
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     h = ore(adesso)
     x = {"prezzo": float(h["close"].iloc[-1]), "ora": h.index[-1], "chiusure": h["close"][h.index.hour == 0], "modello": float(M.posizioni(h, M.carica()).iloc[-1]), "mancano": []}
     try:
@@ -85,8 +95,8 @@ def segnali(adesso: pd.Timestamp) -> dict:
     for nome, f in (("paura", paura), ("vix", vix), ("giornali", giornali)):
         try:
             v, quando = f(adesso)
-            if not np.isfinite(v) or adesso - quando > VECCHIO:
-                raise ValueError("dato vecchio o vuoto")
+            if not np.isfinite(v) or quando > adesso or adesso - quando > VECCHIO:
+                raise ValueError("dato futuro, vecchio o vuoto")
             x |= {nome: v, f"{nome} del": quando}
         except (OSError, ValueError, KeyError, IndexError, ImportError) as e:
             print(f"{NOMI[nome]}: non letto ({type(e).__name__})", file=sys.stderr)
@@ -134,6 +144,8 @@ def quote(x: dict, adesso: pd.Timestamp) -> list[tuple[str, float, str]]:
 
 def registra(adesso: pd.Timestamp, x: dict, file=REGISTRO) -> None:
     """Aggiunge i budget di oggi, al prezzo di adesso. Una volta al giorno; le righe già scritte non cambiano mai."""
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     nuovo = not file.exists()
     if not nuovo and pd.read_csv(file)["letto_il"].str[:10].eq(f"{adesso:%Y-%m-%d}").any():
         return

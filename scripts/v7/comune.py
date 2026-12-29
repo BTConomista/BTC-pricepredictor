@@ -23,6 +23,8 @@ CRIPTO = ("ETH-USD", "LTC-USD", "XRP-USD", "DOGE-USD", "SOL-USD")
 
 def leggi(file: Path, colonna: str, fine: str = FINE) -> pd.DataFrame:
     """Riga per riga, in ordine di data: alla prima data vietata si smette, quindi le righe successive non vengono mai lette."""
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     with open(file, encoding="utf-8") as f:
         testa = next(f)
         k, righe, prima = testa.strip().split(",").index(colonna), [], ""

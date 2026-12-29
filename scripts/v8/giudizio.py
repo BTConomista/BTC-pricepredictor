@@ -5,6 +5,10 @@
 
 from __future__ import annotations
 
+# Audit 29/12/2026: blocco prima delle dipendenze/letture reali.
+if __name__ == "__main__":
+    raise SystemExit('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
+
 import argparse
 import json
 import multiprocessing
@@ -105,6 +109,8 @@ def _combina(arg):
 
 
 def carica(lavoro: Path, b: B.Banco) -> tuple[B.Magazzino, np.ndarray, pd.DataFrame]:
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     parti, stati, basi = [], [], []
     for p in PARTI:
         f = lavoro / f"{p}.pkl"
@@ -298,6 +304,8 @@ def _ritrova(arg) -> dict[tuple, np.ndarray]:
 
 def ritrova(b: B.Banco, S: pd.DataFrame, stati: np.ndarray, basi: pd.DataFrame, lavoro: Path, processi: int = 4) -> dict[tuple, np.ndarray]:
     """Rifà gli stati di poche regole semplici, partendo da famiglia, nome e passo. Chi decide alle 00:00 UTC si legge dagli stati salvati."""
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     serve, out = set(zip(S["parte"], S["famiglia"], S["nome"], S["passo"])), {}
     chiave = {(p, f, n, q): j for j, (p, f, n, q) in enumerate(zip(basi["parte"], basi["famiglia"], basi["nome"], basi["passo"]))}
     for x in serve:
@@ -352,6 +360,8 @@ def famosi(base: B.Magazzino) -> pd.DataFrame:
 
 
 def main(lavoro: Path, out: Path, prova: bool = False) -> None:
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     ora = time.time()
     dico = lambda *x: print(f"[{time.time() - ora:5.0f}s]", *x, flush=True)  # noqa: E731
     out.mkdir(parents=True, exist_ok=True)

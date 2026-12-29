@@ -6,6 +6,10 @@ Servono i prezzi giornalieri verificati (vedi analysis/backtest-v2) e, per la pr
 
 from __future__ import annotations
 
+# Audit 29/12/2026: blocco prima delle dipendenze/letture reali.
+if __name__ == "__main__":
+    raise SystemExit('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
+
 import argparse
 import hashlib
 import json
@@ -30,6 +34,8 @@ def impronte(dvol: Path | None) -> dict:
 
 
 def main(out: Path, cartella: Path, dvol: Path | None) -> None:
+    # Audit: nessuna lettura/scrittura reale senza nuova approvazione verificata.
+    raise RuntimeError('V7-V9 sospesi: fonti, vintage, valutazione e ricevute non verificati. Solo ricerca sintetica isolata; nessun holdout. Vedi analysis/forecast-maintenance/v7-v9-audit.md')
     out.mkdir(parents=True, exist_ok=True)
     (out / "fonti.json").write_text(json.dumps({"ultimo_giorno": "2025-12-07", "righe_lette_sha256": impronte(dvol), "borsa_usa": secolo.URL}, indent=1) + "\n")
     ore.main(out)
