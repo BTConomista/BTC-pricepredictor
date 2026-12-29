@@ -25,6 +25,7 @@ import pronostici as Q  # noqa: E402
 import rapporto  # noqa: E402
 import scommesse as W  # noqa: E402
 import tutti_i_budget as E  # noqa: E402
+import uno_per_uno  # noqa: E402
 import uso_reale as U  # noqa: E402
 
 B, F, COSTO = G.B, np.float32, 0.001
@@ -529,6 +530,30 @@ def test_seguire_il_migliore_tra_i_famosi():
     A2[:, 301:] = g.normal(0, 0.05, A2[:, 301:].shape)
     y = famosi.uso(T, imp, A2, Be, K)["testa"]["scelti"].query("guarda == 'tutto il passato' and criterio == 'guadagno'").set_index("settimana")
     assert (x.loc[:301, ["metodo", "regola"]] == y.loc[:301, ["metodo", "regola"]]).all(axis=None) and x.loc[301, "dopo"] != y.loc[301, "dopo"]
+
+
+def test_modelli_uno_per_uno(tmp_path):
+    """Ogni riga dell'elenco è davvero quel modello, letto «tutto sul lato più probabile»: i conti tornano con quelli fatti a mano."""
+    g = np.random.default_rng(22)
+    n, r = G.T, g.normal(0.001, 0.03, G.T)
+    P = np.clip(0.5 + g.normal(0, 0.1, (n, 3)), 0, 1).astype(F)
+    np.savez(tmp_path / "p_prova.npz", P=P, S=np.full((n, 3), 0.52, F))
+    pd.DataFrame({"nome": ["a", "b", "c"], "h": 1, "famiglia": "prova"}).to_pickle(tmp_path / "p_prova.pkl")
+    ore = pd.DataFrame({"close": 100.0}, index=pd.date_range(B.DA - pd.Timedelta(days=61), B.FINE, freq="h"))
+    f = FO.Probabilita(tmp_path, ["prova"], types.SimpleNamespace(r={"1d": r}, ore=ore))
+    q = uno_per_uno.elenco(f, np.full(3, "x", object), np.array([0, 2]))
+    assert list(q["modello"]) == ["a", "c", "a", "c"] and list(q["versione"]) == ["compra e vende"] * 2 + ["solo compra"] * 2
+    R, c = budget.elenco(contesti()), np.zeros((n, len(contesti())), F)
+    imp = {"R": R, "pure": budget.solo_metodo(R), "contesto": (c, c), "calendario": X.calendario(pd.date_range(B.DA, periods=n, freq="D")), "climi": np.zeros((n, 4), np.int32), "tratto": E.tratto_del_giorno()}
+    with np.errstate(divide="ignore", invalid="ignore"):                       # qui il prezzo inventato è fermo: volatilità zero
+        o = uno_per_uno.righe(f, q, imp, r)
+    for k, (m, solo_compra) in enumerate([(0, False), (2, False), (0, True), (2, True)]):
+        s = np.sign(P[:, m].astype(float) - 0.5)
+        s = np.maximum(s, 0) if solo_compra else s
+        w = (1 + s * r - np.abs(np.diff(np.r_[0, s])) * COSTO).reshape(-1, 7)
+        for p in ("dal 2023", "dal 2024", "otto anni"):
+            assert 1 + o[f"budget pieno {p}"].iloc[k] == pytest.approx(w[E.settimane(p)].prod(), rel=0.003)
+    assert not o.isna().any(axis=None)
 
 
 def test_elenco_dei_famosi():
