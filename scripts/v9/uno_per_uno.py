@@ -1,4 +1,4 @@
-"""Backtest V9: ogni modello che dà una probabilità, uno per uno, con il budget pieno e con la regola di budget che fino ad allora aveva reso di più.
+"""Backtest V9: ogni modello che dà una probabilità, e ogni modo di dividere il budget tra tanti metodi, uno per uno: con il budget pieno e con la regola di budget che fino ad allora aveva reso di più.
 
 Sono i modelli da V3 a V8 e quelli con le notizie, più gli indicatori di V5 presi da soli; le loro 101.920 coppie e terne stanno solo nelle tabelle per famiglia. La lettura è la più semplice: tutto sul lato più probabile.
 
@@ -84,6 +84,10 @@ def main() -> None:
     d = pd.concat(o, ignore_index=True)
     d.to_csv(x.risultati / "modelli_uno_per_uno.csv", index=False, float_format="%.4g")
     print("modelli_uno_per_uno", d.shape, flush=True)
+    f = E.apri("portafogli", b, x.v8, x.lavoro)
+    d = righe(f, pd.DataFrame({"numero": np.arange(len(f)), "portafoglio": [f.nome(i) for i in range(len(f))], "versione": [B.VERSIONI[v] for v in f.v]}), g, r)
+    d.to_csv(x.risultati / "portafogli.csv", index=False, float_format="%.4g")
+    print("portafogli", d.shape, flush=True)
 
 
 if __name__ == "__main__":
