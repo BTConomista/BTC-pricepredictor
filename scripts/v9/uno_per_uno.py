@@ -38,14 +38,15 @@ INDICATORI = {                                                                  
 GRUPPI = {"ml": "apprendimento automatico", "ml_notizie": "apprendimento automatico con le notizie", "insiemi": "tutti gli indicatori insieme (V6)", "scelte": "le migliori combinazioni di V6", "regole3": "regole di V3", "modelli3": "modelli di V3", "logistiche4": "logistiche di V4", "oracoli": "modelli già addestrati"}
 
 
-def fortuna(d: pd.DataFrame, mondi: int = 1000, blocco: int = 100) -> pd.DataFrame:
-    """Toglie le colonne con il guadagno in più settimana per settimana e mette al loro posto le probabilità."""
+def fortuna(d: pd.DataFrame, r: np.ndarray, mondi: int = 1000, blocco: int = 100) -> pd.DataFrame:
+    """Toglie le colonne settimana per settimana (guadagno prima dei costi e quanto Bitcoin c'era) e mette al loro posto le probabilità."""
     d = d.reset_index(drop=True)
-    e = np.stack(d.pop("_settimane"), axis=1)                                   # settimane x metodi, prima dei costi, con la quantità media di Bitcoin di otto anni
-    segni = np.random.default_rng([B.SEME, 21]).choice([-1.0, 1.0], (mondi, len(e))).astype(np.float32)
+    g, q = (np.stack(d.pop(c), axis=1) for c in ("_guadagni", "_bitcoin"))       # settimane x metodi
+    segni = np.random.default_rng([B.SEME, 21]).choice([-1.0, 1.0], (mondi, len(g))).astype(np.float32)
     for p in ("dal 2023", "dal 2024", "otto anni"):
         z = E.settimane(p)
-        x = e[z] / np.sqrt(np.maximum((e[z].astype(float) ** 2).sum(0), 1e-12)).astype(np.float32)
+        e = g[z] - np.float32(r[z.start * 7:z.stop * 7].mean()) * q[z]          # il guadagno in più rispetto ad avere sempre la stessa quantità
+        x = e / np.sqrt(np.maximum((e.astype(float) ** 2).sum(0), 1e-12)).astype(np.float32)
         t = np.nan_to_num(d[f"abilità {p}"].to_numpy(), nan=-9)
         solo, tutti = np.zeros(len(t)), np.zeros(len(t))
         for a in range(0, mondi, blocco):
@@ -70,7 +71,7 @@ def righe(f, chi: pd.DataFrame, g: dict, r: np.ndarray, pacco: int = 256) -> pd.
         v = {p: famosi.pagella(s, r[:, None], p) for p in (*P, *E.SOLO_PRIMA)}
         su = {p: y["cresce"][0] - 1 for p, y in v.items()}
         x, n = q.drop(columns="numero").reset_index(drop=True), np.arange(len(q))
-        x["_settimane"] = list((A[0] + E.COSTO * K[0] - np.float32(r.mean()) * Be[0]).T.copy())
+        x["_guadagni"], x["_bitcoin"] = list((A[0] + E.COSTO * K[0]).T.copy()), list(Be[0].T.copy())
         for p in ("dal 2023", "dal 2024", "otto anni"):
             x[f"abilità {p}"] = v[p]["t"][0]
         for p in P:
@@ -106,11 +107,11 @@ def main() -> None:
     q = elenco(f, np.full(len(f.scheda), "indicatori di V5, da soli", object), np.flatnonzero(f.scheda["famiglia"].str.endswith("singoli")))
     breve = q["modello"].str.split(",", n=1).str
     o.append(righe(f, q.assign(modello=breve[0].map(INDICATORI) + "," + breve[1]), g, r))
-    d = fortuna(pd.concat(o, ignore_index=True))
+    d = fortuna(pd.concat(o, ignore_index=True), r)
     d.to_csv(x.risultati / "modelli_uno_per_uno.csv", index=False, float_format="%.4g")
     print("modelli_uno_per_uno", d.shape, flush=True)
     f = E.apri("portafogli", b, x.v8, x.lavoro)
-    d = fortuna(righe(f, pd.DataFrame({"numero": np.arange(len(f)), "portafoglio": [f.nome(i) for i in range(len(f))], "versione": [B.VERSIONI[v] for v in f.v]}), g, r))
+    d = fortuna(righe(f, pd.DataFrame({"numero": np.arange(len(f)), "portafoglio": [f.nome(i) for i in range(len(f))], "versione": [B.VERSIONI[v] for v in f.v]}), g, r), r)
     d.to_csv(x.risultati / "portafogli.csv", index=False, float_format="%.4g")
     print("portafogli", d.shape, flush=True)
 
