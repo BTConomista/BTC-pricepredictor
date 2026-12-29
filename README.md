@@ -543,6 +543,7 @@ Osservazione importante: gli indicatori tecnici sono trasformazioni del prezzo e
 - **V6** ([`analysis/backtest-v6/`](analysis/backtest-v6/README.md)): quasi tutte le funzioni di TA-Lib, candele, figure, armonici, divergenze, Fibonacci, trendline, volume profile, VWAP, confluenze, più timeframe (4 ore, giorno, settimana), da soli e combinati con gli altri dati.
 - **V7** ([`analysis/backtest-v7/`](analysis/backtest-v7/README.md)): CVD, candele orarie e mensili, estensioni di Fibonacci, numeri tondi, e gli stessi segnali su altri 125 mercati.
 - **V8** ([`analysis/backtest-v8/`](analysis/backtest-v8/README.md)): gli stessi strumenti come regole da seguire, con costi, stop e obiettivi, più Smart Money Concepts, sessioni, orari, sequenze di candele e 46 metodi famosi, da gennaio 2024 e su otto anni.
+- **V9** ([`analysis/backtest-v9/`](analysis/backtest-v9/README.md)): tutti i metodi da V1 a V8, più notizie e sentiment, ognuno con 164 regole su quanto budget usare, dal 2023, dal 2024 e su otto anni.
 - **Risultato:** su candele giornaliere e più lunghe nessuno strumento supera il confronto con la fortuna. Su candele orarie il prezzo tende a proseguire, ma il vantaggio è più piccolo dei costi e si sta spegnendo. L'unica eccezione è un modello che guarda da 6 a 24 ore avanti e compra di rado: dal 2018 copre i costi, da confermare dal vivo.
 
 ### 9.2 Come testarli in modo oggettivo
@@ -581,6 +582,16 @@ Stesso schema dello studio sulle medie, esteso ai livelli orizzontali:
 6. Ciò che supera i test diventa feature: distanza dal supporto e dalla resistenza più vicini, loro forza, confluenza.
 
 ### 9.5 Primi backtest
+
+**Backtest V9** (29/12/2026, tutti i metodi da V1 a V8 più notizie e sentiment, ognuno con 164 regole su quanto budget usare; esplorativo fino al 07/12/2025): [`analysis/backtest-v9/`](analysis/backtest-v9/README.md).
+
+- **Decidere quanto puntare, da solo, non porta in positivo.** 9,7 milioni di metodi: dal 2023 sono in guadagno 36 su 100 puntando sempre tutto e 32 in media con le regole di budget. Con segnali tirati a sorte, 42 e 38.
+- **Una regola sola ne porta tanti in guadagno, il ciclo dell'halving:** 67 su 100 dal 2023. Ma porta in guadagno anche 91 segnali a sorte su 100: è una previsione sul mercato, e si appoggia su tre cicli.
+- **Puntare di più quando la previsione è più sicura non cambia niente:** in 16 modi di farlo guadagnano sempre tra 42 e 45 modelli su 100.
+- **Il budget serve a perdere meno:** la caduta peggiore tipica scende dal 47% al 21%. Conta di più da che parte si sta: dal 2023 chi compra e basta guadagna 77 volte su 100, chi vende e basta 4.
+- **L'halving è anche l'unica regola che supera il controllo della fortuna** (1 volta su 100 per caso, in otto anni). Ma è stata scritta conoscendo già i crolli del 2018 e del 2022, e questo giro va male: è rientrata il 21/10/2026 a 82.946 $ e da allora Bitcoin ha perso il 41%, mentre nell'anno dopo gli altri tre rientri non era mai sceso più del 16%.
+- **Nessun metodo, con nessun budget, supera quel controllo.** Notizie e sentiment non cambiano il risultato.
+- **Dal vivo:** che cosa dicono oggi le regole di budget è in [`OGGI.md`](analysis/backtest-v9/OGGI.md), e i budget di ogni giorno si registrano in [`dal_vivo.csv`](analysis/backtest-v9/dal_vivo.csv).
 
 **Backtest V8** (29/12/2026, quanti più metodi possibili da gennaio 2024 e quanto è probabile che siano coincidenze; esplorativo fino al 07/12/2025): [`analysis/backtest-v8/`](analysis/backtest-v8/README.md).
 

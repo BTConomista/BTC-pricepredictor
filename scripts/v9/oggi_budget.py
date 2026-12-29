@@ -24,6 +24,7 @@ import previsione as V7
 
 G1, ORA = pd.Timedelta(days=1), pd.Timedelta(hours=1)
 HALVING = pd.Timestamp("2024-04-20", tz="UTC")
+PEGGIO = 0.161                                                                 # quanto è sceso al massimo nell'anno dopo i rientri del 2015, 2019 e 2022: halving_rientri.csv
 TENERE, MEDIE, SITUAZIONI, FAMOSI = (G.BASE / "risultati" / f"{n}.csv" for n in ("tenere_bitcoin", "media_delle_regole", "halving_e_tendenza", "famosi"))
 MEDIA = "media delle regole lette ogni giorno"
 PAGINA, REGISTRO = G.BASE / "OGGI.md", G.BASE / "dal_vivo.csv"
@@ -99,14 +100,22 @@ def del_(v: float) -> str:
     return f"dell'{n}%" if n[0] == "8" or n == "11" else f"del {n}%"
 
 
+def rientro(x: dict, adesso: pd.Timestamp) -> tuple[pd.Timestamp, float] | None:
+    """Quando la regola dell'halving ha ricomprato l'ultima volta (mese 30) e a che prezzo, finché quel giorno è tra le candele lette."""
+    t = HALVING + np.ceil(30 * 30.44) * G1
+    c = x["chiusure"]
+    return (t, float(c[t])) if adesso >= t and t in c.index else None
+
+
 def quote(x: dict, adesso: pd.Timestamp) -> list[tuple[str, float, str]]:
     """Regola di budget (il nome che ha in tenere_bitcoin.csv), quota di oggi, perché."""
     c = x["chiusure"]
     m50, m200, oscilla = c.iloc[-50:].mean(), c.iloc[-200:].mean(), float(np.log(c).diff().iloc[-30:].std() * np.sqrt(365))
     mesi = (adesso - HALVING) / G1 / 30.44
     d = lambda v: f"{v:,.0f} $".replace(",", ".")  # noqa: E731
-    su = float(c.iloc[-1] > m200)
-    o = [("con il ciclo dell'halving (compra nei mesi 0-18 e 30-48)", float(mesi < 18 or mesi >= 30), f"mese {int(mesi)}"),
+    su, r = float(c.iloc[-1] > m200), rientro(x, adesso)
+    da = f", rientrata il {r[0]:%d/%m/%Y} a {d(r[1])}: da allora {100 * (x['prezzo'] / r[1] - 1):+.0f}%".replace("-", "−") if r else ""
+    o = [("con il ciclo dell'halving (compra nei mesi 0-18 e 30-48)", float(mesi < 18 or mesi >= 30), f"mese {int(mesi)}{da}"),
             ("con la tendenza dei 50 giorni", float(c.iloc[-1] > m50), f"media a {d(m50)}"),
          ("con la tendenza dei 200 giorni", su, f"media a {d(m200)}"),
          ("contro la tendenza dei 200 giorni", 1 - su, f"media a {d(m200)}"),
@@ -189,7 +198,8 @@ def pagina(adesso: pd.Timestamp, x: dict, storia: pd.DataFrame, vivo: tuple[str,
     righe += [f"| Tenere sempre tutto | 100% | | {pct(t['guadagno dal 2023'])} | {pct(t['guadagno dal 2024'])} |{ora('fissa 100%')}", "", f"- **Il modello a ore di V8** adesso tiene in Bitcoin il {100 * x['modello']:.0f}% del capitale.",
               "- **Nessuna di queste regole ha battuto chi tiene in modo distinguibile dalla fortuna.** Quando non sono d'accordo tra loro, il passato non basta per scegliere a chi credere.",
               *(media(quote(x, adesso), medie) if medie is not None else []), *(situazione(quote(x, adesso), situazioni) if situazioni is not None else []),
-              *(["- **Dal vivo:** i budget di ogni giorno si scrivono in [`dal_vivo.csv`](dal_vivo.csv) e non si cambiano più. Per dire qualcosa serve almeno un anno."] if vivo else []),
+              *([f"- **Questo giro non somiglia ai precedenti.** Da quando la regola dell'halving è rientrata, il {r[0]:%d/%m/%Y}, Bitcoin ha perso il {100 - 100 * x['prezzo'] / r[1]:.0f}%. Le altre tre volte (2015, 2019, 2022), nell'anno dopo il rientro, non era mai sceso più del {100 * PEGGIO:.0f}%."] if (r := rientro(x, adesso)) and x["prezzo"] / r[1] - 1 < -PEGGIO else []),
+              *(["- **Dal vivo:** i budget di ogni giorno si scrivono in [`dal_vivo.csv`](dal_vivo.csv) e non si cambiano più. Per una prova servono anni, non mesi: come si giudica è in [`protocollo_dal_vivo.md`](protocollo_dal_vivo.md)."] if vivo else []),
               *[f"- Dati: {letti}." for letti in [", ".join(f"{NOMI[n]} {'fino al' if n == 'giornali' else 'del'} {x[f'{n} del']:%d/%m}" for n in NOMI if n in x)] if letti], *[f"- **Non letto oggi:** {NOMI[n]}. Le sue regole mancano." for n in x.get("mancano", [])], *(conosciuti(x, famosi, ora) if famosi is not None and "conosciuti" in x else [""]), "Come sono state provate: [`README.md`](README.md). È ricerca, non un consiglio di investimento.", ""]
     return "\n".join(righe)
 

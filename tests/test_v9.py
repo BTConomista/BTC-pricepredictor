@@ -665,6 +665,15 @@ def test_in_guadagno_in_tutti_i_periodi():
     assert altre_idee.sempre_in_guadagno(A).tolist() == [[True, False, False, False]]
 
 
+def test_quale_in_testa():
+    """In testa c'è chi ha reso di più fino alla sera prima: quello che succede dopo non conta."""
+    a = np.zeros((3, 10, 2))
+    a[1, 0:4] = [0.02, -0.02]                                                   # la regola 1 rende al primo metodo e perde sul secondo
+    a[2, 4:] = 0.5                                                              # la 2 esplode dalla quinta settimana
+    q = I.quale_in_testa(a, np.array([4, 5, 9]))
+    assert q[0].tolist() == [1, 0] and q[1].tolist() == [2, 2] and q[2].tolist() == [2, 2]
+
+
 def test_segnali_spostati():
     """Si spostano le posizioni, non i guadagni: ogni giorno guadagna il rendimento vero di quel giorno."""
     import altre_idee
@@ -745,11 +754,9 @@ def test_controllo_in_piu(prova, tmp_path):
     R = prova["R"]
     halving = R.index[R["nome"].str.contains("halving")][0]
     g = {"R": R, "contesto": prova["contesto"]}
-    for quali, quante in (("halving", 1), ("halving e modelli", 6), ("mercato, notizie e modelli", 44)):
-        h = K.senza(g, quali)
-        for prima, dopo in zip(g["contesto"], h["contesto"]):
-            tolte = (dopo == 1).all(0)
-            assert tolte.sum() == quante and tolte[R.loc[halving, "j1"]] and np.array_equal(prima[:, ~tolte], dopo[:, ~tolte]) and not (prima == 1).all(0).any()
+    for prima, dopo in zip(g["contesto"], K.senza_halving(g)["contesto"]):
+        tolte = (dopo == 1).all(0)
+        assert np.flatnonzero(tolte).tolist() == [R.loc[halving, "j1"]] and np.array_equal(prima[:, ~tolte], dopo[:, ~tolte]) and not (prima == 1).all(0).any()
     m = K.altri_mesi(g)
     assert len(m["R"]) == 1 + len(K.MESI) == 57 and m["contesto"][0].shape == (G.T, len(K.MESI)) and m["R"]["nome"].is_unique
     dentro = pd.Series(m["contesto"][0][:, K.MESI.index((18, 30))], pd.date_range(B.DA, periods=G.T, freq="D"))
@@ -763,16 +770,15 @@ def test_controllo_in_piu(prova, tmp_path):
     np.savez(tmp_path / "caso_esatto.npz", valori=v, stati=np.array(K.STATI))
     pd.DataFrame({"fonte": fonti}).to_csv(tmp_path / "caso_esatto_famiglie.csv", index=False)
     i = np.array([ferma, mese])
-    for k in range(len(K.SENZA)):
-        w = v[:, :, :, i].copy()
-        w[:, 0, 1, 1] = 0.0                                                      # ma la seconda, senza l'halving, non aggiunge niente
-        np.savez(tmp_path / f"caso_esatto_senza_{k}.npz", valori=w, regole=i)
+    w = v[:, :, :, i].copy()
+    w[:, 0, 1, 1] = 0.0                                                          # ma la seconda, senza l'halving, non aggiunge niente
+    np.savez(tmp_path / "caso_esatto_senza_halving.npz", valori=w, regole=i)
     w = caso.normal(0, 0.1, (1, n, 4, 57, len(rapporto.P))) + np.zeros((7, 1, 1, 1, 1))
     w[:, :, 1, 1 + K.MESI.index((18, 30))] = v[:, :, 1, halving]
     np.savez(tmp_path / "caso_esatto_mesi.npz", valori=w)
     o = rapporto.controllo_in_piu(tmp_path, R).set_index(["controllo", "periodo"])
     q = o.xs("otto anni", level="periodo")
-    assert q.loc["ogni mese la regola migliore finora: tutte le regole", "p_contando_tutto"] < 0.05 and q.filter(like="senza", axis=0)["p_da_sola"].between(0.3, 0.7).all()
+    assert q.loc["ogni mese la regola migliore finora: tutte le regole", "p_contando_tutto"] < 0.05 and 0.3 < q.loc["ogni mese la regola migliore finora: senza l'halving", "p_da_sola"] < 0.7
     assert q.filter(like="coppie di mesi", axis=0)["p_contando_tutto"].iloc[0] >= q.loc["halving, mesi 18 e 30: tutte le regole", "p_contando_tutto"]
     w[:, :, 1, 1 + K.MESI.index((18, 30))] += 0.01
     np.savez(tmp_path / "caso_esatto_mesi.npz", valori=w)
@@ -806,6 +812,16 @@ def test_quote_di_oggi_e_pagina():
     dopo = [oggi.pagina(adesso + pd.Timedelta(days=g), x, storia, None, pd.read_csv(oggi.MEDIE), pd.read_csv(oggi.SITUAZIONI)) for g in (0, 30)]
     assert f"**La media di queste regole dice {100 * np.mean(list(q.values())):.0f}%.**" in dopo[0]
     assert "la regola dell'halving dice fuori" in dopo[0] and "la regola dell'halving dice dentro" in dopo[1] and "nan" not in dopo[0] + dopo[1]
+    # il rientro dell'halving: si vede nella tabella, e la pagina avvisa se va peggio delle altre volte
+    dic = pd.Timestamp("2026-12-29 05:00", tz="UTC")
+    c = pd.Series(80000.0, pd.date_range(end=dic.floor("D"), periods=231, freq="D"))
+    for prezzo, avviso in ((48000.0, True), (72000.0, False)):
+        y = {"chiusure": c + np.arange(231) % 2, "prezzo": prezzo, "ora": dic, "modello": 0.0}
+        testo = oggi.pagina(dic, y, storia)
+        assert "mese 32, rientrata il 21/10/2026 a 80.00" in testo and f"da allora −{100 - prezzo / 800:.0f}%" in testo and ("Questo giro non somiglia ai precedenti" in testo) == avviso
+    assert oggi.rientro({"chiusure": c.loc["2026-10-22":]}, dic) is None and oggi.rientro({"chiusure": c}, pd.Timestamp("2026-10-20", tz="UTC")) is None
+    pubblicati = pd.read_csv(oggi.G.BASE / "risultati" / "halving_rientri.csv")
+    assert pubblicati["rientro"].tolist() == ["2015-05-31", "2019-01-09", "2022-11-11"] and -pubblicati["momento peggiore in un anno"].min() == pytest.approx(oggi.PEGGIO, abs=5e-4)
     assert (oggi.del_(0.84), oggi.del_(0.9), oggi.del_(0.08), oggi.del_(0.11), oggi.del_(0.18)) == ("dell'84%", "del 90%", "dell'8%", "dell'11%", "del 18%")
 
 

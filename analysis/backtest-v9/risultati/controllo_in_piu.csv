@@ -1,0 +1,36 @@
+controllo,periodo,abilita_in_piu,in_positivo,p_da_sola,p_contando_tutto
+ogni mese la regola migliore finora: tutte le regole,2018-22,0.65385,0.35523,0.0049751,0.024876
+ogni mese la regola migliore finora: tutte le regole,2018-23,0.81347,0.39028,0.0049751,0.0049751
+ogni mese la regola migliore finora: tutte le regole,dal 2023,0.91692,0.55305,0.0049751,0.0199
+ogni mese la regola migliore finora: tutte le regole,dal 2024,0.85553,0.54812,0.0099502,0.014925
+ogni mese la regola migliore finora: tutte le regole,dall'elezione di Trump,0.74705,0.50165,0.0049751,0.0199
+ogni mese la regola migliore finora: tutte le regole,da Trump in carica,0.67235,0.41688,0.0099502,0.059701
+ogni mese la regola migliore finora: tutte le regole,otto anni,1.0437,0.43056,0.0049751,0.0049751
+ogni mese la regola migliore finora: senza l'halving,2018-22,0.38637,0.25187,0.14925,1
+ogni mese la regola migliore finora: senza l'halving,2018-23,0.49686,0.26876,0.10945,0.99502
+ogni mese la regola migliore finora: senza l'halving,dal 2023,0.65006,0.38008,0.18408,1
+ogni mese la regola migliore finora: senza l'halving,dal 2024,0.58273,0.36083,0.16418,1
+ogni mese la regola migliore finora: senza l'halving,dall'elezione di Trump,0.47449,0.3181,0.23383,1
+ogni mese la regola migliore finora: senza l'halving,da Trump in carica,0.40409,0.24875,0.48259,1
+ogni mese la regola migliore finora: senza l'halving,otto anni,0.66806,0.27942,0.094527,0.97015
+"halving, mesi 18 e 30: tutte le regole",2018-22,1.4927,0.69603,0.0049751,0.014925
+"halving, mesi 18 e 30: tutte le regole",2018-23,1.6077,0.7153,0.0049751,0.0099502
+"halving, mesi 18 e 30: tutte le regole",dal 2023,0.74078,0.66343,0.044776,0.9801
+"halving, mesi 18 e 30: tutte le regole",dal 2024,0.67875,0.63607,0.074627,0.97512
+"halving, mesi 18 e 30: tutte le regole",dall'elezione di Trump,0.63122,0.58247,0.1194,0.99005
+"halving, mesi 18 e 30: tutte le regole",da Trump in carica,0.54774,0.48828,0.15423,1
+"halving, mesi 18 e 30: tutte le regole",otto anni,1.7349,0.73438,0.0049751,0.0099502
+"halving, mesi 18 e 30: tutte le regole e le 56 coppie di mesi",2018-22,1.4927,0.69603,0.0049751,0.014925
+"halving, mesi 18 e 30: tutte le regole e le 56 coppie di mesi",2018-23,1.6077,0.7153,0.0049751,0.0099502
+"halving, mesi 18 e 30: tutte le regole e le 56 coppie di mesi",dal 2023,0.74078,0.66343,0.044776,0.98507
+"halving, mesi 18 e 30: tutte le regole e le 56 coppie di mesi",dal 2024,0.67875,0.63607,0.074627,0.9801
+"halving, mesi 18 e 30: tutte le regole e le 56 coppie di mesi",dall'elezione di Trump,0.63122,0.58247,0.1194,1
+"halving, mesi 18 e 30: tutte le regole e le 56 coppie di mesi",da Trump in carica,0.54774,0.48828,0.15423,1
+"halving, mesi 18 e 30: tutte le regole e le 56 coppie di mesi",otto anni,1.7349,0.73438,0.0049751,0.0099502
+"halving, media delle altre coppie di mesi",2018-22,1.0007,0.54982,0.0049751,0.044776
+"halving, media delle altre coppie di mesi",2018-23,1.0784,0.57039,0.0049751,0.059701
+"halving, media delle altre coppie di mesi",dal 2023,0.50074,0.5368,0.1592,1
+"halving, media delle altre coppie di mesi",dal 2024,0.56408,0.52875,0.039801,0.97512
+"halving, media delle altre coppie di mesi",dall'elezione di Trump,0.46036,0.44624,0.10945,1
+"halving, media delle altre coppie di mesi",da Trump in carica,0.31562,0.3356,0.30348,1
+"halving, media delle altre coppie di mesi",otto anni,1.2071,0.59497,0.0049751,0.039801

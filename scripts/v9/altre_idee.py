@@ -8,6 +8,7 @@ Halving e tendenza: che cosa ha fatto il prezzo dopo i giorni in cui le due rego
 Media delle regole: invece di sceglierne una, il budget medio di tutte quelle che guardano mercato, notizie e modelli.
 Partenze: quante volte si è in guadagno dopo 6 mesi, 1, 2 e 3 anni cominciando in una settimana qualunque, non solo nel 2023 o nel 2024.
 Tutti i periodi: quanti metodi conosciuti sono in guadagno in ognuno dei cinque periodi, con ogni regola di budget, e quanti lo sarebbero con i segnali spostati nel tempo.
+In testa: che cosa sceglie davvero «ogni mese la regola che finora ha reso di più».
 
     python scripts/v9/altre_idee.py --v8 CARTELLA --lavoro CARTELLA
 """
@@ -333,6 +334,31 @@ def media_delle_regole(b: B.Banco, lavoro: Path) -> pd.DataFrame:
     return o
 
 
+def quale_in_testa(a: np.ndarray, quando: np.ndarray) -> np.ndarray:
+    """a: guadagni netti (regole x settimane x metodi). Per ogni settimana di `quando`, la regola che fino alla sera prima ha reso di più a ogni metodo."""
+    return np.cumsum(np.log1p(np.maximum(a, -0.95)), 1)[:, quando - 1].argmax(0)
+
+
+def in_testa(b: B.Banco, v8: Path, lavoro: Path) -> pd.DataFrame:
+    """Ogni quattro settimane, sugli stessi campioni del controllo della fortuna. Su 100 metodi, media tra le famiglie: quanti hanno in testa ogni regola, anno per anno."""
+    import caso_esatto as K
+    g, caso = E.impianto(b, lavoro), np.random.default_rng([B.SEME, 9])
+    R, quando, o = g["R"], np.arange(52, B.SETTIMANE, 4), []
+    anni = (B.DA + pd.to_timedelta(quando * 7, "D")).year.to_numpy()
+    tra = int(R.loc[R["nome"] == "ogni mese la regola che finora ha reso di più su questo metodo", "j2"].iloc[0]) + 1
+    for fonte in K.FONTI[:-2]:                                                 # le ultime due sono i segnali tirati a caso
+        f = E.apri(fonte, b, v8, lavoro)
+        for i in f.gruppi().values():
+            i = np.sort(caso.permutation(i)[:K.QUANTI])
+            f.prepara(i)
+            d, lato = f.blocco(i)
+            prima = quale_in_testa(M.corri(d, R, g["contesto"], g["calendario"], g["climi"], E.COSTO, lato, g["tratto"])[0][:tra], quando)
+            o.append([np.bincount(prima[anni == y].ravel(), minlength=tra) / prima[anni == y].size for y in np.unique(anni)])
+        del f
+    q = pd.DataFrame(100 * np.mean(o, 0).T, columns=np.unique(anni))
+    return pd.concat([R.loc[:tra - 1, ["gruppo", "nome"]].rename(columns={"nome": "regola"}), q], axis=1).sort_values(q.columns[-1], ascending=False)
+
+
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("--v8", type=Path, required=True)
@@ -343,7 +369,7 @@ if __name__ == "__main__":
     x.risultati.mkdir(parents=True, exist_ok=True)
     banco = B.Banco(B.C.orario())
     for nome, f in (("accumulo", lambda: accumulo(banco, x.lavoro)), ("leva", lambda: leva(banco, x.v8)), ("due_salvadanai", lambda: salvadanai(banco, x.v8)), ("anno_per_anno", lambda: anno_per_anno(banco, x.v8, x.lavoro)), ("halving_e_tendenza", lambda: halving_e_tendenza(banco, x.lavoro)),
-                    ("media_delle_regole", lambda: media_delle_regole(banco, x.lavoro)), ("partenze", lambda: partenze(banco, x.v8, x.lavoro)), ("tutti_i_periodi", lambda: tutti_i_periodi(banco, x.v8, x.lavoro))):
+                    ("media_delle_regole", lambda: media_delle_regole(banco, x.lavoro)), ("partenze", lambda: partenze(banco, x.v8, x.lavoro)), ("tutti_i_periodi", lambda: tutti_i_periodi(banco, x.v8, x.lavoro)), ("in_testa", lambda: in_testa(banco, x.v8, x.lavoro))):
         if x.solo not in (None, nome):
             continue
         d = f()

@@ -77,6 +77,8 @@ def abilita(R: Path, dove: Path) -> None:
         if chi.any():
             ax.plot(x.loc[chi, "2018-22"], x.loc[chi, "dal 2023"], "o", color=colore, ms=8, mec="white", mew=1, label=nome)
     q = x[~caso]
+    c = pd.read_csv(R / "controllo_in_piu.csv").set_index(["controllo", "periodo"])["p_contando_tutto"] if serve.sum() == 2 else {}
+    solo_halving = len(c) and c["ogni mese la regola migliore finora: senza l'halving", "otto anni"] > 0.05      # l'altra regola che passa può scegliere l'halving, e senza non passa più
     buone, cattive = q["otto anni"].nlargest(6).index, q["otto anni"].nsmallest(3).index
     di_lato.axis("off")
     ax.margins(0.08)
@@ -97,7 +99,8 @@ def abilita(R: Path, dove: Path) -> None:
         riga -= 0.055
         for n, k in enumerate(chi, da):
             ax.annotate(str(n), (x.loc[k, "2018-22"], x.loc[k, "dal 2023"]), xytext=angolo(k), textcoords="offset points", fontsize=9, fontweight="bold", color=INCHIOSTRO)
-            righe = textwrap.wrap(s.loc[k, "regola"], 40)
+            nota = " (senza la regola dell'halving non passa più)" if solo_halving and serve[k] and "halving" not in s.loc[k, "regola"] else ""
+            righe = textwrap.wrap(s.loc[k, "regola"] + nota, 40)
             di_lato.text(0, riga, f"{n}", fontsize=8.5, fontweight="bold", va="top", transform=di_lato.transAxes)
             di_lato.text(0.07, riga, "\n".join(righe), fontsize=8.5, va="top", linespacing=1.25, transform=di_lato.transAxes)
             riga -= 0.043 * len(righe) + 0.022
@@ -109,8 +112,10 @@ def abilita(R: Path, dove: Path) -> None:
     ax.set(xlabel="Abilità aggiunta rispetto al budget fisso, 2018-2022", ylabel="Abilità aggiunta, dal 2023")
     fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.01, 0.905), ncol=3, frameon=False, fontsize=9)
     tutte, vere = int(((q["2018-22"] > 0) & (q["dal 2023"] > 0)).sum()), int(serve.sum())
-    _fine(fig, dove, "abilita.png", "Nessuna regola di budget aiuta più di quanto farebbe la fortuna" if not vere else "Una sola regola di budget aiuta più di quanto farebbe la fortuna" if vere == 1 else f"{vere} regole di budget su {len(q)} aiutano più di quanto farebbe la fortuna",
-          f"In alto a destra quelle che migliorano i metodi sia prima sia dopo il 2023: {tutte} su {len(q)}. Media tra le famiglie, in errori standard", 0.86)
+    titolo = "Nessuna regola di budget aiuta più di quanto farebbe la fortuna" if not vere else "Una sola regola di budget aiuta più di quanto farebbe la fortuna" if vere == 1 else f"{vere} regole di budget su {len(q)} aiutano più di quanto farebbe la fortuna"
+    if solo_halving:
+        titolo = "Solo il ciclo dell'halving aiuta più di quanto farebbe la fortuna"
+    _fine(fig, dove, "abilita.png", titolo, f"In alto a destra quelle che migliorano i metodi sia prima sia dopo il 2023: {tutte} su {len(q)}. Media tra le famiglie, in errori standard", 0.86)
 
 
 def famiglie(R: Path, dove: Path) -> None:

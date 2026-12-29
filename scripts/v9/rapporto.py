@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 import tutti_i_budget as E
 import uso_reale as U
-from caso_esatto import MESI, SENZA
+from caso_esatto import MESI
 
 B = G.B
 CASO = ("caso_giorni", "caso_ore")
@@ -179,13 +179,12 @@ def controllo_in_piu(lavoro: Path, R: pd.DataFrame) -> pd.DataFrame:
 
     mese, halving_ = nomi.index("ogni mese la regola che finora ha reso di più su questo metodo"), next(i for i, x in enumerate(nomi) if "halving" in x)
     riga("ogni mese la regola migliore finora: tutte le regole", dt[:, mese], su[:, mese], massimo)
-    for k, nome in enumerate(SENZA):
-        with np.load(lavoro / f"caso_esatto_senza_{k}.npz") as z:
-            i, v = z["regole"].tolist(), z["valori"][vere]
-        fermo = nomi.index("media delle regole: ultimi risultati")              # non usa il contesto: deve venire uguale
-        if not np.allclose(medie(v, "dt")[:, i.index(fermo)], dt[:, fermo], atol=1e-4):
-            raise ValueError("Campioni o mercati diversi")
-        riga(f"ogni mese la regola migliore finora: senza {nome}", medie(v, "dt")[:, i.index(mese)], medie(v, "su")[:, i.index(mese)], massimo)
+    with np.load(lavoro / "caso_esatto_senza_halving.npz") as z:
+        i, v = z["regole"].tolist(), z["valori"][vere]
+    fermo = nomi.index("media delle regole: ultimi risultati")                  # non usa il contesto: deve venire uguale
+    if not np.allclose(medie(v, "dt")[:, i.index(fermo)], dt[:, fermo], atol=1e-4):
+        raise ValueError("Campioni o mercati diversi")
+    riga("ogni mese la regola migliore finora: senza l'halving", medie(v, "dt")[:, i.index(mese)], medie(v, "su")[:, i.index(mese)], massimo)
     with np.load(lavoro / "caso_esatto_mesi.npz") as z:
         v = z["valori"][vere]
     d, q, j = medie(v, "dt")[:, 1:], medie(v, "su")[:, 1:], MESI.index((18, 30))
@@ -470,6 +469,16 @@ def halving(b) -> tuple[pd.DataFrame, pd.DataFrame]:
     return giorni, altri
 
 
+def rientri(chiusure: pd.Series, volte=("2012-11-28", "2016-07-09", "2020-05-11")) -> pd.DataFrame:
+    """Che cosa ha fatto Bitcoin dopo che la regola dell'halving ha ricomprato (mese 30). Chiusure orarie. Nel 2015 si è prima degli otto anni del backtest."""
+    o = []
+    for v in volte:
+        t = pd.Timestamp(v, tz="UTC") + np.ceil(30 * 30.44) * pd.Timedelta(days=1)
+        dopo = chiusure.loc[t:t + pd.Timedelta(days=365)] / chiusure.loc[t] - 1
+        o.append({"halving": v, "rientro": t.date(), "prezzo": chiusure.loc[t], **{f"dopo {g} giorni": dopo.loc[t + pd.Timedelta(days=g)] for g in (30, 90, 180, 365)}, "momento peggiore nei primi 90 giorni": dopo.loc[:t + pd.Timedelta(days=90)].min(), "momento peggiore in un anno": dopo.min()})
+    return pd.DataFrame(o)
+
+
 def main() -> None:
     a = argparse.ArgumentParser()
     a.add_argument("--v8", type=Path, required=True)
@@ -506,6 +515,7 @@ def main() -> None:
         out(pd.concat([tutte_le_regole(b, g, chi), aiuto(b, g, chi)], axis=1), nome)
     for d, nome in zip(halving(b), ("halving", "halving_altri_mesi")):
         out(d, nome)
+    out(rientri(B.C.orario()["close"]), "halving_rientri")
     if (x.lavoro / "caso_esatto_mesi.npz").exists():
         out(controllo_in_piu(x.lavoro, g["R"]), "controllo_in_piu")
     out(pd.read_csv(x.lavoro / "giudice_pagella.csv"), "giudice")

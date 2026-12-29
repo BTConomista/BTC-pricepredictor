@@ -55,13 +55,10 @@ def _famiglia(k: int):
     return out
 
 
-SENZA = {"halving": lambda R: R["nome"].str.contains("halving"), "halving e modelli": lambda R: R["nome"].str.contains("halving") | (R["gruppo"] == "probabilità dei modelli"), "mercato, notizie e modelli": lambda R: R["gruppo"].isin(["mercato", "notizie e sentiment", "probabilità dei modelli"])}
-
-
-def senza(g: dict, quali: str) -> dict:
-    """Le regole di contesto indicate diventano «tutto il budget, sempre»: chi sceglie tra le regole non le può più usare."""
+def senza_halving(g: dict) -> dict:
+    """La regola dell'halving diventa «tutto il budget, sempre»: chi sceglie tra le regole non la può più usare."""
     R = g["R"]
-    via = R.loc[(R["tipo"] == M.TIPI.index("contesto")) & SENZA[quali](R), "j1"].to_numpy()
+    via = R.loc[(R["tipo"] == M.TIPI.index("contesto")) & R["nome"].str.contains("halving"), "j1"].to_numpy()
     su, giu = (np.array(c, copy=True) for c in g["contesto"])
     su[:, via], giu[:, via] = 1, 1
     return {**g, "contesto": (su, giu)}
@@ -84,15 +81,15 @@ def altri_mesi(g: dict) -> dict:
 def main() -> None:
     a = argparse.ArgumentParser()
     a.add_argument("--mesi", action="store_true", help="controllo in più: la regola dell'halving con tutte le coppie di mesi")
-    a.add_argument("--senza", choices=list(SENZA), help="controllo in più: rifà il conto senza queste regole, e tiene solo quelle che mettono insieme tutte le altre")
+    a.add_argument("--senza-halving", action="store_true", help="controllo in più: chi sceglie tra le regole non può usare quella dell'halving")
     a.add_argument("--v8", type=Path, required=True)
     a.add_argument("--lavoro", type=Path, required=True)
     a.add_argument("--processi", type=int, default=4)
     x = a.parse_args()
     b = B.Banco(B.C.orario())
     g, caso = E.impianto(b, x.lavoro), np.random.default_rng([B.SEME, 9])
-    if x.senza:
-        g = senza(g, x.senza)
+    if x.senza_halving:
+        g = senza_halving(g)
     if x.mesi:
         g = altri_mesi(g)
     dati, nomi = [], []
@@ -113,10 +110,10 @@ def main() -> None:
     if x.mesi:
         np.savez_compressed(x.lavoro / "caso_esatto_mesi.npz", valori=o)
         return print("fatto mesi", o.shape, flush=True)
-    if x.senza:
+    if x.senza_halving:
         i = np.flatnonzero(g["R"]["tipo"].isin([M.TIPI.index("migliore"), M.TIPI.index("media")]))
-        np.savez_compressed(x.lavoro / f"caso_esatto_senza_{list(SENZA).index(x.senza)}.npz", valori=o[:, :, :, i], regole=i)
-        return print("fatto senza", x.senza, o.shape, flush=True)
+        np.savez_compressed(x.lavoro / "caso_esatto_senza_halving.npz", valori=o[:, :, :, i], regole=i)
+        return print("fatto senza halving", o.shape, flush=True)
     np.savez_compressed(x.lavoro / "caso_esatto.npz", valori=o, periodi=np.array(list(E.PERIODI)), stati=np.array(STATI))
     pd.DataFrame(nomi, columns=["fonte", "famiglia", "metodi"]).to_csv(x.lavoro / "caso_esatto_famiglie.csv", index=False)
     print("fatto", o.shape, flush=True)
