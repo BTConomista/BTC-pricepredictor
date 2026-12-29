@@ -1,0 +1,51 @@
+metodo,famiglia,versione,verso,guadagno_2024_25,guadagno_2018_23,punteggio,p_tutti
+yc_aaa_5Y: sopra la media di 200 giorni,tassi,compra e vende,contrario,7.393142,0.87717575,3.4150238037109375,0.9682
+h10_JRXWTFN_N_M: sale in 90 giorni,liquidità e cambi,compra e vende,contrario,6.3643503,10.03826,3.291089875623584,0.9944
+"maggioranza di [50 finestre di 20 giorni più simili, a 7 giorni, 1d], [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni, 1d], [fondi su gbp: sopra la media di 200 giorni, 1d]",terne,compra e vende,segui,5.6532025,1.5485804,3.0155990570783615,1.0
+hicp core_yoy: alta (oltre il 50%) rispetto a 90 giorni,economia,compra e vende,contrario,5.4564176,-0.7376903,2.7476988676935434,1.0
+spread s3m10y: positiva,tassi,compra e vende,contrario,5.025087,-0.8902961,2.428690291941166,1.0
+"dollaro che sale in 91 giorni, 20 settimane prima",liquidità in ritardo,compra e vende,segui,5.0025434,-0.9737934,3.1931203454732895,0.9998
+"GOOGL: sale in 3 giorni, secondo la correlazione",altri mercati,compra e vende,contrario,4.9746222,-0.9956784,3.0956308245658875,1.0
+gestori su ust_10y: sopra la media di 90 giorni,posizioni COT,compra e vende,segui,4.864525,-0.98889863,2.7372075393795967,1.0
+"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione, 1d], contrario di [dollaro che sale in 28 giorni, 0 settimane prima, 1d], contrario di [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3%, 1d]",terne,compra e vende,segui,4.68009,0.1300074,2.156792104244232,1.0
+CPIAUCSL crescita annua: sale in 180 giorni,economia (versioni dell'epoca),compra e vende,contrario,4.5398655,5.6076035,2.4733644388616085,1.0
+CEG: sale in 14 giorni,altri mercati,compra e vende,segui,4.4259596,-0.50296855,2.5174071937799454,1.0
+effr volume_bn: sopra la media di 90 giorni,tassi,compra e vende,segui,4.3557115,-0.8647238,2.4747150391340256,1.0
+"maggioranza di [SMA 21 sopra 55, 12h], [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3%, 1d], contrario di [rame che sale in 91 giorni, 0 settimane prima, 1d]",terne,compra e vende,contrario,4.3253217,-0.90235865,2.0645896792411804,1.0
+"Nasdaq che sale in 91 giorni, 26 settimane prima",liquidità in ritardo,compra e vende,segui,4.2517285,-0.73509926,2.146076515316963,1.0
+BOGZ1FL073164003Q: alta (oltre il 50%) rispetto a 90 giorni,economia,compra e vende,contrario,4.2129154,-0.8902816,3.3444825541228056,0.9882
+m2_globale m2_globale_bn_usd: sale in 30 giorni,liquidità e cambi,compra e vende,segui,4.16268,2.5013928,2.5781554616987705,1.0
+"maggioranza di [CAN: Bitcoin contro la serie, sopra la media di 200 giorni, 1d], contrario di [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3%, 1d], [fondi su gbp: sopra la media di 200 giorni, 1d]",terne,compra e vende,segui,4.1577215,1.1709718,1.8927972167730331,1.0
+"_N225: sale in 30 giorni, secondo la correlazione",altri mercati,compra e vende,contrario,4.148919,-0.9859654,2.9814614206552505,1.0
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni, 1d], [dopo la sessione europa, 12 ore, 1h]",terne,compra e vende,contrario,4.147585,-0.7436756,2.467384934425354,1.0
+MSTR: sale in 14 giorni,altri mercati,compra e vende,segui,4.1251636,-0.3159445,2.796008601784706,1.0
+open interest di gbp: sale in 365 giorni,posizioni COT,compra e vende,contrario,4.0977626,2.7332587,2.637039378285408,1.0
+NGN_X: alta (oltre il 50%) rispetto a 365 giorni,altri mercati,compra e vende,segui,4.0572567,-0.93826675,2.541260454803705,1.0
+open interest di gbp: alta (oltre il 50%) rispetto a 730 giorni,posizioni COT,compra e vende,contrario,4.041637,11.503825,2.516443833708763,1.0
+"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], contrario di [dollaro che sale in 28 giorni, 0 settimane prima, 1d], [EMA 400 che sale, 1d]",terne,compra e vende,segui,4.033441,-0.7280026,2.296968847513199,1.0
+"maggioranza di [50 finestre di 60 giorni più simili, a 1 giorni, 1d], [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3%, 1d], [RSAFS crescita annua: sopra la media di 90 giorni, 1d]",terne,compra e vende,contrario,4.025144,-0.68309015,2.1298012733459473,1.0
+"maggioranza di [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni, 1d], contrario di [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3%, 1d], contrario di [mossa del 3% in 4 ore, 72 ore, 1h]",terne,compra e vende,segui,4.024826,-0.29749823,1.729910559952259,1.0
+gestori su ust_5y: sale in 7 giorni,posizioni COT,compra e vende,segui,3.9524426,-0.9840274,2.92830453813076,1.0
+"maggioranza di [dopo la sessione europa, 12 ore, 1h], contrario di [stocastico 50 K sopra D, 12h], [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3%, 1d]",terne,compra e vende,contrario,3.937919,-0.541686,1.868183970451355,1.0
+"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni, 1d], contrario di [RSI 21, da 30/70 fino all'opposto, 12h]",terne,compra e vende,segui,3.9298575,-0.95298904,2.52538900077343,1.0
+dvol_btc_1h close: alta (oltre il 50%) rispetto a 7 giorni,posizioni e flussi,compra e vende,segui,3.8871036,1.082434,2.6211679577827454,1.0
+nominale y2: sopra la media di 200 giorni,tassi,compra e vende,contrario,3.8746266,9.1477785,1.8656175024807453,1.0
+GEPUCURRENT: sale in 180 giorni,economia,compra e vende,segui,3.8501768,-0.9679524,2.3037649393081665,1.0
+CAN: sale in 3 giorni,altri mercati,compra e vende,contrario,3.832157,0.9697304,2.4763620495796204,1.0
+"liquidità netta Fed che sale in 91 giorni, 22 settimane prima",liquidità in ritardo,compra e vende,contrario,3.8289316,-0.75926656,2.659245453774929,1.0
+"maggioranza di [50 finestre di 20 giorni più simili, a 7 giorni, 1d], [Ichimoku 10-30-60 Tenkan-Kijun, 2h], contrario di [50 finestre di 60 giorni più simili, a 1 giorni, 1d]",terne,compra e vende,segui,3.7420738,-0.81316966,2.432960271835327,1.0
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [fib_rimbalzo, 24 candele, 8h], [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3%, 1d]",terne,compra e vende,contrario,3.734103,-0.6876666,2.2788556814193726,1.0
+"maggioranza di [squeeze che si apre, 24 candele, 1d], contrario di [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3%, 1d], [fondi su gbp: sopra la media di 200 giorni, 1d]",terne,compra e vende,segui,3.6893778,-0.09268963,2.1361438408493996,1.0
+"maggioranza di [temi_inglese ethereum: sale in 30 giorni, 1d], contrario di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni, 1d], contrario di [gestori su russell_mini: sopra la media di 365 giorni, 1d]",terne,compra e vende,contrario,3.643218,-0.32446873,1.6904672533273697,1.0
+"maggioranza di [Ichimoku 10-30-60 Tenkan-Kijun, 2h], contrario di [50 finestre di 60 giorni più simili, a 1 giorni, 1d], [fondi su gbp: sopra la media di 200 giorni, 1d]",terne,compra e vende,segui,3.596367,-0.8812716,2.474310576915741,1.0
+"maggioranza di [50 finestre di 20 giorni più simili, a 7 giorni, 1d], [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni, 1d], contrario di [dollaro che sale in 28 giorni, 0 settimane prima, 1d]",terne,compra e vende,segui,3.5643804,0.57659686,2.059614934027195,1.0
+"dollaro che sale in 28 giorni, 10 settimane prima",liquidità in ritardo,compra e vende,contrario,3.5560184,-0.892801,2.367618091404438,1.0
+h41_liquidita on_rrp: sopra la media di 7 giorni,liquidità e cambi,compra e vende,contrario,3.539135,0.4963706,2.455603152513504,1.0
+"maggioranza di [stocastico 50 K sopra D, 12h], [CAN: Bitcoin contro la serie, sopra la media di 200 giorni, 1d], [flow_FBTC in 3 sedute: positiva, 1d]",terne,compra e vende,segui,3.537117,1.5772996,2.1846785843372345,1.0
+"maggioranza di [entro il 3% dal massimo o minimo di 40, 12h], contrario di [50 finestre di 60 giorni più simili, a 1 giorni, 1d], [sussidi USA, da -48 a +0 ore, 1h]",terne,compra e vende,segui,3.4961057,-0.92596394,2.3794414401054382,1.0
+EUEPUINDXM: sale in 180 giorni,economia,compra e vende,segui,3.4949577,-0.51639503,2.19317839294672,1.0
+"maggioranza di [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni, 1d], contrario di [50 finestre di 60 giorni più simili, a 1 giorni, 1d], contrario di [bitcoin_10_lingue fr: sale in 14 giorni, 1d]",terne,compra e vende,segui,3.4829218,-0.98402566,2.1441585421562195,1.0
+_SKEW: sale in 90 giorni,altri mercati,compra e vende,segui,3.4739826,0.52762604,2.3599176704883575,1.0
+"maggioranza di [50 finestre di 20 giorni più simili, a 7 giorni, 1d], [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni, 1d], contrario di [50 finestre di 60 giorni più simili, a 1 giorni, 1d]",terne,compra e vende,segui,3.429355,-0.39623517,2.234913468360901,1.0
+"Fourier 730 giorni, 10 onde, a 1 giorni",serie storiche,compra e vende,segui,3.4290254,-0.9720653,1.8021816574037075,1.0
+"maggioranza di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni, 1d], [CAN: Bitcoin contro la serie, sopra la media di 200 giorni, 1d], contrario di [50 finestre di 60 giorni più simili, a 1 giorni, 1d]",terne,compra e vende,segui,3.4273071,-0.5241275,1.625318855047226,1.0

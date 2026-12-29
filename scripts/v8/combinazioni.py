@@ -10,6 +10,7 @@ import pandas as pd
 
 COPPIE, TERNE, DIVERSI, VIVO = 500, 100, 0.70, 0.20
 SEGNI3 = ((1, 1), (1, -1), (-1, 1), (-1, -1))
+_s: dict = {}                                                                   # stati dei rappresentanti, condivisi con i processi figli
 
 
 def rappresentanti(stati: np.ndarray, base: pd.DataFrame, quanti: int, soglia: float = DIVERSI) -> np.ndarray:
@@ -35,21 +36,23 @@ def rappresentanti(stati: np.ndarray, base: pd.DataFrame, quanti: int, soglia: f
     return np.array(presi)
 
 
-def coppie(s: np.ndarray):
-    """s: giorni x rappresentanti, valori -1, 0, +1. Ritorna (i, j, tipo) e stati: 0 = d'accordo, 1 = i contro j."""
-    n = s.shape[1]
-    for i in range(n - 1):
-        a, J = s[:, i:i + 1], s[:, i + 1:]
-        yield [(i, j, 0) for j in range(i + 1, n)] + [(i, j, 1) for j in range(i + 1, n)], np.concatenate([np.where(a == J, a, 0), np.where(a == -J, a, 0)], axis=1).astype(np.int8)
+def prepara(s: np.ndarray) -> list[tuple[str, int]]:
+    """Le combinazioni a pezzi: una riga di coppie, o mille terne."""
+    _s.update(s=s, terne=np.array(list(itertools.combinations(range(TERNE), 3))))
+    return [("coppie", i) for i in range(s.shape[1] - 1)] + [("terne", a) for a in range(0, len(_s["terne"]), 1000)]
 
 
-def terne(s: np.ndarray, pezzo: int = 1000):
-    """Maggioranza di tre, con ogni combinazione di versi."""
-    tutte = list(itertools.combinations(range(s.shape[1]), 3))
-    for a in range(0, len(tutte), pezzo):
-        T = np.array(tutte[a:a + pezzo])
-        X, Y, Z = (s[:, T[:, k]].astype(np.int8) for k in range(3))
-        yield [(i, j, k, v) for v in range(4) for i, j, k in T], np.concatenate([np.sign(X + p * Y + q * Z) for p, q in SEGNI3], axis=1).astype(np.int8)
+def stati(pezzo: tuple[str, int]) -> tuple[np.ndarray, np.ndarray]:
+    """Stati di un pezzo, e chi sono: i, j, k (o -1), tipo. Coppie: 0 = d'accordo, 1 = i contro j. Terne: maggioranza, con ogni combinazione di versi."""
+    tipo, a = pezzo
+    s = _s["s"]
+    if tipo == "coppie":
+        n = s.shape[1]
+        x, J = s[:, a:a + 1], s[:, a + 1:]
+        return np.concatenate([np.where(x == J, x, 0), np.where(x == -J, x, 0)], axis=1).astype(np.int8), np.array([(a, j, -1, t) for t in (0, 1) for j in range(a + 1, n)], np.int16)
+    T = _s["terne"][a:a + 1000]
+    x, y, z = (s[:, T[:, k]].astype(np.int8) for k in range(3))
+    return np.concatenate([np.sign(x + p * y + q * z) for p, q in SEGNI3], axis=1).astype(np.int8), np.concatenate([np.column_stack([T, np.full(len(T), v)]) for v in range(4)]).astype(np.int16)
 
 
 def nome(chi: tuple, nomi: list[str]) -> str:

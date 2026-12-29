@@ -1,0 +1,33 @@
+{
+ "regole": 81958,
+ "versioni": 173809,
+ "combinazioni": 2609950,
+ "metodi": 5567518,
+ "soglia_95": 4.423611640930176,
+ "mediana_del_migliore_per_caso": 3.859788179397583,
+ "migliore": 3.5984199047088623,
+ "p_migliore": 0.8376,
+ "se_niente_fosse_vero": {
+  "almeno_uno_sopra_50": 0.225,
+  "probabilita_piu_alta_mediana": 0.0,
+  "giri": 200
+ },
+ "tenere_2024_25": 1.1393582280278305,
+ "tenere_2018_23": 2.0445244956772384,
+ "pbo": {
+  "regole semplici": {
+   "pbo": 0.35,
+   "posto_mediano": 0.6338825696657797,
+   "perde_dopo": 0.51,
+   "sharpe_dentro": 3.965914791391559,
+   "sharpe_fuori": -0.04331304076079971
+  },
+  "con le combinazioni": {
+   "pbo": 0.62,
+   "posto_mediano": 0.3357537664251753,
+   "perde_dopo": 0.67,
+   "sharpe_dentro": 4.396556102204442,
+   "sharpe_fuori": -0.7419422268805502
+  }
+ }
+}

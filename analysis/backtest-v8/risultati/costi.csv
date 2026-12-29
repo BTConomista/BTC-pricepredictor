@@ -1,0 +1,9 @@
+costo,metodi,migliore,famiglia,passo,versione,verso,punteggio,caso_mediana,caso_95,p,punteggio_2018_23
+"0,10%",regole semplici,CPIAUCSL crescita annua: sale in 90 giorni,economia (versioni dell'epoca),1d,compra e vende,contrario,3.59842,3.561809,4.157404,0.4522,0.26808798
+"0,10%",tutti,CPIAUCSL crescita annua: sale in 90 giorni,economia (versioni dell'epoca),1d,compra e vende,contrario,3.59842,3.8597882,4.4236116,0.8376,0.26808798
+"0,05%",regole semplici,"Donchian 20, 4h, segui, stop 8%, obiettivo 1%",stop e obiettivi,1h,compra e vende,segui,3.6617365,3.666272,4.241186,0.5062,0.5048383
+"0,05%",tutti,"[RSI 5 che sale, 1w] contro [DI 14 con ADX sopra 25, 2h]",coppie,1d,solo vende,segui,3.6620226,4.0242887,4.5659895,0.9364,0.71577066
+"0,02%",regole semplici,"Donchian 20, 4h, segui, stop 8%, obiettivo 1%",stop e obiettivi,1h,compra e vende,segui,4.001753,3.7689838,4.313111,0.2244,0.9084028
+"0,02%",tutti,"Donchian 20, 4h, segui, stop 8%, obiettivo 1%",stop e obiettivi,1h,compra e vende,segui,4.001753,4.1574264,4.691578,0.7188,0.9084028
+nessuno,regole semplici,"gradient boosting sulle ore, a 1 ore, sempre",apprendimento automatico,1h,compra e vende,segui,4.329317,3.9301486,4.4672785,0.1,4.9007173
+nessuno,tutti,"gradient boosting sulle ore, a 1 ore, sempre",apprendimento automatico,1h,compra e vende,segui,4.329317,4.272041,4.810073,0.4178,4.9007173

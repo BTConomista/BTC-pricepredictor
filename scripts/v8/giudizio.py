@@ -22,7 +22,9 @@ import statistica as st
 
 PARTI = ("prezzi", "orologio", "esterni", "posizioni", "apprendimento", "apprendimento_ore", "serie", "oracoli", "gestione")
 TAGLI = {"2024-25": B.PROVA, "2018-23": B.PASSATO, "2024": B.ANNO24, "2025": B.ANNO25} | {k: v for k, v in B.BIENNI.items() if k != "2024-25"}
+DUE = {"2024-25": B.PROVA, "2018-23": B.PASSATO}
 LIVELLO, GIRI_GRUPPI, PRIMI = 2.5, 200, 50
+COSTI = {"0,10%": 1.0, "0,05%": 0.5, "0,02%": 0.2, "nessuno": 0.0}                # quanto pesa ogni livello di costo rispetto allo 0,10%
 F = np.float32
 
 
@@ -33,16 +35,18 @@ class Piscina:
     def __init__(self, base: B.Magazzino, s: np.ndarray, nomi: list[str], processi: int = 4):
         self.base, self.s, self.nomi = base, s, nomi
         e = base.eccesso(B.PROVA)
-        Z, V, T = [B.normali(e)], [], [{k: base.punteggi(v) for k, v in TAGLI.items()}]
-        lavori = [("coppie", i) for i in range(s.shape[1] - 1)] + [("terne", a) for a in range(0, len(list(K.itertools.combinations(range(K.TERNE), 3))), 1000)]
-        with ProcessPoolExecutor(processi, initializer=_prepara, initargs=(s,)) as ex:
-            for z, t, v in ex.map(_combina, lavori, chunksize=4):
+        Z, V, T, W = [B.normali(e)], [], [{k: base.punteggi(v) for k, v in TAGLI.items()}], [{k: B.guadagni(base.g[d], base.x[d], base.k[d]) for k, d in DUE.items()}]
+        _g["b"], pezzi = base.b, K.prepara(s)
+        with ProcessPoolExecutor(processi, mp_context=multiprocessing.get_context("fork")) as ex:
+            for z, t, v, w in ex.map(_combina, pezzi, chunksize=4):
+                W.append(w)
                 Z.append(z)
                 T.append(t)
                 V.append(v)
         self.Z = np.concatenate(Z, axis=1)
         self.t = {k: np.concatenate([x[k][0] for x in T]).astype(F) for k in TAGLI}
         self.c = {k: np.concatenate([x[k][1] for x in T]).astype(F) for k in TAGLI}
+        self.guadagno = {k: np.concatenate([x[k] for x in W], axis=1) for k in DUE}    # (segui o contrario, metodi)
         self.v = np.concatenate(V)                                             # combinazioni: i, j, k (o -1), tipo, versione
 
     def __len__(self) -> int:
@@ -93,26 +97,11 @@ def versione(p: np.ndarray, quale: str) -> np.ndarray:
 _g: dict = {}
 
 
-def _prepara(s: np.ndarray) -> None:
-    _g.update(s=s, b=B.Banco(B.C.orario()), terne=list(K.itertools.combinations(range(K.TERNE), 3)))
-
-
 def _combina(arg):
-    tipo, a = arg
-    s, b = _g["s"], _g["b"]
-    if tipo == "coppie":
-        n = s.shape[1]
-        x, J = s[:, a:a + 1], s[:, a + 1:]
-        P = np.concatenate([np.where(x == J, x, 0), np.where(x == -J, x, 0)], axis=1)
-        chi = np.array([(a, j, -1, t) for t in (0, 1) for j in range(a + 1, n)], np.int16)
-    else:
-        T = np.array(_g["terne"][a:a + 1000])
-        x, y, z = (s[:, T[:, k]].astype(np.int8) for k in range(3))
-        P = np.concatenate([np.sign(x + p * y + q * z) for p, q in K.SEGNI3], axis=1)
-        chi = np.concatenate([np.column_stack([T, np.full(len(T), v)]) for v in range(4)]).astype(np.int16)
-    m = B.Magazzino.da(b, P, "1d", pd.DataFrame({"i": np.arange(P.shape[1])}))
+    P, chi = K.stati(arg)
+    m = B.Magazzino.da(_g["b"], P, "1d", pd.DataFrame({"i": np.arange(P.shape[1])}))
     v = np.column_stack([chi[m.S["i"]], m.S["versione"].map({k: i for i, k in enumerate(B.VERSIONI)})]).astype(np.int16)
-    return B.normali(m.eccesso(B.PROVA)), {k: tuple(q.astype(F) for q in m.punteggi(d)) for k, d in TAGLI.items()}, v
+    return B.normali(m.eccesso(B.PROVA)), {k: tuple(q.astype(F) for q in m.punteggi(d)) for k, d in TAGLI.items()}, v, {k: B.guadagni(m.g[d], m.x[d], m.k[d]) for k, d in DUE.items()}
 
 
 def carica(lavoro: Path, b: B.Banco) -> tuple[B.Magazzino, np.ndarray, pd.DataFrame]:
@@ -132,18 +121,34 @@ def carica(lavoro: Path, b: B.Banco) -> tuple[B.Magazzino, np.ndarray, pd.DataFr
 
 
 # ---------------------------------------------------------------- quanti per caso
-def massimi(p: Piscina, E: np.ndarray, pezzo: int = 4000) -> dict[str, np.ndarray]:
-    """Il miglior punteggio netto in ogni giro a segni casuali: tra le regole semplici, tra le coppie, tra le terne, tra tutti."""
+def massimi(p: Piscina, E: np.ndarray, pezzo: int = 4000) -> dict[str, dict[str, np.ndarray]]:
+    """Il miglior punteggio netto in ogni giro a segni casuali, per livello di costo: tra le regole semplici, le coppie, le terne, tutti."""
     n, c = len(p.base), np.nan_to_num(p.c["2024-25"], nan=np.inf)
     m = n + int((p.v[:, 2] < 0).sum())
-    out = {}
+    out = {q: {} for q in COSTI}
     for nome, da, al in (("regole semplici", 0, n), ("coppie", n, m), ("terne", m, len(p))):
-        x = np.full(len(E), -np.inf, F)
+        x = {q: np.full(len(E), -np.inf, F) for q in COSTI}
         for a in range(da, al, pezzo):
-            z = min(a + pezzo, al)
-            np.maximum(x, (np.abs(E @ p.Z[:, a:z]) - c[a:z]).max(1), out=x)
-        out[nome] = x
-    return out | {"tutti": np.max(list(out.values()), axis=0)}
+            z = np.arange(a, min(a + pezzo, al))
+            z = z[np.isfinite(c[z])]
+            if not len(z):
+                continue
+            A = np.abs(E @ p.Z[:, z])
+            for q, f in COSTI.items():
+                np.maximum(x[q], (A - f * c[z]).max(1), out=x[q])
+        for q in COSTI:
+            out[q][nome] = x[q]
+    return {q: v | {"tutti": np.max(list(v.values()), axis=0)} for q, v in out.items()}
+
+
+def quanti_battono(g24: np.ndarray, g18: np.ndarray, tenere24: float, tenere18: float) -> dict[str, float]:
+    """Quota di metodi (nei due versi) che hanno guadagnato più di chi compra e tiene: dal 2024, nel 2018-23, in tutti e due i periodi."""
+    a, z = g24.ravel(), g18.ravel()
+    ok = np.isfinite(a)
+    tutti = ok & np.isfinite(z)
+    dopo = tutti & (a > tenere24)
+    return {"metodi": int(ok.sum()), "battono_2024_25": float((a[ok] > tenere24).mean()), "guadagnano_2024_25": float((a[ok] > 0).mean()), "battono_2018_23": float((z[tutti] > tenere18).mean()), "battono_2018_23_chi_batte_dal_2024": float((z[dopo] > tenere18).mean()) if dopo.any() else np.nan,
+            "in_perdita_2018_23_chi_batte_dal_2024": float((z[dopo] < 0).mean()) if dopo.any() else np.nan, "in_tutti_e_due": float((dopo & (z > tenere18)).sum() / tutti.sum()), "migliore_2024_25": float(np.nanmax(a))}
 
 
 def oltre(p: Piscina, e: np.ndarray, livello: float) -> tuple[np.ndarray, np.ndarray]:
@@ -291,7 +296,7 @@ def _ritrova(arg) -> dict[tuple, np.ndarray]:
     return out
 
 
-def ritrova(b: B.Banco, S: pd.DataFrame, stati: np.ndarray, basi: pd.DataFrame, processi: int = 4) -> dict[tuple, np.ndarray]:
+def ritrova(b: B.Banco, S: pd.DataFrame, stati: np.ndarray, basi: pd.DataFrame, lavoro: Path, processi: int = 4) -> dict[tuple, np.ndarray]:
     """Rifà gli stati di poche regole semplici, partendo da famiglia, nome e passo. Chi decide alle 00:00 UTC si legge dagli stati salvati."""
     serve, out = set(zip(S["parte"], S["famiglia"], S["nome"], S["passo"])), {}
     chiave = {(p, f, n, q): j for j, (p, f, n, q) in enumerate(zip(basi["parte"], basi["famiglia"], basi["nome"], basi["passo"]))}
@@ -304,12 +309,17 @@ def ritrova(b: B.Banco, S: pd.DataFrame, stati: np.ndarray, basi: pd.DataFrame, 
     with ProcessPoolExecutor(processi, mp_context=multiprocessing.get_context("fork")) as ex:
         for x in ex.map(_ritrova, lavori):
             out |= x
+    ore = {x for x in serve if x[0] == "apprendimento_ore"}
+    if ore:
+        import apprendimento as A
+        nomi, P = A.orari(b, pd.read_pickle(lavoro / "indizi_ore.pkl"), processi, {(x[2].split(" sulle ore, a ")[0], int(x[2].split(" sulle ore, a ")[1].split(" ")[0])) for x in ore})
+        out |= {x: P[:, nomi.index(x[2])] for x in ore}
     if serve - set(out):
         print("stati non ritrovati:", serve - set(out))
     return out
 
 
-def scheda(p: Piscina, i: np.ndarray, verso: np.ndarray, trovate: dict, dove: dict[str, slice]) -> pd.DataFrame:
+def scheda(p: Piscina, i: np.ndarray, verso: np.ndarray, trovate: dict, dove: dict[str, slice], costo: float = B.COSTO) -> pd.DataFrame:
     righe = []
     for k, v in zip(i, verso):
         r = {"metodo": p.nome(k), "famiglia": p.famiglia(k), "versione": p.versione(k), "verso": B.VERSI[0] if v > 0 else B.VERSI[1]}
@@ -322,7 +332,7 @@ def scheda(p: Piscina, i: np.ndarray, verso: np.ndarray, trovate: dict, dove: di
         if P is not None:
             P = v * versione(P, p.versione(k))
             for n, d in dove.items():
-                r |= {f"{x} {n}": y for x, y in B.racconto(p.base.b, P, passo, d).items()}
+                r |= {f"{x} {n}": y for x, y in B.racconto(p.base.b, P, passo, d, costo).items()}
         righe.append(r)
     return pd.DataFrame(righe)
 
@@ -354,7 +364,8 @@ def main(lavoro: Path, out: Path, prova: bool = False) -> None:
     p = Piscina(base, s, [f"{basi['nome'].iloc[k]}, {basi['passo'].iloc[k]}" for k in rap])
     dico(f"{len(basi) + sum(base.S['famiglia'].isin(['finestre della settimana', 'ore del giorno', 'giorni della settimana']))} regole, {len(base)} versioni, {len(p)} con le combinazioni, {2 * len(p)} metodi con i due versi")
     E, z = B.segni(B.GIRI, B.SETTIMANE - B.PRIMA), p.z("2024-25")
-    MM = massimi(p, E)
+    MC = massimi(p, E)
+    MM = MC["0,10%"]
     M = MM["tutti"]
     dico("massimi per caso", np.quantile(M, [0.05, 0.5, 0.95]).round(2), "migliore", np.nanmax(z).round(2), "p", B.p_tutti(M, np.nanmax(z)))
     # quota di falsi
@@ -368,6 +379,35 @@ def main(lavoro: Path, out: Path, prova: bool = False) -> None:
     q = pd.DataFrame({"livello": livelli, "trovati": trovati, "attesi_per_caso": caso.mean(0), "caso_5": np.quantile(caso, 0.05, 0), "caso_95": np.quantile(caso, 0.95, 0), "p": (1 + (caso >= trovati).sum(0)) / (len(caso) + 1), "probabilita_vero": prima})
     q.to_csv(out / "quota_falsi.csv", index=False)
     dico("quota di falsi\n", q.iloc[::5].round(3).to_string(), "\nse niente fosse vero\n", niente.describe().round(3).to_string())
+    # e con costi più bassi?
+    righe, n = [], len(base)
+    for q, f in COSTI.items():
+        y = np.nan_to_num(np.abs(p.t["2024-25"]) - f * p.c["2024-25"], nan=-np.inf)
+        for tipo, i in (("regole semplici", slice(0, n)), ("tutti", slice(0, len(p)))):
+            j = int(y[i].argmax())
+            v = np.sign(p.t["2024-25"][j])
+            righe.append({"costo": q, "metodi": tipo, "migliore": p.nome(j), "famiglia": p.famiglia(j), "passo": base.S["passo"].iloc[j] if j < n else "1d", "versione": p.versione(j), "verso": B.VERSI[0] if v > 0 else B.VERSI[1], "punteggio": y[j], "caso_mediana": np.median(MC[q][tipo]), "caso_95": np.quantile(MC[q][tipo], 0.95),
+                          "p": B.p_tutti(MC[q][tipo], y[j]), "punteggio_2018_23": v * p.t["2018-23"][j] - f * p.c["2018-23"][j]})
+    co = pd.DataFrame(righe)
+    co.to_csv(out / "costi.csv", index=False)
+    dico("costi\n", co.round(3).to_string())
+    # chi batte il semplice tenere, e i primi per guadagno
+    tenere = {k: float(np.prod(1 + b.r["1w"][d]) - 1) for k, d in DUE.items()}
+    d = pickle.load(open(lavoro / "finti.pkl", "rb"))
+    caso_f = d["S"]["famiglia"].to_numpy() == "a caso"
+    gf = {k: B.guadagni(d["g"][q][:, caso_f], d["x"][q][:, caso_f], d["k"][q][:, caso_f]) for k, q in DUE.items()}
+    qb = pd.DataFrame([{"insieme": nome} | quanti_battono(x["2024-25"], x["2018-23"], tenere["2024-25"], tenere["2018-23"]) for nome, x in (("regole semplici", {k: v[:, :n] for k, v in p.guadagno.items()}), ("tutti i metodi", p.guadagno), ("segnali tirati a sorte", gf))])
+    qb.to_csv(out / "battere_tenere.csv", index=False)
+    dico("chi batte tenere\n", qb.round(4).T.to_string())
+    y = np.nan_to_num(p.guadagno["2024-25"], nan=-1).max(0)
+    i = np.argpartition(-y, 3000)[:3000]
+    i = i[np.argsort(-y[i])]
+    i = i[np.unique(B.sosia(p.Z[:, i]), return_index=True)[1]][:PRIMI]
+    v = p.guadagno["2024-25"][:, i].argmax(0)
+    pg = pd.DataFrame({"metodo": [p.nome(j) for j in i], "famiglia": [p.famiglia(j) for j in i], "versione": [p.versione(j) for j in i], "verso": [B.VERSI[k] for k in v], "guadagno_2024_25": p.guadagno["2024-25"][v, i], "guadagno_2018_23": p.guadagno["2018-23"][v, i], "punteggio": np.where(v == 0, 1, -1) * p.t["2024-25"][i] - p.c["2024-25"][i]})
+    pg["p_tutti"] = B.p_tutti(M, pg["punteggio"])
+    pg.to_csv(out / "primi_per_guadagno.csv", index=False)
+    dico("primi per guadagno\n", pg.head(20).round(3).to_string())
     # famiglie
     righe = []
     fam = base.S["famiglia"].to_numpy()
@@ -388,7 +428,7 @@ def main(lavoro: Path, out: Path, prova: bool = False) -> None:
     primi = primi_gruppi(p, "2024-25", PRIMI)
     noti = famosi(base)
     semplici = np.r_[primi, fa["indice"], noti["indice"]].astype(int)
-    trovate = ritrova(b, base.S.iloc[semplici[semplici < len(base)]], stati, basi)
+    trovate = ritrova(b, base.S.iloc[semplici[semplici < len(base)]], stati, basi, lavoro)
     sc = scheda(p, fa["indice"].to_numpy(), np.where(fa["verso"] == B.VERSI[0], 1, -1), trovate, {"2024-25": B.PROVA, "2018-23": B.PASSATO})
     fa = pd.concat([fa.drop(columns="indice"), sc[[c for c in sc if c.startswith(("guadagno", "sharpe", "caduta", "operazioni"))]]], axis=1).sort_values("p_famiglia")
     fa.to_csv(out / "famiglie.csv", index=False)
@@ -413,11 +453,13 @@ def main(lavoro: Path, out: Path, prova: bool = False) -> None:
     z1, z2 = p.nel_verso("2024-25", i, v), p.nel_verso("2018-23", i, v)
     no = scheda(p, i, v, trovate, {"2024-25": B.PROVA, "2018-23": B.PASSATO, "2024": B.ANNO24, "2025": B.ANNO25}).drop(columns=["metodo", "versione", "verso"])
     no.insert(0, "metodo", noti["etichetta"])
+    lordi = {k: scheda(p, i, v, trovate, {k: d}, 0.0)[f"guadagno {k}"] for k, d in DUE.items()}
+    no = no.assign(**{f"guadagno senza costi {k}": x for k, x in lordi.items()})
     no = no.assign(punteggio=z1, p_solo=B.p_solo(m.eccesso(B.PROVA) * v, m.k[B.PROVA], E, z1), punteggio_2018_23=z2)
     no["p_holm"] = st.holm(no["p_solo"])
     no = no.sort_values("punteggio", ascending=False)
     no.to_csv(out / "famosi.csv", index=False)
-    dico("famosi\n", no[["metodo", "guadagno 2024-25", "caduta 2024-25", "nel_mercato 2024-25", "punteggio", "p_solo", "p_holm", "punteggio_2018_23"]].round(3).to_string())
+    dico("famosi\n", no[["metodo", "guadagno 2024-25", "guadagno senza costi 2024-25", "caduta 2024-25", "nel_mercato 2024-25", "punteggio", "p_solo", "p_holm", "punteggio_2018_23"]].round(3).to_string())
     # il gioco ripetuto
     righe = [altrove(p, primi_gruppi(p, da, PRIMI), da, a) for da, a in [("2024-25", "2018-23"), ("2018-23", "2024-25"), ("2024", "2025"), ("2025", "2024")] + [(x, y) for x in B.BIENNI for y in B.BIENNI if x != y]]
     gioco = pd.DataFrame(righe)
@@ -426,7 +468,7 @@ def main(lavoro: Path, out: Path, prova: bool = False) -> None:
     # overfitting
     c = np.nan_to_num(p.c["2024-25"], nan=np.inf)
     vivi = np.isfinite(c)
-    of = {k: B.pbo(p.Z[:, i], np.broadcast_to((c[i] / len(p.Z)).astype(F), (len(p.Z), len(i))), quante=200 if prova else 400) for k, i in (("regole semplici", np.flatnonzero(vivi[:len(base)])), ("con le combinazioni", np.flatnonzero(vivi)))}
+    of = {k: B.pbo(p.Z[:, i], np.broadcast_to((c[i] / len(p.Z)).astype(F), (len(p.Z), len(i))), quante=100) for k, i in (("regole semplici", np.flatnonzero(vivi[:len(base)])), ("con le combinazioni", np.flatnonzero(vivi)))}
     dico("overfitting", of)
     # uso reale
     ro = rotazione(base, {"2024-25": B.PROVA, "2020-23": slice(104, B.PRIMA)})

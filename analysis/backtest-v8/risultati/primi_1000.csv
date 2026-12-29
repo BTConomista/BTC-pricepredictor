@@ -1,0 +1,1001 @@
+metodo,famiglia,versione,verso,punteggio,punteggio_2018_23
+CPIAUCSL crescita annua: sale in 90 giorni,economia (versioni dell'epoca),compra e vende,contrario,3.59842,0.26808798
+CPIAUCSL crescita annua: alta (oltre il 90%) rispetto a 90 giorni,economia (versioni dell'epoca),compra e vende,contrario,3.4796135,0.38976493
+CPIAUCSL crescita recente: sale in 365 giorni,economia (versioni dell'epoca),compra e vende,contrario,3.429668,0.041319653
+yc_aaa_5Y: sopra la media di 200 giorni,tassi,compra e vende,contrario,3.4150238,1.5200979
+"[Supertrend 10/3, 1d, segui, senza stop, obiettivo 8%, 1h] contro [ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d]",coppie,compra e vende,contrario,3.4135602,-1.9291375
+"[RSI 5 che sale, 1w] contro [DI 14 con ADX sopra 25, 2h]",coppie,solo vende,segui,3.3858635,0.4921427
+"[dal giorno 8 per 7 giorni, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo compra,segui,3.3567011,0.08788073
+BOGZ1FL073164003Q: alta (oltre il 50%) rispetto a 90 giorni,economia,compra e vende,contrario,3.3444827,0.13926391
+"[gap del CME oltre 0%, finché non si chiude, 1h] d'accordo con [dollaro che sale in 28 giorni, 0 settimane prima, 1d]",coppie,solo vende,contrario,3.3197803,-0.8868618
+m2_globale m2_giappone_bn_usd: sale in 60 giorni,liquidità e cambi,compra e vende,segui,3.3125277,2.432262
+"maggioranza di [fib_rimbalzo, 6 candele, 1h], [a_tutti, 48 candele, 1h], [oltre pivot R1-S1 del settimana prima, 1h]",terne,solo vende,contrario,3.2949536,-1.4534118
+h10_JRXWTFN_N_M: sale in 90 giorni,liquidità e cambi,compra e vende,contrario,3.2910898,2.5576346
+"[dominance eth_mcap: sale in 30 giorni, 1d] d'accordo con [fib_rimbalzo, 12 candele, 1w]",coppie,compra e vende,contrario,3.282202,-0.24745269
+"[dominance eth_mcap: sale in 30 giorni, 1d] d'accordo con [fib_rimbalzo, 12 candele, 1w]",coppie,solo vende,contrario,3.282202,0.45652887
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] contro [Ultimate Oscillator, da 40/60 fino all'opposto, 4h]",coppie,compra e vende,contrario,3.2350488,1.6555241
+"[volatilità 24 alta o bassa su 200, 0.7, 1d] d'accordo con [momento 150 oltre 1 sigma, 1h]",coppie,compra e vende,contrario,3.21361,-1.7642924
+BOGZ1FL073164003Q: sale in 90 giorni,economia,compra e vende,contrario,3.2074122,0.3327391
+"dollaro che sale in 91 giorni, 20 settimane prima",liquidità in ritardo,compra e vende,segui,3.1931202,-1.2341259
+CPIAUCSL crescita annua: sale in 7 giorni,economia (versioni dell'epoca),compra e vende,contrario,3.1801991,0.4230829
+"[gestori su cme_jpy: sale in 3 giorni, 1d] contro [slt_totale for_lt_corp_pos: alta (oltre il 90%) rispetto a 365 giorni, 1d]",coppie,solo vende,contrario,3.1790931,1.2979939
+"[gestori su cme_jpy: sale in 3 giorni, 1d] contro [slt_totale for_lt_corp_pos: alta (oltre il 90%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario,3.1790931,0.7944058
+"[triangolo_discendente, 48 candele, 4h] contro [stocastico 50 K sopra D, 12h]",coppie,solo compra,contrario,3.1697013,1.0542825
+"[attraversa un multiplo di 10000, 168 ore, 1h] contro [flow_GBTC in 20 sedute: sopra la media di 90 giorni, 1d]",coppie,solo compra,contrario,3.1658685,
+m2_globale m2_giappone_bn_usd: alta (oltre il 80%) rispetto a 90 giorni,liquidità e cambi,compra e vende,segui,3.1561651,2.4764538
+"[fondi su gbp: sopra la media di 200 giorni, 1d] contro [squeeze che si apre, 24 candele, 8h]",coppie,solo compra,segui,3.146443,0.12291609
+BOGZ1FL073164003Q: sopra la media di 90 giorni,economia,compra e vende,contrario,3.1360872,-0.07910901
+"maggioranza di [fib_rimbalzo, 6 candele, 1h], [a_tutti, 48 candele, 1h], [CLVMNACSCAB1GQDE: sale in 30 giorni, 1d]",terne,compra e vende,contrario,3.1301088,-0.10978305
+"[volatilità 24 alta o bassa su 200, 0.7, 1d] d'accordo con [DI 14 con ADX sopra 25, 2h]",coppie,solo compra,contrario,3.1217034,0.19104493
+"[triangolo_discendente, 48 candele, 4h] contro [stocastico 50 K sopra D, 12h]",coppie,compra e vende,contrario,3.1210868,1.5535235
+m2_globale m2_giappone_bn_usd: sopra la media di 90 giorni,liquidità e cambi,compra e vende,segui,3.1163318,2.7595525
+gestori su dxy: sopra la media di 30 giorni,posizioni COT,compra e vende,segui,3.1126635,-0.9892006
+"[nominale y20: alta (oltre il 50%) rispetto a 365 giorni, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,3.108795,1.1639379
+"[momento 14 oltre 1.5 sigma, 1w] d'accordo con [DI 14 con ADX sopra 25, 2h]",coppie,compra e vende,contrario,3.107126,-0.18066743
+"[momento 14 oltre 1.5 sigma, 1w] d'accordo con [DI 14 con ADX sopra 25, 2h]",coppie,solo compra,contrario,3.107126,-0.033723712
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] contro [OBV sopra la media 20, 12h]",coppie,compra e vende,contrario,3.1057754,1.9458871
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] d'accordo con [fib_rimbalzo, 24 candele, 2h]",coppie,solo vende,contrario,3.0975294,0.83691967
+"GOOGL: sale in 3 giorni, secondo la correlazione",altri mercati,compra e vende,contrario,3.095631,-2.0414464
+"Donchian 20, 4h, segui, stop 8%, obiettivo 1%",stop e obiettivi,compra e vende,segui,3.0950422,-0.1677692
+"Donchian 20, 4h, contrario, stop 1%, obiettivo 12%",stop e obiettivi,compra e vende,contrario,3.0950422,-0.16366982
+"Donchian 20, 4h, contrario, stop 1%, obiettivo 20%",stop e obiettivi,compra e vende,contrario,3.0950422,-0.33111346
+"Donchian 20, 4h, contrario, stop 1%, senza obiettivo",stop e obiettivi,compra e vende,contrario,3.0950422,-0.33111346
+"Donchian 20, 4h, segui, senza stop, obiettivo 1%",stop e obiettivi,compra e vende,segui,3.0950422,-0.33111346
+"Donchian 20, 4h, segui, stop 12%, obiettivo 1%",stop e obiettivi,compra e vende,segui,3.0950422,-0.16366982
+"Donchian 20, 4h, contrario, stop 1%, obiettivo 8%",stop e obiettivi,compra e vende,contrario,3.0950422,-0.1677692
+"[a_tutti, 48 candele, 1h] contro [d_macd, 48 candele, 6h]",coppie,compra e vende,contrario,3.0880508,0.75939643
+"[presa di liquidità 20, 24 candele, 2h] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario,3.080058,1.2848895
+"[Ichimoku 10-30-60 Tenkan-Kijun, 2h] contro [cambio di carattere 5, 24 candele, 1h]",coppie,solo compra,segui,3.0767493,0.4561386
+gestori su gbp: sale in 365 giorni,posizioni COT,compra e vende,segui,3.0702772,0.34087902
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] contro [SAR 0.02/0.3, 4h]",coppie,compra e vende,contrario,3.062666,0.7383311
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] d'accordo con [flow_BTCW in 10 sedute: alta (oltre il 50%) rispetto a 90 giorni, 1d]",coppie,compra e vende,contrario,3.0625286,
+"[Ichimoku 10-30-60 Tenkan-Kijun, 2h] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,3.04386,1.5382202
+"[c_saldo, 6 candele, 4h] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,3.039655,1.0986407
+"[fear_greed: alta (oltre il 80%) rispetto a 730 giorni, 1d] contro [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni, 1d]",coppie,solo compra,contrario,3.0381427,-1.0816561
+"Bollinger 50/3, fino alla media",Bollinger,solo vende,contrario,3.0368013,-1.2942253
+"[ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,3.0366254,3.0262263
+"maggioranza di [gap del CME oltre 0%, finché non si chiude, 1h], [dollaro che sale in 28 giorni, 0 settimane prima, 1d], [EMA 400 che sale, 1d]",terne,solo vende,contrario,3.0286963,-0.058992192
+"maggioranza di [Keltner 20/1, fino alla media, 2h], [a_tutti, 48 candele, 1h], contrario di [Ichimoku 10-30-60 Tenkan-Kijun, 2h]",terne,compra e vende,contrario,3.0260167,0.5039761
+"Donchian 20, 4h, segui, stop 5%, obiettivo 1%",stop e obiettivi,compra e vende,segui,3.0220141,0.015052795
+"Donchian 20, 4h, contrario, stop 1%, obiettivo 5%",stop e obiettivi,compra e vende,contrario,3.0220141,0.015052795
+"maggioranza di [50 finestre di 20 giorni più simili, a 7 giorni, 1d], [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni, 1d], [fondi su gbp: sopra la media di 200 giorni, 1d]",terne,compra e vende,segui,3.015599,0.6571552
+"maggioranza di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni, 1d], [macd_incrocio, 12 candele, 1w], contrario di [dollaro che sale in 28 giorni, 0 settimane prima, 1d]",terne,solo vende,segui,3.014109,0.43759993
+"[stocastico 50 K sopra D, 12h] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,3.0065207,1.5554299
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] d'accordo con [_BVSP: sopra la media di 90 giorni, 1d]",coppie,compra e vende,contrario,2.997226,1.4582814
+"Donchian 20, 4h, segui, stop 3%, obiettivo 1%",stop e obiettivi,compra e vende,segui,2.9937425,0.0021730661
+"Donchian 20, 4h, contrario, stop 1%, obiettivo 3%",stop e obiettivi,compra e vende,contrario,2.9937425,0.0021730661
+"[dal giorno 5 per 15 giorni, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo compra,segui,2.9893508,1.5056363
+"Donchian 20, 4h, segui, stop 12%, obiettivo 1%",stop e obiettivi,solo vende,segui,2.9838428,1.267139
+"Donchian 20, 4h, segui, stop 8%, obiettivo 1%",stop e obiettivi,solo vende,segui,2.9838428,1.4984218
+"Donchian 20, 4h, contrario, stop 1%, obiettivo 20%",stop e obiettivi,solo compra,contrario,2.9838428,1.267139
+"Donchian 20, 4h, contrario, stop 1%, obiettivo 8%",stop e obiettivi,solo compra,contrario,2.9838428,1.4984218
+"Donchian 20, 4h, contrario, stop 1%, obiettivo 12%",stop e obiettivi,solo compra,contrario,2.9838428,1.267139
+"Donchian 20, 4h, contrario, stop 1%, senza obiettivo",stop e obiettivi,solo compra,contrario,2.9838428,1.267139
+"Donchian 20, 4h, segui, senza stop, obiettivo 1%",stop e obiettivi,solo vende,segui,2.9838428,1.267139
+"_N225: sale in 30 giorni, secondo la correlazione",altri mercati,compra e vende,contrario,2.9814615,-1.8865187
+"[Supertrend 7/1.5, 1w] contro [h10_RXI_N_B_NO: alta (oltre il 50%) rispetto a 90 giorni, 1d]",coppie,compra e vende,contrario,2.9805799,-0.5598755
+"[4 candele uguali di fila, 3 candele, 1d] d'accordo con [mpt_summary rate_mean_q2: sale in 90 giorni, 1d]",coppie,compra e vende,contrario,2.9762218,-0.5735286
+"RSI 21, da 30/70 fino a 50",RSI,solo vende,contrario,2.9759257,-0.8169626
+"maggioranza di [Donchian 200, esce a 100, 4h], [a_tutti, 48 candele, 1h], contrario di [macd_incrocio, 12 candele, 1w]",terne,solo vende,contrario,2.9754636,-0.955165
+"[logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d] contro [a_tutti, 48 candele, 1h]",coppie,compra e vende,segui,2.9750204,1.0762091
+dealer su gbp: sale in 365 giorni,posizioni COT,compra e vende,contrario,2.9705677,0.54878664
+"[MACD, 4h, solo dalle 22 alle 10 UTC, 1h] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.9687471,0.7825368
+"maggioranza di [a_tutti, 48 candele, 1h], [oltre pivot R1-S1 del settimana prima, 1h], [4 candele uguali di fila, 3 candele, 1d]",terne,solo vende,contrario,2.96786,-0.7408869
+"[CMO 10, da -50/50 fino a 0, 12h] d'accordo con [RSI 7, da 20/80 fino all'opposto, 2h]",coppie,solo vende,contrario,2.9632277,-0.48782352
+"maggioranza di [fib_rimbalzo, 6 candele, 1h], [a_tutti, 48 candele, 1h], contrario di [fib_rimbalzo, 24 candele, 8h]",terne,compra e vende,contrario,2.9552977,0.008217573
+"maggioranza di [oltre pivot R1-S1 del settimana prima, 1h], [4 candele uguali di fila, 3 candele, 1d], [d_obv_m, 48 candele, 1h]",terne,solo vende,contrario,2.9497247,-1.380635
+m2_globale m2_giappone_bn_usd: sale in 90 giorni,liquidità e cambi,compra e vende,segui,2.9480467,1.8372662
+"maggioranza di [gap del CME oltre 0%, finché non si chiude, 1h], [RSI 21, da 30/70 fino all'opposto, 12h], [M2SL: alta (oltre il 90%) rispetto a 365 giorni, 1d]",terne,solo vende,contrario,2.9463425,0.04130195
+"maggioranza di [triangolo_discendente, 48 candele, 4h], contrario di [stocastico 50 K sopra D, 12h], [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3%, 1d]",terne,solo compra,contrario,2.9451375,0.74529505
+m2_globale m2_giappone_bn_usd: alta (oltre il 50%) rispetto a 90 giorni,liquidità e cambi,compra e vende,segui,2.9447346,2.3206396
+"[DI 14 con ADX sopra 25, 2h] contro [flow_GBTC in 20 sedute: sopra la media di 90 giorni, 1d]",coppie,solo compra,contrario,2.9435985,
+"[SMA 26 sopra 30, 12h] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario,2.9422343,2.2021017
+"[spread breakeven_10y: sopra la media di 90 giorni, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.9380422,1.7043133
+"Donchian 20, 4h, segui, stop 5%, obiettivo 1%",stop e obiettivi,solo vende,segui,2.9373598,1.1325033
+"Donchian 20, 4h, contrario, stop 1%, obiettivo 5%",stop e obiettivi,solo compra,contrario,2.9373598,1.1325033
+"[prezzo sopra KAMA 21, 6h] contro [miner_1d emissione_usd: alta (oltre il 90%) rispetto a 90 giorni, 1d]",coppie,solo compra,contrario,2.9337664,0.318036
+gestori su ust_5y: sale in 7 giorni,posizioni COT,compra e vende,segui,2.9283044,-1.7673272
+"[volatilità 24 alta o bassa su 200, 0.7, 1d] contro [autoregressivo 1, 1000 giorni, senza la media, 1d]",coppie,solo compra,contrario,2.9278865,-0.60307723
+"[CMO 20, solo oltre -30/30, 1w] contro [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni, 1d]",coppie,compra e vende,contrario,2.9278648,-1.5172766
+"[CMO 20, solo oltre -30/30, 1w] contro [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni, 1d]",coppie,solo compra,contrario,2.9278648,-1.5319784
+"[dvol_btc_1h close: prezzo in 72 ore se la serie sale, 8h] contro [Bollinger 20/2.5, fino alla media, 1h]",coppie,compra e vende,segui,2.9168992,0.9513587
+"[Supertrend 7/1.5, 1w] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario,2.9131343,2.9690197
+"[a_tutti, 48 candele, 1h] contro [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni, 1d]",coppie,compra e vende,contrario,2.9094596,0.4737761
+"[h10_RXI_N_B_NO: alta (oltre il 50%) rispetto a 90 giorni, 1d] d'accordo con [ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d]",coppie,compra e vende,segui,2.9081388,0.0406877
+"[DI 21 con ADX sotto 40, 4h] contro [gestori su cme_jpy: sale in 3 giorni, 1d]",coppie,solo compra,segui,2.9043574,-0.42127028
+"[slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni, 1d] contro [DI 14 con ADX sopra 25, 2h]",coppie,solo vende,segui,2.9019444,0.9672798
+"componenti principali su prezzo, mercati e macro, a 3 giorni, ultimi 2 anni, sempre",apprendimento automatico,compra e vende,contrario,2.8974445,-1.7359736
+"maggioranza di [Donchian 200, esce a 100, 4h], [a_tutti, 48 candele, 1h], contrario di [macd_incrocio, 12 candele, 1w]",terne,compra e vende,contrario,2.897216,-0.4770767
+"[gap del CME oltre 0%, finché non si chiude, 1h] d'accordo con [MFI 21, sopra 50, 1h]",coppie,solo vende,contrario,2.8965,-0.27329746
+"[a_tutti, 48 candele, 1h] d'accordo con [premio_coinbase_1h premio_media_24h_pct: sale in 0.166667 giorni, 1h]",coppie,compra e vende,contrario,2.8932438,-0.5352337
+"maggioranza di [gap del CME oltre 0%, finché non si chiude, 1h], [ath_drawdown_1d drawdown_pct: sopra la media di 200 giorni, 1d], [M2SL: alta (oltre il 90%) rispetto a 365 giorni, 1d]",terne,solo vende,contrario,2.891914,-1.1370122
+"maggioranza di [fib_rimbalzo, 24 candele, 8h], [Ichimoku 10-30-60 Tenkan-Kijun, 2h], contrario di [mossa del 3% in 4 ore, 72 ore, 1h]",terne,compra e vende,segui,2.8913817,0.16576803
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] contro [sar_giro, 24 candele, 6h]",coppie,compra e vende,contrario,2.8887415,0.023072094
+"[slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni, 1d] contro [fib_rimbalzo, 12 candele, 1w]",coppie,compra e vende,segui,2.8820062,1.8966514
+"[slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni, 1d] contro [fib_rimbalzo, 12 candele, 1w]",coppie,solo compra,segui,2.8820062,2.4306133
+"maggioranza di [Donchian 200, esce a 100, 4h], [a_tutti, 48 candele, 1h], contrario di [perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni, 1h]",terne,compra e vende,contrario,2.8777518,-1.9389334
+"[c_longline, 3 candele, 8h] contro [SMA 26 sopra 30, 6h]",coppie,solo vende,segui,2.876522,-1.136219
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] contro [Pi Cycle: sopra la media di 200 giorni, 1d]",coppie,compra e vende,contrario,2.873632,2.0100324
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] contro [SMA 9 sopra 10, 6h]",coppie,solo vende,contrario,2.8732815,2.2688003
+EXPINF2YR: sopra la media di 200 giorni,economia,compra e vende,contrario,2.872899,0.9892658
+"[MACD 5-17-9 istogramma, 1w] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.8659396,2.5522146
+"maggioranza di [Keltner 20/1, fino alla media, 2h], [a_tutti, 48 candele, 1h], contrario di [mossa di 1 sigma in 12 ore, 24 ore, 1h]",terne,compra e vende,contrario,2.8650107,-3.102088
+"[ARS_X: sale in 7 giorni, secondo la correlazione, 1d] contro [a_tutti, 48 candele, 1h]",coppie,compra e vende,segui,2.8641472,0.5901882
+"[Supertrend 7/1.5, 1w] d'accordo con [Supertrend 10/3, 1d, segui, senza stop, obiettivo 8%, 1h]",coppie,compra e vende,contrario,2.863593,-0.72749406
+"[squeeze che si apre, 24 candele, 1d] contro [DI 14 con ADX sopra 25, 2h]",coppie,solo vende,segui,2.8626275,0.8404518
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [gestori su russell_mini: sopra la media di 365 giorni, 1d], [Power Law: sopra la media di 365 giorni, 1d]",terne,solo vende,contrario,2.8607001,-0.017394856
+"maggioranza di [gap del CME oltre 0%, finché non si chiude, 1h], [oltre pivot R1-S1 del settimana prima, 1h], [4 candele uguali di fila, 3 candele, 1d]",terne,solo vende,contrario,2.8599803,-0.8837327
+"[SMA 50 sopra 150, 12h] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.8580172,1.6357982
+"[h41_liquidita discount_window: sale in 90 giorni, 1d] d'accordo con [fair value gap grande, 12 candele, 1h]",coppie,solo vende,contrario,2.8574078,-0.7685873
+"maggioranza di [Donchian 200, esce a 100, 4h], contrario di [macd_incrocio, 12 candele, 1w], [M2SL: alta (oltre il 90%) rispetto a 365 giorni, 1d]",terne,solo vende,contrario,2.853357,0.28668165
+"[sopra l'ultimo multiplo di 10000 attraversato, 1h] contro [flow_GBTC in 20 sedute: sopra la media di 90 giorni, 1d]",coppie,solo compra,contrario,2.8488436,
+"maggioranza di [a_tutti, 48 candele, 1h], [gap del CME oltre 0%, finché non si chiude, 1h], [oltre pivot R1-S1 del settimana prima, 1h]",terne,solo vende,contrario,2.847486,-0.31974036
+"[Ichimoku 10-30-60 Tenkan-Kijun, 2h] contro [cambio di carattere 5, 24 candele, 1h]",coppie,compra e vende,segui,2.8461537,1.0113364
+"[ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d] contro [lightning_network channel_count: alta (oltre il 80%) rispetto a 90 giorni, 1d]",coppie,compra e vende,segui,2.8461022,-0.27632073
+"[volatilità 168 alta o bassa su 200, 0.9, 1d] d'accordo con [Bollinger 20/2.5, fino alla media, 1h]",coppie,solo compra,contrario,2.8455353,1.423618
+"maggioranza di [SAR 0.02/0.2, 8h], contrario di [gap del CME oltre 0%, finché non si chiude, 1h], contrario di [Supertrend 14/5, 2h]",terne,solo compra,segui,2.8455148,-1.3125703
+"maggioranza di [50 finestre di 20 giorni più simili, a 7 giorni, 1d], contrario di [a_tutti, 48 candele, 1h], contrario di [SMA 21 sopra 55, 12h]",terne,compra e vende,segui,2.8399234,-0.27009335
+"[gap del CME oltre 0%, finché non si chiude, 1h] d'accordo con [RSI 21, da 30/70 fino all'opposto, 12h]",coppie,solo vende,contrario,2.839569,0.94827604
+"[Supertrend 7/1.5, 1w] contro [h10_RXI_N_B_NO: alta (oltre il 50%) rispetto a 90 giorni, 1d]",coppie,solo compra,contrario,2.8391242,-0.23173694
+"[4 candele uguali di fila, 3 candele, 12h] d'accordo con [alberi estremi su prezzo, a 1 giorni, tutto il passato, sempre, 1d]",coppie,compra e vende,segui,2.8389065,1.0586119
+CPIAUCSL crescita annua: alta (oltre il 90%) rispetto a 90 giorni,economia (versioni dell'epoca),solo compra,contrario,2.8371718,-0.3176183
+CPIAUCSL crescita recente: sopra la media di 365 giorni,economia (versioni dell'epoca),compra e vende,contrario,2.8362231,-1.0382874
+open interest di dxy: sale in 365 giorni,posizioni COT,compra e vende,contrario,2.835663,0.054263633
+metrics_btcusdt_4h open_interest_usd: alta (oltre il 95%) rispetto a 30 giorni,posizioni e flussi,solo vende,contrario,2.834469,-0.012987405
+CPIAUCSL crescita annua: sale in 14 giorni,economia (versioni dell'epoca),compra e vende,contrario,2.8330762,0.91241723
+"[gestori su cme_jpy: sale in 3 giorni, 1d] contro [prezzo oltre SMA 13 del 3%, 1h]",coppie,solo vende,contrario,2.8320944,-0.4285061
+yc_aaa_5Y: sopra la media di 200 giorni,tassi,solo compra,contrario,2.8314886,0.9929305
+"maggioranza di [a_tutti, 48 candele, 1h], [oltre pivot R1-S1 del settimana prima, 1h], [dopo la sequenza --, 1h]",terne,solo vende,contrario,2.8287313,-0.764073
+"[4 candele uguali di fila, 3 candele, 1d] d'accordo con [reale y7: sopra la media di 200 giorni, 1d]",coppie,compra e vende,contrario,2.8284492,-0.12478167
+"[fine mese, direzione delle prime 1 ore per 168 ore, 1h] d'accordo con [_BVSP: sopra la media di 90 giorni, 1d]",coppie,compra e vende,contrario,2.8283525,0.5857378
+CPIAUCSL crescita annua: sale in 90 giorni,economia (versioni dell'epoca),solo compra,contrario,2.8251498,0.177305
+"[macd_incrocio, 12 candele, 1w] contro [dollaro che sale in 28 giorni, 0 settimane prima, 1d]",coppie,compra e vende,segui,2.8226333,1.4408435
+"[squeeze che si apre, 24 candele, 8h] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario,2.8224285,2.1536338
+"[CPI USA, direzione delle prime 4 ore per 168 ore, 1h] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo vende,contrario,2.82119,0.67833906
+"Donchian 20, 4h, contrario, stop 1%, obiettivo 3%",stop e obiettivi,solo compra,contrario,2.8204916,1.1319149
+"Donchian 20, 4h, segui, stop 3%, obiettivo 1%",stop e obiettivi,solo vende,segui,2.8204916,1.1319149
+"[MACD 12-13-9 istogramma, 1h] d'accordo con [autoregressivo 3, 1000 giorni, senza la media, 1d]",coppie,solo vende,contrario,2.820342,-1.2578256
+"[a_tutti, 48 candele, 1h] contro [prezzo sopra DEMA 13, 1d]",coppie,compra e vende,contrario,2.8199673,-0.18281266
+"[Ichimoku 9-26-52 Tenkan-Kijun, 1w] d'accordo con [Donchian 20, 4h, contrario, stop 2%, senza obiettivo, 1h]",coppie,compra e vende,contrario,2.8190007,0.32156587
+"[sopra l'apertura del settimana, 1h] contro [cambio di carattere 5, 24 candele, 1h]",coppie,solo compra,segui,2.8170767,0.7761888
+"[entro il 5% dal massimo o minimo di 55, 2h] contro [presa di liquidità sul settimana prima, 24 ore, 1h]",coppie,compra e vende,contrario,2.8161135,-0.23200437
+m2_globale m2_giappone_bn_usd: sale in 30 giorni,liquidità e cambi,compra e vende,segui,2.815644,2.0948827
+"[CLVMNACSCAB1GQDE: sale in 30 giorni, 1d] d'accordo con [squeeze che si apre, 24 candele, 12h]",coppie,compra e vende,contrario,2.8151343,-0.104184575
+"[ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d] contro [infl_1y: sale in 30 giorni, 1d]",coppie,solo vende,segui,2.814477,-0.35917976
+yc_aaa_5Y: sale in 180 giorni,tassi,compra e vende,contrario,2.812729,0.6657848
+"maggioranza di [a_tutti, 48 candele, 1h], [CLVMNACSCAB1GQDE: sale in 30 giorni, 1d], contrario di [macd_incrocio, 12 candele, 1w]",terne,compra e vende,contrario,2.8118641,0.93828607
+"[gestori su cme_jpy: sale in 3 giorni, 1d] contro [entro il 10% dal massimo o minimo di 5, 1w]",coppie,solo vende,contrario,2.8101933,0.19715527
+"maggioranza di [gap del CME oltre 0%, finché non si chiude, 1h], [4 candele uguali di fila, 3 candele, 1d], contrario di [Chronos-2, a 1 candele da 1d, solo se convinto, 1d]",terne,solo vende,contrario,2.8098712,-0.3215421
+"[fib_rimbalzo, 12 candele, 1w] contro [Ultimate Oscillator, da 40/60 fino all'opposto, 4h]",coppie,solo vende,contrario,2.809622,1.2101482
+"[fib_rimbalzo, 12 candele, 1w] contro [Ultimate Oscillator, da 40/60 fino all'opposto, 4h]",coppie,compra e vende,contrario,2.809622,1.1792539
+CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni,economia (versioni dell'epoca),compra e vende,contrario,2.8076246,2.8230083
+EXPINF1YR: sopra la media di 90 giorni,economia,compra e vende,contrario,2.8043036,0.68609625
+EXPINF2YR: sopra la media di 90 giorni,economia,compra e vende,contrario,2.8043036,0.9556503
+"Supertrend 10/3, 4h, segui, stop 5%, obiettivo 3%",stop e obiettivi,compra e vende,segui,2.8042755,-1.4165277
+"Supertrend 10/3, 4h, contrario, stop 3%, obiettivo 5%",stop e obiettivi,compra e vende,contrario,2.8042755,-1.4165277
+"maggioranza di [a_tutti, 48 candele, 1h], [candela di 1.5 ATR, 24 candele, 1d], contrario di [macd_incrocio, 12 candele, 1w]",terne,compra e vende,contrario,2.8004153,0.01077345
+"[usdt_usd_1h close: sopra la media di 30 giorni, 1h] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.799444,2.5901296
+"[rottura delle prime 3 ore dalle 14 UTC, per 23 ore, 1h] d'accordo con [autoregressivo 3, 1000 giorni, senza la media, 1d]",coppie,solo vende,contrario,2.796594,-0.92322564
+MSTR: sale in 14 giorni,altri mercati,compra e vende,segui,2.7960086,0.4699058
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] d'accordo con [flow_BTCW in 10 sedute: alta (oltre il 50%) rispetto a 90 giorni, 1d]",coppie,solo vende,contrario,2.7918925,
+"[a_tutti, 48 candele, 1h] d'accordo con [geopolitical_risk_daily GPRD: alta (oltre il 50%) rispetto a 90 giorni, 1d]",coppie,solo vende,contrario,2.7916737,0.76203096
+"[IRLTLT01DEM156N: sopra la media di 30 giorni, 1d] d'accordo con [_BVSP: sopra la media di 90 giorni, 1d]",coppie,solo vende,contrario,2.791418,0.14011255
+"mossa di 3 sigma in 24 ore, 72 ore",dopo una mossa forte,solo vende,contrario,2.7912345,0.5158344
+"[SMA 10 sopra 15, 1w] d'accordo con [Donchian 20, 1d, contrario, stop 12%, obiettivo 8%, 1h]",coppie,solo compra,segui,2.790579,0.1283074
+"[DI 28 con ADX sotto 30, 8h] d'accordo con [fib_rimbalzo, 12 candele, 1w]",coppie,solo vende,contrario,2.7900088,-0.74866354
+"[DI 28 con ADX sotto 30, 8h] d'accordo con [fib_rimbalzo, 12 candele, 1w]",coppie,compra e vende,contrario,2.7900088,-1.1621137
+"maggioranza di [gestori su russell_mini: sopra la media di 365 giorni, 1d], contrario di [Power Law: sopra la media di 365 giorni, 1d], [perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni, 1h]",terne,solo compra,segui,2.788874,0.48407748
+"mossa del 7% in 24 ore, 24 ore",dopo una mossa forte,solo vende,contrario,2.7885075,1.6270125
+"[ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d] d'accordo con [Ultimate Oscillator, da 40/60 fino all'opposto, 4h]",coppie,compra e vende,segui,2.7882082,-0.1777753
+"maggioranza di [a_tutti, 48 candele, 1h], [CLVMNACSCAB1GQDE: sale in 30 giorni, 1d], [momento 14 oltre 1.5 sigma, 1w]",terne,compra e vende,contrario,2.7868605,-0.057472557
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] contro [SMA 9 sopra 10, 6h]",coppie,compra e vende,contrario,2.7866542,1.926985
+"maggioranza di [fib_rimbalzo, 6 candele, 1h], [a_tutti, 48 candele, 1h], contrario di [perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni, 1h]",terne,compra e vende,contrario,2.7856326,-0.2495966
+"maggioranza di [dollaro che sale in 28 giorni, 0 settimane prima, 1d], contrario di [volatilità 168 alta o bassa su 200, 0.9, 1d], contrario di [fib_rimbalzo, 24 candele, 8h]",terne,solo vende,contrario,2.7845967,-0.36044347
+"[d_rsi_nascosta, 48 candele, 4h] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo compra,segui,2.7830617,0.5807483
+"[autoregressivo 3, 1000 giorni, senza la media, 1d] d'accordo con [RSI 3 che sale, 4h]",coppie,solo vende,contrario,2.7819264,-1.966702
+"maggioranza di [a_tutti, 48 candele, 1h], [CLVMNACSCAB1GQDE: sale in 30 giorni, 1d], [agosto-ottobre, 1d]",terne,compra e vende,contrario,2.777296,0.5656887
+"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione, 1d], contrario di [dollaro che sale in 28 giorni, 0 settimane prima, 1d], [a_tutti, 48 candele, 6h]",terne,solo vende,segui,2.7771335,-0.03300017
+"[MACD, 1d, solo dalle 22 alle 14 UTC, 1h] d'accordo con [fib_rimbalzo, 12 candele, 1w]",coppie,compra e vende,contrario,2.776453,-0.32148153
+"[MACD, 1d, solo dalle 22 alle 14 UTC, 1h] d'accordo con [fib_rimbalzo, 12 candele, 1w]",coppie,solo vende,contrario,2.776453,0.13688546
+"[retta di regressione 10 netta, 1h] d'accordo con [geopolitical_risk_daily GPRD: alta (oltre il 50%) rispetto a 90 giorni, 1d]",coppie,compra e vende,contrario,2.7762132,0.10802072
+EXPINF2YR: sopra la media di 365 giorni,economia,compra e vende,contrario,2.7758555,1.1213572
+"maggioranza di [flow_BTC in 1 sedute: alta (oltre il 50%) rispetto a 90 giorni, 1d], [Ichimoku 10-30-60 Tenkan-Kijun, 2h], contrario di [mossa del 3% in 4 ore, 72 ore, 1h]",terne,compra e vende,segui,2.7755249,0.6093495
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] contro [mossa di 1 sigma in 1 ore, 72 ore, 1h]",coppie,solo vende,contrario,2.77464,0.93431175
+GOOGL: sale in 7 giorni,altri mercati,compra e vende,contrario,2.7716517,-1.6288285
+"maggioranza di [triangolo_discendente, 48 candele, 4h], contrario di [stocastico 50 K sopra D, 12h], contrario di [EMA 400 che sale, 1d]",terne,solo compra,contrario,2.7709756,0.54595864
+"[CPI USA, direzione delle prime 4 ore per 168 ore, 1h] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario,2.768549,0.21932054
+"maggioranza di [fib_rimbalzo, 6 candele, 1h], [a_tutti, 48 candele, 1h], [dal giorno 17 per 15 giorni, 1d]",terne,compra e vende,contrario,2.763923,-1.1423405
+"[RSI 2, solo oltre 10/90, 1d] d'accordo con [CPI USA, direzione delle prime 4 ore per 168 ore, 1h]",coppie,compra e vende,contrario,2.7631693,-0.22043636
+"[rottura delle prime 3 ore dalle 14 UTC, per 23 ore, 1h] contro [presa di liquidità sul settimana prima, 24 ore, 1h]",coppie,compra e vende,contrario,2.7631426,-1.1610409
+"[ARS_X: sale in 7 giorni, secondo la correlazione, 1d] contro [Bollinger 100/3, fino alla media, 2h]",coppie,solo compra,segui,2.762842,-0.77992105
+"[a_tutti, 48 candele, 1h] d'accordo con [SMA 21 sopra 55, 12h]",coppie,compra e vende,contrario,2.7627082,-0.52084875
+"maggioranza di [a_tutti, 48 candele, 1h], [miner_1d hashprice_usd_ph_giorno: alta (oltre il 90%) rispetto a 730 giorni, 1d], [dal giorno 17 per 15 giorni, 1d]",terne,solo compra,contrario,2.762615,-0.19854125
+"[gap del CME oltre 0%, finché non si chiude, 1h] d'accordo con [ath_drawdown_1d drawdown_pct: sopra la media di 200 giorni, 1d]",coppie,solo vende,contrario,2.7591627,-0.39308694
+"[CPIAUCSL crescita recente: sale in 60 giorni, 1d] d'accordo con [fib_rimbalzo, 24 candele, 2h]",coppie,solo vende,contrario,2.757989,-1.6603024
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [macd_incrocio, 12 candele, 1w], [oltre pivot R1-S1 del settimana prima, 1h]",terne,compra e vende,contrario,2.7569282,0.6841507
+m2_globale m2_giappone_bn_usd: alta (oltre il 80%) rispetto a 90 giorni,liquidità e cambi,solo compra,segui,2.7538393,1.9547167
+"[TRIX 14 sopra la sua media, 1w] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.753832,2.3277166
+"maggioranza di [Keltner 20/1, fino alla media, 2h], [a_tutti, 48 candele, 1h], contrario di [stocastico 50 K sopra D, 12h]",terne,compra e vende,contrario,2.7526083,-0.0367198
+"maggioranza di [fib_rimbalzo, 6 candele, 1h], [a_tutti, 48 candele, 1h], [momento 3 oltre 1 sigma, 6h]",terne,solo vende,contrario,2.751779,-0.56705904
+"[gap del CME oltre 0%, finché non si chiude, 1h] contro [autoregressivo 1, 1000 giorni, senza la media, 1d]",coppie,solo vende,contrario,2.75122,0.5499644
+"[ath_drawdown_1d drawdown_pct: alta (oltre il 50%) rispetto a 90 giorni, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.7496758,2.5556579
+hicp core_yoy: alta (oltre il 50%) rispetto a 90 giorni,economia,compra e vende,contrario,2.7476988,0.3100425
+"[d_rsi_nascosta, 48 candele, 4h] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario,2.7451706,0.58950377
+"[a_tutti, 48 candele, 1h] d'accordo con [fair value gap, 12 candele, 2h]",coppie,compra e vende,contrario,2.7445755,-0.40875745
+"[volatilità 168 alta o bassa su 1000, 0.9, 12h] d'accordo con [DI 14 con ADX sopra 25, 2h]",coppie,solo compra,contrario,2.7440097,-0.50043297
+"[d_rsi_nascosta, 48 candele, 4h] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.7439423,0.76560485
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] contro [gradient boosting su folla e on-chain, a 3 giorni, tutto il passato, solo se convinto 3%, 1d]",coppie,compra e vende,contrario,2.7426205,1.3629164
+"[50 finestre di 60 giorni più simili, a 1 giorni, 1d] d'accordo con [c_shortline, 6 candele, 8h]",coppie,compra e vende,contrario,2.7424755,-0.4686096
+"[Keltner 10/1.5, fino alla media, 8h] contro [_FCHI: sale in 3 giorni, 1d]",coppie,solo vende,contrario,2.7421675,0.10036889
+"maggioranza di [a_tutti, 48 candele, 1h], [dollaro che sale in 28 giorni, 0 settimane prima, 1d], contrario di [fib_rimbalzo, 24 candele, 8h]",terne,solo vende,contrario,2.7411432,-0.11769843
+"[CLVMNACSCAB1GQDE: sale in 30 giorni, 1d] contro [volatilità 24 alta o bassa su 1000, 0.5, 1h]",coppie,solo compra,contrario,2.7403846,0.25431097
+"maggioranza di [Keltner 20/1, fino alla media, 2h], [CLVMNACSCAB1GQDE: sale in 30 giorni, 1d], contrario di [Ichimoku 10-30-60 Tenkan-Kijun, 2h]",terne,compra e vende,contrario,2.7402205,0.57248855
+"[sopra l'ultimo multiplo di 5000 attraversato, 1h] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.7375252,1.74297
+"[reale y7: sopra la media di 200 giorni, 1d] contro [bookdepth_btcusdt_1h imbalance_2pct: alta (oltre il 50%) rispetto a 365 giorni, 1d]",coppie,solo compra,contrario,2.737501,-2.1195738
+"[MFI 14, da 30/70 fino a 50, 12h] contro [c_longline, 3 candele, 8h]",coppie,solo compra,contrario,2.7374907,-2.7285674
+gestori su ust_10y: sopra la media di 90 giorni,posizioni COT,compra e vende,segui,2.7372077,-2.0950985
+"[ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d] d'accordo con [M2 area euro che sale in 28 giorni, 14 settimane prima, 1d]",coppie,compra e vende,segui,2.7363117,-0.26803327
+"[gestori su cme_jpy: sale in 3 giorni, 1d] contro [prezzo oltre SMA 5 del 3%, 6h]",coppie,solo vende,contrario,2.736066,0.016007662
+"maggioranza di [oltre pivot R1-S1 del settimana prima, 1h], [dopo la sequenza --, 1h], [d_obv_m, 48 candele, 1h]",terne,solo vende,contrario,2.7356,-0.9523835
+"[fondi su chf: alta (oltre il 50%) rispetto a 90 giorni, 1d] contro [DI 14 con ADX sopra 25, 2h]",coppie,solo vende,segui,2.734545,0.31205773
+"[MTSDS133FMS: sale in 60 giorni, 1d] d'accordo con [Supertrend 10/3, 1d, segui, senza stop, obiettivo 8%, 1h]",coppie,solo compra,contrario,2.7339883,-0.17745213
+EUEPUINDXM: sopra la media di 7 giorni,economia,compra e vende,segui,2.7333016,0.6923101
+"[a_tutti, 48 candele, 1h] d'accordo con [M2 globale che sale in 91 giorni, 2 settimane prima, 1d]",coppie,compra e vende,contrario,2.7329478,-1.2331624
+SLV: alta (oltre il 90%) rispetto a 90 giorni,altri mercati,solo compra,contrario,2.7326884,1.2729009
+"[MACD 5-26-5 istogramma che cresce, 1w] contro [DI 14 con ADX sopra 25, 2h]",coppie,solo vende,segui,2.731616,1.1415304
+"[novembre-aprile, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo compra,segui,2.7278738,1.973671
+fondi su russell_mini: sopra la media di 200 giorni,posizioni COT,compra e vende,segui,2.727327,-0.28240305
+"maggioranza di [a_tutti, 48 candele, 1h], [CLVMNACSCAB1GQDE: sale in 30 giorni, 1d], [4 candele uguali di fila, 3 candele, 1d]",terne,compra e vende,contrario,2.7273028,-1.67954
+"[rame che sale in 91 giorni, 0 settimane prima, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.7271848,1.5521176
+"[CCI 20, da -100/100 fino a 0, 1d] d'accordo con [CMO 10, da -50/50 fino a 0, 12h]",coppie,solo vende,contrario,2.726982,-0.50267565
+"[d_obv_m, 48 candele, 1h] contro [h10_RXI_N_B_KO: sale in 7 giorni, 1d]",coppie,solo vende,contrario,2.7253237,-0.16047725
+"[SMA 21 sopra 55, 12h] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario,2.7252257,1.4047623
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] contro [SMA 10 sopra 21, 2h]",coppie,compra e vende,contrario,2.724785,0.6857581
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [entro il 3% dal massimo o minimo di 40, 12h], [50 finestre di 60 giorni più simili, a 1 giorni, 1d]",terne,compra e vende,contrario,2.7243447,-1.460983
+CPIAUCSL crescita annua: sopra la media di 200 giorni,economia (versioni dell'epoca),compra e vende,contrario,2.724329,0.41992697
+"[a_tutti, 48 candele, 1h] d'accordo con [bookdepth_btcusdt_1h imbalance_5pct: sale in 0.0416667 giorni, 1h]",coppie,compra e vende,contrario,2.7240698,0.01253736
+"[volatilità 24 alta o bassa su 200, 0.7, 1d] d'accordo con [premio_coinbase_1h premio_media_24h_pct: sale in 0.166667 giorni, 1h]",coppie,solo compra,contrario,2.7240536,-1.3076255
+"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], contrario di [gap del CME oltre 0%, finché non si chiude, 1h], [dollaro che sale in 28 giorni, 0 settimane prima, 1d]",terne,solo compra,segui,2.7238379,0.55637276
+"[CMO 10, da -50/50 fino a 0, 12h] contro [ath_drawdown_1d giorni_dal_massimo: sale in 14 giorni, 1d]",coppie,solo vende,contrario,2.723817,-0.47862267
+"mossa di 3 sigma in 24 ore, 24 ore",dopo una mossa forte,solo vende,contrario,2.7234132,0.48277697
+CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 90 giorni,economia (versioni dell'epoca),compra e vende,contrario,2.7208858,1.2105201
+T10Y3M: positiva,economia,solo compra,contrario,2.720703,0.17168353
+spread s3m10y: positiva,tassi,solo compra,contrario,2.720703,0.17168353
+"maggioranza di [Keltner 20/1, fino alla media, 2h], contrario di [Ichimoku 10-30-60 Tenkan-Kijun, 2h], contrario di [Chronos-2, a 1 candele da 1d, solo se convinto, 1d]",terne,solo vende,contrario,2.7192066,0.50530314
+CPIAUCSL crescita recente: sale in 365 giorni,economia (versioni dell'epoca),solo compra,contrario,2.717404,0.027625812
+"maggioranza di [a_tutti, 48 candele, 1h], [oltre pivot R1-S1 del settimana prima, 1h], contrario di [sussidi USA, da -48 a +0 ore, 1h]",terne,solo vende,contrario,2.7170193,-0.759249
+"[reale y7: sopra la media di 200 giorni, 1d] d'accordo con [DI 14 con ADX sopra 25, 2h]",coppie,solo compra,contrario,2.7132826,0.402147
+"[bitcoin_10_lingue fr: alta (oltre il 80%) rispetto a 90 giorni, 1d] contro [Ultimate Oscillator, da 40/60 fino all'opposto, 4h]",coppie,solo compra,contrario,2.712624,0.29952118
+"[ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d] d'accordo con [M2SL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.7121198,0.5865597
+"[ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d] d'accordo con [M2SL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo compra,segui,2.7121198,0.62051916
+"[CAN: Bitcoin contro la serie, sopra la media di 200 giorni, 1d] contro [Bollinger 100/3, fino alla media, 2h]",coppie,compra e vende,segui,2.711718,-0.7126144
+"[presa di liquidità sul settimana prima, 24 ore, 1h] contro [Bollinger 30/3, fino alla media, 1h]",coppie,compra e vende,segui,2.7094302,-1.14516
+"[albero su macro e liquidità, a 1 giorni, tutto il passato, sempre, 1d] contro [ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d]",coppie,compra e vende,contrario,2.7088106,-0.511472
+"[d_rsi_nascosta, 48 candele, 4h] contro [SLV: sale in 30 giorni, 1d]",coppie,solo compra,segui,2.7046893,1.0035632
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] contro [Ultimate Oscillator, da 40/60 fino all'opposto, 4h]",coppie,solo vende,contrario,2.7046208,1.5084488
+"maggioranza di [macd_incrocio, 12 candele, 1w], contrario di [4 candele uguali di fila, 3 candele, 1d], contrario di [dal giorno 17 per 15 giorni, 1d]",terne,solo compra,segui,2.7017128,0.6451865
+"[attraversa un multiplo di 1000, 72 ore, 1h] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.701582,1.1848004
+"[mpt_summary prob_cut_q4: alta (oltre il 80%) rispetto a 365 giorni, 1d] contro [Ultimate Oscillator, da 40/60 fino all'opposto, 4h]",coppie,solo compra,contrario,2.7001336,0.88730514
+"maggioranza di [CLVMNACSCAB1GQDE: sale in 30 giorni, 1d], contrario di [dal giorno 11 per 15 giorni, 1d], contrario di [fib_rimbalzo, 24 candele, 8h]",terne,solo compra,contrario,2.6993368,0.29852894
+"[a_tutti, 48 candele, 1h] d'accordo con [miner_1d puell_multiple: sopra la media di 365 giorni, 1d]",coppie,compra e vende,contrario,2.6974394,-1.665434
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [novembre-aprile, 1d], [M2SL: alta (oltre il 90%) rispetto a 365 giorni, 1d]",terne,solo vende,contrario,2.6972497,0.64833236
+"[gap del CME oltre 0%, finché non si chiude, 1h] contro [UNRATE crescita annua: alta (oltre il 90%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario,2.695261,-1.5261787
+"[50 finestre di 60 giorni più simili, a 1 giorni, 1d] d'accordo con [Bollinger 100/3, fino alla media, 2h]",coppie,solo vende,contrario,2.6926339,-0.55647457
+"[CIFR: sale in 365 giorni, 1d] d'accordo con [fib_rimbalzo, 24 candele, 2h]",coppie,solo vende,contrario,2.6915934,-1.7457699
+"[a_tutti, 48 candele, 1h] d'accordo con [c_shortline, 6 candele, 8h]",coppie,compra e vende,contrario,2.6911922,-0.36759764
+"[nominale y20: alta (oltre il 50%) rispetto a 365 giorni, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo compra,segui,2.6903672,1.066148
+"[4 candele uguali di fila, 3 candele, 12h] d'accordo con [bookdepth_btcusdt_1h imbalance_2pct: alta (oltre il 50%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.68921,0.7979694
+"[stocastico 5, da 10/90 fino all'opposto, 2h] contro [c_marubozu, 12 candele, 6h]",coppie,solo vende,contrario,2.6891012,-1.3020359
+"[sopra l'apertura del settimana, 1h] d'accordo con [Donchian 20, 1d, contrario, stop 12%, obiettivo 8%, 1h]",coppie,compra e vende,segui,2.6883628,-1.2922451
+BOGZ1FL073164003Q: alta (oltre il 50%) rispetto a 90 giorni,economia,solo vende,contrario,2.687699,0.2357932
+"[stablecoin_USDC: sopra la media di 30 giorni, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.6869314,2.0528462
+"[Keltner 20/1, fino alla media, 2h] contro [presa di liquidità sul settimana prima, 24 ore, 1h]",coppie,compra e vende,contrario,2.6859527,-1.7758334
+h10_RXI_N_B_SL: sopra la media di 90 giorni,liquidità e cambi,compra e vende,contrario,2.6855028,2.2752187
+"[RSI 21, da 30/70 fino all'opposto, 12h] d'accordo con [CPI USA, direzione delle prime 4 ore per 168 ore, 1h]",coppie,solo vende,contrario,2.6853783,-0.6742318
+"gradient boosting su prezzo, mercati e macro, a 3 giorni, tutto il passato, solo se convinto 3%",apprendimento automatico,compra e vende,segui,2.6833086,0.96843636
+"[a_tutti, 48 candele, 1h] d'accordo con [autoregressivo 3, 1000 giorni, senza la media, 1d]",coppie,solo vende,contrario,2.6823215,0.8171812
+"[oltre pivot R1-S1 del settimana prima, 1h] contro [usdt_usd_1h close: sopra la media di 30 giorni, 1h]",coppie,compra e vende,contrario,2.6815324,1.688758
+"[SMA 50 sopra 150, 12h] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo compra,segui,2.680457,1.7318747
+"[DI 28 con ADX sotto 30, 8h] contro [c_marubozu, 12 candele, 6h]",coppie,solo vende,contrario,2.6797082,-0.9954912
+"Bollinger 50/3, fino alla media",Bollinger,solo vende,contrario,2.6793191,-0.9533665
+"[c_longline, 3 candele, 8h] contro [MACD 5-21-5 istogramma che cresce, 1h]",coppie,solo vende,segui,2.6792634,-0.8855414
+"[fondi su gbp: sopra la media di 200 giorni, 1d] d'accordo con [ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d]",coppie,compra e vende,segui,2.6791692,-0.02589266
+"maggioranza di [gap del CME oltre 0%, finché non si chiude, 1h], [RSI 21, da 30/70 fino all'opposto, 12h], [EMA 400 che sale, 1d]",terne,solo vende,contrario,2.6783981,-0.18961751
+"[h41_liquidita discount_window: sale in 90 giorni, 1d] d'accordo con [Donchian 20, 4h, contrario, stop 2%, senza obiettivo, 1h]",coppie,compra e vende,contrario,2.6780193,0.39219755
+"[CMO 10, da -50/50 fino a 0, 12h] contro [gradient boosting su prezzo, a 1 giorni, ultimi 2 anni, solo se convinto 3%, 1d]",coppie,solo vende,contrario,2.6778212,-0.31731325
+"50 finestre di 5 giorni più simili, a 3 giorni",analogie con il passato,compra e vende,segui,2.6766236,1.4362172
+"[voto di tutte le tendenze, oltre 60%, 1h] contro [flow_GBTC in 20 sedute: sopra la media di 90 giorni, 1d]",coppie,solo compra,contrario,2.676584,
+"maggioranza di [gap del CME oltre 0%, finché non si chiude, 1h], contrario di [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3%, 1d], [rottura delle prime 6 ore dalle 08 UTC, per 23 ore, 1h]",terne,solo vende,contrario,2.676058,1.4902518
+"[dominance alt_dom: alta (oltre il 80%) rispetto a 730 giorni, 1d] d'accordo con [M2 area euro che sale in 28 giorni, 22 settimane prima, 1d]",coppie,solo vende,segui,2.675813,-1.5453507
+"[50 finestre di 60 giorni più simili, a 1 giorni, 1d] d'accordo con [fib_rimbalzo, 12 candele, 1w]",coppie,solo vende,contrario,2.6755853,0.2002818
+"[50 finestre di 60 giorni più simili, a 1 giorni, 1d] d'accordo con [fib_rimbalzo, 12 candele, 1w]",coppie,compra e vende,contrario,2.6755853,-0.3001631
+"RSI 9, da 10/90 fino a 50",RSI,compra e vende,contrario,2.6749732,-1.3335564
+"[Chronos-Bolt, a 7 candele da 1d, solo se convinto, 1d] contro [miner_1d difficulty: sale in 3 giorni, 1d]",coppie,compra e vende,contrario,2.6744273,0.6353064
+"[squeeze che si apre, 24 candele, 1d] contro [Bollinger 10/2, fino alla media, 1h]",coppie,solo vende,segui,2.674203,-0.2716842
+"[a_tutti, 48 candele, 1h] contro [Chronos-Bolt, a 3 candele da 4h, 4h]",coppie,compra e vende,contrario,2.6741714,1.3377509
+"[fondi su gbp: sopra la media di 200 giorni, 1d] d'accordo con [flow_EZBC in 10 sedute: sopra la media di 90 giorni, 1d]",coppie,solo vende,segui,2.6722813,
+"[Keltner 20/1, fino alla media, 2h] d'accordo con [gap del CME oltre 0%, finché non si chiude, 1h]",coppie,solo vende,contrario,2.6719341,1.0564986
+"[RSI 3, solo oltre 25/75, 2h] contro [squeeze che si apre, 24 candele, 2h]",coppie,compra e vende,contrario,2.6707673,-0.79979515
+"maggioranza di [DI 21 con ADX sotto 40, 4h], contrario di [RSAFS crescita annua: sopra la media di 90 giorni, 1d], contrario di [Power Law: sopra la media di 365 giorni, 1d]",terne,compra e vende,segui,2.6703224,0.21895188
+"maggioranza di [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni, 1d], contrario di [momento 3 oltre 1 sigma, 6h], [perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni, 1h]",terne,solo vende,segui,2.6702728,-0.3825813
+"[fib_rimbalzo, 6 candele, 1h] contro [ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d]",coppie,compra e vende,contrario,2.6697726,-0.23007667
+"[fib_rimbalzo, 12 candele, 1w] d'accordo con [prezzo oltre SMA 13 del 3%, 1h]",coppie,solo vende,contrario,2.669683,1.6640106
+"[fib_rimbalzo, 12 candele, 1w] d'accordo con [prezzo oltre SMA 13 del 3%, 1h]",coppie,compra e vende,contrario,2.669683,0.9061384
+"maggioranza di [fib_rimbalzo, 6 candele, 1h], [a_tutti, 48 candele, 1h], [momento 14 oltre 1.5 sigma, 1w]",terne,compra e vende,contrario,2.669625,-1.2933692
+"[media di 2 anni: alta (oltre il 90%) rispetto a 90 giorni, 1d] d'accordo con [prezzo con volumi in calo 20, 2h]",coppie,compra e vende,segui,2.6688828,-1.1331993
+"[fib_rimbalzo, 12 candele, 1w] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo vende,contrario,2.6685615,2.0258064
+"[a_tutti, 48 candele, 1h] contro [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni, 1d]",coppie,solo vende,contrario,2.667716,0.7011428
+"maggioranza di [CLVMNACSCAB1GQDE: sale in 30 giorni, 1d], [dollaro che sale in 28 giorni, 0 settimane prima, 1d], contrario di [gestori su russell_mini: sopra la media di 365 giorni, 1d]",terne,solo compra,contrario,2.6676586,0.051049754
+"maggioranza di [gap del CME oltre 0%, finché non si chiude, 1h], [griglia di 1 giorni, 1 gradini, 1h], contrario di [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3%, 1d]",terne,solo vende,contrario,2.6665006,0.7379394
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [Ichimoku 10-30-60 Tenkan-Kijun, 2h], [mossa del 3% in 4 ore, 72 ore, 1h]",terne,compra e vende,contrario,2.6660647,0.7422552
+"maggioranza di [RSI 14 a 30/70, 1h, contrario, senza stop, obiettivo 8%, 1h], contrario di [squeeze che si apre, 24 candele, 1d], [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3%, 1d]",terne,solo compra,contrario,2.6653721,-0.23486526
+"maggioranza di [fib_rimbalzo, 6 candele, 1h], [oltre pivot R1-S1 del settimana prima, 1h], contrario di [perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni, 1h]",terne,solo vende,contrario,2.663247,-0.6518767
+"maggioranza di [a_tutti, 48 candele, 1h], [CLVMNACSCAB1GQDE: sale in 30 giorni, 1d], [dal giorno 17 per 15 giorni, 1d]",terne,compra e vende,contrario,2.663207,0.1541054
+"[miner_1d puell_multiple: sopra la media di 365 giorni, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.662864,2.3173246
+"[entro il 3% dal massimo o minimo di 80, 2h] contro [presa di liquidità sul settimana prima, 24 ore, 1h]",coppie,compra e vende,contrario,2.6627002,-1.4255688
+CPIAUCSL crescita recente: alta (oltre il 50%) rispetto a 730 giorni,economia (versioni dell'epoca),compra e vende,contrario,2.6623476,0.6104816
+nominale y1: alta (oltre il 90%) rispetto a 90 giorni,tassi,solo compra,contrario,2.6619794,1.7177912
+DGS1: alta (oltre il 90%) rispetto a 90 giorni,economia,solo compra,contrario,2.6619794,1.7177912
+"[volume_estremo, 12 candele, 4h] contro [prezzo oltre EMA 8 del 1%, 6h]",coppie,solo compra,segui,2.6612816,-0.5155418
+"[Keltner 20/1, fino alla media, 2h] contro [miner_1d emissione_usd: alta (oltre il 90%) rispetto a 90 giorni, 1d]",coppie,solo compra,contrario,2.6608675,0.36922902
+"[a_tutti, 48 candele, 1h] contro [TRIX 14 sopra la sua media, 8h]",coppie,compra e vende,contrario,2.660617,-0.41035366
+"maggioranza di [a_tutti, 48 candele, 1h], [CLVMNACSCAB1GQDE: sale in 30 giorni, 1d], contrario di [perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni, 1h]",terne,compra e vende,contrario,2.660531,0.5122007
+"[presa di liquidità sul giorno prima, 72 ore, 1h] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario,2.6601994,1.6351719
+metrics_btcusdt_4h account_ls_ratio: alta (oltre il 95%) rispetto a 365 giorni,posizioni e flussi,compra e vende,contrario,2.660021,2.696809
+"liquidità netta Fed che sale in 91 giorni, 22 settimane prima",liquidità in ritardo,compra e vende,contrario,2.6592455,-0.06488972
+"[Supertrend 7/1.5, 1w] d'accordo con [mpt_summary prob_hike_q1: sale in 365 giorni, 1d]",coppie,solo vende,contrario,2.6592395,
+"[Supertrend 7/1.5, 1w] d'accordo con [infl_1y: sale in 30 giorni, 1d]",coppie,compra e vende,contrario,2.6587424,-1.4012139
+"[dopo la sessione notte, 2 ore, 1h] contro [retta di regressione 10 netta, 1h]",coppie,compra e vende,segui,2.6585946,-1.5868554
+"[Ichimoku 9-26-52 Tenkan-Kijun, 1w] d'accordo con [lightning_network channel_count: alta (oltre il 80%) rispetto a 90 giorni, 1d]",coppie,compra e vende,contrario,2.6584232,-0.8261057
+"[a_tutti, 48 candele, 1h] d'accordo con [volume_reported_spot_usd_1d: sale in 30 giorni, 1d]",coppie,compra e vende,contrario,2.6581259,-0.5079649
+"[ARS_X: sale in 7 giorni, secondo la correlazione, 1d] contro [CPI USA, direzione delle prime 4 ore per 168 ore, 1h]",coppie,solo compra,segui,2.6561692,-1.2289896
+"[fib_rimbalzo, 12 candele, 1w] contro [M2SL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario,2.6557727,0.5205122
+"[fib_rimbalzo, 12 candele, 1w] contro [M2SL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo vende,contrario,2.6557727,1.1109016
+"maggioranza di [a_tutti, 48 candele, 1h], [ath_drawdown_1d drawdown_pct: sopra la media di 200 giorni, 1d], contrario di [perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni, 1h]",terne,solo vende,contrario,2.6556811,-0.9673331
+"maggioranza di [50 finestre di 20 giorni più simili, a 7 giorni, 1d], [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni, 1d], [flow_BTC in 1 sedute: alta (oltre il 50%) rispetto a 90 giorni, 1d]",terne,solo vende,segui,2.6553078,1.2043413
+"[Chronos-2, a 1 candele da 1d, solo se convinto, 1d] contro [volatilità 168 alta o bassa su 1000, 0.7, 1h]",coppie,solo vende,segui,2.6538157,-0.6541481
+"maggioranza di [gap del CME oltre 0%, finché non si chiude, 1h], [d_obv_m, 48 candele, 1h], [dal giorno 17 per 15 giorni, 1d]",terne,solo vende,contrario,2.653789,-1.9913409
+fondi su natgas: alta (oltre il 80%) rispetto a 365 giorni,posizioni COT,compra e vende,contrario,2.6527238,0.03939265
+"[slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni, 1d] contro [50 finestre di 30 giorni più simili, a 14 giorni, 1d]",coppie,solo vende,segui,2.652473,-0.32516232
+"maggioranza di [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni, 1d], [squeeze che si apre, 24 candele, 1d], [fondi su gbp: sopra la media di 200 giorni, 1d]",terne,solo vende,segui,2.6521232,-0.053052135
+"[rame che sale in 91 giorni, 0 settimane prima, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo compra,segui,2.6509745,1.9456831
+"[gap del CME oltre 0%, finché non si chiude, 1h] contro [fondi su gbp: sopra la media di 200 giorni, 1d]",coppie,solo vende,contrario,2.6501627,0.12292507
+"[3 candele uguali di fila, 12 candele, 8h] d'accordo con [ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d]",coppie,solo compra,segui,2.6499972,0.4324851
+"[fondi su gbp: sopra la media di 200 giorni, 1d] d'accordo con [ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d]",coppie,solo vende,segui,2.649616,1.3910364
+fondi su natgas: alta (oltre il 80%) rispetto a 730 giorni,posizioni COT,compra e vende,contrario,2.6493478,0.11745745
+"maggioranza di [a_tutti, 48 candele, 1h], [Bollinger 100/3, fino alla media, 8h], contrario di [perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni, 1h]",terne,compra e vende,contrario,2.649045,-1.0951055
+"maggioranza di [Bollinger 20/2, fino alla media, 1w], contrario di [RSI 5, solo oltre 25/75, 1w], [a_tutti, 48 candele, 1h]",terne,compra e vende,contrario,2.6484709,0.7142831
+"maggioranza di [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni, 1d], [flow_BTC in 1 sedute: alta (oltre il 50%) rispetto a 90 giorni, 1d], [perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni, 1h]",terne,solo vende,segui,2.6479323,0.0031192154
+"[a_tutti, 48 candele, 1h] d'accordo con [momento 6, 1w]",coppie,compra e vende,contrario,2.6478229,-1.186475
+"[mossa di 2 sigma in 1 ore, 24 ore, 1h] d'accordo con [sussidi USA, da -24 a +24 ore, 1h]",coppie,solo compra,contrario,2.6475081,0.45126742
+"[gap del CME oltre 0%, finché non si chiude, 1h] d'accordo con [MACD 5-39-5 istogramma che cresce, 12h]",coppie,solo vende,contrario,2.64717,0.18443435
+"[ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d] contro [DI 14 con ADX sopra 25, 2h]",coppie,solo vende,segui,2.6468632,0.78720844
+"maggioranza di [Donchian 200, esce a 100, 4h], [a_tutti, 48 candele, 1h], [RSAFS crescita annua: sopra la media di 90 giorni, 1d]",terne,compra e vende,contrario,2.6464536,-1.9463571
+"maggioranza di [fib_rimbalzo, 6 candele, 1h], [a_tutti, 48 candele, 1h], [CLVMNACSCAB1GQDE: sale in 30 giorni, 1d]",terne,solo vende,contrario,2.645416,-0.95820904
+"[perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni, 1h] d'accordo con [gradient boosting su folla e on-chain, a 3 giorni, tutto il passato, solo se convinto 3%, 1d]",coppie,solo compra,segui,2.6452801,-0.15915193
+"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], [dollaro che sale in 28 giorni, 0 settimane prima, 1d], contrario di [4 candele uguali di fila, 3 candele, 1d]",terne,solo compra,segui,2.6447887,1.2784469
+hicp core_yoy: alta (oltre il 80%) rispetto a 90 giorni,economia,compra e vende,contrario,2.6446989,1.5828973
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [gestori su russell_mini: sopra la media di 365 giorni, 1d], [Power Law: sopra la media di 365 giorni, 1d]",terne,compra e vende,contrario,2.6446776,-0.18579796
+BOGZ1FL073164003Q: sopra la media di 90 giorni,economia,solo vende,contrario,2.6430728,-0.6510625
+"[ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni, 1d] contro [CMO 10, da -50/50 fino a 0, 12h]",coppie,solo compra,segui,2.6429598,-0.5326129
+"maggioranza di [a_tutti, 48 candele, 1h], [miner_1d hashprice_usd_ph_giorno: alta (oltre il 90%) rispetto a 730 giorni, 1d], contrario di [fib_rimbalzo, 24 candele, 8h]",terne,compra e vende,contrario,2.6418731,0.19400162
+"[Supertrend 10/3, 1d, segui, senza stop, obiettivo 8%, 1h] contro [ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d]",coppie,solo compra,contrario,2.6408193,0.8575961
+"maggioranza di [fib_rimbalzo, 6 candele, 1h], [a_tutti, 48 candele, 1h], contrario di [sopra_sma50, 12 candele, 1d]",terne,compra e vende,contrario,2.640721,0.59885424
+"[50 finestre di 60 giorni più simili, a 1 giorni, 1d] contro [flow_GBTC in 20 sedute: sopra la media di 90 giorni, 1d]",coppie,solo compra,contrario,2.6396163,
+"[bitcoin_10_lingue ru: alta (oltre il 50%) rispetto a 90 giorni, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.6392217,2.168413
+"maggioranza di [a_tutti, 48 candele, 1h], [CLVMNACSCAB1GQDE: sale in 30 giorni, 1d], contrario di [fib_rimbalzo, 24 candele, 8h]",terne,solo compra,contrario,2.6383858,-0.11491862
+"[fib_rimbalzo, 24 candele, 8h] contro [entro il 5% dal massimo o minimo di 150, 1d]",coppie,compra e vende,segui,2.637846,0.43673563
+"[fib_rimbalzo, 24 candele, 8h] contro [entro il 5% dal massimo o minimo di 150, 1d]",coppie,solo vende,segui,2.637846,-1.2006406
+open interest di gbp: sale in 365 giorni,posizioni COT,compra e vende,contrario,2.6370394,1.6309646
+"[volatilità 24 alta o bassa su 200, 0.7, 1d] d'accordo con [Bollinger 100/3, fino alla media, 2h]",coppie,compra e vende,contrario,2.6369772,-0.75501084
+"[flow_HODL in 20 sedute: sale in 14 giorni, 1d] d'accordo con [c_marubozu, 12 candele, 6h]",coppie,solo compra,segui,2.6367888,
+"maggioranza di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni, 1d], contrario di [triangolo_discendente, 48 candele, 4h], [stocastico 50 K sopra D, 12h]",terne,solo vende,segui,2.6355817,0.93020254
+"[a_tutti, 48 candele, 1h] contro [squeeze che si apre, 24 candele, 4h]",coppie,compra e vende,contrario,2.6348667,-0.6707487
+"[DI 14 con ADX sopra 25, 2h] contro [DI 21 con ADX sopra 25, 12h]",coppie,compra e vende,contrario,2.6346796,2.8091998
+"[usdt_usd_1h close: sopra la media di 30 giorni, 1h] contro [SMA 26 sopra 30, 6h]",coppie,solo vende,segui,2.634487,1.3890474
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] contro [nominale m3: sopra la media di 90 giorni, 1d]",coppie,compra e vende,contrario,2.6339748,1.1319287
+"[fib_rimbalzo, 12 candele, 1w] d'accordo con [SMA 26 sopra 30, 6h]",coppie,compra e vende,contrario,2.6327364,-0.7247603
+"[fib_rimbalzo, 12 candele, 1w] d'accordo con [SMA 26 sopra 30, 6h]",coppie,solo vende,contrario,2.6327364,-0.13976686
+"[prezzo oltre EMA 5 del 3%, 8h] contro [gestori su cme_jpy: sale in 3 giorni, 1d]",coppie,solo compra,segui,2.6324012,0.03219977
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] contro [OBV sopra la media 20, 12h]",coppie,solo vende,contrario,2.631582,0.8499689
+"[griglia di 1 giorni, 1 gradini, 1h] d'accordo con [volatilità 24 alta o bassa su 200, 0.7, 1d]",coppie,solo compra,contrario,2.6311326,-0.082633495
+"[gap del CME oltre 0%, finché non si chiude, 1h] d'accordo con [autoregressivo 6 ore, 8760 ore, 1h]",coppie,solo vende,contrario,2.6306238,-0.123793095
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [macd_incrocio, 12 candele, 1w], [momento 14 oltre 1.5 sigma, 1w]",terne,compra e vende,contrario,2.6299956,1.4806399
+"[CLVMNACSCAB1GQDE: sale in 30 giorni, 1d] d'accordo con [sussidi USA, da -24 a +24 ore, 1h]",coppie,solo compra,contrario,2.6299727,0.36721638
+"[Supertrend 20/2, 12h] d'accordo con [lightning_network channel_count: alta (oltre il 80%) rispetto a 90 giorni, 1d]",coppie,solo compra,contrario,2.6297152,0.1601403
+"maggioranza di [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni, 1d], contrario di [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3%, 1d], contrario di [agosto-ottobre, 1d]",terne,solo vende,segui,2.6296153,-0.31644982
+"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], contrario di [CLVMNACSCAB1GQDE: sale in 30 giorni, 1d], contrario di [dollaro che sale in 28 giorni, 0 settimane prima, 1d]",terne,solo vende,segui,2.6291647,1.1098468
+BOGZ1FL073164003Q: sale in 90 giorni,economia,solo vende,contrario,2.6290207,0.29050982
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [fib_rimbalzo, 24 candele, 8h], contrario di [sopra_sma50, 12 candele, 1d]",terne,compra e vende,contrario,2.628279,0.6621194
+"maggioranza di [gap del CME oltre 0%, finché non si chiude, 1h], contrario di [oltre pivot R1-S1 del settimana prima, 1h], contrario di [M2SL: alta (oltre il 90%) rispetto a 365 giorni, 1d]",terne,solo compra,segui,2.6281679,0.3097819
+"[volume_estremo, 12 candele, 4h] contro [sar_giro, 24 candele, 6h]",coppie,solo compra,segui,2.6279106,0.14718953
+"[Donchian 200, esce a 100, 4h] contro [vendite USA, direzione delle prime 1 ore per 168 ore, 1h]",coppie,compra e vende,contrario,2.6278462,-0.18472165
+"maggioranza di [fib_rimbalzo, 6 candele, 1h], [a_tutti, 48 candele, 1h], [oltre pivot R1-S1 del settimana prima, 1h]",terne,compra e vende,contrario,2.6271987,-1.3817124
+"[retta di regressione 10 netta, 1h] d'accordo con [d_macd, 24 candele, 2h]",coppie,solo compra,contrario,2.626919,-0.30621862
+"[rottura delle prime 3 ore dalle 20 UTC, per 8 ore, 1h] d'accordo con [NR7, 12 candele, 2h]",coppie,solo compra,contrario,2.6265955,-1.8899472
+"[50 finestre di 30 giorni più simili, a 14 giorni, 1d] contro [triangolo_simmetrico, 48 candele, 12h]",coppie,solo compra,contrario,2.6263921,0.19064717
+SLV: alta (oltre il 90%) rispetto a 90 giorni,altri mercati,compra e vende,contrario,2.6262972,1.4635378
+"[logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d] d'accordo con [ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d]",coppie,compra e vende,segui,2.6244204,0.918771
+"[Bollinger 100/3, fino alla media, 2h] d'accordo con [10 finestre di 60 giorni più simili, a 14 giorni, 1d]",coppie,solo vende,contrario,2.6236897,-0.4754815
+"[WGMI: sale in 1 giorni, 1d] d'accordo con [lightning_network channel_count: alta (oltre il 80%) rispetto a 90 giorni, 1d]",coppie,compra e vende,contrario,2.6226091,-0.43747324
+"[albero su folla e on-chain, a 3 giorni, tutto il passato, sempre, 1d] d'accordo con [fib_rimbalzo, 12 candele, 1w]",coppie,compra e vende,contrario,2.6223853,0.5511584
+"[albero su folla e on-chain, a 3 giorni, tutto il passato, sempre, 1d] d'accordo con [fib_rimbalzo, 12 candele, 1w]",coppie,solo vende,contrario,2.6223853,0.93346477
+DBC: sale in 180 giorni,altri mercati,compra e vende,contrario,2.6218545,0.13722949
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [fib_rimbalzo, 24 candele, 8h], [a_tutti, 48 candele, 6h]",terne,compra e vende,contrario,2.6218257,0.32958415
+"[fib_rimbalzo, 24 candele, 2h] contro [c_marubozu, 12 candele, 6h]",coppie,solo vende,contrario,2.621305,-0.06399371
+dvol_btc_1h close: alta (oltre il 50%) rispetto a 7 giorni,posizioni e flussi,compra e vende,segui,2.621168,1.3106122
+"[fib_rimbalzo, 12 candele, 1w] contro [metrics_btcusdt_4h taker_buy_sell_ratio_mean: alta (oltre il 50%) rispetto a 30 giorni, 1d]",coppie,compra e vende,contrario,2.6206005,0.0088376105
+"[fib_rimbalzo, 12 candele, 1w] contro [metrics_btcusdt_4h taker_buy_sell_ratio_mean: alta (oltre il 50%) rispetto a 30 giorni, 1d]",coppie,solo vende,contrario,2.6206005,0.8242327
+"[rsi_rientro, 12 candele, 1d] d'accordo con [geopolitical_risk_daily GPRD_THREAT: sale in 60 giorni, 1d]",coppie,compra e vende,contrario,2.620232,0.9275501
+"[4 candele uguali di fila, 3 candele, 12h] contro [mossa di 1 sigma in 4 ore, 168 ore, 1h]",coppie,compra e vende,segui,2.6200247,0.40163743
+"triangolo_simmetrico, 24 candele",figure,solo compra,contrario,2.6186302,1.4219701
+EXPINF5YR: alta (oltre il 80%) rispetto a 730 giorni,economia,compra e vende,contrario,2.6184673,2.1304452
+"[fib_rimbalzo, 24 candele, 2h] d'accordo con [fondi su corn: sale in 90 giorni, 1d]",coppie,solo vende,contrario,2.618187,-0.028758615
+"[entro il 5% dal massimo o minimo di 150, 1d] d'accordo con [infl_1y: sale in 30 giorni, 1d]",coppie,solo compra,contrario,2.6175437,-1.554746
+DHHNGSP: alta (oltre il 90%) rispetto a 90 giorni,economia,compra e vende,contrario,2.616614,2.5618873
+"[ath_drawdown_1d drawdown_pct: sopra la media di 200 giorni, 1d] contro [vendite USA, direzione delle prime 1 ore per 168 ore, 1h]",coppie,compra e vende,contrario,2.6165028,-0.5213965
+"[h10_RXI_N_B_NO: alta (oltre il 50%) rispetto a 90 giorni, 1d] d'accordo con [M2 area euro che sale in 28 giorni, 22 settimane prima, 1d]",coppie,solo vende,segui,2.6163578,-1.3579932
+"Bollinger 20/2.5, fino alla media",Bollinger,solo vende,contrario,2.6157584,-2.1660411
+"[gap del CME oltre 0%, finché non si chiude, 1h] d'accordo con [mpt_summary rate_mean_q4: sale in 60 giorni, 1d]",coppie,solo vende,contrario,2.615395,-1.4065112
+"[sopra l'apertura del settimana, 1h] contro [fair value gap grande, 12 candele, 1h]",coppie,solo compra,segui,2.6148012,-0.62169737
+"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], contrario di [a_tutti, 48 candele, 1h], [mpt_summary prob_hike_q4: sale in 14 giorni, 1d]",terne,compra e vende,segui,2.6147814,0.97866917
+"[ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d] contro [_BVSP: sopra la media di 90 giorni, 1d]",coppie,compra e vende,segui,2.614405,0.030629262
+"[fondi su chf: alta (oltre il 50%) rispetto a 90 giorni, 1d] contro [Supertrend 10/3, 1d, segui, senza stop, obiettivo 8%, 1h]",coppie,solo vende,segui,2.6132174,0.45897853
+"[cambio di carattere 5, 24 candele, 1h] contro [SAR 0.02/0.3, 4h]",coppie,solo vende,contrario,2.6130729,1.2059222
+"[CAN: Bitcoin contro la serie, sopra la media di 200 giorni, 1d] contro [Bollinger 100/3, fino alla media, 2h]",coppie,solo compra,segui,2.612731,-0.86574537
+"[RSI 21, da 30/70 fino all'opposto, 12h] contro [c_longline, 3 candele, 8h]",coppie,compra e vende,contrario,2.6114292,-1.2313099
+"[cambio di carattere 5, 24 candele, 1h] d'accordo con [autoregressivo 1, 1000 giorni, senza la media, 1d]",coppie,solo vende,contrario,2.6113324,-0.32123187
+"[a_tutti, 48 candele, 1h] d'accordo con [geopolitical_risk_daily GPRD: alta (oltre il 50%) rispetto a 90 giorni, 1d]",coppie,compra e vende,contrario,2.6111932,0.11609322
+"[fine mese, direzione delle prime 1 ore per 168 ore, 1h] contro [MACD, 1d, contrario, stop 8%, obiettivo 8%, 1h]",coppie,compra e vende,contrario,2.6108773,-0.045038596
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] d'accordo con [triangolo_simmetrico, 48 candele, 12h]",coppie,compra e vende,contrario,2.6106362,1.6757252
+"[ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d] contro [cambio di carattere 5, 24 candele, 12h]",coppie,solo vende,segui,2.6100125,-1.1161448
+"[texas_temperature tmin_USW00012960: sale in 14 giorni, 1d] d'accordo con [fine mese, direzione delle prime 1 ore per 168 ore, 1h]",coppie,compra e vende,contrario,2.6099622,-0.61934745
+"[gap del CME oltre 0%, finché non si chiude, 1h] contro [Chronos-Bolt, a 3 candele da 4h, 4h]",coppie,solo vende,contrario,2.6097062,0.06722072
+"[Chronos-2, a 2 candele da 1d, 1d] d'accordo con [gradient boosting su folla e on-chain, a 3 giorni, tutto il passato, solo se convinto 3%, 1d]",coppie,solo compra,segui,2.609646,-1.6704744
+"[SMA 21 sopra 55, 12h] d'accordo con [CMO 10, da -50/50 fino a 0, 12h]",coppie,solo vende,contrario,2.6093922,-0.40110025
+"[slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni, 1d] contro [Supertrend 10/3, 1d, segui, senza stop, obiettivo 8%, 1h]",coppie,compra e vende,segui,2.6085963,0.9903989
+"maggioranza di [a_tutti, 48 candele, 1h], [c_closingmarubozu, 3 candele, 1d], [CLVMNACSCAB1GQDE: sale in 30 giorni, 1d]",terne,compra e vende,contrario,2.6084204,-0.6191246
+futures_pf_xbtusd_1h oi_close: alta (oltre il 90%) rispetto a 7 giorni,posizioni e flussi,solo vende,contrario,2.6079223,-0.5494846
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] d'accordo con [_BVSP: sopra la media di 90 giorni, 1d]",coppie,solo vende,contrario,2.607659,1.3816862
+m2_globale m2_giappone_bn_usd: sale in 60 giorni,liquidità e cambi,solo compra,segui,2.6074703,1.5640622
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [macd_incrocio, 12 candele, 1w], contrario di [sopra_sma50, 12 candele, 1d]",terne,compra e vende,contrario,2.6073925,2.138221
+"[volatilità 168 alta o bassa su 200, 0.9, 1d] d'accordo con [bookdepth_btcusdt_1h imbalance_2pct: alta (oltre il 50%) rispetto a 365 giorni, 1d]",coppie,solo compra,segui,2.6072512,
+"maggioranza di [a_tutti, 48 candele, 1h], [CLVMNACSCAB1GQDE: sale in 30 giorni, 1d], contrario di [fib_rimbalzo, 24 candele, 8h]",terne,compra e vende,contrario,2.6056595,-0.49957561
+"[usdt_usd_1h close: sopra la media di 30 giorni, 1h] d'accordo con [ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d]",coppie,compra e vende,segui,2.6052725,2.1803374
+"[presa di liquidità 100, 12 candele, 1d] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario,2.6051764,0.9349073
+"maggioranza di [dal giorno 11 per 15 giorni, 1d], [stocastico 50 K sopra D, 12h], [sussidi USA, da -48 a +0 ore, 1h]",terne,solo vende,segui,2.6049578,-1.151607
+"[Supertrend 7/1.5, 1w] contro [flow_GBTC in 20 sedute: sopra la media di 90 giorni, 1d]",coppie,compra e vende,contrario,2.6045256,
+"[CMO 10, da -50/50 fino a 0, 12h] d'accordo con [entro il 10% dal massimo o minimo di 5, 1w]",coppie,solo vende,contrario,2.6044767,-0.68819404
+"maggioranza di [stocastico 50 K sopra D, 12h], contrario di [OBV sopra la media 10, 8h], contrario di [a_tutti, 48 candele, 6h]",terne,solo vende,segui,2.6039748,0.57498586
+"[SAR 0.02/0.2, 8h] contro [a_tutti, 48 candele, 1h]",coppie,compra e vende,segui,2.603782,-0.3053087
+"incrocio SMA 20-50, 1d, contrario, stop 8%, obiettivo 2%",stop e obiettivi,solo compra,segui,2.603536,0.27048236
+"incrocio SMA 20-50, 1d, segui, stop 2%, senza obiettivo",stop e obiettivi,solo vende,contrario,2.603536,0.466302
+"incrocio SMA 20-50, 1d, contrario, stop 12%, obiettivo 2%",stop e obiettivi,solo compra,segui,2.603536,1.0036196
+"incrocio SMA 20-50, 1d, contrario, stop 5%, obiettivo 2%",stop e obiettivi,solo compra,segui,2.603536,-0.7410892
+"incrocio SMA 20-50, 1d, segui, stop 2%, obiettivo 5%",stop e obiettivi,solo vende,contrario,2.603536,-0.7410892
+"incrocio SMA 20-50, 1d, contrario, senza stop, obiettivo 2%",stop e obiettivi,solo compra,segui,2.603536,0.466302
+"incrocio SMA 20-50, 1d, segui, stop 2%, obiettivo 8%",stop e obiettivi,solo vende,contrario,2.603536,0.27048236
+"incrocio SMA 20-50, 1d, segui, stop 2%, obiettivo 20%",stop e obiettivi,solo vende,contrario,2.603536,0.5441481
+"incrocio SMA 20-50, 1d, segui, stop 2%, obiettivo 12%",stop e obiettivi,solo vende,contrario,2.603536,1.0036196
+"[gap del CME oltre 0%, finché non si chiude, 1h] d'accordo con [SMA 50 sopra 150, 12h]",coppie,solo vende,contrario,2.6030312,0.35280043
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] d'accordo con [fib_rimbalzo, 24 candele, 2h]",coppie,compra e vende,contrario,2.601956,-0.08159375
+"maggioranza di [a_tutti, 48 candele, 1h], [CLVMNACSCAB1GQDE: sale in 30 giorni, 1d], [dal giorno 17 per 15 giorni, 1d]",terne,solo compra,contrario,2.6018155,0.5213609
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] contro [Fourier 180 giorni, 1 onde, a 7 giorni, 1d]",coppie,compra e vende,contrario,2.601076,2.2990932
+"maggioranza di [gap del CME oltre 0%, finché non si chiude, 1h], [dollaro che sale in 28 giorni, 0 settimane prima, 1d], [M2SL: alta (oltre il 90%) rispetto a 365 giorni, 1d]",terne,solo vende,contrario,2.6010473,-0.60266936
+GOOGL: sopra la media di 7 giorni,altri mercati,compra e vende,contrario,2.6010149,-1.0702295
+"[squeeze che si apre, 24 candele, 8h] d'accordo con [fondi su corn: sale in 90 giorni, 1d]",coppie,compra e vende,contrario,2.6008012,0.063395604
+"[a_tutti, 48 candele, 1h] contro [c_spinningtop, 12 candele, 1h]",coppie,compra e vende,contrario,2.599971,-0.023805737
+"[vendite USA, direzione delle prime 1 ore per 168 ore, 1h] d'accordo con [M2 area euro che sale in 28 giorni, 22 settimane prima, 1d]",coppie,solo vende,segui,2.5999153,-1.4973109
+"[volatilità 168 alta o bassa su 200, 0.9, 1d] contro [mpt_summary rate_mean_q2: sale in 90 giorni, 1d]",coppie,compra e vende,segui,2.5993016,-0.027323268
+gestori su ust_5y: sale in 7 giorni,posizioni COT,solo compra,segui,2.5987573,-1.3147362
+"[dominance alt_dom: alta (oltre il 80%) rispetto a 730 giorni, 1d] contro [dal giorno 27 per 10 giorni, 1d]",coppie,solo vende,segui,2.5985875,-2.1852367
+gestori su ust_10y: sale in 90 giorni,posizioni COT,compra e vende,segui,2.598389,-3.0803006
+"maggioranza di [fib_rimbalzo, 6 candele, 1h], [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3%, 1d], [rottura delle prime 6 ore dalle 08 UTC, per 23 ore, 1h]",terne,solo compra,contrario,2.5973659,0.20798925
+"[gestori su cme_jpy: sale in 3 giorni, 1d] d'accordo con [TimesFM 2.5, a 7 candele da 1d, 1d]",coppie,solo vende,contrario,2.5972784,1.4456124
+"dollaro che sale in 91 giorni, 20 settimane prima",liquidità in ritardo,solo vende,segui,2.5970294,-0.874858
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] contro [SAR 0.02/0.3, 4h]",coppie,solo vende,contrario,2.5966303,0.6319906
+"[dopo la sessione europa, 12 ore, 1h] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario,2.5953941,1.7533537
+"maggioranza di [a_tutti, 48 candele, 1h], [h10_RXI_N_B_CH: sale in 365 giorni, 1d], contrario di [CAN: Bitcoin contro la serie, sopra la media di 200 giorni, 1d]",terne,compra e vende,contrario,2.594356,0.80862594
+entro il 10% dal massimo o minimo di 55,Donchian e massimi,solo vende,contrario,2.5942774,0.91686165
+"[50 finestre di 30 giorni più simili, a 14 giorni, 1d] contro [M2 globale che sale in 91 giorni, 2 settimane prima, 1d]",coppie,solo compra,contrario,2.5942404,-0.15634982
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [macd_incrocio, 12 candele, 1w], contrario di [volatilità 168 alta o bassa su 200, 0.9, 1d]",terne,compra e vende,contrario,2.593617,1.4575602
+"[mossa del 7% in 168 ore, 72 ore, 1h] contro [DI 14 con ADX sopra 25, 2h]",coppie,solo vende,segui,2.5933864,0.39908865
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [mpt_summary prob_hike_q4: sale in 14 giorni, 1d], [d_rsi_nascosta, 48 candele, 4h]",terne,solo compra,contrario,2.5932138,-0.7676885
+"[prezzo con volumi in aumento 10, 1w] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.5923955,0.5311362
+"[ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d] contro [cambio di carattere 5, 24 candele, 12h]",coppie,compra e vende,segui,2.5922117,-1.0203071
+"maggioranza di [RSI 5, solo oltre 25/75, 1w], contrario di [gap del CME oltre 0%, finché non si chiude, 1h], [Chronos-2, a 1 candele da 1d, solo se convinto, 1d]",terne,solo compra,segui,2.5921645,-0.09857279
+"[Supertrend 7/1.5, 1w] d'accordo con [CPI USA, direzione delle prime 4 ore per 168 ore, 1h]",coppie,solo vende,contrario,2.5920331,-1.3377426
+"[prezzo con volumi in aumento 10, 1w] contro [triangolo_simmetrico, 48 candele, 12h]",coppie,solo vende,segui,2.591671,-1.7442929
+"maggioranza di [Bollinger 20/2 al rientro, 4h, solo dalle 00 alle 04 UTC, 1h], [M2SL: alta (oltre il 90%) rispetto a 365 giorni, 1d], contrario di [Chronos-2, a 1 candele da 1d, solo se convinto, 1d]",terne,solo vende,contrario,2.59159,1.2316933
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [flow_BTC in 1 sedute: alta (oltre il 50%) rispetto a 90 giorni, 1d], contrario di [sopra_sma50, 12 candele, 1d]",terne,compra e vende,contrario,2.5897124,1.0774128
+"[gestori su cme_jpy: sale in 3 giorni, 1d] contro [RSI 7, da 20/80 fino all'opposto, 2h]",coppie,solo vende,contrario,2.5895052,1.0208031
+"Donchian 20, 4h, segui, stop 8%, obiettivo 2%",stop e obiettivi,compra e vende,segui,2.5891907,0.8353846
+"Donchian 20, 4h, contrario, stop 2%, obiettivo 8%",stop e obiettivi,compra e vende,contrario,2.5891907,0.8353846
+"Donchian 20, 4h, contrario, stop 2%, senza obiettivo",stop e obiettivi,compra e vende,contrario,2.5891907,0.8293968
+"Donchian 20, 4h, contrario, stop 2%, obiettivo 12%",stop e obiettivi,compra e vende,contrario,2.5891907,1.0471201
+"Donchian 20, 4h, contrario, stop 2%, obiettivo 20%",stop e obiettivi,compra e vende,contrario,2.5891907,0.8293968
+"Donchian 20, 4h, segui, senza stop, obiettivo 2%",stop e obiettivi,compra e vende,segui,2.5891907,0.8293968
+"Donchian 20, 4h, segui, stop 12%, obiettivo 2%",stop e obiettivi,compra e vende,segui,2.5891907,1.0471201
+"[Donchian 200, esce a 100, 4h] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario,2.5891595,1.7157583
+"maggioranza di [Donchian 200, esce a 100, 4h], contrario di [novembre-aprile, 1d], contrario di [bandiera, 48 candele, 6h]",terne,solo compra,contrario,2.5889628,-0.5600452
+"[4 candele uguali di fila, 3 candele, 12h] contro [RSI 3, da 10/90 fino all'opposto, 1h]",coppie,compra e vende,segui,2.5885549,0.386015
+"[Keltner 20/1, fino alla media, 2h] contro [Ultimate Oscillator, da 40/60 fino all'opposto, 4h]",coppie,compra e vende,contrario,2.58846,-1.0794088
+gestori su dxy: sopra la media di 30 giorni,posizioni COT,solo compra,segui,2.5882986,-0.75500417
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] contro [mossa di 1 sigma in 1 ore, 72 ore, 1h]",coppie,compra e vende,contrario,2.58747,1.1658667
+fondi su ust_bond: alta (oltre il 80%) rispetto a 730 giorni,posizioni COT,compra e vende,contrario,2.587431,1.76609
+"[mpt_summary rate_mean_q4: sale in 60 giorni, 1d] d'accordo con [c_marubozu, 12 candele, 6h]",coppie,solo compra,segui,2.5874188,-0.85488355
+"[Donchian 20, 1d, contrario, stop 12%, obiettivo 8%, 1h] d'accordo con [dominance alt_mcap: alta (oltre il 50%) rispetto a 90 giorni, 1d]",coppie,solo compra,segui,2.5865476,-1.5494413
+"[Supertrend 7/1.5, 1w] contro [c_longline, 3 candele, 8h]",coppie,compra e vende,contrario,2.5865414,-1.1814305
+"[Ichimoku 9-26-52 Tenkan-Kijun, 1h] contro [fine mese, direzione delle prime 1 ore per 168 ore, 1h]",coppie,solo vende,segui,2.586499,-1.1104815
+"maggioranza di [a_tutti, 48 candele, 1h], [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3%, 1d], [M2SL: alta (oltre il 90%) rispetto a 365 giorni, 1d]",terne,compra e vende,contrario,2.5862706,-1.2151903
+"[SAR 0.02/0.2, 8h] contro [gestori su cme_jpy: sale in 3 giorni, 1d]",coppie,solo compra,segui,2.5856452,-0.96754
+"[Supertrend 7/1.5, 1w] d'accordo con [GDPC1 crescita recente: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario,2.585157,-1.025543
+"[M2 area euro che sale in 28 giorni, 14 settimane prima, 1d] contro [DI 14 con ADX sopra 25, 2h]",coppie,solo vende,segui,2.5850778,-1.0761595
+"[RSAFS crescita annua: sopra la media di 90 giorni, 1d] d'accordo con [entro il 10% dal massimo o minimo di 100, 2h]",coppie,compra e vende,contrario,2.5848706,-1.5127928
+"[dal giorno 11 per 15 giorni, 1d] contro [Bollinger 100/3, fino alla media, 8h]",coppie,solo compra,segui,2.5847328,-0.16792488
+"[Supertrend 7/1.5, 1w] d'accordo con [infl_1y: sale in 30 giorni, 1d]",coppie,solo compra,contrario,2.584163,-0.3987428
+"[prezzo sopra WMA 8, 2h] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.584058,0.6196326
+m2_globale m2_globale_bn_usd: alta (oltre il 80%) rispetto a 90 giorni,liquidità e cambi,compra e vende,segui,2.5838842,1.3985912
+"maggioranza di [a_tutti, 48 candele, 1h], [4 candele uguali di fila, 3 candele, 1d], contrario di [perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni, 1h]",terne,compra e vende,contrario,2.583231,-1.3352993
+"Supertrend 10/3, 4h, segui, stop 8%, obiettivo 3%",stop e obiettivi,compra e vende,segui,2.5826693,-0.13190061
+"Supertrend 10/3, 4h, contrario, stop 3%, obiettivo 8%",stop e obiettivi,compra e vende,contrario,2.5826693,-0.13190061
+"maggioranza di [a_tutti, 48 candele, 1h], [media di 200 settimane: sale in 365 giorni, 1d], contrario di [gestori su russell_mini: sopra la media di 365 giorni, 1d]",terne,solo vende,contrario,2.5825691,0.3430866
+"[10 finestre di 10 giorni più simili, a 14 giorni, 1d] d'accordo con [4 candele uguali di fila, 3 candele, 12h]",coppie,compra e vende,segui,2.5825608,1.2261732
+"[dal giorno 8 per 7 giorni, 1d] contro [cuneo, 48 candele, 1h]",coppie,solo compra,segui,2.5824327,0.29430893
+metrics_btcusdt_4h open_interest_usd: alta (oltre il 90%) rispetto a 7 giorni,posizioni e flussi,solo vende,contrario,2.5822895,0.2650994
+"[Nasdaq che sale in 91 giorni, 20 settimane prima, 1d] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario,2.5820763,2.1609457
+"[gap del CME oltre 0%, finché non si chiude, 1h] d'accordo con [c_marubozu, 12 candele, 1w]",coppie,solo vende,contrario,2.581893,-1.5199741
+"maggioranza di [a_tutti, 48 candele, 1h], [dal giorno 17 per 15 giorni, 1d], contrario di [perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni, 1h]",terne,compra e vende,contrario,2.5814347,0.024318397
+"[logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d] contro [dvol_btc_1h close: prezzo in 72 ore se la serie sale, 8h]",coppie,solo compra,segui,2.5812564,-0.62780285
+"[c_longline, 3 candele, 8h] contro [RSI 21, da 25/75 fino all'opposto, 2h]",coppie,compra e vende,segui,2.5810392,-1.1424433
+"[h41_liquidita discount_window: sale in 90 giorni, 1d] d'accordo con [lightning_network channel_count: alta (oltre il 80%) rispetto a 90 giorni, 1d]",coppie,compra e vende,contrario,2.5809069,-0.6088428
+"[Donchian 5, sempre dentro, 1d] contro [Ultimate Oscillator, da 40/60 fino all'opposto, 4h]",coppie,compra e vende,contrario,2.580347,0.3881598
+"maggioranza di [a_tutti, 48 candele, 1h], [CLVMNACSCAB1GQDE: sale in 30 giorni, 1d], contrario di [volatilità 168 alta o bassa su 200, 0.9, 1d]",terne,compra e vende,contrario,2.5794377,0.31112686
+"[voto dei segnali di tendenza a 1d, oltre 99%, 1h] contro [SMA 9 sopra 10, 6h]",coppie,compra e vende,contrario,2.578181,-0.66240466
+m2_globale m2_globale_bn_usd: sale in 30 giorni,liquidità e cambi,compra e vende,segui,2.5781555,1.311928
+"[a_tutti, 48 candele, 1h] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario,2.5780165,0.46975762
+"[TimesFM 2.5, a 2 candele da 1d, 1d] contro [ombra lunga, 6 candele, 1d]",coppie,solo compra,contrario,2.5772555,-2.218637
+DHHNGSP: sale in 365 giorni,economia,compra e vende,contrario,2.57688,1.4790211
+"[gap del CME oltre 0%, finché non si chiude, 1h] d'accordo con [PAYEMS crescita annua: alta (oltre il 90%) rispetto a 90 giorni, 1d]",coppie,compra e vende,contrario,2.5765927,-0.6784147
+"[gap del CME oltre 0%, finché non si chiude, 1h] d'accordo con [PAYEMS crescita annua: alta (oltre il 90%) rispetto a 90 giorni, 1d]",coppie,solo vende,contrario,2.5765927,-0.4162536
+"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], contrario di [a_tutti, 48 candele, 1h], contrario di [EMA 400 che sale, 1d]",terne,solo compra,segui,2.5763962,0.94555753
+"[cambio di carattere 5, 24 candele, 1h] d'accordo con [presa di liquidità 20, 24 candele, 2h]",coppie,solo vende,contrario,2.5756598,0.026574075
+LTC-USD: alta (oltre il 80%) rispetto a 730 giorni,altri mercati,compra e vende,contrario,2.57564,0.19237271
+"[infl_1y: sale in 30 giorni, 1d] d'accordo con [ath_drawdown_1d drawdown_pct: alta (oltre il 90%) rispetto a 730 giorni, 1d]",coppie,compra e vende,contrario,2.5755477,-1.2082399
+EXPINF1YR: sale in 365 giorni,economia,compra e vende,contrario,2.5742955,1.7891635
+"maggioranza di [Donchian 200, esce a 100, 4h], contrario di [macd_incrocio, 12 candele, 1w], [volatilità 168 alta o bassa su 200, 0.9, 1d]",terne,solo vende,contrario,2.5742598,-0.939597
+"maggioranza di [RSI 5, solo oltre 25/75, 1w], contrario di [a_tutti, 48 candele, 1h], contrario di [dal giorno 17 per 15 giorni, 1d]",terne,compra e vende,segui,2.5740259,0.9474543
+"maggioranza di [gap del CME oltre 0%, finché non si chiude, 1h], contrario di [sussidi USA, da -48 a +0 ore, 1h], [dal giorno 17 per 15 giorni, 1d]",terne,solo vende,contrario,2.5739496,-1.3018904
+"maggioranza di [a_tutti, 48 candele, 1h], [gap del CME oltre 0%, finché non si chiude, 1h], [4 candele uguali di fila, 3 candele, 1d]",terne,solo vende,contrario,2.5737956,-0.21130969
+"[fib_rimbalzo, 6 candele, 1h] d'accordo con [cambio di carattere 5, 24 candele, 1h]",coppie,compra e vende,contrario,2.5736015,0.0142611265
+EXPINF5YR: sale in 60 giorni,economia,compra e vende,contrario,2.5729947,0.16575493
+"[gap del CME oltre 0%, finché non si chiude, 1h] d'accordo con [h10_RXI_N_B_TH: sopra la media di 90 giorni, 1d]",coppie,solo vende,contrario,2.5729332,1.2708921
+entro il 10% dal massimo o minimo di 80,Donchian e massimi,solo vende,contrario,2.5728207,-1.1227416
+"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], [mpt_summary prob_hike_q4: sale in 14 giorni, 1d], [perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni, 1h]",terne,compra e vende,segui,2.5726802,1.320325
+"maggioranza di [oltre pivot R1-S1 del settimana prima, 1h], contrario di [sussidi USA, da -48 a +0 ore, 1h], [dal giorno 17 per 15 giorni, 1d]",terne,solo vende,contrario,2.5726063,-0.925105
+"[Supertrend 20/1.5, 6h] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.5717869,0.49900964
+"maggioranza di [oltre pivot R1-S1 del settimana prima, 1h], [4 candele uguali di fila, 3 candele, 1d], [agosto-ottobre, 1d]",terne,solo vende,contrario,2.5708706,-1.4595276
+"[gap del CME oltre 0%, finché non si chiude, 1h] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo vende,contrario,2.5705392,0.44665006
+"[rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3%, 1d] d'accordo con [fib_rimbalzo, 12 candele, 1w]",coppie,compra e vende,contrario,2.5704494,1.4423404
+"[rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3%, 1d] d'accordo con [fib_rimbalzo, 12 candele, 1w]",coppie,solo vende,contrario,2.5704494,1.6305285
+"maggioranza di [stocastico 50 K sopra D, 12h], contrario di [mossa del 3% in 4 ore, 72 ore, 1h], contrario di [dal giorno 17 per 15 giorni, 1d]",terne,solo compra,segui,2.5695791,0.2524618
+"[logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d] contro [a_tutti, 48 candele, 1h]",coppie,solo compra,segui,2.5690868,1.5893207
+"[4 candele uguali di fila, 3 candele, 12h] contro [fair value gap, 12 candele, 2h]",coppie,compra e vende,segui,2.5688205,-0.62564766
+"[WMA 21 sopra 30, 4h] contro [gestori su cme_jpy: sale in 3 giorni, 1d]",coppie,solo compra,segui,2.5683944,0.52345467
+"[MACD 5-17-9 istogramma, 1w] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo compra,segui,2.5676472,2.3000662
+"[dvol_btc_1h close: prezzo in 72 ore se la serie sale, 8h] d'accordo con [h10_RXI_N_B_KO: sale in 7 giorni, 1d]",coppie,solo vende,contrario,2.5675907,0.14361155
+"[CMO 20, solo oltre -30/30, 1w] d'accordo con [aprile-settembre, 1d]",coppie,solo compra,contrario,2.5675595,1.1897861
+"[miner_1d emissione_usd: alta (oltre il 90%) rispetto a 90 giorni, 1d] contro [DI 14 con ADX sopra 25, 2h]",coppie,solo vende,segui,2.5671697,1.0739335
+"maggioranza di [fib_rimbalzo, 6 candele, 1h], [mossa di 1 sigma in 12 ore, 24 ore, 1h], [M2SL: alta (oltre il 90%) rispetto a 365 giorni, 1d]",terne,solo vende,contrario,2.5666602,0.59640276
+"[ath_drawdown_1d drawdown_pct: alta (oltre il 50%) rispetto a 90 giorni, 1d] contro [DI 14 con ADX sopra 25, 2h]",coppie,compra e vende,segui,2.5665169,1.8448853
+"maggioranza di [a_tutti, 48 candele, 1h], [momento 14 oltre 1.5 sigma, 1w], contrario di [perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni, 1h]",terne,compra e vende,contrario,2.5664845,-0.44378185
+"[h41_liquidita discount_window: sale in 90 giorni, 1d] contro [c_hammer, 12 candele, 4h]",coppie,solo vende,contrario,2.5662286,-1.8303316
+"[Supertrend 7/1.5, 1w] contro [RSAFS: alta (oltre il 80%) rispetto a 90 giorni, 1d]",coppie,solo vende,contrario,2.5655131,-0.32150048
+"[DI 28 con ADX sotto 25, 1d] contro [c_marubozu, 12 candele, 6h]",coppie,compra e vende,contrario,2.564935,-1.7982517
+"[c_engulfing, 6 candele, 12h] contro [RSI 7, da 20/80 fino all'opposto, 2h]",coppie,solo compra,contrario,2.5642917,-1.1435556
+"maggioranza di [CCI 20, da -100/100 fino a 0, 1d], [CLVMNACSCAB1GQDE: sale in 30 giorni, 1d], contrario di [macd_incrocio, 12 candele, 1w]",terne,solo vende,contrario,2.5627558,-0.35404423
+"[RSI 3 che sale, 4h] contro [c_marubozu, 12 candele, 6h]",coppie,solo vende,contrario,2.5625663,-0.7118174
+"maggioranza di [a_tutti, 48 candele, 1h], [oltre pivot R1-S1 del settimana prima, 1h], [sussidi USA, da -48 a +0 ore, 1h]",terne,solo vende,contrario,2.5623598,-0.544808
+h10_RXI_N_B_SL: alta (oltre il 50%) rispetto a 90 giorni,liquidità e cambi,compra e vende,contrario,2.5615568,1.0379791
+"[usdt_usd_1h close: sopra la media di 30 giorni, 1h] contro [50 finestre di 30 giorni più simili, a 14 giorni, 1d]",coppie,solo vende,segui,2.5611897,0.47118908
+"[dal giorno 8 per 7 giorni, 1d] contro [fondi su corn: sale in 90 giorni, 1d]",coppie,solo compra,segui,2.561075,-0.8652319
+BOGZ1FL073164003Q: sale in 60 giorni,economia,compra e vende,contrario,2.5609868,-0.31867242
+"[lightning_network total_capacity: sale in 1 giorni, 1d] d'accordo con [ath_drawdown_1d drawdown_pct: alta (oltre il 90%) rispetto a 730 giorni, 1d]",coppie,compra e vende,contrario,2.5607915,-1.7064507
+"[Donchian 5, sempre dentro, 1d] contro [RSI 5 che sale, 1w]",coppie,solo compra,contrario,2.5607522,1.0404056
+"maggioranza di [a_tutti, 48 candele, 1h], [CLVMNACSCAB1GQDE: sale in 30 giorni, 1d], contrario di [sopra_sma50, 12 candele, 1d]",terne,compra e vende,contrario,2.560476,1.245431
+"[Chronos-2, a 1 candele da 1d, solo se convinto, 1d] contro [volatilità 168 alta o bassa su 1000, 0.7, 1h]",coppie,compra e vende,segui,2.5602973,-0.31319058
+"[a_tutti, 48 candele, 1h] contro [OBV sopra la media 100, 4h]",coppie,compra e vende,contrario,2.5599246,0.86019796
+CPIAUCSL crescita annua: sale in 7 giorni,economia (versioni dell'epoca),solo vende,contrario,2.559133,-0.013332114
+"[OBV sopra la media 10, 8h] d'accordo con [fib_rimbalzo, 12 candele, 1w]",coppie,solo vende,contrario,2.5590315,0.80640185
+"[OBV sopra la media 10, 8h] d'accordo con [fib_rimbalzo, 12 candele, 1w]",coppie,compra e vende,contrario,2.5590315,0.021858841
+"[CPI USA, direzione delle prime 4 ore per 168 ore, 1h] d'accordo con [TimesFM 2.5, a 7 candele da 1d, 1d]",coppie,compra e vende,contrario,2.5585544,-1.176344
+"gradient boosting su prezzo, mercati e macro, a 3 giorni, tutto il passato, sempre",apprendimento automatico,compra e vende,segui,2.5583,0.5294875
+"maggioranza di [Donchian 200, esce a 100, 4h], contrario di [50 finestre di 20 giorni più simili, a 7 giorni, 1d], [a_tutti, 48 candele, 1h]",terne,compra e vende,contrario,2.5581114,-0.93320924
+"[rottura di volatilità 0.5, sempre dentro, 1h] contro [c_marubozu, 12 candele, 6h]",coppie,solo vende,contrario,2.557472,-0.72421837
+"maggioranza di [macd_incrocio, 12 candele, 1w], contrario di [4 candele uguali di fila, 3 candele, 1d], [WMA 21 sopra 30, 4h]",terne,solo vende,segui,2.5573387,0.61393166
+"[MFI 21, sopra 50, 1h] contro [DI 14 con ADX sotto 40, 2h]",coppie,solo vende,segui,2.5567389,-0.5748307
+"[50 finestre di 60 giorni più simili, a 1 giorni, 1d] d'accordo con [squeeze che si apre, 24 candele, 8h]",coppie,solo vende,contrario,2.556708,-0.1317162
+"[incrocio EMA 9-21, 4h, contrario, stop 3%, obiettivo 2%, 1h] d'accordo con [triangolo_simmetrico, 48 candele, 12h]",coppie,solo compra,contrario,2.5567043,2.0311832
+"[50 finestre di 10 giorni più simili, a 1 giorni, 1d] contro [gestori su cme_jpy: sale in 3 giorni, 1d]",coppie,solo compra,segui,2.5566494,0.9011418
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [squeeze che si apre, 24 candele, 1d], contrario di [sussidi USA, da -48 a +0 ore, 1h]",terne,solo compra,contrario,2.5554452,-0.43117508
+"[volatilità 168 alta o bassa su 1000, 0.7, 1h] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.555189,2.8909314
+GOOGL: sale in 3 giorni,altri mercati,compra e vende,contrario,2.5551705,-0.9370903
+"[gap del CME oltre 0%, finché non si chiude, 1h] d'accordo con [Ichimoku 9-26-52 Tenkan-Kijun, 1h]",coppie,solo vende,contrario,2.5550375,0.08280662
+"[momento 6, 1w] contro [gestori su cme_jpy: sale in 3 giorni, 1d]",coppie,solo compra,segui,2.5549223,-0.016826093
+"[Keltner 20/1, fino alla media, 2h] contro [dvol_btc_1h close: prezzo in 72 ore se la serie sale, 8h]",coppie,compra e vende,contrario,2.5547903,-0.51839846
+"[SMA 26 sopra 30, 12h] d'accordo con [CMO 10, da -50/50 fino a 0, 12h]",coppie,solo vende,contrario,2.5546925,-0.104557395
+"[50 finestre di 60 giorni più simili, a 1 giorni, 1d] contro [ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d]",coppie,compra e vende,contrario,2.5546694,-1.2276342
+"[flow_BTC in 1 sedute: alta (oltre il 50%) rispetto a 90 giorni, 1d] contro [50 finestre di 60 giorni più simili, a 1 giorni, 1d]",coppie,solo compra,segui,2.5540993,
+"[premio_coinbase_1h premio_media_24h_pct: sale in 0.166667 giorni, 1h] d'accordo con [autoregressivo 3, 1000 giorni, senza la media, 1d]",coppie,compra e vende,contrario,2.5537736,-2.3258576
+"[flow_BTC in 1 sedute: alta (oltre il 50%) rispetto a 90 giorni, 1d] d'accordo con [sopra_sma200, 48 candele, 2h]",coppie,compra e vende,segui,2.5529788,
+iv_rv_1h iv_su_rv30: alta (oltre il 50%) rispetto a 90 giorni,posizioni e flussi,compra e vende,segui,2.5529442,-0.48774186
+"[fib_rimbalzo, 12 candele, 1w] d'accordo con [media di 2 anni: sale in 30 giorni, 1d]",coppie,solo vende,contrario,2.5529208,-0.39284062
+"[fib_rimbalzo, 12 candele, 1w] d'accordo con [media di 2 anni: sale in 30 giorni, 1d]",coppie,compra e vende,contrario,2.5529208,-0.96930885
+"[ath_drawdown_1d giorni_dal_massimo: sale in 14 giorni, 1d] contro [infl_1y: sale in 30 giorni, 1d]",coppie,solo vende,segui,2.552841,-0.48273662
+"maggioranza di [a_tutti, 48 candele, 1h], [CLVMNACSCAB1GQDE: sale in 30 giorni, 1d], [a_tutti, 48 candele, 6h]",terne,compra e vende,contrario,2.5527577,0.79203147
+premio_coinbase_1h premio_media_24h_pct: sale in 7 giorni,posizioni e flussi,compra e vende,segui,2.5525348,1.3820707
+"[mpt_summary prob_cut_q4: alta (oltre il 80%) rispetto a 365 giorni, 1d] d'accordo con [50 finestre di 30 giorni più simili, a 14 giorni, 1d]",coppie,solo compra,contrario,2.5515227,-0.5597268
+"[MACD 5-17-9 istogramma, 1w] d'accordo con [presa di liquidità sul settimana prima, 24 ore, 1h]",coppie,compra e vende,segui,2.5513828,-0.4423687
+"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione, 1d], contrario di [a_tutti, 48 candele, 1h], contrario di [EMA 400 che sale, 1d]",terne,solo compra,segui,2.5512242,1.5159823
+"maggioranza di [fib_rimbalzo, 6 candele, 1h], [a_tutti, 48 candele, 1h], [c_closingmarubozu, 3 candele, 1d]",terne,compra e vende,contrario,2.5508938,-1.3448474
+"[sopra l'apertura del settimana, 1h] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.5505836,1.1651005
+"[4 candele uguali di fila, 3 candele, 12h] d'accordo con [autoregressivo 1, 1000 giorni, senza la media, 1d]",coppie,compra e vende,segui,2.550372,-0.5887561
+"[gap del CME oltre 0%, finché non si chiude, 1h] d'accordo con [mpt_summary rate_mean_q2: sale in 90 giorni, 1d]",coppie,solo vende,contrario,2.5500424,-0.90892774
+"[gestori su cme_jpy: sale in 3 giorni, 1d] d'accordo con [momento 4 oltre 0.5 sigma, 1h]",coppie,solo vende,contrario,2.5500226,0.27182782
+"[squeeze che si apre, 24 candele, 1d] d'accordo con [M2 area euro che sale in 28 giorni, 22 settimane prima, 1d]",coppie,solo vende,segui,2.5497558,-0.511346
+"[rsi_rientro, 12 candele, 1d] d'accordo con [geopolitical_risk_daily GPRD: alta (oltre il 50%) rispetto a 90 giorni, 1d]",coppie,solo vende,contrario,2.5492926,0.37550834
+h10_RXI_N_B_SF: alta (oltre il 80%) rispetto a 730 giorni,liquidità e cambi,solo compra,segui,2.5492163,-0.043323677
+"Keltner 20/3, fino alla media",Keltner e squeeze,solo vende,contrario,2.5487976,-1.3099085
+"[flow_HODL in 20 sedute: sale in 14 giorni, 1d] d'accordo con [dal giorno 27 per 10 giorni, 1d]",coppie,solo compra,contrario,2.5487971,
+"[Mayer: sale in 90 giorni, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.5487392,1.2334344
+"[fondi su chf: alta (oltre il 50%) rispetto a 90 giorni, 1d] contro [Supertrend 10/3, 1d, segui, senza stop, obiettivo 8%, 1h]",coppie,compra e vende,segui,2.5481498,0.41719705
+"[fib_rimbalzo, 24 candele, 8h] contro [c_longleggeddoji, 3 candele, 12h]",coppie,solo vende,segui,2.5477571,-0.33450812
+"[ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d] contro [infl_1y: sale in 30 giorni, 1d]",coppie,compra e vende,segui,2.5477302,-0.6685032
+"maggioranza di [temi_inglese ethereum: sale in 30 giorni, 1d], contrario di [macd_incrocio, 12 candele, 1w], contrario di [EMA 400 che sale, 1d]",terne,solo compra,contrario,2.547466,0.95356697
+"[4 candele uguali di fila, 3 candele, 12h] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo compra,segui,2.5473082,2.600192
+"[albero su macro e liquidità, a 1 giorni, tutto il passato, sempre, 1d] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario,2.5466053,1.873719
+"[fib_rimbalzo, 24 candele, 8h] contro [mossa di 1 sigma in 4 ore, 168 ore, 1h]",coppie,solo vende,segui,2.5458841,1.0529125
+"[SMA 50 sopra 150, 12h] d'accordo con [CPI USA, direzione delle prime 4 ore per 168 ore, 1h]",coppie,compra e vende,contrario,2.545358,-1.5480782
+"[a_tutti, 48 candele, 1h] contro [Supertrend 20/1.5, 6h]",coppie,compra e vende,contrario,2.5452251,-0.5330344
+"[mpt_summary prob_hike_q4: sale in 14 giorni, 1d] contro [50 finestre di 30 giorni più simili, a 14 giorni, 1d]",coppie,solo vende,segui,2.5451975,-1.4089648
+"triangolo_simmetrico, 48 candele",figure,solo compra,contrario,2.545115,0.37621075
+"[dollaro che sale in 28 giorni, 0 settimane prima, 1d] d'accordo con [GDPC1 crescita recente: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario,2.5449023,0.82914805
+"maggioranza di [novembre-aprile, 1d], contrario di [Bollinger 100/3, fino alla media, 8h], [bandiera, 48 candele, 6h]",terne,solo vende,segui,2.5448143,-0.46721974
+"[volatilità 168 alta o bassa su 1000, 0.9, 12h] d'accordo con [DI 14 con ADX sopra 25, 2h]",coppie,compra e vende,contrario,2.544462,-1.8938614
+"[cambio di carattere 5, 24 candele, 1h] contro [4 candele uguali di fila, 3 candele, 12h]",coppie,compra e vende,contrario,2.5438452,0.7881789
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [macd_incrocio, 12 candele, 1w], [dal giorno 17 per 15 giorni, 1d]",terne,compra e vende,contrario,2.5437996,1.2482874
+"[volatilità 168 alta o bassa su 200, 0.9, 1d] contro [Pi Cycle: alta (oltre il 50%) rispetto a 90 giorni, 1d]",coppie,compra e vende,segui,2.5437784,-1.1779305
+"[autoregressivo 3, 1000 giorni, senza la media, 1d] d'accordo con [retta di regressione 10 netta, 1h]",coppie,solo vende,contrario,2.5437706,0.7688383
+"[a_tutti, 48 candele, 1h] contro [open interest di platinum: sale in 7 giorni, 1d]",coppie,compra e vende,contrario,2.54373,0.4611329
+"MSTR: Bitcoin contro la serie, sale in 30 giorni",altri mercati,compra e vende,contrario,2.5434797,-1.0763974
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [mpt_summary prob_hike_q4: sale in 14 giorni, 1d], [50 finestre di 60 giorni più simili, a 1 giorni, 1d]",terne,compra e vende,contrario,2.543324,-1.366956
+"maggioranza di [a_tutti, 48 candele, 1h], [oltre pivot R1-S1 del settimana prima, 1h], contrario di [sopra_sma50, 12 candele, 1d]",terne,solo vende,contrario,2.5431979,0.025746882
+"[mossa del 3% in 4 ore, 72 ore, 1h] d'accordo con [c_marubozu, 12 candele, 6h]",coppie,solo vende,contrario,2.5425818,0.08263782
+"[Bollinger 10/1.5, solo fuori, 4h] d'accordo con [volatilità 168 alta o bassa su 1000, 0.7, 1h]",coppie,solo vende,segui,2.5418732,0.9437901
+"[CLVMNACSCAB1GQDE: sale in 30 giorni, 1d] d'accordo con [WGMI: sale in 1 giorni, 1d]",coppie,solo compra,contrario,2.5418127,-0.21970032
+"[CMO 10, da -50/50 fino a 0, 12h] d'accordo con [flow_BTCW in 10 sedute: alta (oltre il 50%) rispetto a 90 giorni, 1d]",coppie,compra e vende,contrario,2.5416734,
+NGN_X: alta (oltre il 50%) rispetto a 365 giorni,altri mercati,compra e vende,segui,2.5412605,-1.7777542
+m2_globale m2_giappone_bn_usd: sopra la media di 30 giorni,liquidità e cambi,compra e vende,segui,2.5411537,2.2429738
+"[gap del CME oltre 0%, finché non si chiude, 1h] d'accordo con [Chronos-Bolt, a 3 candele da 4h, solo se convinto, 4h]",coppie,solo compra,contrario,2.5406966,-2.135643
+"[gap del CME oltre 0%, finché non si chiude, 1h] contro [dominance btc_dom: sopra la media di 7 giorni, 1d]",coppie,solo vende,contrario,2.5402877,-0.8394332
+"[gap del CME oltre 0%, finché non si chiude, 1h] d'accordo con [griglia di 1 giorni, 1 gradini, 1h]",coppie,solo vende,contrario,2.5395525,0.41357335
+"[Bollinger 10/2, fino alla media, 1h] contro [d_macd_nascosta, 24 candele, 1h]",coppie,compra e vende,contrario,2.5390353,1.2115259
+"[CPIAUCSL crescita recente: sale in 60 giorni, 1d] d'accordo con [lightning_network total_capacity: sale in 1 giorni, 1d]",coppie,compra e vende,contrario,2.538747,0.34747463
+"[fib_rimbalzo, 12 candele, 4h] contro [c_marubozu, 12 candele, 6h]",coppie,solo vende,contrario,2.5377798,1.2590463
+"[Supertrend 10/3, 1d, segui, senza stop, obiettivo 8%, 1h] d'accordo con [Pi Cycle: alta (oltre il 50%) rispetto a 730 giorni, 1d]",coppie,compra e vende,contrario,2.537652,-1.798211
+"[Donchian 5, sempre dentro, 1d] contro [Ultimate Oscillator, da 40/60 fino all'opposto, 4h]",coppie,solo compra,contrario,2.537303,1.2240895
+"[rsi_rientro, 12 candele, 1d] d'accordo con [geopolitical_risk_daily GPRD_THREAT: sale in 60 giorni, 1d]",coppie,solo vende,contrario,2.537203,1.1317465
+"[fear_greed: sale in 365 giorni, 1d] contro [volatilità 168 alta o bassa su 1000, 0.9, 8h]",coppie,solo vende,contrario,2.5363355,2.334693
+h10_RXI_N_B_SF: alta (oltre il 80%) rispetto a 90 giorni,liquidità e cambi,solo compra,segui,2.5360012,0.64338255
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [fib_rimbalzo, 24 candele, 8h], contrario di [Ichimoku 10-30-60 Tenkan-Kijun, 2h]",terne,solo vende,contrario,2.5359678,0.20802611
+"[CLVMNACSCAB1GQDE: sale in 30 giorni, 1d] d'accordo con [Donchian 20, 4h, segui, senza stop, obiettivo 8%, 1h]",coppie,solo compra,contrario,2.5354495,0.7590931
+"maggioranza di [triangolo_discendente, 48 candele, 4h], contrario di [macd_incrocio, 12 candele, 1w], [4 candele uguali di fila, 3 candele, 1d]",terne,solo vende,contrario,2.535364,0.3869841
+"[dominance alt_mcap: alta (oltre il 80%) rispetto a 365 giorni, 1d] d'accordo con [Donchian 20, 4h, contrario, stop 2%, senza obiettivo, 1h]",coppie,compra e vende,contrario,2.5352988,0.0837079
+"[attraversa un multiplo di 5000, 24 ore, 1h] d'accordo con [volatilità 168 alta o bassa su 1000, 0.7, 1h]",coppie,solo vende,segui,2.5352442,-0.41252813
+"[volatilità 24 alta o bassa su 200, 0.7, 1d] d'accordo con [Keltner 20/3, fino alla media, 2h]",coppie,solo compra,contrario,2.535094,-0.116695315
+"[lightning_network channel_count: alta (oltre il 80%) rispetto a 90 giorni, 1d] d'accordo con [sar_giro, 24 candele, 6h]",coppie,solo compra,contrario,2.5349123,0.40725997
+"[RSI 2, solo oltre 10/90, 1d] contro [gradient boosting su folla e on-chain, a 3 giorni, tutto il passato, solo se convinto 3%, 1d]",coppie,solo vende,contrario,2.5348477,1.5184567
+"[DI 28 con ADX sotto 25, 1d] d'accordo con [fib_rimbalzo, 12 candele, 1w]",coppie,compra e vende,contrario,2.5342731,-0.8522022
+"[DI 28 con ADX sotto 25, 1d] d'accordo con [fib_rimbalzo, 12 candele, 1w]",coppie,solo vende,contrario,2.5342731,-0.38999468
+"[DI 14 con ADX sopra 25, 2h] contro [entro il 10% dal massimo o minimo di 5, 1w]",coppie,solo compra,contrario,2.5341463,0.09609008
+"[Keltner 20/1, fino alla media, 2h] contro [d_macd_nascosta, 24 candele, 1h]",coppie,solo vende,contrario,2.5336916,0.3851918
+m2_globale m2_globale_bn_usd: sopra la media di 7 giorni,liquidità e cambi,solo compra,segui,2.5333643,0.77750945
+"maggioranza di [fib_rimbalzo, 24 candele, 8h], [Ichimoku 10-30-60 Tenkan-Kijun, 2h], contrario di [mossa del 3% in 4 ore, 72 ore, 1h]",terne,solo compra,segui,2.5325758,-0.36619884
+"[usdt_usd_1h close: sopra la media di 30 giorni, 1h] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo compra,segui,2.5323753,1.5249187
+CPIAUCSL crescita annua: sopra la media di 200 giorni,economia (versioni dell'epoca),solo compra,contrario,2.5322483,0.2548194
+"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], contrario di [a_tutti, 48 candele, 1h], contrario di [Power Law: sopra la media di 365 giorni, 1d]",terne,compra e vende,segui,2.532085,0.48210454
+"RSI 14, da 25/75 fino a 50",RSI,solo vende,contrario,2.5319831,-1.5535617
+"[flow_BTC in 1 sedute: alta (oltre il 50%) rispetto a 90 giorni, 1d] contro [lightning_network channel_count: alta (oltre il 80%) rispetto a 90 giorni, 1d]",coppie,compra e vende,segui,2.531773,
+"[SAR 0.03/0.1, 2h] contro [presa di liquidità sul settimana prima, 24 ore, 1h]",coppie,compra e vende,contrario,2.5317335,-1.6789244
+"maggioranza di [stocastico 50 K sopra D, 12h], contrario di [OBV sopra la media 10, 8h], [squeeze che si apre, 24 candele, 1d]",terne,solo vende,segui,2.531519,0.44311428
+"NGN_X: Bitcoin contro la serie, alta (oltre il 90%) rispetto a 365 giorni",altri mercati,compra e vende,contrario,2.531456,-1.5404357
+"maggioranza di [50 finestre di 20 giorni più simili, a 7 giorni, 1d], contrario di [a_tutti, 48 candele, 1h], contrario di [ath_drawdown_1d drawdown_pct: sopra la media di 200 giorni, 1d]",terne,compra e vende,segui,2.5310292,-0.58334845
+m2_globale m2_globale_yoy_pct: sale in 14 giorni,liquidità e cambi,solo compra,segui,2.53087,0.80654705
+EXPINF10YR: sale in 60 giorni,economia,compra e vende,contrario,2.530741,0.10992045
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [sopra_sma50, 12 candele, 1d], contrario di [fondi su gbp: sopra la media di 200 giorni, 1d]",terne,solo compra,contrario,2.5305219,0.8879257
+"maggioranza di [Donchian 200, esce a 100, 4h], contrario di [macd_incrocio, 12 candele, 1w], [4 candele uguali di fila, 3 candele, 1d]",terne,solo vende,contrario,2.5304732,-1.4460883
+"[gestori su cme_jpy: sale in 3 giorni, 1d] contro [prezzo oltre EMA 20 del 5%, 6h]",coppie,solo vende,contrario,2.5303383,0.42580926
+"[h41_liquidita discount_window: sale in 90 giorni, 1d] d'accordo con [Donchian 20, 4h, contrario, stop 2%, senza obiettivo, 1h]",coppie,solo compra,contrario,2.5297437,0.3682049
+"[fondi su gbp: sopra la media di 200 giorni, 1d] d'accordo con [mpt_summary prob_cut_q4: sale in 90 giorni, 1d]",coppie,solo vende,segui,2.5296738,-1.4907427
+"[nominale y20: alta (oltre il 50%) rispetto a 365 giorni, 1d] d'accordo con [ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d]",coppie,solo compra,segui,2.5291705,-0.90077245
+"[slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni, 1d] contro [_BVSP: sopra la media di 90 giorni, 1d]",coppie,solo compra,segui,2.5290258,2.0417333
+"[gap del CME oltre 0%, finché non si chiude, 1h] d'accordo con [prezzo oltre SMA 13 del 3%, 1h]",coppie,solo vende,contrario,2.5286667,0.13517112
+"maggioranza di [a_tutti, 48 candele, 1h], [SMA 21 sopra 55, 12h], contrario di [squeeze che si apre, 24 candele, 1d]",terne,solo vende,contrario,2.5274916,-0.76756656
+"[presa di liquidità 100, 12 candele, 1d] d'accordo con [fear_greed: alta (oltre il 50%) rispetto a 90 giorni, 1d]",coppie,solo vende,segui,2.5269144,1.0339733
+"[SAR 0.02/0.2, 8h] d'accordo con [lightning_network channel_count: alta (oltre il 80%) rispetto a 90 giorni, 1d]",coppie,solo compra,contrario,2.5261443,0.32094517
+"[mpt_summary prob_hike_q4: sale in 14 giorni, 1d] contro [DI 14 con ADX sopra 25, 2h]",coppie,solo vende,segui,2.5261412,-0.6491476
+"maggioranza di [a_tutti, 48 candele, 1h], [50 finestre di 60 giorni più simili, a 1 giorni, 1d], contrario di [mpt_summary rate_mean_q4: sale in 60 giorni, 1d]",terne,compra e vende,contrario,2.525849,-1.5173318
+"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni, 1d], contrario di [RSI 21, da 30/70 fino all'opposto, 12h]",terne,compra e vende,segui,2.525389,-0.2726116
+"[slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.5251975,2.9413428
+"[slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo compra,segui,2.5251975,2.119039
+reale y20: alta (oltre il 50%) rispetto a 90 giorni,tassi,compra e vende,segui,2.5249505,-1.5622206
+"[prezzo con volumi in aumento 10, 1w] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo compra,segui,2.5243576,0.56744623
+"[Power Law: sopra la media di 365 giorni, 1d] d'accordo con [h10_RXI_N_B_KO: sale in 7 giorni, 1d]",coppie,solo vende,contrario,2.5243447,-0.33999276
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] contro [PAYEMS crescita recente: sopra la media di 90 giorni, 1d]",coppie,compra e vende,contrario,2.5234041,1.8107882
+"[10 finestre di 10 giorni più simili, a 14 giorni, 1d] d'accordo con [triangolo_simmetrico, 24 candele, 4h]",coppie,compra e vende,segui,2.5231354,-1.3532183
+"maggioranza di [a_tutti, 48 candele, 1h], [CLVMNACSCAB1GQDE: sale in 30 giorni, 1d], [Bollinger 100/3, fino alla media, 8h]",terne,compra e vende,contrario,2.5226433,-0.5844391
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [macd_incrocio, 12 candele, 1w], [a_tutti, 48 candele, 6h]",terne,compra e vende,contrario,2.5226212,1.8101308
+"[MACD, 4h, solo dalle 22 alle 10 UTC, 1h] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo compra,segui,2.5224855,1.0520879
+"[ARS_X: sale in 7 giorni, secondo la correlazione, 1d] contro [gap del CME oltre 0%, finché non si chiude, 1h]",coppie,solo compra,segui,2.5222278,-0.19627124
+"maggioranza di [gap del CME oltre 0%, finché non si chiude, 1h], [momento 14 oltre 1.5 sigma, 1w], [4 candele uguali di fila, 3 candele, 1d]",terne,solo vende,contrario,2.5221288,0.059289634
+"[CLVMNACSCAB1GQDE: sale in 30 giorni, 1d] d'accordo con [entro il 3% dal massimo o minimo di 40, 12h]",coppie,compra e vende,contrario,2.5217643,-0.46574956
+"[Bollinger 100/3, fino alla media, 2h] contro [SMA 9 sopra 10, 6h]",coppie,compra e vende,contrario,2.521696,-0.5591943
+"maggioranza di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni, 1d], [gap del CME oltre 0%, finché non si chiude, 1h], [Power Law: sopra la media di 365 giorni, 1d]",terne,solo vende,contrario,2.5215514,-0.5731773
+"maggioranza di [CLVMNACSCAB1GQDE: sale in 30 giorni, 1d], contrario di [Ichimoku 10-30-60 Tenkan-Kijun, 2h], [mossa del 3% in 4 ore, 72 ore, 1h]",terne,compra e vende,contrario,2.5208163,0.8542291
+PCOALAUUSDM: sale in 14 giorni,economia,compra e vende,contrario,2.5204775,0.005076736
+"[slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni, 1d] contro [media di 2 anni: sale in 30 giorni, 1d]",coppie,solo vende,segui,2.5204225,-1.1157737
+"maggioranza di [Bollinger 20/2, fino alla media, 1w], [volatilità 168 alta o bassa su 200, 0.9, 1d], [c_saldo, 6 candele, 4h]",terne,solo vende,segui,2.5202746,-0.9398164
+"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], contrario di [4 candele uguali di fila, 3 candele, 1d], [flow_FBTC in 3 sedute: positiva, 1d]",terne,solo compra,segui,2.5199518,0.041155666
+"[Supertrend 7/1.5, 1w] contro [h10_RXI_N_B_TH: sopra la media di 90 giorni, 1d]",coppie,solo compra,contrario,2.5198123,-1.6087464
+"[c_marubozu, 12 candele, 6h] d'accordo con [open interest di platinum: sale in 7 giorni, 1d]",coppie,solo compra,segui,2.5193138,-0.40905523
+"[ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d] d'accordo con [flow_GBTC in 20 sedute: sopra la media di 90 giorni, 1d]",coppie,compra e vende,segui,2.518985,
+"[sopra l'apertura del settimana, 1h] d'accordo con [d_macd, 24 candele, 2h]",coppie,solo vende,segui,2.5188403,0.91200805
+"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], contrario di [a_tutti, 48 candele, 1h], [fib_rimbalzo, 24 candele, 8h]",terne,solo compra,segui,2.5180502,0.86707056
+"200 giorni più simili su prezzo, mercati e macro, a 3 giorni, ultimi 2 anni, solo se convinto 3%",apprendimento automatico,compra e vende,contrario,2.5174663,-1.0567703
+CEG: sale in 14 giorni,altri mercati,compra e vende,segui,2.5174072,-0.63037765
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [stocastico 50 K sopra D, 12h], [OBV sopra la media 10, 8h]",terne,compra e vende,contrario,2.5172625,-0.59987736
+"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], [macd_incrocio, 12 candele, 1w], contrario di [M2SL: alta (oltre il 90%) rispetto a 365 giorni, 1d]",terne,solo compra,segui,2.5169258,2.1605475
+"[c_shortline, 6 candele, 8h] d'accordo con [autoregressivo 3, 1000 giorni, senza la media, 1d]",coppie,compra e vende,contrario,2.5165877,-0.81858546
+open interest di gbp: alta (oltre il 50%) rispetto a 730 giorni,posizioni COT,compra e vende,contrario,2.5164437,2.3156557
+"[Pi Cycle: alta (oltre il 50%) rispetto a 90 giorni, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.5162773,2.1065733
+"[a_tutti, 48 candele, 1h] contro [Chronos-Bolt, a 3 candele da 4h, solo se convinto, 4h]",coppie,compra e vende,contrario,2.516219,0.9079154
+"[CLVMNACSCAB1GQDE: sale in 30 giorni, 1d] d'accordo con [stocastico 5, da 10/90 fino all'opposto, 2h]",coppie,compra e vende,contrario,2.5157275,-0.019152995
+PCOALAUUSDM: sopra la media di 7 giorni,economia,compra e vende,contrario,2.5155666,-0.38626128
+"[gap del CME oltre 0%, finché non si chiude, 1h] d'accordo con [fib_rimbalzo, 24 candele, 8h]",coppie,solo vende,contrario,2.515389,-0.43896008
+"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione, 1d], contrario di [CLVMNACSCAB1GQDE: sale in 30 giorni, 1d], contrario di [dollaro che sale in 28 giorni, 0 settimane prima, 1d]",terne,solo vende,segui,2.5151384,0.81671435
+"[Chronos-Bolt, a 7 candele da 1d, solo se convinto, 1d] contro [miner_1d difficulty: sale in 3 giorni, 1d]",coppie,solo compra,contrario,2.514247,0.52217007
+"[entro il 3% dal massimo o minimo di 80, 2h] contro [presa di liquidità sul settimana prima, 24 ore, 1h]",coppie,solo vende,contrario,2.5138385,0.21293238
+"[RSI 21, da 30/70 fino all'opposto, 12h] d'accordo con [CPI USA, direzione delle prime 4 ore per 168 ore, 1h]",coppie,compra e vende,contrario,2.5136325,-1.4993293
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [c_closingmarubozu, 3 candele, 1d], [oltre pivot R1-S1 del settimana prima, 1h]",terne,solo vende,contrario,2.5135288,0.35559565
+"[a_tutti, 48 candele, 1h] contro [autoregressivo 10, 500 giorni, senza la media, 1d]",coppie,solo compra,contrario,2.5133526,0.13869923
+"[slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni, 1d] d'accordo con [gradient boosting su folla e on-chain, a 3 giorni, tutto il passato, solo se convinto 3%, 1d]",coppie,solo compra,segui,2.5130937,1.6155078
+"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione, 1d], contrario di [dollaro che sale in 28 giorni, 0 settimane prima, 1d], [Bollinger 100/3, fino alla media, 8h]",terne,solo vende,segui,2.5128767,0.3763563
+"[a_tutti, 48 candele, 1h] d'accordo con [bitcoin_10_lingue fr: alta (oltre il 80%) rispetto a 90 giorni, 1d]",coppie,compra e vende,contrario,2.5124197,-0.9232399
+NGN_X: sale in 90 giorni,altri mercati,compra e vende,segui,2.512372,-1.2518117
+"[volatilità 168 alta o bassa su 200, 0.9, 1d] contro [SAR 0.02/0.3, 1h]",coppie,solo compra,segui,2.5121224,-0.2531916
+"[c_longline, 3 candele, 8h] d'accordo con [ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d]",coppie,compra e vende,segui,2.5117712,-0.9517799
+"maggioranza di [50 finestre di 60 giorni più simili, a 1 giorni, 1d], [Power Law: sopra la media di 365 giorni, 1d], contrario di [perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni, 1h]",terne,solo vende,contrario,2.5116243,-0.97138536
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] contro [gradient boosting su folla e on-chain, a 3 giorni, tutto il passato, solo se convinto 3%, 1d]",coppie,solo vende,contrario,2.5114079,1.5732479
+"[spread breakeven_10y: sopra la media di 90 giorni, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo compra,segui,2.5112815,1.5356953
+"[_BVSP: sopra la media di 90 giorni, 1d] d'accordo con [mpt_summary rate_mean_q2: sale in 90 giorni, 1d]",coppie,solo vende,contrario,2.5112538,0.7283888
+"[MACD 5-39-5 istogramma che cresce, 12h] d'accordo con [autoregressivo 3, 1000 giorni, senza la media, 1d]",coppie,compra e vende,contrario,2.511251,-1.5834951
+"[a_tutti, 48 candele, 1h] contro [SMA 12 sopra 15, 8h]",coppie,compra e vende,contrario,2.511207,-0.0021535158
+"EURUSD_X: sale in 30 giorni, secondo la correlazione",altri mercati,compra e vende,segui,2.5109954,1.3945496
+"maggioranza di [fib_rimbalzo, 6 candele, 1h], [a_tutti, 48 candele, 1h], [momento 3 oltre 1 sigma, 6h]",terne,compra e vende,contrario,2.5104306,0.32008743
+"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], contrario di [gap del CME oltre 0%, finché non si chiude, 1h], [mpt_summary rate_mean_q4: sale in 60 giorni, 1d]",terne,solo compra,segui,2.510288,0.59665805
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [Ichimoku 10-30-60 Tenkan-Kijun, 2h], [50 finestre di 60 giorni più simili, a 1 giorni, 1d]",terne,compra e vende,contrario,2.5099487,-0.10698408
+"[CPI USA, direzione delle prime 4 ore per 168 ore, 1h] contro [flow_GBTC in 20 sedute: sopra la media di 90 giorni, 1d]",coppie,compra e vende,contrario,2.50872,
+"volume oltre 5 volte il solito, 12 candele",volumi,solo compra,segui,2.5086217,0.48993987
+metrics_btcusdt_4h account_ls_ratio: alta (oltre il 95%) rispetto a 365 giorni,posizioni e flussi,compra e vende,contrario,2.5084941,2.820007
+"[OBV sopra la media 20, 12h] contro [Bollinger 30/3, fino alla media, 1h]",coppie,compra e vende,segui,2.5083911,0.16837448
+"maggioranza di [Donchian 200, esce a 100, 4h], contrario di [sussidi USA, direzione delle prime 24 ore per 168 ore, 1h], contrario di [macd_incrocio, 12 candele, 1w]",terne,solo vende,contrario,2.5074716,0.8291238
+"[fib_rimbalzo, 6 candele, 1h] d'accordo con [Supertrend 7/1.5, 1w]",coppie,compra e vende,contrario,2.5073047,-0.84171885
+"[sopra l'apertura del settimana, 1h] contro [cambio di carattere 5, 24 candele, 1h]",coppie,compra e vende,segui,2.5069222,0.38823342
+"[dopo la sessione europa, 12 ore, 1h] d'accordo con [CPI USA, direzione delle prime 4 ore per 168 ore, 1h]",coppie,solo compra,contrario,2.506677,-2.4096026
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [Ichimoku 10-30-60 Tenkan-Kijun, 2h], [momento 3 oltre 1 sigma, 6h]",terne,compra e vende,contrario,2.5066557,1.186987
+"[gestori su cme_jpy: sale in 3 giorni, 1d] contro [ZW_F: sopra la media di 30 giorni, 1d]",coppie,solo vende,contrario,2.506111,-0.21169743
+"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], contrario di [a_tutti, 48 candele, 1h], contrario di [M2SL: alta (oltre il 90%) rispetto a 365 giorni, 1d]",terne,solo compra,segui,2.505822,0.77235967
+UNRATE: alta (oltre il 50%) rispetto a 90 giorni,economia,compra e vende,contrario,2.5051737,0.18498562
+"[fine mese, direzione delle prime 1 ore per 168 ore, 1h] contro [h41_liquidita net_liquidity: sale in 90 giorni, 1d]",coppie,compra e vende,contrario,2.5050716,2.465887
+metrics_btcusdt_4h open_interest_usd: alta (oltre il 80%) rispetto a 7 giorni,posizioni e flussi,solo vende,contrario,2.5047488,-0.17413497
+"[gap del CME oltre 0%, finché non si chiude, 1h] d'accordo con [SAR 0.03/0.1, 2h]",coppie,solo vende,contrario,2.5046172,0.41236615
+"[stocastico 9, solo oltre 20/80, 12h] contro [miner_1d emissione_usd: alta (oltre il 90%) rispetto a 90 giorni, 1d]",coppie,solo compra,contrario,2.5045943,0.18659075
+"[Bollinger 20/2 al rientro, 4h, solo dalle 00 alle 04 UTC, 1h] d'accordo con [SAR 0.02/0.3, 12h]",coppie,solo vende,segui,2.5045748,-1.2402799
+"[d_rsi_nascosta, 48 candele, 4h] contro [c_marubozu, 12 candele, 6h]",coppie,solo vende,contrario,2.504374,-0.40208465
+"maggioranza di [oltre pivot R1-S1 del settimana prima, 1h], [4 candele uguali di fila, 3 candele, 1d], contrario di [perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni, 1h]",terne,solo vende,contrario,2.5042155,-0.89673305
+"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], contrario di [a_tutti, 48 candele, 1h], [mpt_summary rate_mean_q4: sale in 60 giorni, 1d]",terne,solo compra,segui,2.5040247,0.48311427
+"maggioranza di [Donchian 200, esce a 100, 4h], contrario di [macd_incrocio, 12 candele, 1w], contrario di [Chronos-2, a 1 candele da 1d, solo se convinto, 1d]",terne,solo vende,contrario,2.5035827,-0.9244573
+open interest di dxy: sopra la media di 200 giorni,posizioni COT,compra e vende,contrario,2.5030546,0.85345376
+"maggioranza di [a_tutti, 48 candele, 1h], [dopo la sessione europa, 12 ore, 1h], contrario di [EMA 400 che sale, 1d]",terne,solo compra,contrario,2.5030541,-0.9639381
+"[stocastico 50 K sopra D, 12h] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo compra,segui,2.5021126,1.2870555
+"[MACD 5-39-5 istogramma che cresce, 12h] contro [presa di liquidità sul settimana prima, 24 ore, 1h]",coppie,compra e vende,contrario,2.50192,-2.1372705
+GEPUCURRENT: sopra la media di 200 giorni,economia,compra e vende,segui,2.5015984,-0.14563589
+"maggioranza di [fib_rimbalzo, 6 candele, 1h], [a_tutti, 48 candele, 1h], [gap del CME oltre 0%, finché non si chiude, 1h]",terne,solo vende,contrario,2.4995272,-0.12288499
+"[SMA 10 sopra 15, 1w] contro [vendite USA, direzione delle prime 1 ore per 168 ore, 1h]",coppie,compra e vende,contrario,2.4994454,0.11541758
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] contro [stocastico 9, da 10/90 fino all'opposto, 1d]",coppie,compra e vende,contrario,2.4993856,1.547512
+"maggioranza di [a_tutti, 48 candele, 1h], [miner_1d hashprice_usd_ph_giorno: alta (oltre il 90%) rispetto a 730 giorni, 1d], contrario di [fib_rimbalzo, 24 candele, 8h]",terne,solo compra,contrario,2.4990344,0.23757008
+"[CMO 10, da -50/50 fino a 0, 12h] d'accordo con [squeeze che si apre, 24 candele, 12h]",coppie,solo vende,contrario,2.4989488,-0.2615831
+"[a_tutti, 48 candele, 1h] d'accordo con [RIOT: sale in 365 giorni, 1d]",coppie,compra e vende,contrario,2.498712,-0.20202824
+"maggioranza di [SMA 21 sopra 55, 12h], [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3%, 1d], [agosto-ottobre, 1d]",terne,solo compra,contrario,2.4985542,-0.56111026
+"maggioranza di [novembre-aprile, 1d], [squeeze che si apre, 24 candele, 1d], contrario di [RSI 21, da 30/70 fino all'opposto, 12h]",terne,solo vende,segui,2.4985259,0.6332806
+"[sofr p1: alta (oltre il 50%) rispetto a 730 giorni, 1d] contro [vendite USA, direzione delle prime 1 ore per 168 ore, 1h]",coppie,solo compra,contrario,2.4984384,-0.32032245
+"[vendite USA, direzione delle prime 1 ore per 168 ore, 1h] contro [Pi Cycle: alta (oltre il 90%) rispetto a 730 giorni, 1d]",coppie,solo vende,segui,2.4984384,1.485004
+"[vendite USA, direzione delle prime 1 ore per 168 ore, 1h] contro [Pi Cycle: alta (oltre il 90%) rispetto a 730 giorni, 1d]",coppie,compra e vende,segui,2.4984384,1.0122554
+"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], contrario di [a_tutti, 48 candele, 1h], [flow_BTC in 1 sedute: alta (oltre il 50%) rispetto a 90 giorni, 1d]",terne,compra e vende,segui,2.4984012,0.88979656
+"[dopo la sequenza +-, 12h] contro [autoregressivo 3, 1000 giorni, senza la media, 1d]",coppie,solo compra,segui,2.498345,-1.8652725
+"[autoregressivo 3, 1000 giorni, senza la media, 1d] d'accordo con [RSI 3, solo oltre 25/75, 2h]",coppie,solo vende,contrario,2.4978163,-0.6915858
+"maggioranza di [50 finestre di 20 giorni più simili, a 7 giorni, 1d], [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni, 1d], [fondi su gbp: sopra la media di 200 giorni, 1d]",terne,solo vende,segui,2.4977179,0.743872
+"[ARS_X: sale in 7 giorni, secondo la correlazione, 1d] contro [CMO 10, da -50/50 fino a 0, 12h]",coppie,solo compra,segui,2.4976704,-0.31258416
+"maggioranza di [a_tutti, 48 candele, 1h], [mossa di 1 sigma in 12 ore, 24 ore, 1h], contrario di [EMA 400 che sale, 1d]",terne,solo compra,contrario,2.4975994,0.36424577
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [fib_rimbalzo, 24 candele, 8h], [dal giorno 17 per 15 giorni, 1d]",terne,solo compra,contrario,2.4971054,-0.15036269
+"[CPI USA, direzione delle prime 4 ore per 168 ore, 1h] contro [c_marubozu, 12 candele, 6h]",coppie,compra e vende,contrario,2.4959085,-0.9485048
+"maggioranza di [dopo la sequenza --, 1h], [4 candele uguali di fila, 3 candele, 1d], [d_obv_m, 48 candele, 1h]",terne,solo vende,contrario,2.4954557,-0.62446606
+"[dal giorno 11 per 15 giorni, 1d] contro [c_marubozu, 12 candele, 1w]",coppie,solo compra,segui,2.495356,-0.37158316
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] contro [sar_giro, 24 candele, 6h]",coppie,solo vende,contrario,2.4949582,0.37256384
+"[volatilità 24 alta o bassa su 200, 0.7, 1d] d'accordo con [momento 150 oltre 1 sigma, 1h]",coppie,solo compra,contrario,2.4946089,-1.3086042
+"RSI 9, da 20/80 fino a 50",RSI,solo vende,contrario,2.4944243,-1.2649878
+"[entro il 10% dal massimo o minimo di 100, 2h] contro [triangolo_simmetrico, 48 candele, 12h]",coppie,compra e vende,contrario,2.493537,-0.41872716
+"[c_closingmarubozu, 3 candele, 1d] d'accordo con [entro il 10% dal massimo o minimo di 100, 2h]",coppie,compra e vende,contrario,2.493524,-1.0612133
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] d'accordo con [fear_greed: alta (oltre il 50%) rispetto a 730 giorni, 1d]",coppie,compra e vende,contrario,2.4934285,1.4676676
+"[macd_incrocio, 12 candele, 1w] contro [dollaro che sale in 28 giorni, 0 settimane prima, 1d]",coppie,solo vende,segui,2.493337,1.0859541
+"[attraversa un multiplo di 1000, 4 ore, 1h] contro [momento 4 oltre 0.5 sigma, 1h]",coppie,solo compra,segui,2.493273,-1.3284048
+hicp headline_yoy: alta (oltre il 80%) rispetto a 90 giorni,economia,compra e vende,contrario,2.4927545,1.4821271
+"[autoregressivo 1, 1000 giorni, senza la media, 1d] d'accordo con [presa di liquidità sul settimana prima, 24 ore, 1h]",coppie,compra e vende,segui,2.4925249,-1.8158984
+"[squeeze che si apre, 24 candele, 1d] contro [stocastico 9, solo oltre 20/80, 12h]",coppie,compra e vende,segui,2.4925132,-0.5959249
+"[gradient boosting su folla e on-chain, a 3 giorni, tutto il passato, solo se convinto 3%, 1d] d'accordo con [c_marubozu, 12 candele, 6h]",coppie,solo compra,segui,2.492438,-1.278403
+"[perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni, 1h] contro [Bollinger 10/2, fino alla media, 1h]",coppie,compra e vende,segui,2.4922402,0.4990872
+"[c_longline, 3 candele, 8h] contro [SMA 26 sopra 30, 6h]",coppie,compra e vende,segui,2.4913785,-1.3910625
+"[fib_rimbalzo, 24 candele, 8h] contro [Supertrend 20/2, 1h]",coppie,solo vende,segui,2.4913504,0.15808636
+"[mossa del 7% in 168 ore, 72 ore, 1h] contro [DI 14 con ADX sopra 25, 2h]",coppie,compra e vende,segui,2.4909868,1.0249379
+"maggioranza di [fib_rimbalzo, 6 candele, 1h], contrario di [gap del CME oltre 0%, finché non si chiude, 1h], contrario di [macd_incrocio, 12 candele, 1w]",terne,solo compra,contrario,2.490653,1.129589
+"maggioranza di [a_tutti, 48 candele, 1h], [gap del CME oltre 0%, finché non si chiude, 1h], contrario di [macd_incrocio, 12 candele, 1w]",terne,compra e vende,contrario,2.4904263,0.35674196
+"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], [mpt_summary rate_mean_q4: sale in 60 giorni, 1d], contrario di [dal giorno 17 per 15 giorni, 1d]",terne,compra e vende,segui,2.4900343,0.95171285
+"[sopra l'ultimo multiplo di 5000 attraversato, 1h] contro [gestori su cme_jpy: sale in 3 giorni, 1d]",coppie,solo compra,segui,2.4896915,-0.27604568
+"[fondi su chf: alta (oltre il 50%) rispetto a 90 giorni, 1d] d'accordo con [ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d]",coppie,compra e vende,segui,2.4891634,1.0576565
+"[cuneo, 48 candele, 1h] d'accordo con [presa di liquidità sul settimana prima, 24 ore, 1h]",coppie,solo compra,segui,2.4889092,-0.4087438
+"[fine mese, direzione delle prime 1 ore per 168 ore, 1h] d'accordo con [volume_estremo, 12 candele, 4h]",coppie,solo vende,contrario,2.488834,-0.2594488
+INDPRO livello: sale in 365 giorni,economia (versioni dell'epoca),compra e vende,contrario,2.488719,0.9920669
+"vettori di supporto su macro e liquidità, a 1 giorni, ultimi 2 anni, solo se convinto 3%",apprendimento automatico,solo vende,contrario,2.4887016,1.060292
+"maggioranza di [dal giorno 11 per 15 giorni, 1d], [fib_rimbalzo, 24 candele, 8h], [sussidi USA, da -48 a +0 ore, 1h]",terne,solo vende,segui,2.4885273,-0.2402504
+"[c_marubozu, 12 candele, 6h] d'accordo con [M2 area euro che sale in 28 giorni, 22 settimane prima, 1d]",coppie,solo compra,segui,2.488481,-1.1791638
+"[Supertrend 7/1.5, 1w] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo vende,contrario,2.4883718,2.181803
+"maggioranza di [c_closingmarubozu, 3 candele, 1d], [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni, 1d], contrario di [gestori su russell_mini: sopra la media di 365 giorni, 1d]",terne,solo vende,segui,2.488302,-0.024050232
+"[CPI USA, direzione delle prime 4 ore per 168 ore, 1h] contro [flow_GBTC in 20 sedute: sopra la media di 90 giorni, 1d]",coppie,solo vende,contrario,2.487927,
+EUEPUINDXM: sale in 7 giorni,economia,compra e vende,segui,2.487643,1.092334
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] contro [flow_GBTC in 20 sedute: sopra la media di 90 giorni, 1d]",coppie,compra e vende,contrario,2.487623,
+"[autoregressivo 3, 1000 giorni, senza la media, 1d] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario,2.4875402,0.19793576
+"[acm_term_premium tp_2y: sale in 365 giorni, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo compra,segui,2.4875104,1.2659789
+"[acm_term_premium tp_2y: sale in 365 giorni, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.4875104,0.9431472
+"[vendite USA, direzione delle prime 1 ore per 168 ore, 1h] contro [ath_drawdown_1d drawdown_pct: alta (oltre il 90%) rispetto a 730 giorni, 1d]",coppie,solo vende,segui,2.4873416,1.2751025
+"[vendite USA, direzione delle prime 1 ore per 168 ore, 1h] contro [ath_drawdown_1d drawdown_pct: alta (oltre il 90%) rispetto a 730 giorni, 1d]",coppie,compra e vende,segui,2.4873416,0.07478686
+"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione, 1d], contrario di [a_tutti, 48 candele, 1h], contrario di [Power Law: sopra la media di 365 giorni, 1d]",terne,solo compra,segui,2.487169,1.1206343
+"[dominance eth_mcap: sale in 30 giorni, 1d] contro [vendite USA, direzione delle prime 1 ore per 168 ore, 1h]",coppie,solo compra,contrario,2.487159,1.6384327
+"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], [dollaro che sale in 28 giorni, 0 settimane prima, 1d], contrario di [oltre pivot R1-S1 del settimana prima, 1h]",terne,solo compra,segui,2.4868698,0.65125823
+"maggioranza di [presa di liquidità 100, 12 candele, 1d], contrario di [a_tutti, 48 candele, 1h], [macd_incrocio, 12 candele, 1w]",terne,compra e vende,segui,2.4868553,0.8535298
+"maggioranza di [dal giorno 11 per 15 giorni, 1d], [macd_incrocio, 12 candele, 1w], [volatilità 168 alta o bassa su 200, 0.9, 1d]",terne,compra e vende,segui,2.4867828,0.6533258
+"[Donchian 5, sempre dentro, 1d] contro [ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d]",coppie,compra e vende,contrario,2.4866679,0.18955407
+"[fear_greed: alta (oltre il 80%) rispetto a 730 giorni, 1d] contro [c_longline, 3 candele, 8h]",coppie,solo compra,contrario,2.486418,-0.63017184
+"[4 candele uguali di fila, 3 candele, 12h] contro [mossa di 1 sigma in 1 ore, 72 ore, 1h]",coppie,compra e vende,segui,2.4862702,-0.44298643
+"[OBV sopra la media 10, 8h] d'accordo con [volatilità 24 alta o bassa su 200, 0.7, 1d]",coppie,solo compra,contrario,2.4861119,-1.0418966
+"[h10_RXI_N_B_NO: alta (oltre il 50%) rispetto a 90 giorni, 1d] contro [fib_rimbalzo, 12 candele, 1w]",coppie,compra e vende,segui,2.4858587,0.64555895
+"[h10_RXI_N_B_NO: alta (oltre il 50%) rispetto a 90 giorni, 1d] contro [fib_rimbalzo, 12 candele, 1w]",coppie,solo compra,segui,2.4858587,0.94399685
+"maggioranza di [efficienza 20 sopra 0.3, 1d], [a_tutti, 48 candele, 1h], [oltre pivot R1-S1 del settimana prima, 1h]",terne,solo vende,contrario,2.4858348,-0.8201755
+"[presa di liquidità 100, 12 candele, 1d] d'accordo con [10 finestre di 5 giorni più simili, a 14 giorni, 1d]",coppie,compra e vende,segui,2.4854858,-0.5573561
+"[sopra l'ultimo multiplo di 10000 attraversato, 1h] contro [Supertrend 10/3, 1d, segui, senza stop, obiettivo 8%, 1h]",coppie,solo vende,segui,2.485226,-1.1606953
+"[prezzo sopra SMA 200, 1h, contrario, stop 8%, obiettivo 5%, 1h] d'accordo con [Donchian 5, sempre dentro, 1d]",coppie,solo compra,contrario,2.4848924,1.4484284
+"[fear_greed: alta (oltre il 50%) rispetto a 90 giorni, 1d] contro [gestori su cme_jpy: sale in 3 giorni, 1d]",coppie,solo compra,segui,2.4848342,-0.25581235
+"maggioranza di [a_tutti, 48 candele, 1h], [dominance stable_dom: sale in 14 giorni, 1d], [50 finestre di 60 giorni più simili, a 1 giorni, 1d]",terne,compra e vende,contrario,2.4844823,0.05844307
+"[a_tutti, 48 candele, 1h] d'accordo con [dominance alt_mcap: alta (oltre il 50%) rispetto a 90 giorni, 1d]",coppie,compra e vende,contrario,2.4843967,-0.71508825
+"[DI 28 con ADX sotto 30, 8h] contro [c_marubozu, 12 candele, 6h]",coppie,compra e vende,contrario,2.4843102,-0.72855425
+"[EMA 400 che sale, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.483357,0.6775746
+"[RSI 3, da 10/90 fino all'opposto, 1h] contro [presa di liquidità sul settimana prima, 24 ore, 1h]",coppie,solo vende,contrario,2.4832628,-0.40601498
+"[CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] contro [Fourier 180 giorni, 1 onde, a 7 giorni, 1d]",coppie,solo vende,contrario,2.4830549,1.8586181
+"c_separatinglines, 6 candele",candele giapponesi,compra e vende,contrario,2.4826672,-1.4847488
+"[ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni, 1d] contro [infl_1y: sale in 30 giorni, 1d]",coppie,solo vende,segui,2.482657,-0.5886324
+"maggioranza di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni, 1d], [miner_1d hashprice_usd_ph_giorno: alta (oltre il 90%) rispetto a 730 giorni, 1d], [bandiera, 48 candele, 6h]",terne,solo vende,segui,2.4826503,0.95940465
+CPIAUCSL crescita recente: sopra la media di 365 giorni,economia (versioni dell'epoca),solo compra,contrario,2.4823484,-0.65912724
+"[Donchian 5, sempre dentro, 1d] contro [c_longline, 3 candele, 8h]",coppie,solo compra,contrario,2.4821708,0.06421888
+"[stocastico 50 K sopra D, 12h] contro [RSI 3, solo oltre 25/75, 2h]",coppie,compra e vende,segui,2.4820952,-0.06780201
+"[DI 28 con ADX sotto 25, 1d] contro [DI 14 con ADX sopra 25, 2h]",coppie,solo vende,segui,2.481967,1.9375434
+"[flow_GBTC in 20 sedute: sopra la media di 90 giorni, 1d] contro [ath_drawdown_1d drawdown_pct: alta (oltre il 90%) rispetto a 730 giorni, 1d]",coppie,compra e vende,segui,2.4818158,
+"[DI 14 con ADX sopra 25, 2h] contro [SAR 0.02/0.3, 12h]",coppie,solo compra,contrario,2.4817939,1.3506434
+"[d_macd_m, 48 candele, 12h] contro [rottura di volatilità 0.25 del giorno prima, 1h]",coppie,solo vende,segui,2.4808419,-1.207351
+"dollaro che sale in 91 giorni, 4 settimane prima",liquidità in ritardo,compra e vende,contrario,2.4806843,2.1942563
+"[fine mese, direzione delle prime 1 ore per 168 ore, 1h] d'accordo con [MFI 7, sopra 50, 12h]",coppie,compra e vende,contrario,2.4806387,0.39995965
+"CMO 20, da -30/30 fino a 0","CCI, MFI e altri oscillatori",solo vende,contrario,2.480367,-0.47251415
+m2_globale m2_globale_bn_usd: sale in 14 giorni,liquidità e cambi,solo compra,segui,2.4799435,0.60588944
+"[h41_liquidita discount_window: sale in 90 giorni, 1d] contro [c_longline, 3 candele, 8h]",coppie,compra e vende,contrario,2.4798741,-1.2969753
+"[a_tutti, 48 candele, 1h] d'accordo con [dopo la sessione europa, 12 ore, 1h]",coppie,solo compra,contrario,2.4796174,-0.035252094
+h10_JRXWTFN_N_M: sale in 90 giorni,liquidità e cambi,solo compra,contrario,2.4786801,1.8029057
+"[alberi estremi su prezzo e calendario, a 1 giorni, ultimi 2 anni, solo se convinto 3%, 1d] d'accordo con [presa di liquidità sul giorno prima, 4 ore, 1h]",coppie,solo compra,segui,2.4781795,0.9180232
+"[macd_incrocio, 12 candele, 1w] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.4781384,2.0824733
+"[Supertrend 7/1.5, 1w] d'accordo con [h10_RXI_N_B_KO: sale in 7 giorni, 1d]",coppie,solo vende,contrario,2.4781358,-1.6570902
+"[4 candele uguali di fila, 3 candele, 12h] contro [rottura di volatilità 0.6 del giorno prima, 1h]",coppie,compra e vende,segui,2.4772651,0.5832069
+"[autoregressivo 3, 120 giorni, 1d] contro [fib_rimbalzo, 12 candele, 1w]",coppie,compra e vende,segui,2.4772377,1.2969368
+"[autoregressivo 3, 120 giorni, 1d] contro [fib_rimbalzo, 12 candele, 1w]",coppie,solo compra,segui,2.4772377,1.6181397
+"[cambio di carattere 5, 24 candele, 1h] contro [prezzo con volumi in calo 20, 2h]",coppie,solo vende,contrario,2.4771357,0.94503087
+m2_globale m2_globale_bn_usd: sale in 14 giorni,liquidità e cambi,compra e vende,segui,2.4770594,2.1670344
+"[MACD 12-13-9 istogramma, 1h] d'accordo con [fib_rimbalzo, 12 candele, 1w]",coppie,compra e vende,contrario,2.4768922,0.57681537
+"[MACD 12-13-9 istogramma, 1h] d'accordo con [fib_rimbalzo, 12 candele, 1w]",coppie,solo vende,contrario,2.4768922,1.4926208
+"maggioranza di [dal giorno 11 per 15 giorni, 1d], [oltre pivot R1-S1 del settimana prima, 1h], [4 candele uguali di fila, 3 candele, 1d]",terne,solo vende,contrario,2.4767342,-0.4451369
+"Supertrend 10/3, 4h, contrario, stop 3%, obiettivo 5%",stop e obiettivi,solo compra,contrario,2.4765782,0.07573569
+"Supertrend 10/3, 4h, segui, stop 5%, obiettivo 3%",stop e obiettivi,solo vende,segui,2.4765782,0.07573569
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [macd_incrocio, 12 candele, 1w], contrario di [rame che sale in 91 giorni, 0 settimane prima, 1d]",terne,solo vende,contrario,2.4764953,0.66532207
+"maggioranza di [candela di 1.5 ATR, 24 candele, 1d], contrario di [RSI 14 a 30/70, 1h, contrario, senza stop, obiettivo 8%, 1h], contrario di [perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni, 1h]",terne,solo vende,contrario,2.4764779,-1.3140645
+"CAN: sale in 3 giorni, secondo la correlazione",altri mercati,compra e vende,contrario,2.476362,1.6580513
+CAN: sale in 3 giorni,altri mercati,compra e vende,contrario,2.476362,1.1242014
+"[Supertrend 7/1.5, 1w] contro [Ultimate Oscillator, da 40/60 fino all'opposto, 4h]",coppie,compra e vende,contrario,2.476359,-0.9988185
+"[fear_greed: alta (oltre il 50%) rispetto a 90 giorni, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.4763415,2.5399678
+dealer su chf: sale in 90 giorni,posizioni COT,compra e vende,contrario,2.476341,0.50973004
+"[retta di regressione 200 netta, 6h] contro [mpt_summary rate_mean_q4: sale in 7 giorni, 1d]",coppie,solo compra,segui,2.4754848,0.5405097
+"[ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d] contro [SMA 26 sopra 30, 6h]",coppie,compra e vende,segui,2.475412,-0.7795123
+"[mossa di 1 sigma in 12 ore, 24 ore, 1h] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.475299,-0.3067508
+"[cambio di carattere 5, 24 candele, 1h] contro [entro il 5% dal massimo o minimo di 55, 2h]",coppie,solo vende,contrario,2.4750767,-0.85117066
+"[logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d] contro [cambio di carattere 5, 24 candele, 12h]",coppie,solo vende,segui,2.4749508,-0.27194798
+"[Supertrend 20/2, 12h] contro [CPI USA, direzione delle prime 24 ore per 168 ore, 1h]",coppie,compra e vende,segui,2.4748065,0.941171
+"maggioranza di [dal giorno 11 per 15 giorni, 1d], [oltre pivot R1-S1 del settimana prima, 1h], contrario di [miner_1d hashprice_usd_ph_giorno: alta (oltre il 90%) rispetto a 730 giorni, 1d]",terne,solo vende,contrario,2.474742,-0.48236445
+effr volume_bn: sopra la media di 90 giorni,tassi,compra e vende,segui,2.474715,-0.5155832
+"maggioranza di [CCI 20, da -100/100 fino a 0, 1d], [a_tutti, 48 candele, 1h], contrario di [macd_incrocio, 12 candele, 1w]",terne,compra e vende,contrario,2.474707,-0.772604
+"maggioranza di [ARS_X: sale in 7 giorni, secondo la correlazione, 1d], contrario di [gap del CME oltre 0%, finché non si chiude, 1h], contrario di [EMA 400 che sale, 1d]",terne,solo compra,segui,2.4746919,0.93111706
+"maggioranza di [Keltner 20/1, fino alla media, 2h], [a_tutti, 48 candele, 1h], contrario di [Ichimoku 10-30-60 Tenkan-Kijun, 2h]",terne,solo vende,contrario,2.474492,1.061724
+"maggioranza di [Ichimoku 10-30-60 Tenkan-Kijun, 2h], contrario di [50 finestre di 60 giorni più simili, a 1 giorni, 1d], [fondi su gbp: sopra la media di 200 giorni, 1d]",terne,compra e vende,segui,2.4743106,-0.5701289
+"[accumulazione sopra la media 20, 6h] contro [presa di liquidità sul settimana prima, 24 ore, 1h]",coppie,solo vende,contrario,2.4741285,-0.21930121
+"[50 finestre di 60 giorni più simili, a 1 giorni, 1d] d'accordo con [CMO 10, da -50/50 fino a 0, 12h]",coppie,solo vende,contrario,2.4739997,-0.44179595
+CPIAUCSL crescita annua: sale in 180 giorni,economia (versioni dell'epoca),compra e vende,contrario,2.4733644,2.0804224
+dam_hub_prices_1d hb_hubavg_mean: alta (oltre il 80%) rispetto a 730 giorni,economia,compra e vende,contrario,2.4727743,1.5101093
+"[Bollinger 100/3, fino alla media, 2h] d'accordo con [10 finestre di 60 giorni più simili, a 14 giorni, 1d]",coppie,compra e vende,contrario,2.4726398,-1.781244
+"maggioranza di [Keltner 20/1, fino alla media, 2h], contrario di [griglia di 1 giorni, 1 gradini, 1h], contrario di [novembre-aprile, 1d]",terne,solo compra,contrario,2.4725323,-1.148449
+h10_RXI_N_B_SF: alta (oltre il 90%) rispetto a 730 giorni,liquidità e cambi,compra e vende,segui,2.4722147,0.76798
+"Supertrend 10/3, 4h, contrario, stop 3%, obiettivo 12%",stop e obiettivi,compra e vende,contrario,2.472019,-0.076242805
+"Supertrend 10/3, 4h, segui, stop 12%, obiettivo 3%",stop e obiettivi,compra e vende,segui,2.472019,-0.076242805
+"[c_closingmarubozu, 3 candele, 1d] d'accordo con [mossa del 7% in 168 ore, 72 ore, 1h]",coppie,solo compra,contrario,2.471641,-2.3065248
+"[fear_greed: alta (oltre il 50%) rispetto a 730 giorni, 1d] contro [c_marubozu, 12 candele, 6h]",coppie,solo vende,contrario,2.4715695,-1.5398449
+"maggioranza di [momento 14 oltre 1.5 sigma, 1w], contrario di [fib_rimbalzo, 24 candele, 8h], contrario di [Ichimoku 10-30-60 Tenkan-Kijun, 2h]",terne,solo vende,contrario,2.471426,-0.8617421
+"maggioranza di [Keltner 20/1, fino alla media, 2h], [gap del CME oltre 0%, finché non si chiude, 1h], [M2SL: alta (oltre il 90%) rispetto a 365 giorni, 1d]",terne,solo vende,contrario,2.4712677,-0.0085724
+"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], [mpt_summary rate_mean_q4: sale in 60 giorni, 1d], contrario di [d_obv_m, 48 candele, 1h]",terne,solo compra,segui,2.4712558,0.7169418
+hicp core_yoy: sale in 30 giorni,economia,compra e vende,contrario,2.4712198,1.3941456
+fondi su sofr_3m: sale in 3 giorni,posizioni COT,solo compra,segui,2.4712143,1.2041575
+"maggioranza di [flow_BTC in 1 sedute: alta (oltre il 50%) rispetto a 90 giorni, 1d], contrario di [dopo la sequenza --, 1h], contrario di [dal giorno 17 per 15 giorni, 1d]",terne,solo compra,segui,2.4712095,
+"[Keltner 20/1, fino alla media, 2h] d'accordo con [volatilità 24 alta o bassa su 200, 0.7, 1d]",coppie,solo compra,contrario,2.4708054,-0.6237313
+"maggioranza di [gap del CME oltre 0%, finché non si chiude, 1h], [dollaro che sale in 28 giorni, 0 settimane prima, 1d], contrario di [fib_rimbalzo, 24 candele, 8h]",terne,solo vende,contrario,2.4707546,-0.48702347
+"[Bollinger 100/3, fino alla media, 2h] contro [d_macd, 48 candele, 6h]",coppie,solo vende,contrario,2.4706895,-1.2103958
+"macd_incrocio, 12 candele",incroci e rotture,compra e vende,segui,2.470397,1.1022093
+"maggioranza di [dollaro che sale in 28 giorni, 0 settimane prima, 1d], contrario di [fib_rimbalzo, 24 candele, 8h], contrario di [Chronos-2, a 1 candele da 1d, solo se convinto, 1d]",terne,solo vende,contrario,2.470307,-0.38995588
+"[mossa del 5% in 12 ore, 168 ore, 1h] contro [flow_GBTC in 20 sedute: sopra la media di 90 giorni, 1d]",coppie,solo compra,contrario,2.4702144,
+"maggioranza di [fib_rimbalzo, 6 candele, 1h], [dopo la sessione europa, 12 ore, 1h], [50 finestre di 60 giorni più simili, a 1 giorni, 1d]",terne,compra e vende,contrario,2.4697845,-1.6863265
+"[MACD 5-26-5 istogramma che cresce, 1w] contro [Ultimate Oscillator, da 40/60 fino a 50, 1d]",coppie,compra e vende,segui,2.4697335,0.8218195
+"[ath_drawdown_1d giorni_dal_massimo: sopra la media di 200 giorni, 1d] d'accordo con [flow_GBTC in 20 sedute: sopra la media di 90 giorni, 1d]",coppie,solo compra,segui,2.469558,
+"[volume_estremo, 12 candele, 4h] contro [prezzo sopra KAMA 21, 6h]",coppie,solo compra,segui,2.4688098,-0.42906386
+"[CAN: Bitcoin contro la serie, sopra la media di 200 giorni, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.468524,1.59442
+"maggioranza di [squeeze che si apre, 24 candele, 1d], [CAN: Bitcoin contro la serie, sopra la media di 200 giorni, 1d], [fondi su gbp: sopra la media di 200 giorni, 1d]",terne,solo vende,segui,2.4684312,0.94084245
+"maggioranza di [gap del CME oltre 0%, finché non si chiude, 1h], [dollaro che sale in 28 giorni, 0 settimane prima, 1d], contrario di [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3%, 1d]",terne,solo vende,contrario,2.4684188,-0.18996897
+"[rame che sale in 91 giorni, 22 settimane prima, 1d] contro [attraversa un multiplo di 10000, 168 ore, 1h]",coppie,compra e vende,segui,2.4682994,-0.5787211
+"maggioranza di [ath_drawdown_1d giorni_dal_massimo: alta (oltre il 50%) rispetto a 90 giorni, 1d], [flow_BTC in 1 sedute: alta (oltre il 50%) rispetto a 90 giorni, 1d], [fib_rimbalzo, 24 candele, 8h]",terne,solo vende,segui,2.4682868,-0.6344861
+"[gap del CME oltre 0%, finché non si chiude, 1h] contro [alberi estremi su prezzo, a 1 giorni, tutto il passato, sempre, 1d]",coppie,solo vende,contrario,2.4678469,-0.26493835
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni, 1d], [dopo la sessione europa, 12 ore, 1h]",terne,compra e vende,contrario,2.4673848,0.19121838
+"[a_tutti, 48 candele, 2h] contro [prezzo oltre SMA 13 del 3%, 1h]",coppie,solo vende,segui,2.4672182,-0.5248089
+"[ombra lunga, 6 candele, 12h] d'accordo con [volatilità 168 alta o bassa su 1000, 0.9, 8h]",coppie,solo vende,segui,2.4667306,1.3089077
+"maggioranza di [a_tutti, 48 candele, 1h], [oltre pivot R1-S1 del settimana prima, 1h], contrario di [perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni, 1h]",terne,compra e vende,contrario,2.4666162,-0.8765434
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [macd_incrocio, 12 candele, 1w], [rottura delle prime 6 ore dalle 08 UTC, per 23 ore, 1h]",terne,compra e vende,contrario,2.4664755,1.1092632
+"[dopo la sessione america, 4 ore, 1h] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui,2.466425,-0.42538396
+"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], contrario di [a_tutti, 48 candele, 1h], [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3%, 1d]",terne,solo compra,segui,2.4663775,2.0776715
+"[Supertrend 7/1.5, 1w] d'accordo con [h10_RXI_N_B_SI: sale in 7 giorni, 1d]",coppie,solo vende,contrario,2.4661083,-2.1539912
+"maggioranza di [RSI 5, solo oltre 25/75, 1w], contrario di [a_tutti, 48 candele, 1h], contrario di [momento 14 oltre 1.5 sigma, 1w]",terne,compra e vende,segui,2.4656067,0.50772053
+"[a_tutti, 48 candele, 1h] contro [RSI 7, da 20/80 fino all'opposto, 2h]",coppie,compra e vende,contrario,2.4654021,-0.25418437
+"[voto di tutte le tendenze, oltre 60%, 1h] d'accordo con [CPI USA, direzione delle prime 4 ore per 168 ore, 1h]",coppie,compra e vende,contrario,2.4653022,-1.0330008
+"[nominale y20: alta (oltre il 50%) rispetto a 365 giorni, 1d] d'accordo con [slt_giappone for_lt_agcy_pos: sopra la media di 30 giorni, 1d]",coppie,solo compra,segui,2.4652574,1.7030541
+"maggioranza di [Keltner 20/1, fino alla media, 2h], [a_tutti, 48 candele, 1h], [Bollinger 20/2 al rientro, 4h, solo dalle 00 alle 04 UTC, 1h]",terne,compra e vende,contrario,2.465165,0.051159978
+"[flow_EZBC in 10 sedute: sopra la media di 90 giorni, 1d] contro [CPI USA, direzione delle prime 4 ore per 168 ore, 1h]",coppie,compra e vende,segui,2.46514,
+dvol_btc_1h close: sopra la media di 7 giorni,posizioni e flussi,compra e vende,segui,2.46469,1.124826
+"[ath_drawdown_1d giorni_dal_massimo: alta (oltre il 90%) rispetto a 730 giorni, 1d] d'accordo con [miner_1d emissione_usd: alta (oltre il 90%) rispetto a 90 giorni, 1d]",coppie,compra e vende,segui,2.4645336,0.30414462
+"maggioranza di [macd_incrocio, 12 candele, 1w], contrario di [presa di liquidità 20, 6 candele, 8h], [sussidi USA, da -48 a +0 ore, 1h]",terne,solo vende,segui,2.4644203,0.8416894
+"[fib_rimbalzo, 12 candele, 1w] d'accordo con [geopolitical_risk_daily GPRD: alta (oltre il 50%) rispetto a 90 giorni, 1d]",coppie,compra e vende,contrario,2.4640648,0.17021573
+"[fib_rimbalzo, 12 candele, 1w] d'accordo con [geopolitical_risk_daily GPRD: alta (oltre il 50%) rispetto a 90 giorni, 1d]",coppie,solo vende,contrario,2.4640648,0.46220672
+"maggioranza di [gap del CME oltre 0%, finché non si chiude, 1h], [dollaro che sale in 28 giorni, 0 settimane prima, 1d], [Power Law: sopra la media di 365 giorni, 1d]",terne,solo vende,contrario,2.464055,-0.16880345
+"maggioranza di [a_tutti, 48 candele, 1h], [4 candele uguali di fila, 3 candele, 1d], contrario di [perp_basis_1h funding_30d_pct: alta (oltre il 90%) rispetto a 90 giorni, 1h]",terne,solo vende,contrario,2.4631782,-0.44837856
+"[sopra la chiusura del mese prima, 1h] contro [Bollinger 10/2, fino alla media, 1h]",coppie,compra e vende,segui,2.4628072,-0.1992051
+hicp core_yoy: sale in 60 giorni,economia,compra e vende,contrario,2.462751,-0.22553726
+"[entro il 3% dal massimo o minimo di 80, 2h] contro [Donchian 5, sempre dentro, 1d]",coppie,solo vende,segui,2.46231,1.0703001
+"[Ichimoku 10-30-60 Tenkan-Kijun, 2h] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo compra,segui,2.4620621,1.1827171
+"maggioranza di [a_tutti, 48 candele, 1h], contrario di [macd_incrocio, 12 candele, 1w], [4 candele uguali di fila, 3 candele, 1d]",terne,solo vende,contrario,2.4614222,0.62959003
+"[a_tutti, 48 candele, 1h] d'accordo con [dollaro che sale in 28 giorni, 0 settimane prima, 1d]",coppie,compra e vende,contrario,2.4612381,-0.33927405

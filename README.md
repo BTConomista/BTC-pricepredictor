@@ -537,12 +537,13 @@ Osservazione importante: gli indicatori tecnici sono trasformazioni del prezzo e
 - **Multi-timeframe**: gli stessi strumenti su 1h, 4h, 1d, 1w, 1M. Un livello visibile sul settimanale dovrebbe pesare più di uno sull'orario.
 - **Esclusi per ora**: onde di Elliott e Wyckoff, perché troppo soggettivi per essere tradotti in regole automatiche senza enormi margini di interpretazione.
 
-**Stato al 28/12/2026.** L'elenco è stato provato quasi tutto, su candele da 1 ora a 1 mese.
+**Stato al 29/12/2026.** L'elenco è stato provato quasi tutto, su candele da 1 ora a 1 mese.
 
 - **V1** ([`analysis/backtest.md`](analysis/backtest.md)): medie, MACD, RSI, stocastico, Supertrend, ADX, Ichimoku, Bollinger, OBV, 14 tipi di supporto e resistenza contro livelli finti.
 - **V6** ([`analysis/backtest-v6/`](analysis/backtest-v6/README.md)): quasi tutte le funzioni di TA-Lib, candele, figure, armonici, divergenze, Fibonacci, trendline, volume profile, VWAP, confluenze, più timeframe (4 ore, giorno, settimana), da soli e combinati con gli altri dati.
 - **V7** ([`analysis/backtest-v7/`](analysis/backtest-v7/README.md)): CVD, candele orarie e mensili, estensioni di Fibonacci, numeri tondi, e gli stessi segnali su altri 125 mercati.
-- **Risultato:** su candele giornaliere e più lunghe nessuno strumento supera il confronto con la fortuna. Su candele orarie il prezzo tende a proseguire, ma il vantaggio è più piccolo dei costi e si sta spegnendo.
+- **V8** ([`analysis/backtest-v8/`](analysis/backtest-v8/README.md)): gli stessi strumenti come regole da seguire, con costi, stop e obiettivi, più Smart Money Concepts, sessioni, orari, sequenze di candele e 46 metodi famosi, da gennaio 2024 e su otto anni.
+- **Risultato:** su candele giornaliere e più lunghe nessuno strumento supera il confronto con la fortuna. Su candele orarie il prezzo tende a proseguire, ma il vantaggio è più piccolo dei costi e si sta spegnendo. L'unica eccezione è un modello che guarda da 6 a 24 ore avanti e compra di rado: dal 2018 copre i costi, da confermare dal vivo.
 
 ### 9.2 Come testarli in modo oggettivo
 
@@ -580,6 +581,14 @@ Stesso schema dello studio sulle medie, esteso ai livelli orizzontali:
 6. Ciò che supera i test diventa feature: distanza dal supporto e dalla resistenza più vicini, loro forza, confluenza.
 
 ### 9.5 Primi backtest
+
+**Backtest V8** (29/12/2026, quanti più metodi possibili da gennaio 2024 e quanto è probabile che siano coincidenze; esplorativo fino al 07/12/2025): [`analysis/backtest-v8/`](analysis/backtest-v8/README.md).
+
+- **5.567.518 metodi, da gennaio 2024 nessuno si distingue dalla fortuna.** Il migliore ha fatto +595% contro il +114% di chi tiene, ma se fossero tutti inutili il migliore farebbe almeno così bene 84 volte su 100.
+- **Su otto anni uno è interessante:** un modello a ore che compra solo quando è convinto. Dal 2018 +806% dopo i costi contro +551%, con cadute fino al 29% invece dell'82%; tra 2 e 5 probabilità su 100 che sia fortuna. Dal 2024 però +27% contro +114%.
+- **Bitcoin sale più del solito tra le 21 e le 23 UTC,** ma di circa lo 0,1%: i costi se lo mangiano.
+- **Metodi famosi:** 4 su 46 hanno battuto chi tiene dal 2024, nessuno in modo dimostrato.
+- **Prospettico:** il modello a ore è congelato e seguito dal 30/12/2026: [`ULTIMA.md`](analysis/backtest-v8/prospettico/ULTIMA.md).
 
 **Backtest V7** (28/12/2026, dati mai usati prima e un solo simulatore per tutte le previsioni; esplorativo fino al 07/12/2025): [`analysis/backtest-v7/`](analysis/backtest-v7/README.md).
 

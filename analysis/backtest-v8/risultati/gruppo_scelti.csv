@@ -1,0 +1,251 @@
+anno,posto,metodo,famiglia,versione,verso
+2021,1,PAYEMS crescita recente: sopra la media di 30 giorni,economia (versioni dell'epoca),compra e vende,contrario
+2021,2,NG_F: sale in 30 giorni,altri mercati,compra e vende,contrario
+2021,3,"Donchian 20, 4h, contrario, stop 2%, obiettivo 12%",stop e obiettivi,solo compra,contrario
+2021,4,"[rottura delle prime 48 ore della settimana, 1h] d'accordo con [gradient boosting su prezzo, a 1 giorni, ultimi 2 anni, solo se convinto 3%, 1d]",coppie,compra e vende,segui
+2021,5,fondi su natgas: sale in 7 giorni,posizioni COT,compra e vende,contrario
+2021,6,"[fondi su gbp: sopra la media di 200 giorni, 1d] contro [PAYEMS crescita recente: sopra la media di 90 giorni, 1d]",coppie,solo compra,segui
+2021,7,"[MACD 5-26-5 istogramma che cresce, 1w] d'accordo con [gradient boosting su prezzo, a 1 giorni, ultimi 2 anni, solo se convinto 3%, 1d]",coppie,compra e vende,segui
+2021,8,"maggioranza di [stocastico 50 K sopra D, 12h], [Bollinger 100/3, fino alla media, 8h], [bandiera, 48 candele, 6h]",terne,compra e vende,segui
+2021,9,"[M2SL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] d'accordo con [volatilità 168 alta o bassa su 1000, 0.9, 8h]",coppie,compra e vende,segui
+2021,10,"[ritorno sull'order block 5, 24 candele, 1w] contro [prezzo oltre SMA 13 del 3%, 1h]",coppie,compra e vende,segui
+2021,11,"[MACD 5-26-5 istogramma che cresce, 1w] contro [PAYEMS crescita recente: sopra la media di 90 giorni, 1d]",coppie,compra e vende,segui
+2021,12,"[alberi estremi su prezzo, a 1 giorni, tutto il passato, sempre, 1d] contro [ombra lunga, 6 candele, 1d]",coppie,compra e vende,segui
+2021,13,"[MACD 5-26-5 istogramma che cresce, 1w] d'accordo con [Pi Cycle: alta (oltre il 50%) rispetto a 90 giorni, 1d]",coppie,compra e vende,segui
+2021,14,"[prezzo oltre SMA 13 del 3%, 1h] d'accordo con [PAYEMS crescita recente: sopra la media di 90 giorni, 1d]",coppie,compra e vende,contrario
+2021,15,"[MACD 5-39-5 istogramma che cresce, 12h] contro [c_marubozu, 12 candele, 1w]",coppie,solo vende,segui
+2021,16,"Keltner 10/1.5, fino alla media",Keltner e squeeze,compra e vende,segui
+2021,17,"[MACD 5-26-5 istogramma che cresce, 1w] d'accordo con [volatilità 24 alta o bassa su 200, 0.5, 12h]",coppie,compra e vende,segui
+2021,18,"[MACD 8-13-5 istogramma che cresce, 6h] d'accordo con [gestori su cme_jpy: sale in 3 giorni, 1d]",coppie,compra e vende,contrario
+2021,19,"[volatilità 24 alta o bassa su 200, 0.5, 12h] contro [ombra lunga, 6 candele, 1d]",coppie,compra e vende,segui
+2021,20,"[Mayer: sale in 90 giorni, 1d] d'accordo con [open interest di corn: alta (oltre il 80%) rispetto a 730 giorni, 1d]",coppie,solo vende,contrario
+2021,21,"alberi estremi su prezzo, a 1 giorni, ultimi 2 anni, sempre",apprendimento automatico,compra e vende,segui
+2021,22,"[analisi discriminante sulle ore, a 1 ore, finché non è convinto del contrario 5%, 1h] contro [PAYEMS crescita recente: sopra la media di 90 giorni, 1d]",coppie,compra e vende,segui
+2021,23,"[2 candele uguali di fila, 24 candele, 2h] d'accordo con [ombra lunga, 6 candele, 1d]",coppie,solo vende,contrario
+2021,24,"[Ichimoku 10-30-60 Tenkan-Kijun, 2h] contro [dopo la sequenza ++, 12h]",coppie,solo vende,segui
+2021,25,"rete neurale su prezzo e calendario, a 1 giorni, tutto il passato, solo se convinto 3%",apprendimento automatico,solo compra,segui
+2021,26,"[CMO 10, da -50/50 fino a 0, 12h] contro [mossa di 2 sigma in 12 ore, 12 ore, 1h]",coppie,compra e vende,segui
+2021,27,CPILFESL crescita annua: alta (oltre il 50%) rispetto a 365 giorni,economia (versioni dell'epoca),compra e vende,contrario
+2021,28,perp_basis_1h premium_close: positiva,posizioni e flussi,solo vende,contrario
+2021,29,"[Ichimoku 9-26-52 Tenkan-Kijun, 1h] contro [rottura delle prime 48 ore della settimana, 1h]",coppie,compra e vende,contrario
+2021,30,PAYEMS crescita recente: sale in 30 giorni,economia (versioni dell'epoca),solo vende,contrario
+2021,31,open interest di ust_10y: sopra la media di 90 giorni,posizioni COT,compra e vende,contrario
+2021,32,"maggioranza di [triangolo_discendente, 48 candele, 4h], contrario di [CAN: Bitcoin contro la serie, sopra la media di 200 giorni, 1d], contrario di [4 candele uguali di fila, 3 candele, 1d]",terne,solo vende,contrario
+2021,33,"[UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni, 1d] d'accordo con [ombra lunga, 6 candele, 1d]",coppie,solo vende,contrario
+2021,34,"[volatilità 24 alta o bassa su 200, 0.5, 12h] contro [PAYEMS crescita recente: sopra la media di 90 giorni, 1d]",coppie,compra e vende,segui
+2021,35,"[presa di liquidità 100, 12 candele, 1d] d'accordo con [SAR 0.02/0.3, 4h]",coppie,compra e vende,contrario
+2021,36,"candela di 2 ATR, 3 candele",candele semplici,compra e vende,segui
+2021,37,"[bitcoin_10_lingue fr: sale in 14 giorni, 1d] d'accordo con [volatilità 168 alta o bassa su 1000, 0.9, 8h]",coppie,compra e vende,segui
+2021,38,"[bandiera, 48 candele, 6h] d'accordo con [entro il 10% dal massimo o minimo di 5, 1w]",coppie,solo compra,segui
+2021,39,"[50 finestre di 20 giorni più simili, a 7 giorni, 1d] d'accordo con [ritorno sull'order block 5, 24 candele, 1w]",coppie,compra e vende,segui
+2021,40,"[spread s5s30: alta (oltre il 50%) rispetto a 365 giorni, 1d] contro [ombra lunga, 6 candele, 1d]",coppie,compra e vende,segui
+2021,41,"maggioranza di [temi_inglese ethereum: sale in 30 giorni, 1d], [4 candele uguali di fila, 3 candele, 1d], [RSAFS crescita annua: sopra la media di 90 giorni, 1d]",terne,solo compra,segui
+2021,42,"[prezzo oltre SMA 13 del 3%, 1h] d'accordo con [momento 4 oltre 0.5 sigma, 1h]",coppie,solo vende,contrario
+2021,43,"[rottura delle prime 1 ore dalle 20 UTC, per 8 ore, 1h] contro [volatilità 168 alta o bassa su 1000, 0.7, 1h]",coppie,solo vende,contrario
+2021,44,"[voto dei segnali di tendenza a 1d, oltre 99%, 1h] contro [Bollinger 20/2.5, fino alla media, 1h]",coppie,compra e vende,segui
+2021,45,"volume oltre 5 volte il solito, 12 candele",volumi,compra e vende,segui
+2021,46,"[marzo-agosto, 1d] d'accordo con [volatilità 168 alta o bassa su 1000, 0.9, 8h]",coppie,solo compra,segui
+2021,47,"[bandiera, 48 candele, 6h] contro [sar_giro, 24 candele, 6h]",coppie,solo compra,segui
+2021,48,spread s2s10: alta (oltre il 90%) rispetto a 730 giorni,tassi,compra e vende,segui
+2021,49,"RSI 14 a 30/70, 4h, segui, stop 12%, obiettivo 2%",stop e obiettivi,compra e vende,contrario
+2021,50,entro il 1% dal massimo o minimo di 55,Donchian e massimi,compra e vende,segui
+2022,1,metrics_btcusdt_4h account_ls_ratio: sale in 0.333333 giorni,posizioni e flussi,compra e vende,contrario
+2022,2,fondi su natgas: sale in 7 giorni,posizioni COT,compra e vende,contrario
+2022,3,"[Mayer: sale in 90 giorni, 1d] d'accordo con [open interest di corn: alta (oltre il 80%) rispetto a 730 giorni, 1d]",coppie,solo vende,contrario
+2022,4,"[Ichimoku 9-26-52 Tenkan-Kijun, 1h] contro [DI 28 con ADX sotto 25, 1d]",coppie,solo compra,contrario
+2022,5,"[volatilità 168 alta o bassa su 1000, 0.9, 8h] contro [nominale m3: sopra la media di 90 giorni, 1d]",coppie,compra e vende,segui
+2022,6,"[momento 4 oltre 0.5 sigma, 1h] d'accordo con [squeeze che si apre, 24 candele, 12h]",coppie,solo vende,contrario
+2022,7,"Donchian 20, 4h, segui, stop 12%, obiettivo 2%",stop e obiettivi,solo vende,segui
+2022,8,"[DI 28 con ADX sotto 30, 8h] d'accordo con [DI 28 con ADX sotto 25, 1d]",coppie,compra e vende,segui
+2022,9,yc_aaa_5Y: sale in 365 giorni,tassi,compra e vende,contrario
+2022,10,"[MACD 5-26-5 istogramma che cresce, 1w] d'accordo con [volatilità 24 alta o bassa su 200, 0.5, 12h]",coppie,compra e vende,segui
+2022,11,metrics_btcusdt_4h account_ls_ratio: sopra la media di 7 giorni,posizioni e flussi,compra e vende,contrario
+2022,12,CPILFESL crescita annua: alta (oltre il 50%) rispetto a 365 giorni,economia (versioni dell'epoca),compra e vende,contrario
+2022,13,"[alberi estremi su prezzo, a 1 giorni, tutto il passato, sempre, 1d] contro [ombra lunga, 6 candele, 1d]",coppie,compra e vende,segui
+2022,14,fondi su natgas: sopra la media di 30 giorni,posizioni COT,compra e vende,contrario
+2022,15,"[bitcoin_10_lingue fr: sale in 14 giorni, 1d] d'accordo con [volatilità 168 alta o bassa su 1000, 0.9, 8h]",coppie,compra e vende,segui
+2022,16,"[MACD 5-26-5 istogramma che cresce, 1w] contro [PAYEMS crescita recente: sopra la media di 90 giorni, 1d]",coppie,compra e vende,segui
+2022,17,"[nominale m3: sopra la media di 90 giorni, 1d] d'accordo con [PAYEMS crescita recente: sopra la media di 90 giorni, 1d]",coppie,solo vende,contrario
+2022,18,"[alberi estremi su prezzo, a 1 giorni, tutto il passato, sempre, 1d] contro [ombra lunga, 6 candele, 1d]",coppie,solo compra,segui
+2022,19,"[DI 28 con ADX sotto 25, 1d] d'accordo con [gradient boosting su prezzo, a 1 giorni, ultimi 2 anni, solo se convinto 3%, 1d]",coppie,compra e vende,segui
+2022,20,metrics_btcusdt_4h account_ls_ratio: sale in 0.333333 giorni,posizioni e flussi,solo vende,contrario
+2022,21,"[MACD 5-39-5 istogramma che cresce, 12h] contro [c_marubozu, 12 candele, 1w]",coppie,solo vende,segui
+2022,22,"[ritorno sull'order block 5, 24 candele, 1w] contro [nominale m3: sopra la media di 90 giorni, 1d]",coppie,compra e vende,segui
+2022,23,"RSI 14 a 30/70, 4h, segui, stop 12%, obiettivo 2%",stop e obiettivi,compra e vende,contrario
+2022,24,"[mossa di 1 sigma in 12 ore, 24 ore, 1h] contro [DI 28 con ADX sotto 30, 8h]",coppie,compra e vende,contrario
+2022,25,"[Chronos-2, a 7 candele da 1d, solo se convinto, 1d] d'accordo con [Bollinger 30/3, fino alla media, 1h]",coppie,compra e vende,contrario
+2022,26,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni,posizioni COT,compra e vende,segui
+2022,27,"mossa del 15% in 72 ore, 12 ore",dopo una mossa forte,solo vende,contrario
+2022,28,"[volatilità 24 alta o bassa su 200, 0.5, 12h] contro [PAYEMS crescita recente: sopra la media di 90 giorni, 1d]",coppie,compra e vende,segui
+2022,29,"[CCI 20, da -100/100 fino a 0, 1d] contro [Ichimoku 9-26-52 Tenkan-Kijun, 1h]",coppie,compra e vende,segui
+2022,30,"[volatilità 24 alta o bassa su 200, 0.5, 12h] contro [ombra lunga, 6 candele, 1d]",coppie,compra e vende,segui
+2022,31,"[Ichimoku 9-26-52 Tenkan-Kijun, 1h] contro [rottura delle prime 48 ore della settimana, 1h]",coppie,compra e vende,contrario
+2022,32,"[prezzo con volumi in calo 20, 2h] d'accordo con [lightning_network channel_count: alta (oltre il 80%) rispetto a 90 giorni, 1d]",coppie,compra e vende,contrario
+2022,33,"[presa di liquidità 100, 12 candele, 8h] d'accordo con [squeeze che si apre, 12 candele, 1h]",coppie,compra e vende,contrario
+2022,34,"[RSAFS crescita recente: sale in 90 giorni, 1d] d'accordo con [PAYEMS crescita recente: sopra la media di 90 giorni, 1d]",coppie,compra e vende,contrario
+2022,35,"[marzo-agosto, 1d] d'accordo con [volatilità 168 alta o bassa su 1000, 0.9, 8h]",coppie,solo compra,segui
+2022,36,"gradient boosting sulle ore, a 12 ore, solo se convinto 5%",apprendimento automatico,solo compra,segui
+2022,37,"RSI 3, solo oltre 10/90",RSI,solo compra,segui
+2022,38,"a_tutti, 12 candele",armonici,solo vende,segui
+2022,39,"[DI 28 con ADX sotto 30, 8h] contro [Donchian 5, sempre dentro, 1d]",coppie,solo vende,segui
+2022,40,"[MACD 5-26-5 istogramma che cresce, 1w] contro [nominale m3: sopra la media di 90 giorni, 1d]",coppie,compra e vende,segui
+2022,41,"[ombra lunga, 6 candele, 1d] d'accordo con [sar_giro, 24 candele, 6h]",coppie,solo vende,contrario
+2022,42,metrics_btcusdt_4h account_ls_ratio: sale in 3 giorni,posizioni e flussi,solo vende,contrario
+2022,43,metrics_btcusdt_4h account_ls_ratio: sale in 7 giorni,posizioni e flussi,compra e vende,contrario
+2022,44,h10_JRXWTFB_N_M: sale in 90 giorni,liquidità e cambi,compra e vende,contrario
+2022,45,"[MACD 5-26-5 istogramma che cresce, 1w] contro [IRLTLT01DEM156N: sopra la media di 30 giorni, 1d]",coppie,compra e vende,segui
+2022,46,"[presa di liquidità 100, 12 candele, 1d] contro [Bollinger 30/3, fino alla media, 1h]",coppie,compra e vende,segui
+2022,47,"[Donchian 5, sempre dentro, 1d] d'accordo con [PAYEMS crescita recente: sopra la media di 90 giorni, 1d]",coppie,compra e vende,contrario
+2022,48,"[DI 28 con ADX sotto 30, 8h] contro [mossa di 1 sigma in 4 ore, 168 ore, 1h]",coppie,compra e vende,segui
+2022,49,perp_basis_1h basis_mark_index_pct: sale in 0.166667 giorni,posizioni e flussi,solo compra,segui
+2022,50,"[albero su folla e on-chain, a 3 giorni, tutto il passato, sempre, 1d] contro [ombra lunga, 6 candele, 1d]",coppie,solo compra,segui
+2023,1,"[Mayer: sale in 90 giorni, 1d] d'accordo con [open interest di corn: alta (oltre il 80%) rispetto a 730 giorni, 1d]",coppie,solo vende,contrario
+2023,2,"[M2SL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d] d'accordo con [volatilità 168 alta o bassa su 1000, 0.9, 8h]",coppie,compra e vende,segui
+2023,3,yc_aaa_5Y: sale in 365 giorni,tassi,compra e vende,contrario
+2023,4,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni,posizioni COT,compra e vende,segui
+2023,5,metrics_btcusdt_4h account_ls_ratio: sale in 0.333333 giorni,posizioni e flussi,compra e vende,contrario
+2023,6,"[macd_incrocio, 12 candele, 1w] d'accordo con [ritorno sull'order block 5, 24 candele, 1w]",coppie,compra e vende,segui
+2023,7,"[nominale m3: sopra la media di 90 giorni, 1d] d'accordo con [PAYEMS crescita recente: sopra la media di 90 giorni, 1d]",coppie,solo vende,contrario
+2023,8,"[alberi estremi su prezzo, a 1 giorni, tutto il passato, sempre, 1d] contro [ombra lunga, 6 candele, 1d]",coppie,solo compra,segui
+2023,9,"[Ichimoku 9-26-52 Tenkan-Kijun, 1h] contro [DI 28 con ADX sotto 25, 1d]",coppie,solo compra,contrario
+2023,10,h10_JRXWTFB_N_M: sale in 90 giorni,liquidità e cambi,compra e vende,contrario
+2023,11,"[MACD 5-26-5 istogramma che cresce, 1w] contro [nominale m3: sopra la media di 90 giorni, 1d]",coppie,compra e vende,segui
+2023,12,"[bitcoin_10_lingue fr: sale in 14 giorni, 1d] d'accordo con [volatilità 168 alta o bassa su 1000, 0.9, 8h]",coppie,compra e vende,segui
+2023,13,"[momento 3 oltre 1 sigma, 6h] contro [media di 2 anni: alta (oltre il 90%) rispetto a 90 giorni, 1d]",coppie,compra e vende,contrario
+2023,14,"[sofr p1: alta (oltre il 50%) rispetto a 730 giorni, 1d] contro [fear_greed: alta (oltre il 50%) rispetto a 90 giorni, 1d]",coppie,compra e vende,contrario
+2023,15,"[ritorno sull'order block 5, 24 candele, 1w] contro [prezzo oltre SMA 13 del 3%, 1h]",coppie,compra e vende,segui
+2023,16,CPILFESL crescita annua: alta (oltre il 50%) rispetto a 365 giorni,economia (versioni dell'epoca),compra e vende,contrario
+2023,17,"[Chronos-2, a 7 candele da 1d, solo se convinto, 1d] d'accordo con [Bollinger 30/3, fino alla media, 1h]",coppie,compra e vende,contrario
+2023,18,"[sopra l'apertura del settimana, 1h] contro [CIFR: sale in 365 giorni, 1d]",coppie,solo compra,contrario
+2023,19,"[DI 28 con ADX sotto 25, 1d] d'accordo con [alberi estremi su prezzo, a 1 giorni, tutto il passato, sempre, 1d]",coppie,compra e vende,segui
+2023,20,"[MACD 5-26-5 istogramma che cresce, 1w] d'accordo con [volatilità 24 alta o bassa su 200, 0.5, 12h]",coppie,compra e vende,segui
+2023,21,"[MACD 5-26-5 istogramma che cresce, 1w] contro [IRLTLT01DEM156N: sopra la media di 30 giorni, 1d]",coppie,compra e vende,segui
+2023,22,"[IRLTLT01DEM156N: sopra la media di 30 giorni, 1d] contro [volatilità 168 alta o bassa su 1000, 0.9, 8h]",coppie,compra e vende,contrario
+2023,23,"[DI 28 con ADX sotto 25, 1d] d'accordo con [ath_drawdown_1d drawdown_pct: sale in 365 giorni, 1d]",coppie,compra e vende,segui
+2023,24,"[presa di liquidità 100, 12 candele, 1d] contro [Bollinger 30/3, fino alla media, 1h]",coppie,compra e vende,segui
+2023,25,fondi su natgas: sale in 7 giorni,posizioni COT,compra e vende,contrario
+2023,26,open interest di gbp: alta (oltre il 90%) rispetto a 730 giorni,posizioni COT,compra e vende,contrario
+2023,27,"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni, 1d], [ath_drawdown_1d drawdown_pct: sopra la media di 200 giorni, 1d]",terne,solo compra,segui
+2023,28,IRLTLT01DEM156N: alta (oltre il 80%) rispetto a 730 giorni,economia,compra e vende,contrario
+2023,29,T10Y2Y: sale in 60 giorni,economia,compra e vende,segui
+2023,30,soma cmbs: alta (oltre il 90%) rispetto a 730 giorni,tassi,compra e vende,segui
+2023,31,"[nominale m3: sopra la media di 90 giorni, 1d] d'accordo con [PAYEMS crescita recente: sopra la media di 90 giorni, 1d]",coppie,compra e vende,contrario
+2023,32,metrics_btcusdt_4h top_trader_account_ls_ratio: sale in 0.333333 giorni,posizioni e flussi,compra e vende,contrario
+2023,33,"doppio_m, 48 candele",figure,compra e vende,segui
+2023,34,"[alberi estremi su prezzo, a 1 giorni, tutto il passato, sempre, 1d] contro [ombra lunga, 6 candele, 1d]",coppie,compra e vende,segui
+2023,35,"maggioranza di [mossa di 1 sigma in 12 ore, 24 ore, 1h], [miner_1d hashprice_usd_ph_giorno: alta (oltre il 90%) rispetto a 730 giorni, 1d], contrario di [RSI 21, da 30/70 fino all'opposto, 12h]",terne,solo compra,contrario
+2023,36,"[CIFR: sale in 365 giorni, 1d] contro [RSI 7, da 20/80 fino all'opposto, 2h]",coppie,compra e vende,segui
+2023,37,"[MACD 5-26-5 istogramma che cresce, 1w] d'accordo con [Pi Cycle: alta (oltre il 50%) rispetto a 90 giorni, 1d]",coppie,compra e vende,segui
+2023,38,CPIAUCSL crescita annua: sale in 365 giorni,economia (versioni dell'epoca),compra e vende,contrario
+2023,39,h10_JRXWTFB_N_M: alta (oltre il 90%) rispetto a 90 giorni,liquidità e cambi,compra e vende,contrario
+2023,40,"[ritorno sull'order block 5, 24 candele, 1w] d'accordo con [Pi Cycle: sopra la media di 200 giorni, 1d]",coppie,compra e vende,segui
+2023,41,"[reale y7: sopra la media di 200 giorni, 1d] contro [MACD 5-26-5 istogramma che cresce, 1w]",coppie,solo vende,contrario
+2023,42,"[voto dei segnali di tendenza a 1h, oltre 99%, 1h] d'accordo con [bandiera, 48 candele, 6h]",coppie,solo vende,contrario
+2023,43,"RSI 3, solo oltre 10/90",RSI,solo compra,segui
+2023,44,"[MACD 5-26-5 istogramma che cresce, 1w] d'accordo con [volatilità 168 alta o bassa su 1000, 0.9, 8h]",coppie,compra e vende,segui
+2023,45,"[MACD 5-39-5 istogramma che cresce, 12h] contro [c_marubozu, 12 candele, 1w]",coppie,solo vende,segui
+2023,46,"[ARS_X: sale in 7 giorni, secondo la correlazione, 1d] d'accordo con [usdt_usd_1h close: sopra la media di 30 giorni, 1h]",coppie,compra e vende,segui
+2023,47,DGS3: sale in 30 giorni,economia,compra e vende,contrario
+2023,48,fondi su natgas: sopra la media di 30 giorni,posizioni COT,compra e vende,contrario
+2023,49,"[CCI 20, da -100/100 fino a 0, 1d] contro [mossa di 1 sigma in 12 ore, 24 ore, 1h]",coppie,solo vende,segui
+2023,50,"[IRLTLT01DEM156N: sopra la media di 30 giorni, 1d] contro [volatilità 168 alta o bassa su 1000, 0.9, 8h]",coppie,solo compra,contrario
+2024,1,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni,posizioni COT,compra e vende,segui
+2024,2,"[alberi estremi su prezzo, a 1 giorni, tutto il passato, sempre, 1d] contro [ombra lunga, 6 candele, 1d]",coppie,solo compra,segui
+2024,3,"[momento 3 oltre 1 sigma, 6h] contro [media di 2 anni: alta (oltre il 90%) rispetto a 90 giorni, 1d]",coppie,compra e vende,contrario
+2024,4,metrics_btcusdt_4h account_ls_ratio: sopra la media di 200 giorni,posizioni e flussi,compra e vende,contrario
+2024,5,CPILFESL crescita annua: alta (oltre il 50%) rispetto a 365 giorni,economia (versioni dell'epoca),compra e vende,contrario
+2024,6,"[volatilità 168 alta o bassa su 1000, 0.9, 8h] contro [nominale m3: sopra la media di 90 giorni, 1d]",coppie,compra e vende,segui
+2024,7,"[Mayer: sale in 90 giorni, 1d] d'accordo con [open interest di corn: alta (oltre il 80%) rispetto a 730 giorni, 1d]",coppie,solo vende,contrario
+2024,8,"[nominale m3: sopra la media di 90 giorni, 1d] d'accordo con [PAYEMS crescita recente: sopra la media di 90 giorni, 1d]",coppie,solo vende,contrario
+2024,9,yc_aaa_5Y: sale in 365 giorni,tassi,compra e vende,contrario
+2024,10,"[Ichimoku 9-26-52 Tenkan-Kijun, 1h] contro [DI 28 con ADX sotto 25, 1d]",coppie,solo compra,contrario
+2024,11,"[ARS_X: sale in 7 giorni, secondo la correlazione, 1d] d'accordo con [DI 28 con ADX sotto 25, 1d]",coppie,compra e vende,segui
+2024,12,metrics_btcusdt_4h account_ls_ratio: alta (oltre il 90%) rispetto a 30 giorni,posizioni e flussi,compra e vende,contrario
+2024,13,"RSI 3, solo oltre 10/90",RSI,solo compra,segui
+2024,14,"[DI 28 con ADX sotto 25, 1d] d'accordo con [alberi estremi su prezzo, a 1 giorni, tutto il passato, sempre, 1d]",coppie,compra e vende,segui
+2024,15,"[ath_drawdown_1d drawdown_pct: sopra la media di 200 giorni, 1d] d'accordo con [ritorno sull'order block 5, 24 candele, 1w]",coppie,compra e vende,segui
+2024,16,h10_JRXWTFB_N_M: sale in 90 giorni,liquidità e cambi,compra e vende,contrario
+2024,17,"fair value gap grande, 3 candele",Smart Money Concepts,compra e vende,segui
+2024,18,"doppio_m, 48 candele",figure,compra e vende,segui
+2024,19,"[MACD 5-26-5 istogramma che cresce, 1w] d'accordo con [volatilità 24 alta o bassa su 200, 0.5, 12h]",coppie,compra e vende,segui
+2024,20,"[IRLTLT01DEM156N: sopra la media di 30 giorni, 1d] contro [volatilità 168 alta o bassa su 1000, 0.9, 8h]",coppie,compra e vende,contrario
+2024,21,metrics_btcusdt_4h account_ls_ratio: sale in 0.333333 giorni,posizioni e flussi,compra e vende,contrario
+2024,22,open interest di gbp: sale in 180 giorni,posizioni COT,compra e vende,contrario
+2024,23,"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni, 1d], [ath_drawdown_1d drawdown_pct: sopra la media di 200 giorni, 1d]",terne,solo compra,segui
+2024,24,CPIAUCSL crescita annua: sale in 365 giorni,economia (versioni dell'epoca),compra e vende,contrario
+2024,25,"[MACD 5-26-5 istogramma che cresce, 1w] d'accordo con [volatilità 168 alta o bassa su 1000, 0.9, 8h]",coppie,compra e vende,segui
+2024,26,"[MACD 5-26-5 istogramma che cresce, 1w] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui
+2024,27,"[MACD 5-26-5 istogramma che cresce, 1w] contro [nominale m3: sopra la media di 90 giorni, 1d]",coppie,compra e vende,segui
+2024,28,"maggioranza di [UNRATE livello: alta (oltre il 50%) rispetto a 365 giorni, 1d], [4 candele uguali di fila, 3 candele, 1d], [RSAFS crescita annua: sopra la media di 90 giorni, 1d]",terne,solo compra,segui
+2024,29,"[ARS_X: sale in 7 giorni, secondo la correlazione, 1d] d'accordo con [usdt_usd_1h close: sopra la media di 30 giorni, 1h]",coppie,compra e vende,segui
+2024,30,fondi su natgas: sale in 7 giorni,posizioni COT,compra e vende,contrario
+2024,31,"[mossa di 1 sigma in 12 ore, 24 ore, 1h] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario
+2024,32,"[bitcoin_10_lingue fr: sale in 14 giorni, 1d] d'accordo con [volatilità 168 alta o bassa su 1000, 0.9, 8h]",coppie,compra e vende,segui
+2024,33,NG_F: sale in 30 giorni,altri mercati,compra e vende,contrario
+2024,34,metrics_btcusdt_4h account_ls_ratio: sopra la media di 200 giorni,posizioni e flussi,solo compra,contrario
+2024,35,"[volatilità 24 alta o bassa su 200, 0.5, 12h] contro [ombra lunga, 6 candele, 1d]",coppie,compra e vende,segui
+2024,36,"maggioranza di [voto dei segnali di tendenza a 1h, oltre 99%, 1h], contrario di [rete neurale piccola su prezzo e calendario, a 3 giorni, ultimi 2 anni, solo se convinto 3%, 1d], [bandiera, 48 candele, 6h]",terne,solo vende,contrario
+2024,37,"[presa di liquidità 100, 12 candele, 1d] contro [h10_RXI_N_B_KO: sale in 7 giorni, 1d]",coppie,compra e vende,contrario
+2024,38,"[alberi estremi su prezzo, a 1 giorni, tutto il passato, sempre, 1d] contro [ombra lunga, 6 candele, 1d]",coppie,compra e vende,segui
+2024,39,"[MACD 5-39-5 istogramma che cresce, 12h] contro [c_marubozu, 12 candele, 1w]",coppie,solo vende,segui
+2024,40,"[RSAFS crescita recente: sale in 90 giorni, 1d] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario
+2024,41,DGS3: sale in 30 giorni,economia,compra e vende,contrario
+2024,42,"[voto dei segnali di tendenza a 1h, oltre 99%, 1h] d'accordo con [bandiera, 48 candele, 6h]",coppie,solo vende,contrario
+2024,43,"[Ichimoku 9-26-52 nuvola, 4h] contro [usdt_usd_1h close: sopra la media di 30 giorni, 1h]",coppie,compra e vende,contrario
+2024,44,"[sopra l'ultimo multiplo di 10000 attraversato, 1h] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario
+2024,45,"[MACD 5-26-5 istogramma che cresce, 1w] d'accordo con [Pi Cycle: alta (oltre il 50%) rispetto a 90 giorni, 1d]",coppie,compra e vende,segui
+2024,46,"[DI 28 con ADX sotto 25, 1d] d'accordo con [ath_drawdown_1d drawdown_pct: sale in 365 giorni, 1d]",coppie,solo vende,segui
+2024,47,"Bayes ingenuo su posizioni, a 1 giorni, ultimi 2 anni, solo se convinto 3%",apprendimento automatico,compra e vende,segui
+2024,48,"[Power Law: alta (oltre il 90%) rispetto a 365 giorni, 1d] contro [accumulazione sopra la media 20, 6h]",coppie,compra e vende,segui
+2024,49,fondi su sp500_emini: sale in 180 giorni,posizioni COT,compra e vende,segui
+2024,50,"Bollinger 20/2 al rientro, 4h, contrario, stop 3%, obiettivo 20%",stop e obiettivi,compra e vende,segui
+2025,1,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni,posizioni COT,compra e vende,segui
+2025,2,"[momento 3 oltre 1 sigma, 6h] contro [media di 2 anni: alta (oltre il 90%) rispetto a 90 giorni, 1d]",coppie,compra e vende,contrario
+2025,3,yc_aaa_5Y: sale in 365 giorni,tassi,compra e vende,contrario
+2025,4,CPILFESL crescita annua: alta (oltre il 50%) rispetto a 365 giorni,economia (versioni dell'epoca),compra e vende,contrario
+2025,5,"[ARS_X: sale in 7 giorni, secondo la correlazione, 1d] d'accordo con [usdt_usd_1h close: sopra la media di 30 giorni, 1h]",coppie,compra e vende,segui
+2025,6,"[usdt_usd_1h close: sopra la media di 30 giorni, 1h] contro [Donchian 5, sempre dentro, 1d]",coppie,compra e vende,segui
+2025,7,open interest di gbp: sale in 180 giorni,posizioni COT,compra e vende,contrario
+2025,8,metrics_btcusdt_4h top_trader_account_ls_ratio: alta (oltre il 80%) rispetto a 7 giorni,posizioni e flussi,compra e vende,contrario
+2025,9,"[ARS_X: sale in 7 giorni, secondo la correlazione, 1d] d'accordo con [DI 28 con ADX sotto 25, 1d]",coppie,compra e vende,segui
+2025,10,metrics_btcusdt_4h account_ls_ratio: sopra la media di 200 giorni,posizioni e flussi,compra e vende,contrario
+2025,11,"[volatilità 168 alta o bassa su 1000, 0.9, 8h] contro [nominale m3: sopra la media di 90 giorni, 1d]",coppie,compra e vende,segui
+2025,12,"[DI 28 con ADX sotto 25, 1d] d'accordo con [alberi estremi su prezzo, a 1 giorni, tutto il passato, sempre, 1d]",coppie,compra e vende,segui
+2025,13,"RSI 3, solo oltre 10/90",RSI,solo compra,segui
+2025,14,metrics_btcusdt_4h account_ls_ratio: alta (oltre il 80%) rispetto a 30 giorni,posizioni e flussi,compra e vende,contrario
+2025,15,"[nominale m3: sopra la media di 90 giorni, 1d] d'accordo con [PAYEMS crescita recente: sopra la media di 90 giorni, 1d]",coppie,solo vende,contrario
+2025,16,"[Mayer: sale in 90 giorni, 1d] d'accordo con [open interest di corn: alta (oltre il 80%) rispetto a 730 giorni, 1d]",coppie,solo vende,contrario
+2025,17,"maggioranza di [logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d], [4 candele uguali di fila, 3 candele, 1d], [ath_drawdown_1d drawdown_pct: sopra la media di 200 giorni, 1d]",terne,solo compra,segui
+2025,18,NG_F: sale in 30 giorni,altri mercati,compra e vende,contrario
+2025,19,"[MACD 5-26-5 istogramma che cresce, 1w] contro [fib_rimbalzo, 12 candele, 1w]",coppie,solo compra,segui
+2025,20,"[CPIAUCSL crescita recente: sale in 60 giorni, 1d] contro [fib_rimbalzo, 12 candele, 1w]",coppie,solo compra,segui
+2025,21,"[MACD 5-26-5 istogramma che cresce, 1w] contro [nominale m3: sopra la media di 90 giorni, 1d]",coppie,compra e vende,segui
+2025,22,h10_JRXWTFB_N_M: sale in 90 giorni,liquidità e cambi,compra e vende,contrario
+2025,23,"[Ichimoku 9-26-52 Tenkan-Kijun, 1h] contro [DI 28 con ADX sotto 25, 1d]",coppie,solo compra,contrario
+2025,24,fondi su natgas: sopra la media di 30 giorni,posizioni COT,compra e vende,contrario
+2025,25,"[alberi estremi su prezzo, a 1 giorni, tutto il passato, sempre, 1d] contro [ombra lunga, 6 candele, 1d]",coppie,solo compra,segui
+2025,26,"rete neurale su prezzo e calendario, a 3 giorni, tutto il passato, sempre",apprendimento automatico,compra e vende,segui
+2025,27,CPIAUCSL crescita annua: sale in 365 giorni,economia (versioni dell'epoca),compra e vende,contrario
+2025,28,"[sopra l'ultimo multiplo di 10000 attraversato, 1h] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario
+2025,29,"[Power Law: alta (oltre il 90%) rispetto a 365 giorni, 1d] contro [accumulazione sopra la media 20, 6h]",coppie,compra e vende,segui
+2025,30,"[IRLTLT01DEM156N: sopra la media di 30 giorni, 1d] contro [volatilità 168 alta o bassa su 1000, 0.9, 8h]",coppie,compra e vende,contrario
+2025,31,"[MACD 5-26-5 istogramma che cresce, 1w] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui
+2025,32,"[MACD 5-26-5 istogramma che cresce, 1w] contro [IRLTLT01DEM156N: sopra la media di 30 giorni, 1d]",coppie,compra e vende,segui
+2025,33,"Donchian 20, 4h, segui, stop 12%, obiettivo 2%",stop e obiettivi,solo vende,segui
+2025,34,EMB: sopra la media di 200 giorni,altri mercati,compra e vende,segui
+2025,35,"[usdt_usd_1h close: sopra la media di 30 giorni, 1h] d'accordo con [ZW_F: sopra la media di 30 giorni, 1d]",coppie,compra e vende,segui
+2025,36,"[DI 28 con ADX sotto 25, 1d] d'accordo con [ath_drawdown_1d drawdown_pct: sale in 365 giorni, 1d]",coppie,solo vende,segui
+2025,37,"[fear_greed: alta (oltre il 80%) rispetto a 730 giorni, 1d] contro [RSI 2, solo oltre 10/90, 1d]",coppie,solo compra,segui
+2025,38,"[CPIAUCSL crescita recente: sale in 60 giorni, 1d] contro [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,solo compra,segui
+2025,39,"[DI 28 con ADX sotto 25, 1d] d'accordo con [spread s5s30: alta (oltre il 50%) rispetto a 365 giorni, 1d]",coppie,compra e vende,segui
+2025,40,"[RSAFS crescita recente: sale in 90 giorni, 1d] d'accordo con [CPIAUCSL crescita annua: alta (oltre il 80%) rispetto a 365 giorni, 1d]",coppie,compra e vende,contrario
+2025,41,"Bayes ingenuo su posizioni, a 1 giorni, ultimi 2 anni, solo se convinto 3%",apprendimento automatico,compra e vende,segui
+2025,42,fondi su natgas: sale in 7 giorni,posizioni COT,compra e vende,contrario
+2025,43,"[4 candele uguali di fila, 3 candele, 1d] contro [reale y7: sopra la media di 200 giorni, 1d]",coppie,solo compra,segui
+2025,44,"[volatilità 24 alta o bassa su 200, 0.5, 12h] d'accordo con [CMO 10, da -50/50 fino a 0, 12h]",coppie,solo compra,segui
+2025,45,"[logistica su mercati, a 3 giorni, tutto il passato, sempre, 1d] contro [rsi_rientro, 12 candele, 1d]",coppie,solo compra,segui
+2025,46,"[macd_incrocio, 12 candele, 1w] d'accordo con [ritorno sull'order block 5, 24 candele, 1w]",coppie,compra e vende,segui
+2025,47,"Bollinger 20/2 al rientro, 4h, contrario, stop 5%, obiettivo 20%",stop e obiettivi,compra e vende,segui
+2025,48,"[IRLTLT01DEM156N: sopra la media di 30 giorni, 1d] contro [volatilità 168 alta o bassa su 1000, 0.9, 8h]",coppie,solo compra,contrario
+2025,49,open interest di gbp: alta (oltre il 80%) rispetto a 365 giorni,posizioni COT,compra e vende,contrario
+2025,50,"[fondi su chf: alta (oltre il 50%) rispetto a 90 giorni, 1d] contro [nominale m3: sopra la media di 90 giorni, 1d]",coppie,solo vende,segui

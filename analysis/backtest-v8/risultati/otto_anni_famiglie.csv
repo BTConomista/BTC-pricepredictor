@@ -1,0 +1,225 @@
+costo,famiglia,metodi,migliore,passo,versione,verso,punteggio,punteggio_2018_23,punteggio_2024_25,p_famiglia,p_holm
+"0,02%","CCI, MFI e altri oscillatori",2058,"CCI 14, solo oltre -150/150",6h,compra e vende,segui,4.3467302322387695,4.4510884284973145,0.4536771774291992,0.001,0.056
+"0,02%",Smart Money Concepts,1810,"fair value gap grande, 3 candele",4h,compra e vende,segui,4.6052751541137695,5.069461345672607,-0.39392486214637756,0.001,0.056
+"0,02%",rotture di apertura,418,rottura di volatilità 0.75 del giorno prima,1h,solo compra,segui,4.009067535400391,3.972991704940796,0.9054728746414185,0.001,0.056
+"0,02%",sessioni,120,"dopo la sessione america, 2 ore",1h,solo vende,contrario,3.9482154846191406,3.246594190597534,2.417128324508667,0.001,0.056
+"0,02%",apprendimento automatico,5142,"gradient boosting sulle ore, a 12 ore, solo se convinto 5%",1h,solo compra,segui,5.097009181976318,4.6857523918151855,2.09163761138916,0.001,0.056
+"0,02%",tassi,3068,yc_aaa_5Y: sale in 365 giorni,1d,compra e vende,contrario,4.298662185668945,3.818511962890625,1.9984359741210938,0.005,0.255
+"0,02%",candele semplici,1456,"inside bar, 3 candele",1h,compra e vende,contrario,3.7671194076538086,4.000514507293701,-0.02278923988342285,0.007,0.35000000000000003
+"0,02%",Bollinger,854,"Bollinger 50/2, solo fuori",2h,compra e vende,segui,3.625108242034912,3.699720859527588,0.3658851981163025,0.008,0.392
+"0,02%",sequenze di candele,732,dopo la sequenza -+++,6h,solo compra,segui,3.1449997425079346,3.220798969268799,0.3741748332977295,0.008,0.392
+"0,02%",posizioni COT,3058,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni,1d,compra e vende,segui,4.4496002197265625,4.2156662940979,1.3825031518936157,0.008,0.392
+"0,02%",stop e obiettivi,7270,"Bollinger 20/2 al rientro, 4h, contrario, stop 3%, obiettivo 20%",1h,compra e vende,segui,3.8575100898742676,4.023972988128662,0.22852785885334015,0.01,0.46
+"0,02%","livelli del giorno, della settimana e del mese",150,oltre Camarilla 4 del giorno prima,1h,solo compra,segui,3.2941226959228516,3.3221888542175293,0.6040862202644348,0.011,0.495
+"0,02%",Keltner e squeeze,406,"Keltner 10/2, fino alla media",1h,solo compra,segui,3.249983310699463,3.0731379985809326,1.0713154077529907,0.024,1.0
+"0,02%",finestre della settimana,56112,da ven 21 a sab 01,1h,solo compra,segui,3.779569149017334,4.316499710083008,-1.495567798614502,0.026,1.0
+"0,02%",economia (versioni dell'epoca),1102,CPIAUCSL crescita annua: alta (oltre il 50%) rispetto a 730 giorni,1d,compra e vende,contrario,3.895368814468384,3.7038681507110596,1.0984132289886475,0.026,1.0
+"0,02%",analogie con il passato,478,"100 finestre di 6 candele da 4 ore più simili, a 3 candele",4h,solo compra,segui,3.516660690307617,3.7339282035827637,0.16786053776741028,0.027,1.0
+"0,02%",liquidità e cambi,2000,h10_JRXWTFB_N_M: sale in 90 giorni,1d,compra e vende,contrario,3.981663227081299,3.6444203853607178,1.600414752960205,0.029,1.0
+"0,02%",segnali a orari,4494,"Bollinger 20/2 al rientro, 4h, solo dalle 22 alle 10 UTC",1h,compra e vende,contrario,3.158579111099243,2.7994377613067627,1.5645825862884521,0.031,1.0
+"0,02%",momento,2360,momento 2 oltre 1.5 sigma,8h,compra e vende,segui,3.4541168212890625,3.8175642490386963,-0.14085420966148376,0.038,1.0
+"0,02%",volumi,1168,prezzo con volumi in aumento 20,1h,compra e vende,segui,3.4771647453308105,4.161279201507568,-0.8403093218803406,0.038,1.0
+"0,02%",ore del giorno,5520,"dalle 21 alle 01, lunedì e venerdì",1h,solo compra,segui,3.091214418411255,3.530060291290283,-0.8365623950958252,0.042,1.0
+"0,02%",altri mercati,12110,NG_F: sale in 30 giorni,1d,compra e vende,contrario,4.138725757598877,3.689539670944214,1.9671005010604858,0.047,1.0
+"0,02%",MACD,4768,MACD 12-13-9 istogramma,12h,compra e vende,segui,3.4725053310394287,3.067662239074707,1.751652479171753,0.049,1.0
+"0,02%","ADX, Aroon, regressioni",1666,DI 28 con ADX sotto 30,8h,compra e vende,segui,3.360206127166748,3.3903796672821045,0.5862124562263489,0.052,1.0
+"0,02%",economia,7216,ICSA: sale in 365 giorni,1d,compra e vende,segui,3.9761111736297607,3.656233310699463,1.5321229696273804,0.055,1.0
+"0,02%",modelli di prezzo e ciclo,260,media di 2 anni: sopra la media di 90 giorni,1d,compra e vende,segui,3.065556287765503,2.8446907997131348,1.1445187330245972,0.072,1.0
+"0,02%",ciclo,120,ath_drawdown_1d drawdown_pct: alta (oltre il 50%) rispetto a 90 giorni,1d,compra e vende,segui,2.8966994285583496,2.655881881713867,1.1592094898223877,0.077,1.0
+"0,02%",stocastico,2356,"StochRSI 14, da 20/80 fino a 50",12h,compra e vende,segui,3.388963460922241,3.0903148651123047,1.4608290195465088,0.083,1.0
+"0,02%",RSI,4530,"RSI 14, da 30/70 fino a 50",2h,compra e vende,segui,3.310244083404541,3.049401044845581,1.2975513935089111,0.096,1.0
+"0,02%",voti,46,"voto dei segnali di tendenza a 4h, oltre 50%",1h,solo compra,segui,2.325359582901001,2.248108148574829,0.6262097358703613,0.096,1.0
+"0,02%",candele giapponesi,1832,"c_belthold, 12 candele",8h,compra e vende,segui,3.2724859714508057,3.453932046890259,0.005385041236877441,0.099,1.0
+"0,02%",liquidità in ritardo,820,"dollaro che sale in 28 giorni, 14 settimane prima",1d,compra e vende,contrario,3.313720941543579,2.887272596359253,1.728710412979126,0.114,1.0
+"0,02%",incroci e rotture,830,"rsi_rientro, 6 candele",1h,compra e vende,contrario,3.094667434692383,2.918576240539551,1.031204342842102,0.119,1.0
+"0,02%",posizioni e flussi,6938,premio_coinbase_1h premio_media_24h_pct: alta (oltre il 95%) rispetto a 7 giorni,1h,compra e vende,segui,3.505326271057129,3.5864133834838867,0.30551257729530334,0.119,1.0
+"0,02%",on-chain,3454,ROI30d: alta (oltre il 50%) rispetto a 730 giorni,1d,compra e vende,segui,3.429353713989258,3.5225794315338135,0.40483495593070984,0.12,1.0
+"0,02%",serie storiche,676,"stessa fase dei cicli passati, 180 giorni",1d,compra e vende,segui,3.105905532836914,2.7952187061309814,1.3569611310958862,0.124,1.0
+"0,02%",volatilità,442,"volatilità 168 alta o bassa su 200, 0.7",12h,compra e vende,segui,2.881617546081543,2.877645254135132,0.5068490505218506,0.15,1.0
+"0,02%",Supertrend e SAR,1172,Supertrend 14/4,2h,compra e vende,segui,2.9688878059387207,2.8112826347351074,0.9635646939277649,0.167,1.0
+"0,02%",incroci di medie,10456,WMA 3 sopra 300,4h,compra e vende,segui,3.1072981357574463,3.0944011211395264,0.579992413520813,0.175,1.0
+"0,02%",griglie e volatilità costante,94,"griglia di 30 giorni, 1 gradini",1h,compra e vende,segui,2.060851573944092,2.1497554779052734,0.13951696455478668,0.176,1.0
+"0,02%",sentiment,56,fear_greed: alta (oltre il 50%) rispetto a 90 giorni,1d,compra e vende,segui,2.3748984336853027,2.155874013900757,1.0366941690444946,0.182,1.0
+"0,02%",Donchian e massimi,1052,"Donchian 5, esce a 2",1h,compra e vende,contrario,2.7965776920318604,3.230156898498535,-0.5652140974998474,0.2,1.0
+"0,02%",gap del CME,6,"gap del CME oltre 0%, finché non si chiude",1h,compra e vende,segui,1.4358863830566406,1.939602017402649,-1.2442625761032104,0.238,1.0
+"0,02%",medie mobili,7840,prezzo sopra TEMA 30,1w,compra e vende,segui,3.0657029151916504,3.0071144104003906,0.7574751377105713,0.251,1.0
+"0,02%",stablecoin e altre cripto,742,dominance total_mcap: sale in 1 giorni,1d,compra e vende,segui,2.901430368423462,3.2190754413604736,-0.2569348216056824,0.277,1.0
+"0,02%",numeri tondi,44,"attraversa un multiplo di 1000, 72 ore",1h,compra e vende,contrario,1.370871663093567,1.6792815923690796,-0.49523305892944336,0.289,1.0
+"0,02%",dopo una mossa forte,550,"mossa di 1 sigma in 168 ore, 4 ore",1h,compra e vende,segui,2.3471648693084717,2.724095344543457,-0.6986189484596252,0.382,1.0
+"0,02%",Ichimoku,478,Ichimoku 10-30-60 nuvola,1d,compra e vende,segui,2.2690322399139404,2.28493070602417,0.30032533407211304,0.383,1.0
+"0,02%",modelli già addestrati,96,"Chronos-Bolt, a 3 candele da 4h, solo se convinto",4h,compra e vende,segui,2.0170977115631104,2.123248338699341,0.09663955867290497,0.443,1.0
+"0,02%",figure,134,"bandiera, 6 candele",1h,compra e vende,contrario,2.202928066253662,2.4870223999023438,-0.5204677581787109,0.445,1.0
+"0,02%",giorni della settimana,238,"solo gio, dom",1h,solo compra,contrario,1.7251276969909668,1.6812102794647217,0.41408947110176086,0.534,1.0
+"0,02%",armonici,8,"a_tutti, 12 candele",1h,compra e vende,segui,0.7441578507423401,0.9205142259597778,-0.5763901472091675,0.627,1.0
+"0,02%",Fibonacci,40,"fib_rimbalzo, 24 candele",1h,solo compra,contrario,1.4530029296875,1.0489332675933838,1.2752035856246948,0.628,1.0
+"0,02%",eventi in calendario,50,"sussidi USA, da +0 a +12 ore",1h,solo compra,contrario,1.6574031114578247,1.2348926067352295,1.4753515720367432,0.648,1.0
+"0,02%",attenzione e notizie,2104,bitcoin_10_lingue es: sale in 60 giorni,1d,compra e vende,segui,2.7071735858917236,2.244311809539795,1.720495581626892,0.665,1.0
+"0,02%",divergenze,242,"d_rsi_nascosta, 48 candele",1h,compra e vende,segui,2.0952022075653076,2.008789539337158,0.6092353463172913,0.734,1.0
+"0,05%",rotture di apertura,418,rottura di volatilità 0.75 del giorno prima,1h,solo compra,segui,3.424480438232422,3.517210006713867,0.48714226484298706,0.001,0.056
+"0,05%",Smart Money Concepts,1810,"fair value gap grande, 3 candele",4h,compra e vende,segui,3.920055389404297,4.523909568786621,-0.890454113483429,0.004,0.22
+"0,05%",tassi,3068,yc_aaa_5Y: sale in 365 giorni,1d,compra e vende,contrario,4.275611400604248,3.8033339977264404,1.9730991125106812,0.004,0.22
+"0,05%",apprendimento automatico,5142,"gradient boosting sulle ore, a 12 ore, solo se convinto 5%",1h,solo compra,segui,4.431273937225342,4.157940864562988,1.5517780780792236,0.005,0.265
+"0,05%",posizioni COT,3058,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni,1d,compra e vende,segui,4.435919284820557,4.206366539001465,1.3680766820907593,0.008,0.41600000000000004
+"0,05%",stop e obiettivi,7270,"Bollinger 20/2 al rientro, 4h, contrario, stop 5%, obiettivo 20%",1h,compra e vende,segui,3.588284492492676,3.696539878845215,0.3561476767063141,0.01,0.51
+"0,05%","CCI, MFI e altri oscillatori",2058,"CCI 14, solo oltre -150/150",6h,compra e vende,segui,3.7942726612091064,4.008417129516602,0.049142420291900635,0.016,0.8
+"0,05%",sessioni,120,"dopo la sessione america, 2 ore",1h,solo vende,contrario,1.674342155456543,1.3752224445343018,1.0283429622650146,0.02,0.98
+"0,05%",liquidità e cambi,2000,h10_JRXWTFB_N_M: sale in 90 giorni,1d,compra e vende,contrario,3.97343111038208,3.637921094894409,1.5942704677581787,0.023,1.0
+"0,05%",economia (versioni dell'epoca),1102,CPIAUCSL crescita annua: alta (oltre il 50%) rispetto a 730 giorni,1d,compra e vende,contrario,3.893199920654297,3.7019097805023193,1.0974578857421875,0.024,1.0
+"0,05%",altri mercati,12110,NG_F: sale in 30 giorni,1d,compra e vende,contrario,4.064021110534668,3.630995988845825,1.9103405475616455,0.038,1.0
+"0,05%",Keltner e squeeze,406,"Keltner 20/2, fino alla media",4h,compra e vende,segui,2.9174365997314453,3.2469537258148193,-0.44325536489486694,0.039,1.0
+"0,05%",volumi,1168,spinta pesata sui volumi 100,8h,compra e vende,segui,3.283212661743164,3.114858865737915,1.0286364555358887,0.04,1.0
+"0,05%",MACD,4768,MACD 12-13-9 istogramma,12h,compra e vende,segui,3.298496723175049,2.9276490211486816,1.6256940364837646,0.044,1.0
+"0,05%",sequenze di candele,732,dopo la sequenza -+++,6h,solo compra,segui,2.110140085220337,2.415501356124878,-0.4166114926338196,0.045,1.0
+"0,05%",Bollinger,854,"Bollinger 100/2, fino alla media",1h,compra e vende,segui,2.9546992778778076,2.8423216342926025,0.8191016912460327,0.047,1.0
+"0,05%",economia,7216,ICSA: sale in 365 giorni,1d,compra e vende,segui,3.945199489593506,3.6363301277160645,1.4966931343078613,0.049,1.0
+"0,05%",segnali a orari,4494,"Bollinger 20/2 al rientro, 4h, solo dalle 16 alle 08 UTC",1h,compra e vende,contrario,1.960216999053955,2.324127435684204,-0.6737619042396545,0.05,1.0
+"0,05%",ore del giorno,5520,"dalle 06 alle 01, lunedì e venerdì",1h,solo compra,segui,2.2990357875823975,2.276251792907715,0.5567962527275085,0.055,1.0
+"0,05%","ADX, Aroon, regressioni",1666,DI 28 con ADX sotto 30,8h,compra e vende,segui,3.186471462249756,3.255654811859131,0.4571085572242737,0.062,1.0
+"0,05%",candele semplici,1456,"candela di 1.5 ATR, 3 candele",4h,compra e vende,segui,3.1505165100097656,3.4391438961029053,0.03581804037094116,0.067,1.0
+"0,05%",modelli di prezzo e ciclo,260,media di 2 anni: sopra la media di 90 giorni,1d,compra e vende,segui,3.038724184036255,2.8262481689453125,1.117153286933899,0.069,1.0
+"0,05%",ciclo,120,ath_drawdown_1d drawdown_pct: alta (oltre il 50%) rispetto a 90 giorni,1d,compra e vende,segui,2.847100257873535,2.6162056922912598,1.1230149269104004,0.072,1.0
+"0,05%",voti,46,"voto dei segnali di tendenza a 4h, oltre 50%",1h,solo compra,segui,2.142427444458008,2.1015663146972656,0.4974917471408844,0.088,1.0
+"0,05%",serie storiche,676,"stessa fase dei cicli passati, 180 giorni",1d,compra e vende,segui,3.0971438884735107,2.7897582054138184,1.3464256525039673,0.089,1.0
+"0,05%",momento,2360,momento 2 oltre 1.5 sigma,8h,compra e vende,segui,2.967130661010742,3.4414851665496826,-0.5003553628921509,0.091,1.0
+"0,05%",on-chain,3454,ROI30d: alta (oltre il 50%) rispetto a 730 giorni,1d,compra e vende,segui,3.3635783195495605,3.4753541946411133,0.3447819948196411,0.092,1.0
+"0,05%",stocastico,2356,"StochRSI 14, da 20/80 fino a 50",12h,compra e vende,segui,3.180419921875,2.9258182048797607,1.2929790019989014,0.099,1.0
+"0,05%",candele giapponesi,1832,"c_belthold, 12 candele",8h,compra e vende,segui,3.019615650177002,3.2487504482269287,-0.1754089891910553,0.102,1.0
+"0,05%","livelli del giorno, della settimana e del mese",150,oltre Camarilla 4 del giorno prima,1h,solo compra,segui,2.1827993392944336,2.4552040100097656,-0.1940455436706543,0.108,1.0
+"0,05%",volatilità,442,"volatilità 168 alta o bassa su 200, 0.7",12h,compra e vende,segui,2.84590220451355,2.8450746536254883,0.4921078383922577,0.111,1.0
+"0,05%",liquidità in ritardo,820,"dollaro che sale in 28 giorni, 14 settimane prima",1d,compra e vende,contrario,3.2529125213623047,2.8352129459381104,1.6937216520309448,0.122,1.0
+"0,05%",finestre della settimana,56112,da ven 21 a sab 01,1h,solo compra,segui,2.868243455886841,3.603041887283325,-2.3504703044891357,0.131,1.0
+"0,05%",analogie con il passato,478,"50 finestre di 5 giorni più simili, a 1 giorni",1d,compra e vende,segui,2.8609278202056885,3.0402255058288574,0.16551083326339722,0.139,1.0
+"0,05%",RSI,4530,"RSI 14, da 30/70 fino a 50",2h,compra e vende,segui,3.047975778579712,2.8402860164642334,1.1042907238006592,0.149,1.0
+"0,05%",incroci di medie,10456,WMA 3 sopra 300,4h,compra e vende,segui,3.016075849533081,3.022200107574463,0.5127101540565491,0.17,1.0
+"0,05%",sentiment,56,fear_greed: alta (oltre il 50%) rispetto a 90 giorni,1d,compra e vende,segui,2.267103433609009,2.065682888031006,0.971245288848877,0.17,1.0
+"0,05%",Supertrend e SAR,1172,Supertrend 14/4,2h,compra e vende,segui,2.807398557662964,2.683454751968384,0.8485215902328491,0.181,1.0
+"0,05%",medie mobili,7840,prezzo sopra TEMA 30,1w,compra e vende,segui,3.0507442951202393,2.997821092605591,0.7395273447036743,0.197,1.0
+"0,05%",griglie e volatilità costante,94,"griglia di 30 giorni, 1 gradini",1h,compra e vende,segui,1.7727171182632446,1.9324485063552856,-0.09794145822525024,0.219,1.0
+"0,05%",gap del CME,6,"gap del CME oltre 0%, finché non si chiude",1h,compra e vende,segui,1.2164580821990967,1.7643914222717285,-1.4103912115097046,0.258,1.0
+"0,05%",Donchian e massimi,1052,entro il 10% dal massimo o minimo di 100,8h,compra e vende,segui,2.532310962677002,2.574519157409668,0.4064379334449768,0.26,1.0
+"0,05%",posizioni e flussi,6938,CVD spot 720 ore: alta (oltre il 50%) rispetto a 90 giorni,1d,compra e vende,segui,2.9391701221466064,2.5068395137786865,1.6918617486953735,0.279,1.0
+"0,05%",Ichimoku,478,Ichimoku 10-30-60 nuvola,1d,compra e vende,segui,2.2307469844818115,2.259357452392578,0.2585885226726532,0.315,1.0
+"0,05%",numeri tondi,44,sopra l'ultimo multiplo di 10000 attraversato,1h,compra e vende,contrario,0.9000266194343567,1.1342447996139526,-0.3215983510017395,0.339,1.0
+"0,05%",dopo una mossa forte,550,"mossa di 1 sigma in 168 ore, 4 ore",1h,compra e vende,segui,2.0674612522125244,2.520203113555908,-0.9648448824882507,0.394,1.0
+"0,05%",incroci e rotture,830,"macd_incrocio, 12 candele",8h,compra e vende,segui,2.3725640773773193,1.959248423576355,1.440677285194397,0.433,1.0
+"0,05%",stablecoin e altre cripto,742,dominance eth_dom: sopra la media di 30 giorni,1d,compra e vende,contrario,2.5007758140563965,2.112813949584961,1.546492338180542,0.508,1.0
+"0,05%",armonici,8,"a_tutti, 24 candele",1h,compra e vende,segui,0.3854008913040161,0.7342890501022339,-1.244797945022583,0.607,1.0
+"0,05%",attenzione e notizie,2104,bitcoin_10_lingue ru: sale in 90 giorni,1d,compra e vende,segui,2.5698399543762207,2.27266001701355,1.293621301651001,0.61,1.0
+"0,05%",giorni della settimana,238,"solo gio, dom",1h,solo compra,contrario,1.2310941219329834,1.2869043350219727,0.037685930728912354,0.639,1.0
+"0,05%",figure,134,"triangolo_simmetrico, 24 candele",1h,compra e vende,contrario,1.6681787967681885,1.7428767681121826,0.021580159664154053,0.66,1.0
+"0,05%",modelli già addestrati,96,"Chronos-Bolt, a 3 candele da 4h, solo se convinto",4h,compra e vende,segui,1.4974796772003174,1.7066477537155151,-0.26732000708580017,0.685,1.0
+"0,05%",Fibonacci,40,"fib_rimbalzo, 24 candele",1h,solo compra,contrario,1.1534268856048584,0.805992841720581,1.078047513961792,0.691,1.0
+"0,05%",eventi in calendario,50,"sussidi USA, da +0 a +12 ore",1h,solo compra,contrario,1.2517473697662354,0.9041661024093628,1.1941672563552856,0.78,1.0
+"0,05%",divergenze,242,"d_rsi_nascosta, 48 candele",1h,compra e vende,segui,1.741823434829712,1.7214778661727905,0.37546613812446594,0.795,1.0
+"0,10%",tassi,3068,yc_aaa_5Y: sale in 365 giorni,1d,compra e vende,contrario,4.2371931076049805,3.7780375480651855,1.9308711290359497,0.002,0.112
+"0,10%",posizioni COT,3058,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni,1d,compra e vende,segui,4.4131178855896,4.190867900848389,1.3440327644348145,0.006,0.33
+"0,10%",liquidità e cambi,2000,h10_JRXWTFB_N_M: sale in 90 giorni,1d,compra e vende,contrario,3.9597108364105225,3.627089023590088,1.5840301513671875,0.018,0.972
+"0,10%",rotture di apertura,418,rottura di volatilità 0.75 del giorno prima,1h,solo compra,segui,2.4501688480377197,2.757573366165161,-0.21007537841796875,0.022,1.0
+"0,10%",economia (versioni dell'epoca),1102,CPIAUCSL crescita annua: alta (oltre il 50%) rispetto a 730 giorni,1d,compra e vende,contrario,3.889585256576538,3.6986453533172607,1.0958657264709473,0.022,1.0
+"0,10%",stop e obiettivi,7270,"Bollinger 20/2 al rientro, 4h, contrario, stop 5%, obiettivo 20%",1h,compra e vende,segui,3.153369188308716,3.353416919708252,0.0311509370803833,0.025,1.0
+"0,10%",ore del giorno,5520,"dalle 06 alle 01, lunedì e venerdì",1h,solo compra,segui,1.4465789794921875,1.5655975341796875,0.06344163417816162,0.035,1.0
+"0,10%",altri mercati,12110,NG_F: sale in 30 giorni,1d,compra e vende,contrario,3.9395134449005127,3.5334229469299316,1.815740704536438,0.04,1.0
+"0,10%",volumi,1168,spinta pesata sui volumi 100,8h,compra e vende,segui,3.164534091949463,3.031564950942993,0.9103337526321411,0.041,1.0
+"0,10%",Keltner e squeeze,406,"Keltner 20/2, fino alla media",4h,compra e vende,segui,2.644840717315674,3.039215564727783,-0.6743904948234558,0.047,1.0
+"0,10%",economia,7216,ICSA: sale in 365 giorni,1d,compra e vende,segui,3.8936798572540283,3.6031582355499268,1.43764328956604,0.049,1.0
+"0,10%",apprendimento automatico,5142,"Bayes ingenuo su posizioni, a 1 giorni, ultimi 2 anni, solo se convinto 3%",1d,compra e vende,segui,3.729081153869629,3.4536919593811035,1.3384170532226562,0.053,1.0
+"0,10%",sequenze di candele,732,dopo la sequenza -+,1d,solo compra,contrario,1.2791842222213745,1.536486029624939,-0.6117153167724609,0.063,1.0
+"0,10%",serie storiche,676,"stessa fase dei cicli passati, 180 giorni",1d,compra e vende,segui,3.0825412273406982,2.7806575298309326,1.328866720199585,0.065,1.0
+"0,10%",segnali a orari,4494,"RSI 14 a 30/70, 1h, solo dalle 10 alle 02 UTC",1h,solo vende,contrario,0.5360305309295654,1.0396465063095093,-1.4862120151519775,0.065,1.0
+"0,10%",modelli di prezzo e ciclo,260,media di 2 anni: sopra la media di 90 giorni,1d,compra e vende,segui,2.994004011154175,2.7955100536346436,1.0715440511703491,0.068,1.0
+"0,10%",on-chain,3454,ROI30d: alta (oltre il 50%) rispetto a 730 giorni,1d,compra e vende,segui,3.253952980041504,3.3966450691223145,0.24469369649887085,0.071,1.0
+"0,10%",ciclo,120,ath_drawdown_1d drawdown_pct: alta (oltre il 50%) rispetto a 90 giorni,1d,compra e vende,segui,2.764434576034546,2.550079107284546,1.0626908540725708,0.074,1.0
+"0,10%",MACD,4768,MACD 12-13-9 istogramma,12h,compra e vende,segui,3.0084826946258545,2.694293975830078,1.4157633781433105,0.08,1.0
+"0,10%","ADX, Aroon, regressioni",1666,DI 28 con ADX sotto 30,8h,compra e vende,segui,2.896913528442383,3.0311131477355957,0.2419353723526001,0.096,1.0
+"0,10%",volatilità,442,"volatilità 168 alta o bassa su 200, 0.7",12h,compra e vende,segui,2.786376476287842,2.790790319442749,0.46753913164138794,0.096,1.0
+"0,10%",Bollinger,854,"Bollinger 100/2, fino alla media",1h,compra e vende,segui,2.5178918838500977,2.4985785484313965,0.4742276072502136,0.112,1.0
+"0,10%",voti,46,"voto dei segnali di tendenza a 4h, oltre 50%",1h,solo compra,segui,1.8375403881072998,1.857330083847046,0.28296178579330444,0.122,1.0
+"0,10%",momento,2360,momento 120,8h,compra e vende,segui,2.7487800121307373,2.8151674270629883,0.3056384027004242,0.129,1.0
+"0,10%",liquidità in ritardo,820,"dollaro che sale in 28 giorni, 14 settimane prima",1d,compra e vende,contrario,3.1515655517578125,2.7484469413757324,1.6354069709777832,0.136,1.0
+"0,10%",posizioni e flussi,6938,CVD spot 720 ore: alta (oltre il 50%) rispetto a 90 giorni,1d,compra e vende,segui,2.855813503265381,2.4390411376953125,1.6359355449676514,0.14,1.0
+"0,10%",finestre della settimana,56112,da gio 01 a ven 06,1h,solo compra,contrario,2.3247265815734863,2.1323838233947754,0.9644339680671692,0.145,1.0
+"0,10%",sentiment,56,fear_greed: alta (oltre il 50%) rispetto a 90 giorni,1d,compra e vende,segui,2.0874452590942383,1.9153645038604736,0.8621638417243958,0.158,1.0
+"0,10%",Smart Money Concepts,1810,"fair value gap grande, 3 candele",4h,compra e vende,segui,2.7780230045318604,3.614656925201416,-1.7180027961730957,0.159,1.0
+"0,10%",medie mobili,7840,prezzo sopra TEMA 30,1w,compra e vende,segui,3.025813102722168,2.982332229614258,0.7096144556999207,0.168,1.0
+"0,10%",sessioni,120,"dopo la sessione asia, 16 ore",1h,solo compra,segui,-0.4187808036804199,-0.09988880157470703,-0.8132704496383667,0.168,1.0
+"0,10%",candele giapponesi,1832,"c_belthold, 12 candele",8h,compra e vende,segui,2.598165512084961,2.9067814350128174,-0.47673237323760986,0.177,1.0
+"0,10%",stocastico,2356,"StochRSI 14, da 20/80 fino a 50",12h,compra e vende,segui,2.8328471183776855,2.6516575813293457,1.0132288932800293,0.194,1.0
+"0,10%",incroci di medie,10456,WMA 3 sopra 300,4h,compra e vende,segui,2.8640387058258057,2.901865243911743,0.4005730450153351,0.201,1.0
+"0,10%","CCI, MFI e altri oscillatori",2058,"CCI 14, solo oltre -150/150",6h,compra e vende,segui,2.8735103607177734,3.2706313133239746,-0.6250821948051453,0.205,1.0
+"0,10%",RSI,4530,"RSI 14, da 25/75 fino all'opposto",1h,compra e vende,segui,2.833902597427368,3.161855459213257,-0.47076642513275146,0.223,1.0
+"0,10%",Supertrend e SAR,1172,Supertrend 14/4,2h,compra e vende,segui,2.538250207901001,2.4704079627990723,0.6567831039428711,0.259,1.0
+"0,10%",Ichimoku,478,Ichimoku 10-30-60 nuvola,1d,compra e vende,segui,2.166938304901123,2.2167348861694336,0.18902714550495148,0.289,1.0
+"0,10%",gap del CME,6,"gap del CME oltre 0%, finché non si chiude",1h,compra e vende,segui,0.8507440090179443,1.4723738431930542,-1.687272310256958,0.299,1.0
+"0,10%",Donchian e massimi,1052,entro il 10% dal massimo o minimo di 100,8h,compra e vende,segui,2.311393976211548,2.396300792694092,0.2612651288509369,0.311,1.0
+"0,10%",candele semplici,1456,"candela di 1.5 ATR, 24 candele",12h,compra e vende,segui,2.4156246185302734,2.106623649597168,1.281432867050171,0.331,1.0
+"0,10%",analogie con il passato,478,"50 finestre di 5 giorni più simili, a 3 giorni",1d,compra e vende,segui,2.24395489692688,1.436214804649353,2.6766233444213867,0.355,1.0
+"0,10%",numeri tondi,44,sopra l'ultimo multiplo di 10000 attraversato,1h,compra e vende,contrario,0.3807874917984009,0.7789676785469055,-0.8112611174583435,0.362,1.0
+"0,10%",griglie e volatilità costante,94,"griglia di 30 giorni, 1 gradini",1h,compra e vende,segui,1.2924931049346924,1.57027006149292,-0.49370551109313965,0.402,1.0
+"0,10%","livelli del giorno, della settimana e del mese",150,oltre pivot del mese prima,1h,compra e vende,segui,1.2536505460739136,1.7151849269866943,-1.1517980098724365,0.427,1.0
+"0,10%",dopo una mossa forte,550,"mossa di 1 sigma in 168 ore, 4 ore",1h,compra e vende,segui,1.6012883186340332,2.1803829669952393,-1.4085547924041748,0.52,1.0
+"0,10%",attenzione e notizie,2104,bitcoin_10_lingue ru: sale in 90 giorni,1d,compra e vende,segui,2.3536789417266846,2.0999927520751953,1.1299283504486084,0.55,1.0
+"0,10%",incroci e rotture,830,"supertrend_giro, 48 candele",8h,compra e vende,segui,2.0159387588500977,2.3688910007476807,-0.5671828985214233,0.596,1.0
+"0,10%",armonici,8,"a_tutti, 24 candele",1h,compra e vende,segui,-0.20982128381729126,0.2533029317855835,-1.7483471632003784,0.636,1.0
+"0,10%",modelli già addestrati,96,"TimesFM 2.5, a 7 candele da 1d",1d,compra e vende,contrario,1.320421814918518,1.0694825649261475,0.9850066900253296,0.673,1.0
+"0,10%",stablecoin e altre cripto,742,dominance eth_dom: sopra la media di 90 giorni,1d,compra e vende,contrario,2.1894702911376953,2.378692865371704,-0.2389960139989853,0.695,1.0
+"0,10%",giorni della settimana,238,"solo lun, mar, mer, ven, sab, dom",1h,solo compra,segui,0.5128800272941589,0.4996214509010315,0.13173145055770874,0.826,1.0
+"0,10%",Fibonacci,40,"fib_rimbalzo, 24 candele",1h,solo compra,contrario,0.6541333794593811,0.4010920524597168,0.7494542598724365,0.827,1.0
+"0,10%",figure,134,"triangolo_simmetrico, 24 candele",1h,compra e vende,contrario,0.9052125215530396,1.127008080482483,-0.5610395073890686,0.919,1.0
+"0,10%",eventi in calendario,50,"sussidi USA, da +0 a +12 ore",1h,solo compra,contrario,0.5756545066833496,0.3529552221298218,0.7255268096923828,0.94,1.0
+"0,10%",divergenze,242,"d_rsi_nascosta, 48 candele",1h,compra e vende,segui,1.152858853340149,1.2426249980926514,-0.014149188995361328,0.948,1.0
+nessuno,"CCI, MFI e altri oscillatori",2058,"CCI 14, solo oltre -150/150",6h,compra e vende,segui,4.7150349617004395,4.7462029457092285,0.7233670353889465,0.001,0.056
+nessuno,Donchian e massimi,1052,"Donchian 5, esce a 2",1h,compra e vende,contrario,4.6263298988342285,4.68481969833374,0.7331609129905701,0.001,0.056
+nessuno,volumi,1168,prezzo con volumi in aumento 20,1h,compra e vende,segui,4.624960899353027,5.072821140289307,-0.059655193239450455,0.001,0.056
+nessuno,candele semplici,1456,"inside bar, 3 candele",1h,compra e vende,contrario,5.638997554779053,5.4985737800598145,1.3611403703689575,0.001,0.056
+nessuno,Smart Money Concepts,1810,"fair value gap grande, 3 candele",4h,compra e vende,segui,5.0620880126953125,5.433162689208984,-0.06290537118911743,0.001,0.056
+nessuno,numeri tondi,44,"attraversa un multiplo di 1000, 4 ore",1h,compra e vende,contrario,4.098772048950195,3.4467837810516357,2.267814874649048,0.001,0.056
+nessuno,candele giapponesi,1832,"c_closingmarubozu, 1 candele",1h,compra e vende,contrario,5.568192958831787,5.218144416809082,1.9852378368377686,0.001,0.056
+nessuno,sessioni,120,"dopo la sessione america, 2 ore",1h,solo vende,contrario,5.4641313552856445,4.494175434112549,3.342985153198242,0.001,0.056
+nessuno,apprendimento automatico,5142,"gradient boosting sulle ore, a 1 ore, solo se convinto 5%",1h,compra e vende,segui,6.4156413078308105,5.717940807342529,3.029001235961914,0.001,0.056
+nessuno,analogie con il passato,478,"100 finestre di 6 candele da 4 ore più simili, a 1 candele",4h,compra e vende,segui,4.659238338470459,4.615891456604004,1.042861819267273,0.001,0.056
+nessuno,momento,2360,momento 1,2h,compra e vende,contrario,4.978227615356445,4.334778785705566,2.645246744155884,0.002,0.092
+nessuno,rotture di apertura,418,rottura di volatilità 0.75 del giorno prima,1h,solo compra,segui,4.398792266845703,4.276846408843994,1.1843599081039429,0.002,0.092
+nessuno,posizioni e flussi,6938,premio_coinbase_1h premio_pct: sale in 7 giorni,1h,compra e vende,segui,5.089374542236328,4.669114112854004,2.059605836868286,0.002,0.092
+nessuno,Bollinger,854,"Bollinger 50/2, solo fuori",1h,solo compra,segui,4.246045112609863,3.913808822631836,1.6453005075454712,0.003,0.129
+nessuno,"livelli del giorno, della settimana e del mese",150,oltre Camarilla 4 del giorno prima,1h,solo compra,segui,4.03500509262085,3.900178909301758,1.1361740827560425,0.003,0.129
+nessuno,ore del giorno,5520,"dalle 21 alle 23, tutti i giorni",1h,solo compra,segui,4.378960609436035,3.5137734413146973,2.843597412109375,0.004,0.164
+nessuno,"ADX, Aroon, regressioni",1666,Vortex 21,1h,compra e vende,segui,4.289822578430176,4.14103889465332,1.1828606128692627,0.005,0.2
+nessuno,tassi,3068,yc_aaa_5Y: sale in 365 giorni,1d,compra e vende,contrario,4.314029216766357,3.8286304473876953,2.015327215194702,0.006,0.234
+nessuno,medie mobili,7840,prezzo sopra HMA 8,2h,compra e vende,contrario,4.377022743225098,4.238457679748535,1.2216618061065674,0.007,0.266
+nessuno,sequenze di candele,732,dopo la sequenza ++,1h,solo compra,contrario,4.135898113250732,3.7134766578674316,1.9376357793807983,0.009,0.33299999999999996
+nessuno,finestre della settimana,56112,da ven 21 a sab 01,1h,solo compra,segui,4.387119770050049,4.792138576507568,-0.9256328344345093,0.012,0.432
+nessuno,posizioni COT,3058,gestori su fed_funds: alta (oltre il 50%) rispetto a 365 giorni,1d,compra e vende,segui,4.458720684051514,4.221865653991699,1.3921207189559937,0.012,0.432
+nessuno,MACD,4768,MACD 5-13-5 istogramma che cresce,2h,compra e vende,contrario,4.052631855010986,4.309559345245361,0.2256230264902115,0.014,0.47600000000000003
+nessuno,RSI,4530,"RSI 2, solo oltre 25/75",1h,compra e vende,contrario,4.254422664642334,3.615104913711548,2.585756778717041,0.014,0.47600000000000003
+nessuno,stop e obiettivi,7270,"Bollinger 20/2 al rientro, 1h, contrario, stop 1%, obiettivo 8%",1h,compra e vende,segui,4.060078144073486,3.7310030460357666,1.6061750650405884,0.015,0.48
+nessuno,incroci di medie,10456,SMA 9 sopra 10,2h,compra e vende,segui,4.004927158355713,3.8372278213500977,1.2052218914031982,0.018,0.5579999999999999
+nessuno,serie storiche,676,"autoregressivo 24 ore, 8760 ore, solo se convinto",1h,compra e vende,segui,3.8522002696990967,3.654459238052368,1.2082829475402832,0.018,0.5579999999999999
+nessuno,stocastico,2356,"stocastico 5, solo oltre 20/80",1h,compra e vende,contrario,3.996938467025757,3.3382256031036377,2.4727344512939453,0.02,0.58
+nessuno,Keltner e squeeze,406,"Keltner 10/2, fino alla media",1h,solo compra,segui,3.6127352714538574,3.363555908203125,1.3169429302215576,0.022,0.616
+nessuno,incroci e rotture,830,"rsi_rientro, 6 candele",1h,compra e vende,contrario,3.831556797027588,3.5092806816101074,1.551382303237915,0.025,0.675
+nessuno,economia (versioni dell'epoca),1102,CPIAUCSL crescita annua: alta (oltre il 50%) rispetto a 730 giorni,1d,compra e vende,contrario,3.8968145847320557,3.705173969268799,1.0990500450134277,0.027,0.702
+nessuno,liquidità e cambi,2000,h10_JRXWTFB_N_M: sale in 90 giorni,1d,compra e vende,contrario,3.9871513843536377,3.6487531661987305,1.6045109033584595,0.038,0.95
+nessuno,altri mercati,12110,NG_F: sale in 30 giorni,1d,compra e vende,contrario,4.188529014587402,3.7285687923431396,2.0049405097961426,0.049,1.0
+nessuno,segnali a orari,4494,"Bollinger 20/2 al rientro, 4h, solo dalle 22 alle 10 UTC",1h,compra e vende,contrario,3.9767844676971436,3.457366704940796,2.1626901626586914,0.05,1.0
+nessuno,economia,7216,ICSA: sale in 365 giorni,1d,compra e vende,segui,3.9967191219329834,3.669502019882202,1.555742859840393,0.063,1.0
+nessuno,modelli di prezzo e ciclo,260,media di 2 anni: sopra la media di 90 giorni,1d,compra e vende,segui,3.083444356918335,2.8569860458374023,1.1627624034881592,0.077,1.0
+nessuno,ciclo,120,ath_drawdown_1d drawdown_pct: alta (oltre il 50%) rispetto a 90 giorni,1d,compra e vende,segui,2.9297657012939453,2.6823325157165527,1.1833391189575195,0.079,1.0
+nessuno,voti,46,"voto dei segnali di tendenza a 1h, oltre 99%",1h,solo compra,segui,2.676440715789795,2.412034511566162,1.173406720161438,0.089,1.0
+nessuno,liquidità in ritardo,820,"dollaro che sale in 28 giorni, 14 settimane prima",1d,compra e vende,contrario,3.354259729385376,2.9219789505004883,1.7520363330841064,0.111,1.0
+nessuno,stablecoin e altre cripto,742,dominance total_mcap: sale in 1 giorni,1d,compra e vende,segui,3.2237470149993896,3.4826700687408447,-0.04638064652681351,0.154,1.0
+nessuno,Ichimoku,478,Ichimoku 7-22-44 tutto d'accordo,1h,compra e vende,segui,2.803696393966675,3.0726890563964844,-0.12709231674671173,0.185,1.0
+nessuno,on-chain,3454,ROI30d: alta (oltre il 50%) rispetto a 730 giorni,1d,compra e vende,segui,3.4732038974761963,3.554063081741333,0.444870263338089,0.186,1.0
+nessuno,Supertrend e SAR,1172,Supertrend 14/4,2h,compra e vende,segui,3.076547145843506,2.896501302719116,1.0402600765228271,0.198,1.0
+nessuno,sentiment,56,fear_greed: alta (oltre il 50%) rispetto a 90 giorni,1d,compra e vende,segui,2.4467618465423584,2.216001510620117,1.080326795578003,0.204,1.0
+nessuno,gap del CME,6,"gap del CME oltre 0%, finché non si chiude",1h,compra e vende,segui,1.5821720361709595,2.0564091205596924,-1.1335101127624512,0.226,1.0
+nessuno,griglie e volatilità costante,94,"griglia di 3 giorni, 1 gradini",1h,compra e vende,segui,2.331573009490967,2.5174484252929688,0.03809027746319771,0.238,1.0
+nessuno,volatilità,442,"volatilità 168 alta o bassa su 200, 0.7",12h,compra e vende,segui,2.905427932739258,2.8993589878082275,0.5166765451431274,0.241,1.0
+nessuno,figure,134,"bandiera, 6 candele",1h,compra e vende,contrario,2.6606056690216064,2.8530025482177734,-0.1663988083600998,0.294,1.0
+nessuno,modelli già addestrati,96,"Chronos-Bolt, a 3 candele da 4h, solo se convinto",4h,compra e vende,segui,2.3635098934173584,2.400981903076172,0.33927926421165466,0.331,1.0
+nessuno,dopo una mossa forte,550,"mossa di 1 sigma in 12 ore, 4 ore",1h,solo compra,segui,2.5972297191619873,2.4850144386291504,0.7752653360366821,0.438,1.0
+nessuno,giorni della settimana,238,"solo gio, dom",1h,solo compra,contrario,2.054483413696289,1.9440809488296509,0.6650251746177673,0.472,1.0
+nessuno,eventi in calendario,50,"sussidi USA, da +0 a +12 ore",1h,solo compra,contrario,1.927840232849121,1.4553769826889038,1.6628077030181885,0.578,1.0
+nessuno,armonici,8,"a_tutti, 12 candele",1h,compra e vende,segui,1.0937995910644531,1.203341007232666,-0.27602630853652954,0.587,1.0
+nessuno,Fibonacci,40,"fib_rimbalzo, 24 candele",1h,solo compra,contrario,1.652720332145691,1.2108936309814453,1.406640887260437,0.663,1.0
+nessuno,attenzione e notizie,2104,bitcoin_10_lingue es: sale in 60 giorni,1d,compra e vende,segui,2.8212852478027344,2.337526798248291,1.797322154045105,0.7,1.0
+nessuno,divergenze,242,"d_rsi_nascosta, 48 candele",1h,compra e vende,segui,2.3307881355285645,2.2003307342529297,0.7650814652442932,0.764,1.0

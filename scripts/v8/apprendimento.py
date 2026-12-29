@@ -170,14 +170,14 @@ def _ora(arg):
     return {f"{nome} sulle ore, a {h} ore, {k}": np.asarray(x, np.float32) for k, x in out.items()}
 
 
-def orari(b: B.Banco, F: pd.DataFrame, processi: int = 4) -> tuple[list[str], np.ndarray]:
-    """F: gli indizi orari di V7 (rendimenti, medie, oscillatori, CVD, saldo dei segnali tecnici), dal 2013."""
+def orari(b: B.Banco, F: pd.DataFrame, processi: int = 4, quali: set[tuple[str, int]] | None = None) -> tuple[list[str], np.ndarray]:
+    """F: gli indizi orari di V7 (rendimenti, medie, oscillatori, CVD, saldo dei segnali tecnici), dal 2013. `quali`: solo alcuni (modello, ore)."""
     F = F.loc["2013-06-01":]
     c = b.ore["close"].reindex(F.index).to_numpy(float)
     Z = F.fillna(0.0).to_numpy(np.float32)
     Z[:, [F.columns.get_loc("ora"), F.columns.get_loc("giorno")]] /= 24
     i0 = F.index.get_loc(B.DA)
-    lavori = [(Z, np.r_[np.log(c[h:] / c[:-h]), np.zeros(h)], h, i0, i0 + len(b.t["1h"]), n) for n in ("rete neurale", "gradient boosting", "logistica", "analisi discriminante", "Bayes ingenuo") for h in (1, 4, 12, 24, 72)]
+    lavori = [(Z, np.r_[np.log(c[h:] / c[:-h]), np.zeros(h)], h, i0, i0 + len(b.t["1h"]), n) for n in ("rete neurale", "gradient boosting", "logistica", "analisi discriminante", "Bayes ingenuo") for h in (1, 4, 12, 24, 72) if quali is None or (n, h) in quali]
     out = {}
     with ProcessPoolExecutor(processi) as e:
         for x in e.map(_ora, lavori):

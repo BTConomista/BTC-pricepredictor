@@ -108,6 +108,13 @@ class Magazzino:
         return np.stack([t - c, -t - c])
 
 
+def guadagni(g: np.ndarray, x: np.ndarray, k: np.ndarray) -> np.ndarray:
+    """Guadagno composto settimana per settimana, dopo i costi: (2, metodi), chi segue la regola e chi fa il contrario. NaN se non opera mai."""
+    q = np.stack([np.expm1(np.log1p(np.maximum(v * g - k, -0.9999)).sum(0)) for v in (1, -1)]).astype(F)
+    q[:, ~(x != 0).any(0)] = np.nan
+    return q
+
+
 def t_e_costo(e: np.ndarray, k: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     s = np.sqrt((e ** 2).sum(0))
     with np.errstate(divide="ignore", invalid="ignore"):
@@ -238,13 +245,13 @@ def pbo(e: np.ndarray, k: np.ndarray, parti: int = 16, quante: int = 2000, pezzo
 
 
 # ---------------------------------------------------------------- racconto di un metodo
-def racconto(b: Banco, P: np.ndarray, passo: str, dove: slice) -> dict[str, float]:
+def racconto(b: Banco, P: np.ndarray, passo: str, dove: slice, costo: float = COSTO) -> dict[str, float]:
     """Guadagno composto, tenere Bitcoin nello stesso periodo, operazioni, caduta massima, candele azzeccate."""
     m = PASSI[passo]
     q = slice(dove.start * m, dove.stop * m)
     p, r = np.nan_to_num(np.asarray(P, float)), b.r[passo]
     cambi = np.abs(np.diff(p, prepend=0.0))
-    x = (p * r - COSTO * cambi)[q]
+    x = (p * r - costo * cambi)[q]
     e = np.cumprod(1 + x)
     dentro, anni = p[q] != 0, len(x) / m / 52.1775
     return {"guadagno": e[-1] - 1, "tenere": np.prod(1 + r[q]) - 1, "all_anno": e[-1] ** (1 / anni) - 1 if e[-1] > 0 else -1.0, "caduta": (e / np.maximum.accumulate(np.r_[1.0, e])[1:] - 1).min(),
