@@ -1,0 +1,56 @@
+{
+  "closed_day_utc": "2026-12-28",
+  "reference_close_usd": 48968.41,
+  "realized_price": {
+    "usd": 49322.15,
+    "mvrv": 0.99282796
+  },
+  "mayer": {
+    "sma_200_calendar_days_usd": 68248.9,
+    "multiple": 0.71749741
+  },
+  "mining_difficulty_regression": {
+    "reference_usd": 45363.8,
+    "spot_to_reference": 1.07945994,
+    "epoch_start_utc_date": "2026-12-27",
+    "difficulty_dimensionless": 126670117964737.3,
+    "fit_first_day": "2011-08-18",
+    "fit_last_day": "2026-12-27",
+    "observations": 5611,
+    "log_intercept": 10.267754983968269,
+    "log_slope": 0.5319100751848331
+  },
+  "schema_version": 1,
+  "model_version": "independent-valuation-v1",
+  "issued_at_utc": "2026-12-29T20:43:39.636093+00:00",
+  "sources": [
+    {
+      "metric": "bitcoin-price",
+      "credit": "Data: Explore21 BTC charts, CC BY 4.0",
+      "chart": "https://charts.explore21.com/bitcoin-price",
+      "download": "https://charts.explore21.com/data/bitcoin-price.csv",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "eed70c8903694ab22639e279b9974555d9ff31e449c3b3a0371871127ace1f9c",
+      "retrieved_no_later_than_utc": "2026-12-29T20:43:39.636093+00:00"
+    },
+    {
+      "metric": "bitcoin-realized-cap",
+      "credit": "Data: Explore21 BTC charts, CC BY 4.0",
+      "chart": "https://charts.explore21.com/bitcoin-realized-cap",
+      "download": "https://charts.explore21.com/data/bitcoin-realized-cap.csv",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "9e0b7273df639c545acbf98ef777c15b1084f846c09f46626a1d04e5931618de",
+      "retrieved_no_later_than_utc": "2026-12-29T20:43:39.636093+00:00"
+    },
+    {
+      "metric": "bitcoin-mining-difficulty",
+      "credit": "Data: Explore21 BTC charts, CC BY 4.0",
+      "chart": "https://charts.explore21.com/bitcoin-mining-difficulty",
+      "download": "https://charts.explore21.com/data/bitcoin-mining-difficulty.csv",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "3604138002852e46c971ed5ad2ea9f653f572b8b3d62d7d251cd57338d3b50b4",
+      "retrieved_no_later_than_utc": "2026-12-29T20:43:39.636093+00:00"
+    }
+  ],
+  "interpretation": "Contemporaneous valuation features, not 1/7/30-day forecasts; no causal cost or floor claim."
+}
