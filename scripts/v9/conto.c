@@ -25,6 +25,7 @@ enum {FISSO, IMPORTO, FREQ_SOGLIA, FREQ_LINEARE, KELLY, FIDUCIA, FIDUCIA_SOGLIA,
 
 #define PER(m) for (int m = 0; m < M; m++)
 #define SIMD _Pragma("GCC ivdep")
+#define NIENTE 1e-30f                       /* sotto, il capitale e' perso: chi paga i costi ogni ora arriverebbe a zero e poi a 0 / 0 */
 static inline float taglia(float x) { return x < 0.0f ? 0.0f : x > 1.0f ? 1.0f : x; }
 static inline float segno(float x) { return x > 1e-6f ? 1.0f : x < -1e-6f ? -1.0f : 0.0f; }
 
@@ -113,7 +114,7 @@ int corri(int T, int M, int R, int J, float c, const float *G, const float *X, c
             SIMD PER(m) {
                 float n = g[m] - c * (fabsf(s[m] - ep[m]) + u[m]), viva = fmaxf(fabsf(x[m]), u[m]) > 1e-6f ? 1.0f : 0.0f;
                 D1[m] = C1[m] + n; D2[m] = C2[m] + n * n; DW[m] = CW[m] + (n > 0.0f ? viva : 0.0f); DA1[m] = CA[m] + viva;
-                float y = 1.0f + n; pw[m] *= y < 0.05f ? 0.05f : y;
+                float y = 1.0f + n; pw[m] = fmaxf(pw[m] * (y < 0.05f ? 0.05f : y), NIENTE);
                 pp[m] = fmaxf(pp[m], pw[m]);
                 tp[m] += n; dur[m] += viva; attivo[m] = viva; chiusa[m] = u[m] > 1e-6f ? 1.0f : 0.0f; ep[m] = e[m];
             }
@@ -131,6 +132,8 @@ int corri(int T, int M, int R, int J, float c, const float *G, const float *X, c
             float *w = W + (size_t)r * M, *p = Ep + (size_t)r * M;
             const float a = pa[r], h = pb[r], n0 = pk[r];
             memset(bb, 0, riga); memset(kk, 0, riga); memset(qq, 0, riga);
+            float *a0 = W0 + (size_t)r * M;                                                                 /* quanto cresce il capitale in questa settimana */
+            PER(m) a0[m] = 1.0f;
             for (int d = 0; d < 7; d++) {
                 int t = sett * 7 + d;
                 const float *z = Z + (size_t)d * VOCI * M, *y1 = VOCE(S1 + fin[r]), *y2 = VOCE(S2 + fin[r]), *yw = VOCE(FW + fin[r]), *ya = VOCE(FA + fin[r]), *tpd = VOCE(TP), *durd = VOCE(DUR);
@@ -200,7 +203,8 @@ int corri(int T, int M, int R, int J, float c, const float *G, const float *X, c
                 /* il conto: si pagano i cambi delle 00:00 e quelli dentro la giornata */
                 SIMD PER(m) {
                     float cambi = fabsf(f[m] * s[m] - p[m]) + f[m] * u[m], y = 1.0f + f[m] * g[m] - c * cambi;
-                    w[m] *= y < 0.05f ? 0.05f : y;
+                    y = y < 0.05f ? 0.05f : y;
+                    a0[m] *= y; w[m] = fmaxf(w[m] * y, NIENTE);
                     p[m] = f[m] * e[m];
                     bb[m] += f[m] * x[m];
                     qq[m] += f[m] * fabsf(x[m]);
@@ -208,9 +212,9 @@ int corri(int T, int M, int R, int J, float c, const float *G, const float *X, c
                 }
             }
             size_t v = ((size_t)r * (T / 7) + sett) * M;
-            float *a0 = W0 + (size_t)r * M, *q0 = Q + ((size_t)r * NT + tratto[sett * 7]) * M;
+            float *q0 = Q + ((size_t)r * NT + tratto[sett * 7]) * M;
             SIMD PER(m) q0[m] += qq[m];
-            SIMD PER(m) { A[v + m] = w[m] / a0[m] - 1.0f; a0[m] = w[m]; }
+            SIMD PER(m) A[v + m] = a0[m] - 1.0f;
             memcpy(B + v, bb, riga); memcpy(K + v, kk, riga);
         }
         if (primo >= 0 && mese[sett * 7 + primo]) { memcpy(foto + (size_t)(mesi % FOTO) * R * M, sera, (size_t)R * riga); mesi++; }      /* i conti com'erano la sera prima */

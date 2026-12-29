@@ -52,7 +52,7 @@ def sicurezza(b: B.Banco, lavoro: Path) -> pd.DataFrame:
                 f = slice(z.start * 7, min(z.stop * 7, n))
                 x, y = X[f], r[f][:, None]
                 ok = np.isfinite(x) & (x != 0.5)
-                k = np.digitize(np.abs(x - 0.5), BORDI) - 1
+                k = np.minimum(np.digitize(np.abs(x - 0.5), BORDI), len(BORDI) - 1) - 1      # qualche modello di V6 esce di poco da 0-100%
                 su = x > 0.5
                 for j, v in enumerate((np.ones_like(x), su == (y > 0), np.broadcast_to(y > 0, x.shape), np.where(su, y, -y))):
                     somme[p][:, j] += np.bincount(k[ok], v[ok].astype(float), len(BORDI) - 1)

@@ -226,8 +226,16 @@ def uso_reale(lavoro: Path, b) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 # ---------------------------------------------------------------- un metodo alla volta, con tutte le regole
+def cassa() -> np.ndarray:
+    """Quanto rende in una settimana la parte ferma se sta in titoli di Stato USA a 3 mesi: l'ultimo rendimento già pubblicato dal Tesoro quando la settimana comincia."""
+    d = pd.read_csv(G.BASE.parent.parent / "data" / "external" / "treasury_curve" / "nominale.csv", usecols=["available_at", "m3"]).dropna()
+    t = pd.DatetimeIndex(pd.to_datetime(d["available_at"], utc=True)).as_unit("ns")
+    i = t.searchsorted(pd.date_range(B.DA, periods=B.SETTIMANE, freq="7D").as_unit("ns"), side="right") - 1
+    return (1 + d["m3"].to_numpy(float)[i] / 100) ** (7 / 365) - 1
+
+
 def tutte_le_regole(b, g: dict, S: np.ndarray | dict, lato: float = 1.0) -> pd.DataFrame:
-    """Un metodo solo (posizioni alle 00:00, o i cinque numeri del giorno) con le 164 regole."""
+    """Un metodo solo che compra e basta (posizioni alle 00:00, o i cinque numeri del giorno) con le 164 regole."""
     d = S if isinstance(S, dict) else {k: v for k, v in zip("gxuse", (S * b.r["1d"], S, 0 * S, S, S))}
     d = {k: np.asarray(v, np.float32).reshape(-1, 1) for k, v in d.items()}
     A, Be, K, C = M.corri(d, g["R"], g["contesto"], g["calendario"], g["climi"], E.COSTO, np.array([lato]), g["tratto"])
@@ -236,6 +244,9 @@ def tutte_le_regole(b, g: dict, S: np.ndarray | dict, lato: float = 1.0) -> pd.D
     o.insert(0, "gruppo", g["R"]["gruppo"].to_numpy())
     o["capitale in gioco"] = C[:, :, 0].sum(1) / len(d["g"])
     o["cambi all'anno"] = K[:, :, 0].sum(1) / 8
+    x = A[:, :, 0] + (1 - Be[:, :, 0] / 7) * cassa()                            # la parte non investita in titoli di Stato
+    for p in P:
+        o[f"con titoli di Stato {p}"] = np.prod(1 + x[:, E.settimane(p)], axis=1) - 1
     return o
 
 

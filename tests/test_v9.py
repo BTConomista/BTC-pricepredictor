@@ -71,6 +71,19 @@ def test_il_motore_fa_gli_stessi_conti_della_versione_lenta(prova, m):
         assert scarto.max() < 2e-3, (nome, prova["R"]["nome"].iloc[int(scarto.argmax())], scarto.max())
 
 
+def test_chi_perde_tutto_non_rompe_il_conto(prova):
+    """200 cambi al giorno mangiano il 20% del capitale ogni giorno: dopo due anni resta meno del numero più piccolo che si può scrivere. Le settimane restano comunque quelle giuste."""
+    d = {k: v[:, 1:2].copy() for k, v in prova["d"].items()}
+    d["u"][:] = 200 * (d["s"] != 0)
+    A, Be, K, _ = corri(prova | {"lato": np.array([1.0], F)}, d)
+    a, b, _ = M.semplice({c: v[:, 0] for c, v in d.items()}, prova["R"], prova["contesto"], prova["calendario"], prova["climi"], COSTO, 1.0)
+    assert np.isfinite(A).all() and np.isfinite(Be).all() and np.isfinite(K).all()
+    assert np.log1p(a[0].astype(float)).sum() < -95                            # il capitale vero è sotto 1e-41
+    resta = (np.cumprod(1 + a.astype(float), axis=1) > 1e-25).all(0)           # finché a tutte le regole resta un capitale, il conto è lo stesso della versione lenta
+    assert 40 < resta.sum() < len(resta)
+    np.testing.assert_allclose(A[:, resta, 0], a[:, resta], atol=2e-3)
+
+
 def test_un_conto_fatto_a_mano():
     """10.000 euro, budget fisso del 25%, compra e tiene: +10% il primo giorno, −10% il secondo, poi fermo."""
     T = 28
