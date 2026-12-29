@@ -1,0 +1,369 @@
+{
+ "versione": "v7.0",
+ "emessa_utc": "2026-12-29T00:00:50+00:00",
+ "vale_da_utc": "2026-12-29T01:00:00+00:00",
+ "prezzo_usd": 49015.87,
+ "prezzo_letto_utc": "2026-12-29T00:00:46+00:00",
+ "ultima_ora_chiusa_utc": "2026-12-29T00:00:00+00:00",
+ "fonte": "Bitstamp BTC/USD, candele orarie",
+ "commit": "e78f8c221100a2ef2e283c5aea45a15ddd25865b",
+ "sha256_codice": "e267e93dd1b60c2caf5481b260a08e6295ba605c8ca71f9c1a5fa26713ead76a",
+ "sha256_dati_letti": "bd262344b128289eae6a10d95304723934104ecc11d2ddf511b63cbfbed46981",
+ "volatilita_annua": 0.4825,
+ "tocchi": {
+  "1": {
+   "40000": {
+    "p": 0.003,
+    "v4.0": 0.0047,
+    "simulatore": 0.0014,
+    "simulatore con il ciclo": 0.0014
+   },
+   "45000": {
+    "p": 0.0357,
+    "v4.0": 0.0522,
+    "simulatore": 0.0193,
+    "simulatore con il ciclo": 0.0199
+   },
+   "50000": {
+    "p": 0.3813,
+    "v4.0": 0.4632,
+    "simulatore": 0.2994,
+    "simulatore con il ciclo": 0.2877
+   },
+   "55000": {
+    "p": 0.0102,
+    "v4.0": 0.0174,
+    "simulatore": 0.003,
+    "simulatore con il ciclo": 0.0029
+   },
+   "60000": {
+    "p": 0.001,
+    "v4.0": 0.0018,
+    "simulatore": 0.0002,
+    "simulatore con il ciclo": 0.0002
+   }
+  },
+  "3": {
+   "40000": {
+    "p": 0.0172,
+    "v4.0": 0.0291,
+    "simulatore": 0.0053,
+    "simulatore con il ciclo": 0.0056
+   },
+   "45000": {
+    "p": 0.1205,
+    "v4.0": 0.1662,
+    "simulatore": 0.0749,
+    "simulatore con il ciclo": 0.0798
+   },
+   "50000": {
+    "p": 0.6243,
+    "v4.0": 0.6866,
+    "simulatore": 0.5621,
+    "simulatore con il ciclo": 0.5401
+   },
+   "55000": {
+    "p": 0.0554,
+    "v4.0": 0.0881,
+    "simulatore": 0.0228,
+    "simulatore con il ciclo": 0.0215
+   },
+   "60000": {
+    "p": 0.0102,
+    "v4.0": 0.0181,
+    "simulatore": 0.0023,
+    "simulatore con il ciclo": 0.0021
+   }
+  },
+  "7": {
+   "40000": {
+    "p": 0.05,
+    "v4.0": 0.0794,
+    "simulatore": 0.0206,
+    "simulatore con il ciclo": 0.0224
+   },
+   "45000": {
+    "p": 0.2522,
+    "v4.0": 0.3179,
+    "simulatore": 0.1864,
+    "simulatore con il ciclo": 0.202
+   },
+   "50000": {
+    "p": 0.759,
+    "v4.0": 0.796,
+    "simulatore": 0.722,
+    "simulatore con il ciclo": 0.696
+   },
+   "55000": {
+    "p": 0.1537,
+    "v4.0": 0.2163,
+    "simulatore": 0.0912,
+    "simulatore con il ciclo": 0.0835
+   },
+   "60000": {
+    "p": 0.0444,
+    "v4.0": 0.0773,
+    "simulatore": 0.0115,
+    "simulatore con il ciclo": 0.0106
+   }
+  },
+  "14": {
+   "40000": {
+    "p": 0.1106,
+    "v4.0": 0.1657,
+    "simulatore": 0.0554,
+    "simulatore con il ciclo": 0.0605
+   },
+   "45000": {
+    "p": 0.3808,
+    "v4.0": 0.4459,
+    "simulatore": 0.3157,
+    "simulatore con il ciclo": 0.3449
+   },
+   "50000": {
+    "p": 0.8349,
+    "v4.0": 0.8593,
+    "simulatore": 0.8105,
+    "simulatore con il ciclo": 0.7857
+   },
+   "55000": {
+    "p": 0.2885,
+    "v4.0": 0.3618,
+    "simulatore": 0.2152,
+    "simulatore con il ciclo": 0.1915
+   },
+   "60000": {
+    "p": 0.1119,
+    "v4.0": 0.1755,
+    "simulatore": 0.0482,
+    "simulatore con il ciclo": 0.0407
+   }
+  },
+  "30": {
+   "40000": {
+    "p": 0.1948,
+    "v4.0": 0.2582,
+    "simulatore": 0.1314,
+    "simulatore con il ciclo": 0.1495
+   },
+   "45000": {
+    "p": 0.5018,
+    "v4.0": 0.5283,
+    "simulatore": 0.4753,
+    "simulatore con il ciclo": 0.5121
+   },
+   "50000": {
+    "p": 0.8901,
+    "v4.0": 0.8951,
+    "simulatore": 0.8851,
+    "simulatore con il ciclo": 0.8635
+   },
+   "55000": {
+    "p": 0.4601,
+    "v4.0": 0.5034,
+    "simulatore": 0.4167,
+    "simulatore con il ciclo": 0.373
+   },
+   "60000": {
+    "p": 0.2266,
+    "v4.0": 0.2969,
+    "simulatore": 0.1562,
+    "simulatore con il ciclo": 0.1348
+   }
+  },
+  "60": {
+   "40000": {
+    "p": 0.3176,
+    "v4.0": 0.3837,
+    "simulatore": 0.2515,
+    "simulatore con il ciclo": 0.282
+   },
+   "45000": {
+    "p": 0.6121,
+    "v4.0": 0.6251,
+    "simulatore": 0.5991,
+    "simulatore con il ciclo": 0.6352
+   },
+   "50000": {
+    "p": 0.9214,
+    "v4.0": 0.9157,
+    "simulatore": 0.9272,
+    "simulatore con il ciclo": 0.9112
+   },
+   "55000": {
+    "p": 0.6247,
+    "v4.0": 0.6498,
+    "simulatore": 0.5995,
+    "simulatore con il ciclo": 0.5544
+   },
+   "60000": {
+    "p": 0.4048,
+    "v4.0": 0.4693,
+    "simulatore": 0.3403,
+    "simulatore con il ciclo": 0.3048
+   }
+  },
+  "90": {
+   "40000": {
+    "p": 0.3911,
+    "v4.0": 0.4497,
+    "simulatore": 0.3326,
+    "simulatore con il ciclo": 0.3626
+   },
+   "45000": {
+    "p": 0.6646,
+    "v4.0": 0.671,
+    "simulatore": 0.6581,
+    "simulatore con il ciclo": 0.6898
+   },
+   "50000": {
+    "p": 0.9401,
+    "v4.0": 0.9339,
+    "simulatore": 0.9462,
+    "simulatore con il ciclo": 0.9338
+   },
+   "55000": {
+    "p": 0.7021,
+    "v4.0": 0.7095,
+    "simulatore": 0.6948,
+    "simulatore con il ciclo": 0.6584
+   },
+   "60000": {
+    "p": 0.5138,
+    "v4.0": 0.5597,
+    "simulatore": 0.4678,
+    "simulatore con il ciclo": 0.4347
+   }
+  }
+ },
+ "chi_arriva_prima_entro_90_giorni": {
+  "45000|50000": {
+   "senza ciclo": {
+    "prima_su": 0.8026,
+    "prima_giu": 0.1974,
+    "nessuno": 0.0,
+    "pareggio_usd": 47375.0
+   },
+   "con il ciclo": {
+    "prima_su": 0.7787,
+    "prima_giu": 0.2213,
+    "nessuno": 0.0,
+    "pareggio_usd": 47537.0
+   }
+  },
+  "45000|55000": {
+   "senza ciclo": {
+    "prima_su": 0.4629,
+    "prima_giu": 0.5305,
+    "nessuno": 0.0066,
+    "pareggio_usd": 49345.0
+   },
+   "con il ciclo": {
+    "prima_su": 0.4206,
+    "prima_giu": 0.5732,
+    "nessuno": 0.0062,
+    "pareggio_usd": 49740.0
+   }
+  },
+  "40000|55000": {
+   "senza ciclo": {
+    "prima_su": 0.6433,
+    "prima_giu": 0.2583,
+    "nessuno": 0.0984,
+    "pareggio_usd": 46047.0
+   },
+   "con il ciclo": {
+    "prima_su": 0.6057,
+    "prima_giu": 0.2904,
+    "nessuno": 0.1039,
+    "pareggio_usd": 46566.0
+   }
+  },
+  "45000|60000": {
+   "senza ciclo": {
+    "prima_su": 0.3121,
+    "prima_giu": 0.6238,
+    "nessuno": 0.0641,
+    "pareggio_usd": 51156.0
+   },
+   "con il ciclo": {
+    "prima_su": 0.2789,
+    "prima_giu": 0.6598,
+    "nessuno": 0.0613,
+    "pareggio_usd": 51730.0
+   }
+  },
+  "40000|60000": {
+   "senza ciclo": {
+    "prima_su": 0.4306,
+    "prima_giu": 0.3119,
+    "nessuno": 0.2575,
+    "pareggio_usd": 47858.0
+   },
+   "con il ciclo": {
+    "prima_su": 0.398,
+    "prima_giu": 0.3439,
+    "nessuno": 0.2581,
+    "pareggio_usd": 48480.0
+   }
+  }
+ },
+ "piu_alto_di_adesso": {
+  "7": {
+   "senza ciclo": 0.54,
+   "con il ciclo": 0.5108
+  },
+  "30": {
+   "senza ciclo": 0.5805,
+   "con il ciclo": 0.5342
+  },
+  "90": {
+   "senza ciclo": 0.6229,
+   "con il ciclo": 0.6045
+  },
+  "180": {
+   "senza ciclo": 0.6605,
+   "con il ciclo": 0.6857
+  },
+  "365": {
+   "senza ciclo": 0.7266,
+   "con il ciclo": 0.7491
+  }
+ },
+ "fasce_usd": {
+  "7": {
+   "70%": [
+    45203.22,
+    54630.49
+   ],
+   "80%": [
+    43970.87,
+    56237.08
+   ]
+  },
+  "30": {
+   "70%": [
+    40761.74,
+    65396.42
+   ],
+   "80%": [
+    38110.22,
+    71774.47
+   ]
+  },
+  "90": {
+   "70%": [
+    36864.89,
+    98872.01
+   ],
+   "80%": [
+    33327.95,
+    114286.48
+   ]
+  }
+ },
+ "prossime_ore_piu_alto": {
+  "1": 0.4591,
+  "4": 0.4658
+ }
+}
