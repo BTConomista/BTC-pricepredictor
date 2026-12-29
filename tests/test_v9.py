@@ -612,6 +612,17 @@ def test_ordine_in_ritardo():
     np.testing.assert_allclose(n[-1], s[-1] * ultimo - E.COSTO * np.abs(s[-1] - s[-2]), atol=1e-12)
 
 
+def test_anno_per_anno():
+    """Ogni settimana conta una volta sola, nell'anno in cui comincia; messi in fila gli anni ridanno il guadagno di tutto il periodo."""
+    import altre_idee
+    w = np.random.default_rng(4).normal(0.003, 0.05, (3, B.SETTIMANE))
+    a = altre_idee.per_anno(w)
+    assert list(a) == [str(x) for x in range(2018, 2026)]
+    np.testing.assert_allclose(np.prod([1 + v for v in a.values()], axis=0), np.prod(1 + w, axis=1))
+    da_2023, da_2024 = E.settimane("dal 2023").start, E.settimane("dal 2024").start
+    np.testing.assert_allclose(1 + a["2023"], np.prod(1 + w[:, da_2023:da_2024], axis=1))
+
+
 def test_fortuna_delle_regole(tmp_path):
     """Una regola che aiuta davvero resta rara anche contando tutte le altre; i segnali tirati a caso non entrano nella media."""
     import rapporto

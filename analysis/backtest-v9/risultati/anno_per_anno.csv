@@ -1,0 +1,403 @@
+tipo,metodo,regola,2018,2019,2020,2021,2022,2023,2024,2025
+metodi famosi,Incrocio d'oro: media 50 giorni sopra la 200,fissa 100%,-0.50183,0.66942,1.3924,0.052834,-0.090622,0.35752,1.0245,-0.32376
+metodi famosi,Prezzo sopra la media a 200 giorni,fissa 100%,-0.54957,0.55162,2.1057,-0.30801,0,0.94063,0.90736,-0.21207
+metodi famosi,Prezzo sopra la media a 20 settimane,fissa 100%,-0.61645,1.023,2.4189,0.57792,-0.30143,0.72388,0.74818,-0.086595
+metodi famosi,Prezzo sopra la media a 50 giorni,fissa 100%,-0.38869,0.8146,3.7308,0.94554,-0.50731,1.3875,0.78456,0.029395
+metodi famosi,MACD 12-26-9 giornaliero,fissa 100%,-0.21936,0.30415,3.0973,0.23662,-0.40098,0.74187,0.62315,-0.16355
+metodi famosi,"RSI 14 giornaliero: compra sotto 30, vendi sopra 70",fissa 100%,-0.1198,-0.17238,1.3132,-0.065075,-0.4475,0.61353,0.14311,0.14083
+metodi famosi,"RSI 14 a 4 ore: compra sotto 30, vendi sopra 70",fissa 100%,-0.67218,-0.091477,0.39174,0.23348,-0.38676,0.49463,0.35291,0.26846
+metodi famosi,Bollinger 20/2 giornaliero: compra sotto la banda bassa,fissa 100%,-0.41964,0.13246,-0.2191,0.19775,-0.39512,0.46008,0.27852,0.14922
+metodi famosi,Bollinger 20/2 giornaliero: compra sopra la banda alta,fissa 100%,0.056211,0.62472,1.7889,-0.11594,-0.41745,0.53742,0.23586,-0.12388
+metodi famosi,Supertrend 10/3 giornaliero,fissa 100%,-0.16137,0.58702,3.3829,0.18548,-0.44859,0.97548,0.43462,-0.30959
+metodi famosi,Supertrend 10/3 a 4 ore,fissa 100%,-0.12267,0.76514,1.9433,0.85973,-0.21656,0.90736,0.62001,0.014235
+metodi famosi,Rottura dei massimi di 20 giorni (Tartarughe),fissa 100%,-0.15629,0.69067,3.5898,0.47818,-0.35357,0.61092,0.64346,-0.10426
+metodi famosi,Ichimoku giornaliero: prezzo sopra la nuvola,fissa 100%,-0.35149,0.97077,2.4351,0.71891,-0.2213,0.82395,0.53709,0.042834
+metodi famosi,Momento: Bitcoin su negli ultimi 30 giorni,fissa 100%,-0.60783,0.65361,4.0119,0.70146,-0.40623,1.5486,0.41366,-0.024774
+metodi famosi,Struttura del mercato a 4 ore (Smart Money),fissa 100%,-0.12403,0.16819,2.1739,-0.13787,-0.52187,0.98779,1.3232,0.1909
+metodi famosi,Ritorno sull'order block a 4 ore (Smart Money),fissa 100%,-0.25332,0.012575,0.46392,-0.071785,-0.23245,0.16741,0.37658,0.12486
+metodi famosi,"Compra il ribasso: dopo -5% in 24 ore, per 3 giorni",fissa 100%,-0.4726,0.10839,0.13454,0.28612,-0.25517,0.22145,0.18053,0.17493
+metodi famosi,Rimbalzo di Fibonacci giornaliero,fissa 100%,-0.021058,-0.1109,0.2354,0.11448,0.049869,0.17185,0.00093474,0.14285
+metodi famosi,Solo il lunedì,fissa 100%,-0.43372,0.21023,0.74563,-0.15753,-0.15618,-0.064984,0.40604,-0.082025
+metodi famosi,Solo il fine settimana,fissa 100%,-0.0023517,0.013587,-0.051979,0.016305,-0.30273,0.19122,0.039713,-0.035847
+metodi famosi,Solo nelle ore della borsa USA,fissa 100%,-0.70982,-0.28085,0.2775,-0.65184,-0.57956,-0.29683,-0.28787,-0.47052
+metodi famosi,Solo dalle 21 alle 23 UTC,fissa 100%,-0.4919,-0.27566,-0.10801,-0.25919,-0.57617,-0.38016,-0.30825,-0.34031
+metodi famosi,Solo a cavallo del cambio di mese,fissa 100%,0.093448,0.57245,0.092594,0.36596,-0.1039,-0.029126,-0.23981,0.094573
+metodi famosi,Solo da novembre ad aprile,fissa 100%,-0.57444,0.046321,1.8037,0.34435,-0.35695,1.141,1.0048,-0.21116
+metodi famosi,Il gap del CME si chiude,fissa 100%,-0.16617,0.26334,-0.2485,-0.13428,-0.26744,-0.14283,0.18558,0.15748
+metodi famosi,Compra la paura (Fear & Greed basso),fissa 100%,-0.084765,0.54194,-0.02958,-0.076207,-0.36903,0,0.53643,-0.14694
+metodi famosi,Compra quando il funding è negativo,fissa 100%,0,0.021747,0.57865,0.20446,0.31764,0.21835,0.18707,-0.11517
+metodi famosi,Compra quando gli ETF comprano (5 sedute),fissa 100%,0,0,0,0,0,0,0.77025,0.0081066
+metodi famosi,Compra quando il premio Coinbase è positivo,fissa 100%,-0.2761,0.38126,1.3466,-0.1829,-0.38397,0.93233,1.1349,-0.092431
+metodi famosi,Compra quando la folla è corta (conti long/short bassi),fissa 100%,0,0,0.217,0.85466,0.0049373,0.46742,0.40604,0.053426
+metodi famosi,M2 globale in crescita 12 settimane prima,fissa 100%,-0.52889,-0.27161,3.499,0.45866,-0.2866,0.055496,0.18526,-0.28352
+metodi famosi,Nasdaq sopra la media a 200 giorni,fissa 100%,-0.46439,1.1743,3.9644,0.36276,-0.24949,0.56294,1.1886,-0.22952
+metodi famosi,Dollaro sotto la media a 200 giorni,fissa 100%,-0.33549,-0.04686,1.5247,-0.13525,-0.051885,1.2746,0.57388,0.31833
+metodi famosi,VIX in calo da 30 giorni,fissa 100%,-0.50314,0.13443,1.6624,0.45886,-0.46028,0.39511,0.44723,-0.060066
+metodi famosi,MVRV basso rispetto agli ultimi 2 anni,fissa 100%,-0.39932,0.30667,0.20139,0,-0.37136,0.19838,0,-0.10988
+metodi famosi,Prezzo sotto la Power Law,fissa 100%,-0.35533,1.0852,1.2076,0,-0.51328,1.5434,1.1235,0.081103
+metodi famosi,"Stessa fase dei cicli dell'halving, 90 giorni",fissa 100%,-0.34486,0.44973,3.3435,0.77702,-0.14455,0.92259,1.3256,0.064502
+metodi famosi,"Le 25 situazioni passate più simili, a 7 giorni",fissa 100%,-0.28477,1.1099,2.7297,-0.27735,-0.36747,0.34762,0.40837,0.22832
+metodi famosi,Griglia: compra i ribassi e vendi i rialzi del mese,fissa 100%,-0.31497,0.061111,-0.3019,0.10387,-0.42008,-0.029583,0.039652,-0.015721
+metodi famosi,Meno Bitcoin quando si muove troppo,fissa 100%,-0.56343,0.98522,1.6468,0.24661,-0.63826,1.4179,1.2978,-0.06211
+metodi famosi,Voto di tutti i segnali di tendenza,fissa 100%,0.088496,0.40199,2.3374,-0.046493,-0.28741,0.49666,0.38646,-0.32319
+metodi famosi,"Gradient boosting su tutti i dati, a 7 giorni",fissa 100%,-0.5929,0.68287,4.0708,0.48651,-0.15006,1.0861,1.0743,-0.030249
+metodi famosi,"Rete neurale su tutti i dati, a 1 giorno",fissa 100%,0.0099006,1.4781,1.4457,0.014797,-0.43348,0.41067,1.3221,0.13832
+metodi famosi,"Gradient boosting sulle ore, a 24 ore",fissa 100%,0.31582,-0.0064274,0.61425,0.49356,-0.14873,-0.046011,0.35646,0.036347
+metodi famosi,"Chronos-2 (Amazon), a 1 giorno",fissa 100%,-0.62699,0.65385,0.45536,-0.12077,-0.76481,0.97992,0.30721,-0.095261
+metodi famosi,"TimesFM (Google), a 1 giorno",fissa 100%,-0.60894,0.11318,0.89458,0.043067,-0.52628,0.47154,0.038452,-0.055317
+notizie e sentiment,Notizie: titoli più buoni del solito,fissa 100%,-0.42383,0.0010852,1.715,0.28988,-0.34364,0.31419,0.32886,-0.0098035
+notizie e sentiment,Notizie: titoli più cattivi del solito,fissa 100%,-0.54766,0.66848,0.54517,0.050666,-0.49657,0.82292,0.61981,-0.12381
+notizie e sentiment,Notizie: il tono migliora da 30 giorni,fissa 100%,-0.33064,-0.070044,2.7566,-0.07188,-0.59496,0.63326,0.96087,-0.11691
+notizie e sentiment,Notizie: si parla di crolli molto più del solito,fissa 100%,-0.24088,0.2642,-0.15246,-0.14822,-0.14791,0.36853,0.16503,0.13472
+notizie e sentiment,Twitter più rialzista del solito,fissa 100%,-0.54912,-0.0026333,1.7627,-0.0080957,-0.35539,0.77545,0.25797,-0.030444
+notizie e sentiment,Reddit più rialzista del solito,fissa 100%,-0.67011,-0.033002,0.54565,1.0027,-0.41196,0.0937,0.57073,0.22866
+notizie e sentiment,Giornali di economia: il tono migliora da 30 giorni,fissa 100%,-0.60713,0.19036,1.6388,0.29645,-0.73122,1.2357,0.49331,0.0011596
+notizie e sentiment,Paura in borsa (Fear & Greed delle azioni basso),fissa 100%,-0.3319,0,-0.11278,0.17194,-0.0581,0.37404,-0.020285,-0.044745
+notizie e sentiment,Piccoli investitori pessimisti (AAII),fissa 100%,0.06707,-0.19437,0.9714,-0.013469,-0.50449,0.048156,0.01511,0.034282
+notizie e sentiment,Paura nelle opzioni USA (put/call alto),fissa 100%,-0.32131,0.13765,-0.29147,-0.52427,-0.33623,0.2658,0.071528,-0.030896
+notizie e sentiment,Incertezza sui dazi in calo da 30 giorni,fissa 100%,0.63688,-0.12545,0.26573,0.03805,-0.071237,0.093381,-0.10739,0.02364
+notizie e sentiment,Trump scrive di dazi meno del solito,fissa 100%,0,0,0,0,-0.25525,0.7452,0.61479,-0.034625
+notizie e sentiment,Trump scrive di cripto più del solito,fissa 100%,0,0,0,0,0,-0.024867,-0.042233,-0.25548
+combinazioni classiche,Prezzo sopra la media a 200 giorni + MACD 12-26-9 giornaliero,fissa 100%,-0.19129,0.37293,1.5351,-0.01753,0,0.48003,0.42625,-0.25812
+combinazioni classiche,Prezzo sopra la media a 200 giorni + RSI 14 giornaliero,fissa 100%,-0.088674,-0.10949,0,-0.28262,0,0.374,-0.062959,-0.099886
+combinazioni classiche,Prezzo sopra la media a 200 giorni + Supertrend 10/3 giornaliero,fissa 100%,0,0.61253,2.0816,-0.19803,0,0.69753,0.42669,-0.29072
+combinazioni classiche,Prezzo sopra la media a 200 giorni + Nasdaq sopra la media a 200 giorni,fissa 100%,-0.54957,0.68403,2.1057,-0.34083,0,0.43192,0.93091,-0.14659
+combinazioni classiche,Prezzo sopra la media a 200 giorni + Dollaro sotto la media a 200 giorni,fissa 100%,-0.54957,0.048727,1.9866,-0.23977,0,0.89435,0.31183,-0.0027175
+combinazioni classiche,Prezzo sopra la media a 200 giorni + M2 globale in crescita 12 settimane prima,fissa 100%,-0.54957,-0.31835,2.1057,-0.28287,0,0.055496,0.089458,-0.3032
+combinazioni classiche,"Prezzo sopra la media a 200 giorni + Stessa fase dei cicli dell'halving, 90 giorni",fissa 100%,0,0.34637,2.3825,-0.13459,0,0.54262,0.90554,-0.087937
+combinazioni classiche,Prezzo sopra la media a 200 giorni + Notizie: titoli più buoni del solito,fissa 100%,-0.1359,-0.050398,0.94332,0.080909,0,0.12832,0.31096,-0.00026316
+combinazioni classiche,Prezzo sopra la media a 200 giorni + Compra la paura (Fear & Greed basso),fissa 100%,0,0.20806,0,-0.32397,0,0,0.19411,-0.19347
+combinazioni classiche,Incrocio d'oro + MACD 12-26-9 giornaliero,fissa 100%,-0.29509,0.37129,1.8146,0.26123,-0.033285,0.013178,0.54947,-0.32052
+combinazioni classiche,Momento + Twitter più rialzista del solito,fissa 100%,-0.55291,0.62682,1.5299,0.066323,-0.35991,0.79772,0.2566,0.043642
+combinazioni classiche,Compra la paura (Fear & Greed basso) + MVRV basso rispetto agli ultimi 2 anni,fissa 100%,-0.084765,0.089509,0.20139,0,-0.32143,0,0,-0.10988
+combinazioni classiche,Nasdaq sopra la media a 200 giorni + Dollaro sotto la media a 200 giorni + VIX in calo da 30 giorni,fissa 100%,0.11161,0.067432,1.048,0.00024228,-0.013751,0.12738,0.026206,0.074788
+combinazioni classiche,Prezzo sopra la media a 200 giorni + MACD 12-26-9 giornaliero + Nasdaq sopra la media a 200 giorni + Dollaro sotto la media a 200 giorni + M2 globale in crescita 12 settimane prima,fissa 100%,-0.19129,-0.066095,1.5092,-0.0041587,0,0.14514,0.08358,0.11315
+riferimenti,Modello a ore di V8,fissa 100%,0.27484,0.52355,1.5034,0.72479,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,fissa 50%,0.14407,0.24771,0.59723,0.32542,-0.13351,0.087623,0.17753,-0.035945
+riferimenti,Modello a ore di V8,fissa 25%,0.07316,0.12007,0.26686,0.15394,-0.068253,0.043522,0.08619,-0.017793
+riferimenti,Modello a ore di V8,fissa 10%,0.029467,0.047091,0.099877,0.059536,-0.02766,0.017334,0.033859,-0.0070726
+riferimenti,Modello a ore di V8,"importo fisso, rivisto a gennaio",0.29445,0.46354,1.0048,0.55073,-0.25502,0.17263,0.33413,-0.072806
+riferimenti,Modello a ore di V8,"importo fisso del 25%, rivisto a gennaio",0.07396,0.11613,0.24205,0.14347,-0.069738,0.0432,0.08367,-0.017594
+riferimenti,Modello a ore di V8,"tutto se ha azzeccato più del 50% dei giorni, 90 giorni",0.3581,0.48704,0.84413,0.72479,-0.18302,0.0079616,0.37595,-0.086012
+riferimenti,Modello a ore di V8,"in proporzione alla probabilità (0 al 50%, tutto al 60%), 90 giorni",0.19938,0.25915,0.49067,0.53505,-0.10771,-0.026739,0.36351,-0.052471
+riferimenti,Modello a ore di V8,"tutto se ha azzeccato più del 50% dei giorni, un anno",0.20757,0.52355,1.5034,0.72479,-0.25502,0.074418,0.37595,-0.061417
+riferimenti,Modello a ore di V8,"in proporzione alla probabilità (0 al 50%, tutto al 60%), un anno",0.12457,0.28173,0.87279,0.61077,-0.12185,0.0013473,0.17405,-0.052396
+riferimenti,Modello a ore di V8,"tutto se ha azzeccato più del 50% dei giorni, tutto il passato",0.20757,0.52355,1.5034,0.72479,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,"in proporzione alla probabilità (0 al 50%, tutto al 60%), tutto il passato",0.12462,0.38373,1.037,0.57481,-0.19838,0.10546,0.21822,-0.044719
+riferimenti,Modello a ore di V8,"tutto se ha azzeccato più del 53%, un anno",0.14038,0.52355,1.5034,0.72479,-0.19119,0,0.11722,-0.05516
+riferimenti,Modello a ore di V8,"tutto se ha azzeccato più del 55%, un anno",0.16392,0.28227,1.3376,0.72479,-0.16641,0,0.14599,-0.039651
+riferimenti,Modello a ore di V8,"Kelly intero, un anno",0.015932,0.31717,1.5034,0.72479,-0.15126,0.056131,0.37595,-0.07453
+riferimenti,Modello a ore di V8,"mezzo Kelly, un anno",-0.048459,0.23619,1.5034,0.72479,-0.12502,0.069171,0.36681,-0.073542
+riferimenti,Modello a ore di V8,"un quarto di Kelly, un anno",-0.092584,0.093072,1.5034,0.72479,-0.11183,0.041665,0.3496,-0.081052
+riferimenti,Modello a ore di V8,"Kelly intero, tutto il passato",0.015932,0.52355,1.5034,0.72479,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,"mezzo Kelly, tutto il passato",-0.04827,0.52355,1.5034,0.72479,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,"un quarto di Kelly, tutto il passato",-0.092521,0.31878,1.4386,0.72479,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,"un decimo di Kelly, tutto il passato",-0.036391,0.12461,0.5205,0.38371,-0.15366,0.089136,0.19111,-0.041212
+riferimenti,Modello a ore di V8,Kelly intero sulle giocate,0.1519,0.52355,1.5034,0.72479,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,un quarto di Kelly sulle giocate,0.032313,0.52355,1.5034,0.72479,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,"in proporzione a quanto è sicuro il guadagno passato, 90 giorni",0.023494,0.16242,0.64707,0.44072,-0.041936,0.01185,0.15845,-0.044307
+riferimenti,Modello a ore di V8,"in proporzione a quanto è sicuro il guadagno passato, un anno",-0.035848,0.066619,1.4079,0.72479,-0.076641,0.0038076,0.12662,-0.070807
+riferimenti,Modello a ore di V8,"in proporzione a quanto è sicuro il guadagno passato, tutto il passato",-0.035793,0.27705,1.4493,0.72479,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,"tutto se il guadagno passato è sicuro all'80%, un anno",-0.053409,0.028469,1.5034,0.72479,-0.10878,-0.027605,0.23141,-0.10704
+riferimenti,Modello a ore di V8,"tutto se il guadagno passato è sicuro al 90%, tutto il passato",-0.019146,0.1861,1.5034,0.72479,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,"tutto se il guadagno passato è sicuro al 95%, tutto il passato",-0.023763,0.066489,1.5034,0.72479,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,solo se è in guadagno negli ultimi 7 giorni,-0.075127,0.33119,1.0351,0.3221,-0.13403,0.23486,0.24834,-0.098513
+riferimenti,Modello a ore di V8,solo se è in guadagno negli ultimi 14 giorni,-0.024743,0.31893,1.1974,0.62579,-0.23776,0.20966,0.3619,-0.041168
+riferimenti,Modello a ore di V8,solo se è in guadagno negli ultimi 30 giorni,0.11503,0.39173,1.114,0.3912,-0.10893,0.17047,0.30155,-0.058694
+riferimenti,Modello a ore di V8,solo se è in guadagno negli ultimi 60 giorni,0.31697,0.34163,1.204,0.43154,-0.088394,0.045673,0.44381,-0.014865
+riferimenti,Modello a ore di V8,solo se è in guadagno negli ultimi 90 giorni,0.39704,0.45126,1.1962,0.63111,-0.080402,0.033593,0.36084,-0.029248
+riferimenti,Modello a ore di V8,solo se è in guadagno in 6 mesi,0.24247,0.3465,1.3611,0.72479,-0.091819,0.009731,0.26526,-0.048319
+riferimenti,Modello a ore di V8,solo se è in guadagno in un anno,0.21299,0.24369,1.5034,0.72479,-0.16338,0.035368,0.37595,-0.076806
+riferimenti,Modello a ore di V8,solo se è in perdita negli ultimi 7 giorni,0.38748,0.11214,0.20457,0.28379,-0.15498,-0.057651,0.082601,0.0093761
+riferimenti,Modello a ore di V8,solo se è in perdita negli ultimi 30 giorni,0.15266,0.081082,0.17138,0.2304,-0.17726,0.00060355,0.051404,-0.022129
+riferimenti,Modello a ore di V8,solo se è in perdita negli ultimi 90 giorni,-0.073825,0.046129,0.13166,0.055187,-0.19042,0.13547,0.0086556,-0.045866
+riferimenti,Modello a ore di V8,solo se è in perdita in un anno,0.067177,0.21833,0,0,-0.11092,0.13467,0,0.0038877
+riferimenti,Modello a ore di V8,"tutto se è in guadagno in 90 giorni, altrimenti un quarto",0.37031,0.46946,1.2704,0.65424,-0.12535,0.068756,0.3654,-0.039634
+riferimenti,Modello a ore di V8,solo se la curva dei guadagni è sopra la sua media di 30 giorni,0.024608,0.38551,1.3265,0.56208,-0.1835,0.21645,0.40409,-0.070026
+riferimenti,Modello a ore di V8,solo se la curva dei guadagni è sopra la sua media di 90 giorni,0.056724,0.45206,1.2355,0.59262,-0.06895,0.099545,0.37341,-0.026254
+riferimenti,Modello a ore di V8,solo se la curva dei guadagni è sopra la sua media di 200 giorni,0.087141,0.33954,1.3701,0.72479,-0.12347,0.023609,0.25407,-0.10093
+riferimenti,Modello a ore di V8,solo se la curva dei guadagni è sotto la sua media di 90 giorni,0.14784,0.044259,0.11196,0.079948,-0.20451,0.059314,-0.0012389,-0.052405
+riferimenti,Modello a ore di V8,"fermo dopo 2 giocate perse di fila, finché non ne azzecca una",0.047402,0.29546,0.8965,0.44212,-0.22625,0.18439,0.18302,-0.10644
+riferimenti,Modello a ore di V8,"fermo dopo 3 giocate perse di fila, finché non ne azzecca una",0.23133,0.37071,1.4841,0.40076,-0.2495,0.18289,0.39518,-0.09808
+riferimenti,Modello a ore di V8,"fermo dopo 5 giocate perse di fila, finché non ne azzecca una",0.2777,0.52725,1.4832,0.72204,-0.26019,0.1798,0.37595,-0.065552
+riferimenti,Modello a ore di V8,solo dopo una giocata vinta,0.16661,0.31167,0.28211,0.4082,-0.09479,0.077605,0.035462,-0.08697
+riferimenti,Modello a ore di V8,solo dopo una giocata persa,0.065999,0.092628,0.79968,0.17188,-0.21504,0.033455,0.25948,-0.02101
+riferimenti,Modello a ore di V8,solo se ha vinto più di metà delle ultime giocate,0.23693,0.35586,1.1114,0.32471,-0.23229,0.099044,0.22812,-0.12011
+riferimenti,Modello a ore di V8,"martingala: raddoppia dopo ogni perdita, da un ottavo",0.1115,0.16317,0.29335,0.2584,-0.087364,0.0098144,0.097531,0.001608
+riferimenti,Modello a ore di V8,"martingala: raddoppia dopo ogni perdita, da un trentaduesimo",0.037062,0.036392,0.065518,0.072747,-0.011867,0.0040401,0.030215,0.0033237
+riferimenti,Modello a ore di V8,"antimartingala: raddoppia dopo ogni vincita, da un ottavo",0.1228,0.42132,0.42446,0.28337,-0.073174,0.084897,0.12902,-0.023946
+riferimenti,Modello a ore di V8,"d'Alembert: +10 punti dopo una perdita, −10 dopo una vincita",0.028155,0.21285,0.43791,0.21394,-0.12503,0.094801,0.091327,-0.026145
+riferimenti,Modello a ore di V8,"d'Alembert al contrario: +10 punti dopo una vincita, −10 dopo una perdita",0.27439,0.31631,0.91274,0.50933,-0.17416,0.089959,0.30067,-0.057277
+riferimenti,Modello a ore di V8,"meno budget man mano che il metodo scende dal massimo, zero a −10%",0.1075,0.063137,0.96199,0.33335,-0.092003,-0.00086076,0.12864,-0.08807
+riferimenti,Modello a ore di V8,"meno budget man mano che il metodo scende dal massimo, zero a −20%",0.12276,0.20246,1.2196,0.51454,-0.13744,-0.015475,0.2322,-0.080089
+riferimenti,Modello a ore di V8,"meno budget man mano che il metodo scende dal massimo, zero a −40%",0.20018,0.35663,1.3586,0.61785,-0.19916,0.067262,0.30284,-0.07642
+riferimenti,Modello a ore di V8,"più budget man mano che il metodo scende dal massimo, tutto a −20%",0.1469,0.27284,0.12919,0.14442,-0.13507,0.19661,0.11855,0.0081163
+riferimenti,Modello a ore di V8,"budget per avere oscillazioni del 20% l'anno, dagli ultimi 30 giorni del metodo",0.043679,0.48017,0.98143,0.42062,-0.26887,0.17199,0.31962,-0.073217
+riferimenti,Modello a ore di V8,"budget per avere oscillazioni del 40% l'anno, dagli ultimi 30 giorni del metodo",0.10693,0.51732,1.4674,0.68382,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,"budget per avere oscillazioni del 20% l'anno, dagli ultimi 90 giorni del metodo",0.012487,0.33499,1.1144,0.40493,-0.25511,0.1748,0.34704,-0.073217
+riferimenti,Modello a ore di V8,"budget per avere oscillazioni del 40% l'anno, dagli ultimi 90 giorni del metodo",0.13383,0.53422,1.5039,0.71006,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,fermo fino a fine mese dopo −5%,-0.078873,0.46961,1.5034,0.51251,-0.35691,0.17727,0.33969,-0.08718
+riferimenti,Modello a ore di V8,fermo fino a fine mese dopo −10%,0.18061,0.52355,1.5034,0.72479,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,fermo fino a fine mese dopo +10%,0.11417,0.61831,1.0834,0.61568,-0.25502,0.15581,0.32261,-0.073217
+riferimenti,Modello a ore di V8,fermo fino a fine mese dopo −5% o +10%,-0.078873,0.56102,1.0834,0.41683,-0.35691,0.15581,0.28776,-0.08718
+riferimenti,Modello a ore di V8,"si salva l'80% del capitale di gennaio (CPPI, 3 volte il cuscino)",0.12642,0.40204,1.2685,0.62769,-0.12529,0.10839,0.27346,-0.046327
+riferimenti,Modello a ore di V8,"si salva l'80% del massimo raggiunto (TIPP, 3 volte il cuscino)",0.12664,0.19575,0.68596,0.34281,-0.1231,0.045427,0.16261,-0.045491
+riferimenti,Modello a ore di V8,"si salva il 90% del massimo raggiunto (TIPP, 5 volte il cuscino)",0.076499,0.079296,0.50411,0.24035,-0.081249,0.014844,0.081004,-0.038939
+riferimenti,Modello a ore di V8,stop alla giocata a −3%,0.27484,0.52355,1.5034,0.72479,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,stop alla giocata a −5%,0.27484,0.52355,1.5034,0.72479,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,stop alla giocata a −10%,0.27484,0.52355,1.5034,0.72479,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,obiettivo della giocata a +5%,0.27484,0.52355,1.5034,0.72479,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,obiettivo della giocata a +10%,0.27484,0.52355,1.5034,0.72479,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,stop a −5% e obiettivo a +10%,0.27484,0.52355,1.5034,0.72479,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,"mediare al ribasso: un quarto, più un quarto ogni −3%",0.07316,0.12007,0.26686,0.15394,-0.068253,0.043522,0.08619,-0.017793
+riferimenti,Modello a ore di V8,"aggiungere quando va bene: un quarto, più un quarto ogni +3%",0.07316,0.12007,0.26686,0.15394,-0.068253,0.043522,0.08619,-0.017793
+riferimenti,Modello a ore di V8,entrare un quinto al giorno,0.058674,0.095432,0.20879,0.12178,-0.054841,0.034768,0.068541,-0.014204
+riferimenti,Modello a ore di V8,entrare un ventesimo al giorno,0.01476,0.023389,0.048849,0.029434,-0.013889,0.0086549,0.016829,-0.0035295
+riferimenti,Modello a ore di V8,solo i primi 3 giorni di ogni giocata,0.27484,0.52355,1.5034,0.72479,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,solo i primi 10 giorni di ogni giocata,0.27484,0.52355,1.5034,0.72479,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,solo dopo 3 giorni che il segnale regge,0,0,0,0,0,0,0,0
+riferimenti,Modello a ore di V8,solo nel clima in cui finora ha guadagnato: tendenza e volatilità,0.045148,0.51903,1.5034,0.72479,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,in proporzione a quanto è sicuro il guadagno passato nello stesso clima: tendenza e volatilità,-0.10102,0.083291,0.67511,0.64951,-0.23612,0.12944,0.3722,-0.090237
+riferimenti,Modello a ore di V8,solo nel clima in cui finora ha guadagnato: Fear & Greed,0.15731,0.38909,1.5034,0.72479,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,in proporzione a quanto è sicuro il guadagno passato nello stesso clima: Fear & Greed,-0.053872,0.055262,0.94013,0.65848,-0.20836,0.088694,0.39703,-0.075818
+riferimenti,Modello a ore di V8,solo nel clima in cui finora ha guadagnato: tono delle notizie,-0.010529,0.25507,1.5034,0.72479,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,in proporzione a quanto è sicuro il guadagno passato nello stesso clima: tono delle notizie,-0.032754,0.04466,0.84039,0.66697,-0.25201,0.15766,0.35304,-0.077841
+riferimenti,Modello a ore di V8,solo nel clima in cui finora ha guadagnato: giorno della settimana,0.32711,0.35248,1.0284,0.67143,-0.2655,0.16425,0.26774,-0.079107
+riferimenti,Modello a ore di V8,in proporzione a quanto è sicuro il guadagno passato nello stesso clima: giorno della settimana,0.10134,0.14657,0.6364,0.4226,-0.24537,0.12608,0.1737,-0.050851
+riferimenti,Modello a ore di V8,"la quota fissa che finora avrebbe reso di più (0, 25, 50, 75 o 100%)",0.19074,0.52355,1.5034,0.72479,-0.25502,0.17727,0.37595,-0.073217
+riferimenti,Modello a ore di V8,con la tendenza dei 50 giorni,0.08323,0.4162,0.97367,0.60344,-0.15825,0.2162,0.38186,-0.10545
+riferimenti,Modello a ore di V8,con la tendenza dei 200 giorni,0.075444,0.29139,0.58499,0.36904,0,0.17928,0.45874,-0.12256
+riferimenti,Modello a ore di V8,contro la tendenza dei 200 giorni,0.18406,0.17694,0.57506,0.25054,-0.25502,-0.003325,-0.060113,0.051422
+riferimenti,Modello a ore di V8,oscillazioni di Bitcoin al 20% l'anno,0.020663,0.23376,0.32901,0.1462,-0.10149,0.09204,0.13872,-0.056349
+riferimenti,Modello a ore di V8,oscillazioni di Bitcoin al 40% l'anno,0.050215,0.39473,0.70089,0.3075,-0.19667,0.14262,0.27503,-0.080338
+riferimenti,Modello a ore di V8,oscillazioni di Bitcoin al 60% l'anno,0.079687,0.49134,1.0431,0.48,-0.24471,0.17082,0.3521,-0.07245
+riferimenti,Modello a ore di V8,"oscillazioni al 40% l'anno, con la volatilità prevista",0.046832,0.30233,0.56834,0.2699,-0.16444,0.09346,0.1898,-0.072448
+riferimenti,Modello a ore di V8,solo quando Bitcoin è calmo,0.0077181,0.25715,0.45562,0.098449,-0.17607,0.08294,0.17713,-0.13012
+riferimenti,Modello a ore di V8,solo quando Bitcoin è agitato,0.26214,0.20708,0.69881,0.56615,-0.10103,0.08351,0.16544,0.061609
+riferimenti,Modello a ore di V8,meno budget quando la borsa ha paura (15 diviso VIX),0.18762,0.49228,0.63466,0.43278,-0.17005,0.08668,0.38503,-0.1056
+riferimenti,Modello a ore di V8,solo con VIX sotto 20,0.22659,0.49442,0.11358,0.063261,-0.083257,-0.1219,0.4415,-0.14525
+riferimenti,Modello a ore di V8,solo con VIX sopra 20,0.033497,0.012292,1.2479,0.60769,-0.19261,0.33063,-0.049649,0.076624
+riferimenti,Modello a ore di V8,meno budget quando le opzioni si aspettano scosse,0.050215,0.39473,0.70089,0.26281,-0.1715,0.12718,0.22243,-0.078061
+riferimenti,Modello a ore di V8,più acquisti lontano dal massimo storico (tutto a −50%),0.27895,0.53597,0.81891,0.23,-0.2263,0.18412,0.081615,0.023903
+riferimenti,Modello a ore di V8,mai nel fine settimana,0.073577,0.60058,1.531,0.56504,-0.24691,0.12929,0.33355,-0.06875
+riferimenti,Modello a ore di V8,solo nel fine settimana,0.162,-0.079499,-0.054879,0.066612,-0.044381,0.0070136,-0.00080056,-0.03363
+riferimenti,Modello a ore di V8,"fermo nei giorni di Fed, inflazione e lavoro",0.16926,0.48112,0.89874,0.63533,-0.21013,0.13068,0.29957,-0.070714
+riferimenti,Modello a ore di V8,"solo nei giorni di Fed, inflazione e lavoro",0.081256,0.0071764,0.28383,0.039665,-0.077315,0.023485,0.039765,-0.012917
+riferimenti,Modello a ore di V8,contro la folla dei futures (funding),0.14407,0.24771,0.58011,0.19594,-0.14521,0.098597,0.056051,-0.028328
+riferimenti,Modello a ore di V8,con la liquidità della Fed,0.088758,-0.015611,1.4466,0.71095,-0.019,0.063825,0.21685,-0.023604
+riferimenti,Modello a ore di V8,con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),0.032325,0.53294,1.5034,0.62431,-0.016488,0.17727,0.37595,-0.05714
+riferimenti,Modello a ore di V8,con i soldi degli ETF,0.14407,0.24771,0.59723,0.32542,-0.13351,0.087623,0.31812,-0.10649
+riferimenti,Modello a ore di V8,in proporzione al modello a ore,0.067136,0.40894,1.0894,0.53249,-0.15831,0.1372,0.22191,0.01325
+riferimenti,Modello a ore di V8,in proporzione alla media dei modelli di apprendimento automatico,0.16055,0.50642,0.78331,0.43925,-0.11813,0.19324,0.2147,-0.035404
+riferimenti,Modello a ore di V8,"modelli di apprendimento automatico, tutto a 5 punti dal solito",0.18458,0.46379,0.72506,0.56188,-0.03447,0.13969,0.2699,-0.043562
+riferimenti,Modello a ore di V8,con il consenso dei segnali tecnici,0.14435,0.29894,0.69179,0.27144,-0.11544,0.16829,0.19575,-0.067653
+riferimenti,Modello a ore di V8,contro il consenso dei segnali tecnici,0.1288,0.16537,0.46289,0.35302,-0.16599,-0.0030782,0.13622,-0.014043
+riferimenti,Modello a ore di V8,Fear & Greed: con la folla,0.10161,0.35068,0.63558,0.48602,-0.11156,0.076052,0.29179,-0.073317
+riferimenti,Modello a ore di V8,Fear & Greed: contro la folla,0.17904,0.14152,0.54429,0.17019,-0.15785,0.097346,0.068567,0.00045389
+riferimenti,Modello a ore di V8,"Fear & Greed: compra solo sotto 25, vendi solo sopra 75",0.14879,0.057304,0.2668,0.115,-0.048714,0,0.002003,0.063278
+riferimenti,Modello a ore di V8,titoli delle notizie: con il tono,0.049804,0.28745,0.75476,0.38662,-0.13736,0.087456,0.32184,-0.079436
+riferimenti,Modello a ore di V8,titoli delle notizie: contro il tono,0.2239,0.185,0.43156,0.25137,-0.13622,0.081262,0.040643,0.0050629
+riferimenti,Modello a ore di V8,social: con l'umore,0.057653,0.35755,0.77398,0.38201,-0.16465,0.10644,0.22611,-0.074141
+riferimenti,Modello a ore di V8,social: contro l'umore,0.21221,0.12963,0.41808,0.25726,-0.107,0.064057,0.12269,2.4211e-05
+riferimenti,Modello a ore di V8,giornali di economia: con il tono,0.13916,0.27945,0.49863,0.54314,-0.091777,0.15079,0.3434,-0.03978
+riferimenti,Modello a ore di V8,solo quando si parla poco di Bitcoin,-0.04287,0.31358,0.39867,0.16617,-0.25486,0.13876,-0.058636,-0.014298
+riferimenti,Modello a ore di V8,solo quando si parla molto di Bitcoin,0.33181,0.14865,0.77659,0.47701,-0.00035883,0.027478,0.46072,-0.061596
+riferimenti,Modello a ore di V8,"meno budget con politica, guerre e dazi incerti",0.16848,0.26556,0.48699,0.33031,-0.10616,0.037323,0.053407,-0.064625
+riferimenti,Modello a ore di V8,"più budget con politica, guerre e dazi incerti",0.10418,0.20852,0.69264,0.30182,-0.16513,0.131,0.30639,-0.009183
+riferimenti,Modello a ore di V8,fermo quando i dazi sono in prima pagina,0.29001,0.64459,1.1548,0.49082,-0.20527,0.21336,0.066011,-0.089812
+riferimenti,Modello a ore di V8,fermo per 3 giorni quando Trump scrive di dazi,0.27484,0.52355,1.5034,0.72479,-0.24557,0.20853,0.31683,-0.065497
+riferimenti,Modello a ore di V8,contro i piccoli investitori (AAII),-0.038367,0.1439,0.59843,0.22492,-0.17761,0.047172,0.11392,-0.0169
+riferimenti,Modello a ore di V8,con la paura delle opzioni (put/call di Chicago),0.14578,0.11129,0.72643,0.3643,-0.18451,0.13577,0.063471,0.018611
+riferimenti,Modello a ore di V8,Fear & Greed delle azioni: contro la folla,0.19105,0.23624,0.72986,0.41671,-0.093503,0.1423,0.15651,-0.0053834
+riferimenti,Modello a ore di V8,"budget a caso ogni settimana, 1",0.074786,0.13335,0.60475,0.42942,-0.15569,0.15298,0.14159,-0.070444
+riferimenti,Modello a ore di V8,"budget a caso ogni settimana, 2",0.22502,0.24987,0.84212,0.34635,-0.13835,0.13586,0.14067,-0.055413
+riferimenti,Modello a ore di V8,"budget a caso ogni settimana, 3",0.25517,0.096502,0.60372,0.27198,-0.10781,0.15755,0.26449,-0.015486
+riferimenti,Modello a ore di V8,"budget a caso ogni settimana, 4",0.11698,0.2628,0.36947,0.44969,-0.17901,0.14805,0.23249,-0.041249
+riferimenti,Modello a ore di V8,"budget a caso ogni settimana, 5",0.14007,0.2429,0.56291,0.29374,-0.16598,0.018911,0.091625,-0.056759
+riferimenti,Modello a ore di V8,"mezzo Kelly, tutto il passato × oscillazioni di Bitcoin al 40% l'anno",-0.038131,0.39473,0.70089,0.3075,-0.19667,0.14262,0.27503,-0.080338
+riferimenti,Modello a ore di V8,solo se è in guadagno in un anno × oscillazioni di Bitcoin al 40% l'anno,0.035448,0.14266,0.70089,0.3075,-0.10927,0.032946,0.27503,-0.08416
+riferimenti,Modello a ore di V8,solo se è in guadagno in un anno × con la tendenza dei 200 giorni,0.023264,0.29139,0.58499,0.36904,0,0.063961,0.45874,-0.12256
+riferimenti,Modello a ore di V8,solo se è in guadagno in un anno × in proporzione al modello a ore,0.040258,0.19093,1.0894,0.53249,-0.12856,0.017731,0.22191,0.004919
+riferimenti,Modello a ore di V8,"in proporzione a quanto è sicuro il guadagno passato, tutto il passato × con la tendenza dei 200 giorni",-0.032262,0.17012,0.58515,0.36904,0,0.17928,0.45874,-0.12256
+riferimenti,Modello a ore di V8,in proporzione al modello a ore × oscillazioni di Bitcoin al 40% l'anno,0.00035182,0.29203,0.56049,0.22646,-0.11639,0.11484,0.1504,0.0034163
+riferimenti,Modello a ore di V8,con la tendenza dei 200 giorni × oscillazioni di Bitcoin al 40% l'anno,0.013721,0.19089,0.40731,0.14947,0,0.14427,0.33815,-0.11847
+riferimenti,Modello a ore di V8,"meno budget man mano che il metodo scende dal massimo, zero a −20% × oscillazioni di Bitcoin al 40% l'anno",0.0074249,0.16465,0.58669,0.22984,-0.09224,-0.019279,0.1602,-0.083588
+riferimenti,Modello a ore di V8,con la tendenza dei 200 giorni × titoli delle notizie: con il tono,0.044055,0.14885,0.42473,0.29364,0,0.094904,0.33136,-0.073136
+riferimenti,Modello a ore di V8,solo se è in guadagno in un anno × titoli delle notizie: con il tono,0.03831,0.084694,0.75476,0.38662,-0.096603,0.039804,0.32184,-0.076858
+riferimenti,Modello a ore di V8,"si salva l'80% del massimo raggiunto (TIPP, 3 volte il cuscino) × oscillazioni di Bitcoin al 40% l'anno",0.019689,0.15014,0.35024,0.15502,-0.090032,0.034822,0.11787,-0.049032
+riferimenti,Modello a ore di V8,"oscillazioni di Bitcoin al 40% l'anno, solo spostamenti di oltre 20 punti",0.063255,0.37233,0.65008,0.33148,-0.20697,0.12806,0.28913,-0.070321
+riferimenti,Modello a ore di V8,"in proporzione al modello a ore, solo spostamenti di oltre 20 punti",0.073243,0.39248,1.0414,0.51598,-0.17108,0.13251,0.22177,0.013218
+riferimenti,Modello a ore di V8,"in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",-0.056288,0.30178,1.1595,0.58299,-0.21584,0.1472,0.30746,-0.060658
+riferimenti,Modello a ore di V8,"mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",-0.040845,0.48273,1.3508,0.66311,-0.23844,0.1644,0.34639,-0.067835
+riferimenti,Modello a ore di V8,"titoli delle notizie: con il tono, solo spostamenti di oltre 20 punti",0.063599,0.26132,0.70957,0.40379,-0.12375,0.091736,0.29044,-0.055022
+riferimenti,Modello a ore di V8,media delle regole: probabilità,0.056639,0.30881,1.2615,0.67625,-0.18713,0.086582,0.30057,-0.066263
+riferimenti,Modello a ore di V8,media delle regole: ultimi risultati,0.15767,0.28737,0.79386,0.40062,-0.14226,0.09189,0.22047,-0.04614
+riferimenti,Modello a ore di V8,media delle regole: notizie e sentiment,0.15469,0.26085,0.66064,0.35871,-0.14003,0.10435,0.166,-0.02876
+riferimenti,Modello a ore di V8,media di tutte le regole,0.1249,0.30725,0.87463,0.46013,-0.16619,0.1076,0.24003,-0.050368
+riferimenti,Modello a ore di V8,ogni mese la regola che finora ha reso di più su questo metodo,0.14051,0.31277,1.2784,0.72479,-0.24977,0.0964,0.33203,-0.05714
+riferimenti,Modello a ore di V8,ogni mese la regola che ha reso di più negli ultimi 12 mesi su questo metodo,0.14051,0.4453,1.2581,0.28166,-0.098468,0.079667,0.19822,-0.091224
+riferimenti,Comprare e tenere,fissa 100%,-0.70918,0.82065,3.499,0.43061,-0.6491,1.5434,1.3268,-0.080567
+riferimenti,Comprare e tenere,fissa 50%,-0.40958,0.43434,1.3045,0.29712,-0.37585,0.63346,0.58056,-0.020532
+riferimenti,Comprare e tenere,fissa 25%,-0.21425,0.21622,0.54758,0.16225,-0.19972,0.28584,0.26851,-0.0050472
+riferimenti,Comprare e tenere,fissa 10%,-0.087091,0.085472,0.19623,0.06718,-0.082445,0.10741,0.10219,-0.00074746
+riferimenti,Comprare e tenere,"importo fisso, rivisto a gennaio",-0.70318,0.78115,1.9033,0.61086,-0.64865,1.021,1.0266,-0.034885
+riferimenti,Comprare e tenere,"importo fisso del 25%, rivisto a gennaio",-0.22545,0.20751,0.46614,0.16558,-0.2096,0.25689,0.24937,-7.5631e-05
+riferimenti,Comprare e tenere,"tutto se ha azzeccato più del 50% dei giorni, 90 giorni",-0.41111,1.6262,5.116,0.047114,-0.41361,0.052524,1.2072,-0.17899
+riferimenti,Comprare e tenere,"in proporzione alla probabilità (0 al 50%, tutto al 60%), 90 giorni",-0.068891,1.0894,1.8002,0.34876,-0.079963,0.0037588,0.33915,-0.044154
+riferimenti,Comprare e tenere,"tutto se ha azzeccato più del 50% dei giorni, un anno",-0.35032,0.87365,2.5516,0.43061,-0.57887,0,0.87119,-0.14312
+riferimenti,Comprare e tenere,"in proporzione alla probabilità (0 al 50%, tutto al 60%), un anno",-0.044905,0.086565,0.76923,0.35653,-0.031529,0,0.14229,-0.057692
+riferimenti,Comprare e tenere,"tutto se ha azzeccato più del 50% dei giorni, tutto il passato",-0.35032,0.5,3.499,0.43061,-0.6491,1.5434,1.3268,-0.080567
+riferimenti,Comprare e tenere,"in proporzione alla probabilità (0 al 50%, tutto al 60%), tutto il passato",-0.044905,0.061298,0.35436,0.15804,-0.16655,0.093634,0.092524,-0.006885
+riferimenti,Comprare e tenere,"tutto se ha azzeccato più del 53%, un anno",0,0.19184,1.5939,0.75605,0,0,-0.080063,-0.10229
+riferimenti,Comprare e tenere,"tutto se ha azzeccato più del 55%, un anno",0,-0.012345,0.68974,-0.006356,0,0,0,0
+riferimenti,Comprare e tenere,"Kelly intero, un anno",-0.048861,-0.18919,2.266,0.42922,-0.13717,0.59554,1.3268,-0.12203
+riferimenti,Comprare e tenere,"mezzo Kelly, un anno",-0.024154,-0.16754,1.2948,0.47465,-0.069472,0.57722,1.3268,-0.1145
+riferimenti,Comprare e tenere,"un quarto di Kelly, un anno",-0.012003,-0.074759,0.60428,0.1037,-0.03494,0.35944,0.81882,-0.073952
+riferimenti,Comprare e tenere,"Kelly intero, tutto il passato",-0.048861,-0.10521,1.0195,0.30411,-0.55699,0.88774,1.1486,-0.08422
+riferimenti,Comprare e tenere,"mezzo Kelly, tutto il passato",-0.024154,-0.052628,0.43105,0.20017,-0.31517,0.39061,0.51308,-0.034149
+riferimenti,Comprare e tenere,"un quarto di Kelly, tutto il passato",-0.012003,-0.026302,0.19839,0.11739,-0.16659,0.18283,0.24004,-0.011577
+riferimenti,Comprare e tenere,"un decimo di Kelly, tutto il passato",-0.0047833,-0.010516,0.075534,0.05037,-0.068727,0.070252,0.091986,-0.0032767
+riferimenti,Comprare e tenere,Kelly intero sulle giocate,0,0,0,0,0,0,0,0
+riferimenti,Comprare e tenere,un quarto di Kelly sulle giocate,0,0,0,0,0,0,0,0
+riferimenti,Comprare e tenere,"in proporzione a quanto è sicuro il guadagno passato, 90 giorni",-0.090164,1.0919,0.86646,0.54463,-0.061023,0.2683,0.56252,-0.013943
+riferimenti,Comprare e tenere,"in proporzione a quanto è sicuro il guadagno passato, un anno",-0.044935,-0.16402,1.3313,0.46148,-0.068637,0.41166,1.0278,-0.086624
+riferimenti,Comprare e tenere,"in proporzione a quanto è sicuro il guadagno passato, tutto il passato",-0.044935,-0.062669,0.66848,0.22677,-0.49387,0.77653,1.0524,-0.090632
+riferimenti,Comprare e tenere,"tutto se il guadagno passato è sicuro all'80%, un anno",-0.012248,-0.43814,0.98562,0.43061,-0.073096,0.57138,1.3268,-0.10635
+riferimenti,Comprare e tenere,"tutto se il guadagno passato è sicuro al 90%, tutto il passato",-0.049386,0,0.026356,0.19997,-0.45711,0.075232,1.3268,-0.080567
+riferimenti,Comprare e tenere,"tutto se il guadagno passato è sicuro al 95%, tutto il passato",0,0,0,-0.32951,0,0,0.87386,-0.080567
+riferimenti,Comprare e tenere,solo se è in guadagno negli ultimi 7 giorni,-0.21101,0.43051,2.2663,0.020625,-0.40202,0.62434,0.40608,-0.30472
+riferimenti,Comprare e tenere,solo se è in guadagno negli ultimi 14 giorni,-0.29515,0.93737,3.9077,0.33407,-0.47482,0.96168,0.62943,-0.028145
+riferimenti,Comprare e tenere,solo se è in guadagno negli ultimi 30 giorni,-0.71661,0.49367,3.7352,1.0179,-0.30545,1.6067,0.46924,-0.0042231
+riferimenti,Comprare e tenere,solo se è in guadagno negli ultimi 60 giorni,-0.55506,1.0079,1.1306,1.0215,-0.452,0.9545,0.47352,0.039896
+riferimenti,Comprare e tenere,solo se è in guadagno negli ultimi 90 giorni,-0.53164,1.4824,1.305,0.23489,-0.38454,0.62348,1.1707,-0.041097
+riferimenti,Comprare e tenere,solo se è in guadagno in 6 mesi,-0.33037,0.25034,2.9218,0.09211,-0.20943,0.76744,1.0321,-0.009389
+riferimenti,Comprare e tenere,solo se è in guadagno in un anno,-0.2575,0.018237,3.499,0.43061,-0.26733,0.51442,1.3268,-0.16855
+riferimenti,Comprare e tenere,solo se è in perdita negli ultimi 7 giorni,-0.66307,0.093314,0.22656,0.196,-0.48182,0.36611,0.4707,0.17514
+riferimenti,Comprare e tenere,solo se è in perdita negli ultimi 30 giorni,-0.027727,0.1342,-0.09069,-0.33359,-0.53196,-0.056736,0.47972,-0.12532
+riferimenti,Comprare e tenere,solo se è in perdita negli ultimi 90 giorni,-0.38634,-0.28109,0.89462,0.14473,-0.44891,0.52055,0.050656,-0.054637
+riferimenti,Comprare e tenere,solo se è in perdita in un anno,-0.59875,0.7844,0,0,-0.53897,0.66938,0,0.094945
+riferimenti,Comprare e tenere,"tutto se è in guadagno in 90 giorni, altrimenti un quarto",-0.56015,1.3281,1.7518,0.30492,-0.44625,0.81996,1.222,-0.043226
+riferimenti,Comprare e tenere,solo se la curva dei guadagni è sopra la sua media di 30 giorni,-0.14893,0.4566,3.8206,0.33083,-0.44729,1.0083,0.69999,-0.098507
+riferimenti,Comprare e tenere,solo se la curva dei guadagni è sopra la sua media di 90 giorni,-0.38266,1.2436,2.9343,0.78109,-0.49943,0.75444,0.64914,-0.047088
+riferimenti,Comprare e tenere,solo se la curva dei guadagni è sopra la sua media di 200 giorni,-0.41105,0.48387,2.6355,0.062001,-0.15709,0.7905,0.88075,-0.076997
+riferimenti,Comprare e tenere,solo se la curva dei guadagni è sotto la sua media di 90 giorni,-0.57464,-0.21088,0.11875,-0.20463,-0.33459,0.40132,0.36113,-0.082271
+riferimenti,Comprare e tenere,"fermo dopo 2 giocate perse di fila, finché non ne azzecca una",-0.70918,0.82065,3.499,0.43061,-0.6491,1.5434,1.3268,-0.080567
+riferimenti,Comprare e tenere,"fermo dopo 3 giocate perse di fila, finché non ne azzecca una",-0.70918,0.82065,3.499,0.43061,-0.6491,1.5434,1.3268,-0.080567
+riferimenti,Comprare e tenere,"fermo dopo 5 giocate perse di fila, finché non ne azzecca una",-0.70918,0.82065,3.499,0.43061,-0.6491,1.5434,1.3268,-0.080567
+riferimenti,Comprare e tenere,solo dopo una giocata vinta,0,0,0,0,0,0,0,0
+riferimenti,Comprare e tenere,solo dopo una giocata persa,0,0,0,0,0,0,0,0
+riferimenti,Comprare e tenere,solo se ha vinto più di metà delle ultime giocate,0,0,0,0,0,0,0,0
+riferimenti,Comprare e tenere,"martingala: raddoppia dopo ogni perdita, da un ottavo",-0.10864,0.1071,0.24987,0.083566,-0.10255,0.13568,0.12882,-0.0012004
+riferimenti,Comprare e tenere,"martingala: raddoppia dopo ogni perdita, da un trentaduesimo",-0.027333,0.026509,0.058262,0.02124,-0.026102,0.032615,0.031191,-5.0803e-05
+riferimenti,Comprare e tenere,"antimartingala: raddoppia dopo ogni vincita, da un ottavo",-0.10864,0.1071,0.24987,0.083566,-0.10255,0.13568,0.12882,-0.0012004
+riferimenti,Comprare e tenere,"d'Alembert: +10 punti dopo una perdita, −10 dopo una vincita",-0.40958,0.43434,1.3045,0.29712,-0.37585,0.63346,0.58056,-0.020532
+riferimenti,Comprare e tenere,"d'Alembert al contrario: +10 punti dopo una vincita, −10 dopo una perdita",-0.40958,0.43434,1.3045,0.29712,-0.37585,0.63346,0.58056,-0.020532
+riferimenti,Comprare e tenere,"meno budget man mano che il metodo scende dal massimo, zero a −10%",0.094423,0,0.65092,0.1067,0,0,-0.013614,-0.15645
+riferimenti,Comprare e tenere,"meno budget man mano che il metodo scende dal massimo, zero a −20%",0.031582,0,0.8807,0.010247,0,0,0.042922,-0.14621
+riferimenti,Comprare e tenere,"meno budget man mano che il metodo scende dal massimo, zero a −40%",-0.13866,-0.11054,1.173,0.043778,-0.060631,-0.010421,0.40823,-0.13895
+riferimenti,Comprare e tenere,"più budget man mano che il metodo scende dal massimo, tutto a −20%",-0.71746,0.82065,1.3861,0.42819,-0.6491,1.5434,1.1985,0.059043
+riferimenti,Comprare e tenere,"budget per avere oscillazioni del 20% l'anno, dagli ultimi 30 giorni del metodo",-0.34012,0.49419,0.7989,0.12495,-0.30735,0.5743,0.49512,-0.034547
+riferimenti,Comprare e tenere,"budget per avere oscillazioni del 40% l'anno, dagli ultimi 30 giorni del metodo",-0.49769,0.85594,1.6267,0.21203,-0.54427,1.2229,1.1824,-0.099231
+riferimenti,Comprare e tenere,"budget per avere oscillazioni del 20% l'anno, dagli ultimi 90 giorni del metodo",-0.28673,0.33204,0.64676,0.13002,-0.26167,0.58595,0.46246,-0.056269
+riferimenti,Comprare e tenere,"budget per avere oscillazioni del 40% l'anno, dagli ultimi 90 giorni del metodo",-0.492,0.70357,1.5475,0.22526,-0.47667,1.2953,1.047,-0.11338
+riferimenti,Comprare e tenere,fermo fino a fine mese dopo −5%,-0.39663,0.34811,2.4904,0.39319,-0.30259,0.5968,0.84827,-0.085367
+riferimenti,Comprare e tenere,fermo fino a fine mese dopo −10%,-0.49713,0.0027996,2.1851,0.1274,-0.57074,0.82014,0.99712,0.039687
+riferimenti,Comprare e tenere,fermo fino a fine mese dopo +10%,-0.29917,0.97798,1.1571,-0.09223,-0.61986,0.66202,0.58981,0.081565
+riferimenti,Comprare e tenere,fermo fino a fine mese dopo −5% o +10%,-0.10656,0.60537,1.074,-0.030248,-0.34152,0.10282,0.3259,0.14335
+riferimenti,Comprare e tenere,"si salva l'80% del capitale di gennaio (CPPI, 3 volte il cuscino)",-0.15445,0.63266,-0.1826,-0.022117,-0.20702,1.3913,1.0761,-0.12468
+riferimenti,Comprare e tenere,"si salva l'80% del massimo raggiunto (TIPP, 3 volte il cuscino)",-0.093588,7.7942e-05,-0.00043731,0,0,0,0,0
+riferimenti,Comprare e tenere,"si salva il 90% del massimo raggiunto (TIPP, 5 volte il cuscino)",-0.0041928,0,0,0,0,0,0,0
+riferimenti,Comprare e tenere,stop alla giocata a −3%,-0.033422,0,0,0,0,0,0,0
+riferimenti,Comprare e tenere,stop alla giocata a −5%,-0.18132,0,0,0,0,0,0,0
+riferimenti,Comprare e tenere,stop alla giocata a −10%,-0.18132,0,0,0,0,0,0,0
+riferimenti,Comprare e tenere,obiettivo della giocata a +5%,0.055412,0,0,0,0,0,0,0
+riferimenti,Comprare e tenere,obiettivo della giocata a +10%,0.21712,0,0,0,0,0,0,0
+riferimenti,Comprare e tenere,stop a −5% e obiettivo a +10%,0.21712,0,0,0,0,0,0,0
+riferimenti,Comprare e tenere,"mediare al ribasso: un quarto, più un quarto ogni −3%",-0.61637,1.6938,1.0853,0.16225,-0.19972,0.28584,0.26851,-0.0050472
+riferimenti,Comprare e tenere,"aggiungere quando va bene: un quarto, più un quarto ogni +3%",-0.28537,-0.049582,2.4114,0.43061,-0.6491,1.5434,1.3268,-0.080567
+riferimenti,Comprare e tenere,entrare un quinto al giorno,-0.7202,0.82065,3.499,0.43061,-0.6491,1.5434,1.3268,-0.080567
+riferimenti,Comprare e tenere,entrare un ventesimo al giorno,-0.70788,0.82065,3.499,0.43061,-0.6491,1.5434,1.3268,-0.080567
+riferimenti,Comprare e tenere,solo i primi 3 giorni di ogni giocata,0.089685,0,0,0,0,0,0,0
+riferimenti,Comprare e tenere,solo i primi 10 giorni di ogni giocata,0.070589,0,0,0,0,0,0,0
+riferimenti,Comprare e tenere,solo dopo 3 giorni che il segnale regge,-0.73365,0.82065,3.499,0.43061,-0.6491,1.5434,1.3268,-0.080567
+riferimenti,Comprare e tenere,solo nel clima in cui finora ha guadagnato: tendenza e volatilità,-0.22985,-0.57979,0.85259,0.39297,-0.6491,0.84474,1.3268,-0.080567
+riferimenti,Comprare e tenere,in proporzione a quanto è sicuro il guadagno passato nello stesso clima: tendenza e volatilità,-0.062133,-0.065155,0.1989,0.19427,-0.3702,0.57265,0.34337,-0.23036
+riferimenti,Comprare e tenere,solo nel clima in cui finora ha guadagnato: Fear & Greed,-0.50332,0.75738,1.5491,-0.030851,-0.40487,0.70503,0.83589,-0.21231
+riferimenti,Comprare e tenere,in proporzione a quanto è sicuro il guadagno passato nello stesso clima: Fear & Greed,-0.30088,0.10096,0.89577,0.079141,-0.19326,0.33977,0.77101,-0.15385
+riferimenti,Comprare e tenere,solo nel clima in cui finora ha guadagnato: tono delle notizie,-0.41104,-0.054659,1.7081,0.43061,-0.6491,1.5434,1.3268,-0.080567
+riferimenti,Comprare e tenere,in proporzione a quanto è sicuro il guadagno passato nello stesso clima: tono delle notizie,-0.15909,-0.073221,0.13055,0.048755,-0.3275,0.26275,0.48812,-0.094254
+riferimenti,Comprare e tenere,solo nel clima in cui finora ha guadagnato: giorno della settimana,-0.38846,0.58942,1.3009,0.034951,-0.63742,0.82113,0.48742,-0.1708
+riferimenti,Comprare e tenere,in proporzione a quanto è sicuro il guadagno passato nello stesso clima: giorno della settimana,-0.14108,0.36607,0.44942,-0.051853,-0.54721,0.21146,0.37731,-0.10839
+riferimenti,Comprare e tenere,"la quota fissa che finora avrebbe reso di più (0, 25, 50, 75 o 100%)",-0.13029,-0.10283,1.1344,0.36039,-0.60723,0.95913,1.2141,-0.080567
+riferimenti,Comprare e tenere,con la tendenza dei 50 giorni,-0.38869,0.8146,3.7308,0.94554,-0.50731,1.3875,0.78456,0.029395
+riferimenti,Comprare e tenere,con la tendenza dei 200 giorni,-0.54957,0.55162,2.1057,-0.30801,0,0.94063,0.90736,-0.21207
+riferimenti,Comprare e tenere,contro la tendenza dei 200 giorni,-0.36066,0.16411,0.42836,0.99049,-0.6491,0.29748,0.19565,0.12786
+riferimenti,Comprare e tenere,oscillazioni di Bitcoin al 20% l'anno,-0.33055,0.50101,0.82872,0.12549,-0.30284,0.58349,0.51732,-0.032121
+riferimenti,Comprare e tenere,oscillazioni di Bitcoin al 40% l'anno,-0.49974,0.85997,1.671,0.21228,-0.53701,1.226,1.1964,-0.09123
+riferimenti,Comprare e tenere,oscillazioni di Bitcoin al 60% l'anno,-0.60298,0.98722,2.2417,0.27874,-0.62696,1.5023,1.3531,-0.084606
+riferimenti,Comprare e tenere,"oscillazioni al 40% l'anno, con la volatilità prevista",-0.48157,0.55924,1.506,0.20802,-0.42426,0.89205,0.72849,-0.015151
+riferimenti,Comprare e tenere,solo quando Bitcoin è calmo,-0.53603,0.61974,1.1228,-0.099262,-0.56953,0.34181,0.65041,-0.073421
+riferimenti,Comprare e tenere,solo quando Bitcoin è agitato,-0.38312,0.091078,1.0325,0.55973,-0.21071,0.86928,0.3847,-0.033392
+riferimenti,Comprare e tenere,meno budget quando la borsa ha paura (15 diviso VIX),-0.69391,0.82147,1.8079,0.21718,-0.47643,0.97676,1.1566,-0.13401
+riferimenti,Comprare e tenere,solo con VIX sotto 20,-0.64899,0.80303,0.31077,0.020881,-0.30954,0.21402,0.91067,-0.20074
+riferimenti,Comprare e tenere,solo con VIX sopra 20,-0.20875,-0.024245,2.4254,0.30643,-0.50684,1.0254,0.17468,0.10068
+riferimenti,Comprare e tenere,meno budget quando le opzioni si aspettano scosse,-0.49974,0.85997,1.671,0.19365,-0.46095,1.0374,0.81546,-0.076041
+riferimenti,Comprare e tenere,più acquisti lontano dal massimo storico (tutto a −50%),-0.64474,1.0349,1.2055,0.45711,-0.59367,1.5325,0.55071,0.06085
+riferimenti,Comprare e tenere,mai nel fine settimana,-0.75781,0.46094,2.9526,0.18089,-0.58798,0.73666,0.81414,-0.21495
+riferimenti,Comprare e tenere,solo nel fine settimana,-0.027077,0.012541,-0.074839,-0.016317,-0.30852,0.18947,0.037923,-0.033538
+riferimenti,Comprare e tenere,"fermo nei giorni di Fed, inflazione e lavoro",-0.69628,0.45895,1.8472,0.27738,-0.71632,1.0372,1.0045,-0.17356
+riferimenti,Comprare e tenere,"solo nei giorni di Fed, inflazione e lavoro",-0.15762,0.10704,0.40658,-0.014456,0.09245,0.10763,0.025392,-0.0014154
+riferimenti,Comprare e tenere,contro la folla dei futures (funding),-0.40958,0.43434,1.2765,0.39854,-0.44077,0.70356,0.3228,0.088863
+riferimenti,Comprare e tenere,con la liquidità della Fed,-0.19792,-0.26538,2.7534,0.64318,-0.10169,0.66288,0.56221,-0.032775
+riferimenti,Comprare e tenere,con il ciclo dell'halving (compra nei mesi 0-18 e 30-48),0.078496,0.83969,3.499,0.95954,-0.024039,1.5434,1.3268,0.10423
+riferimenti,Comprare e tenere,con i soldi degli ETF,-0.40958,0.43434,1.3045,0.29712,-0.37585,0.63346,0.76221,0.0081066
+riferimenti,Comprare e tenere,in proporzione al modello a ore,-0.51129,0.63417,2.8252,0.51681,-0.47595,0.61295,0.46759,-0.05857
+riferimenti,Comprare e tenere,in proporzione alla media dei modelli di apprendimento automatico,-0.39463,1.1797,2.1885,0.52953,-0.37464,1.1483,0.51871,-0.16081
+riferimenti,Comprare e tenere,"modelli di apprendimento automatico, tutto a 5 punti dal solito",-0.29648,1.029,1.9478,0.64058,-0.13121,0.72964,0.73793,-0.19316
+riferimenti,Comprare e tenere,con il consenso dei segnali tecnici,-0.39998,0.57851,1.596,0.20411,-0.41545,0.86437,0.43359,-0.11279
+riferimenti,Comprare e tenere,contro il consenso dei segnali tecnici,-0.49401,0.094457,0.67469,0.15251,-0.44427,0.23588,0.47158,-0.055774
+riferimenti,Comprare e tenere,Fear & Greed: con la folla,-0.41228,0.54161,1.8374,0.40573,-0.26072,0.5206,0.56781,-0.036736
+riferimenti,Comprare e tenere,Fear & Greed: contro la folla,-0.44463,0.25109,0.71859,0.09855,-0.50049,0.71204,0.51986,-0.046024
+riferimenti,Comprare e tenere,"Fear & Greed: compra solo sotto 25, vendi solo sopra 75",-0.094242,0.6398,-0.016943,-0.010468,-0.41083,0,0.17407,-0.047241
+riferimenti,Comprare e tenere,titoli delle notizie: con il tono,-0.43214,0.13055,1.8223,0.17609,-0.28528,0.36837,0.51002,-0.095838
+riferimenti,Comprare e tenere,titoli delle notizie: contro il tono,-0.45931,0.62222,0.71315,0.27358,-0.49964,0.82496,0.5265,-0.00043189
+riferimenti,Comprare e tenere,social: con l'umore,-0.45296,0.62503,2.4411,0.55676,-0.40115,0.6029,0.63756,-0.09146
+riferimenti,Comprare e tenere,social: contro l'umore,-0.44056,0.16368,0.35304,-0.026785,-0.39598,0.57762,0.416,-0.0028607
+riferimenti,Comprare e tenere,giornali di economia: con il tono,-0.45932,0.87433,1.6263,0.20064,-0.37565,1.0951,1.0779,-0.022651
+riferimenti,Comprare e tenere,solo quando si parla poco di Bitcoin,-0.56961,0.87933,0.06692,0.30022,-0.6427,0.80552,0.053361,0.2361
+riferimenti,Comprare e tenere,solo quando si parla molto di Bitcoin,-0.32834,-0.065548,3.0927,0.084914,-0.021883,0.36986,1.1782,-0.27538
+riferimenti,Comprare e tenere,"meno budget con politica, guerre e dazi incerti",-0.24613,0.25565,1.0356,0.17277,-0.37341,0.47453,0.12363,-0.15684
+riferimenti,Comprare e tenere,"più budget con politica, guerre e dazi incerti",-0.58887,0.49327,1.4044,0.26459,-0.43004,0.6679,1.0595,0.086469
+riferimenti,Comprare e tenere,fermo quando i dazi sono in prima pagina,-0.25499,0.85187,2.1342,0.10458,-0.52111,1.6954,0.10552,-0.03055
+riferimenti,Comprare e tenere,fermo per 3 giorni quando Trump scrive di dazi,-0.70918,0.82065,3.499,0.43061,-0.64838,1.8201,0.79587,-0.19854
+riferimenti,Comprare e tenere,contro i piccoli investitori (AAII),-0.30584,0.15045,0.92975,0.39617,-0.50482,0.2804,0.35075,0.022325
+riferimenti,Comprare e tenere,con la paura delle opzioni (put/call di Chicago),-0.15245,0.083426,0.71619,0.32692,-0.55991,0.72278,0.38691,-0.03738
+riferimenti,Comprare e tenere,Fear & Greed delle azioni: contro la folla,-0.37205,0.55322,0.91634,0.44669,-0.24208,0.76835,0.37949,-0.11616
+riferimenti,Comprare e tenere,"budget a caso ogni settimana, 1",-0.53678,0.021495,0.71481,0.59697,-0.4294,0.83481,0.4317,-0.077123
+riferimenti,Comprare e tenere,"budget a caso ogni settimana, 2",-0.39259,0.45295,1.9386,0.26477,-0.44045,0.80292,0.47567,-0.15153
+riferimenti,Comprare e tenere,"budget a caso ogni settimana, 3",-0.38459,0.23799,1.482,0.25336,-0.30913,0.87494,1.0326,-0.14833
+riferimenti,Comprare e tenere,"budget a caso ogni settimana, 4",-0.44742,-0.047776,0.86357,0.74415,-0.51522,1.0486,0.65655,0.022813
+riferimenti,Comprare e tenere,"budget a caso ogni settimana, 5",-0.50463,0.26642,0.60107,0.10359,-0.42157,0.25695,0.3165,-0.037476
+riferimenti,Comprare e tenere,"mezzo Kelly, tutto il passato × oscillazioni di Bitcoin al 40% l'anno",-0.0088315,-0.029117,0.28306,0.07788,-0.25094,0.32269,0.45877,-0.042453
+riferimenti,Comprare e tenere,solo se è in guadagno in un anno × oscillazioni di Bitcoin al 40% l'anno,-0.091563,0.046751,1.671,0.21228,-0.19621,0.4472,1.1964,-0.16778
+riferimenti,Comprare e tenere,solo se è in guadagno in un anno × con la tendenza dei 200 giorni,-0.2575,0.053274,2.1057,-0.30801,0,0.38747,0.90736,-0.21207
+riferimenti,Comprare e tenere,solo se è in guadagno in un anno × in proporzione al modello a ore,-0.1304,0.23454,2.8252,0.51681,-0.16231,0.22646,0.46759,-0.090571
+riferimenti,Comprare e tenere,"in proporzione a quanto è sicuro il guadagno passato, tutto il passato × con la tendenza dei 200 giorni",-0.044935,-0.05766,0.65475,-0.28563,0,0.53153,0.73353,-0.20897
+riferimenti,Comprare e tenere,in proporzione al modello a ore × oscillazioni di Bitcoin al 40% l'anno,-0.33432,0.52125,1.3169,0.24198,-0.38247,0.49714,0.38754,-0.090854
+riferimenti,Comprare e tenere,con la tendenza dei 200 giorni × oscillazioni di Bitcoin al 40% l'anno,-0.23037,0.38615,1.3473,-0.2376,0,0.70298,0.79938,-0.14631
+riferimenti,Comprare e tenere,"meno budget man mano che il metodo scende dal massimo, zero a −20% × oscillazioni di Bitcoin al 40% l'anno",0.003475,0,0.47482,-0.051616,0,0,0.083564,-0.13441
+riferimenti,Comprare e tenere,con la tendenza dei 200 giorni × titoli delle notizie: con il tono,-0.21523,0.056013,1.2901,-0.054732,0,0.27326,0.48224,-0.087408
+riferimenti,Comprare e tenere,solo se è in guadagno in un anno × titoli delle notizie: con il tono,-0.14434,-0.2458,1.8223,0.17609,-0.17766,0.23666,0.51002,-0.10572
+riferimenti,Comprare e tenere,"si salva l'80% del massimo raggiunto (TIPP, 3 volte il cuscino) × oscillazioni di Bitcoin al 40% l'anno",-0.039189,0.00057987,-0.00031226,0,0,0,0,0
+riferimenti,Comprare e tenere,"oscillazioni di Bitcoin al 40% l'anno, solo spostamenti di oltre 20 punti",-0.45863,0.74858,1.4111,0.36692,-0.54997,1.0588,1.1558,-0.089227
+riferimenti,Comprare e tenere,"in proporzione al modello a ore, solo spostamenti di oltre 20 punti",-0.5166,0.59008,2.2998,0.4549,-0.49786,0.62779,0.44676,-0.073533
+riferimenti,Comprare e tenere,"in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti",-0.064209,-0.082432,0.53127,0.28679,-0.51737,0.81375,0.96028,-0.054927
+riferimenti,Comprare e tenere,"mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",-0.05207,0,0.29245,0.24996,-0.31178,0.49329,0.45662,-0.013428
+riferimenti,Comprare e tenere,"titoli delle notizie: con il tono, solo spostamenti di oltre 20 punti",-0.4045,0.11312,1.812,0.19213,-0.29391,0.3704,0.47826,-0.026848
+riferimenti,Comprare e tenere,media delle regole: probabilità,-0.079373,0.14198,0.96202,0.29082,-0.21132,0.26767,0.63132,-0.052852
+riferimenti,Comprare e tenere,media delle regole: ultimi risultati,-0.34707,0.42989,1.3718,0.29076,-0.32515,0.57716,0.55117,-0.025035
+riferimenti,Comprare e tenere,media delle regole: notizie e sentiment,-0.37889,0.49994,1.3061,0.30928,-0.41251,0.7146,0.53565,-0.031304
+riferimenti,Comprare e tenere,media di tutte le regole,-0.30144,0.38739,1.2219,0.29603,-0.33793,0.58135,0.60187,-0.029135
+riferimenti,Comprare e tenere,ogni mese la regola che finora ha reso di più su questo metodo,-0.70172,0.35777,1.8379,0.72592,-0.024039,1.5434,1.3268,0.10423
+riferimenti,Comprare e tenere,ogni mese la regola che ha reso di più negli ultimi 12 mesi su questo metodo,-0.70172,0.49811,4.4286,0.18595,-0.28796,0.58031,0.76373,-0.20266
+due salvadanai,"metà tiene, metà segue il modello a ore",il denaro fermo in titoli di Stato,-0.3507,0.73934,2.6214,0.62514,-0.47128,0.79589,0.87215,-0.048048

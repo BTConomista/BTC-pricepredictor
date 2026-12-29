@@ -1,8 +1,9 @@
-"""Backtest V9: tre modi in più di ragionare sul budget, aggiunti dopo il protocollo.
+"""Backtest V9: altri modi di ragionare sul budget, aggiunti dopo il protocollo.
 
 Accumulo: 100 euro il primo di ogni mese. Quanti metterne subito in Bitcoin e quanti tenerne da parte lo dicono le stesse regole su mercato, ciclo, modelli, notizie e sentiment di contesto.py; quello che si è comprato non si vende più. Così ogni regola spende gli stessi soldi e si confronta con il versamento fisso.
 Leva: usare più del 100% del capitale quando il metodo è convinto, con gli interessi sulla parte presa in prestito.
 Due salvadanai: una parte del capitale compra Bitcoin e lo tiene, il resto segue il modello a ore di V8. Ogni quattro settimane si rimettono nelle proporzioni di partenza.
+Anno per anno: i metodi conosciuti con tutto il budget, e con tutte le regole chi tiene e il modello a ore. Una settimana conta nell'anno in cui comincia.
 
     python scripts/v9/altre_idee.py --v8 CARTELLA --lavoro CARTELLA
 """
@@ -12,7 +13,9 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+import conto as M
 import contesto as X
+import famosi
 import giorni as G
 import numpy as np
 import pandas as pd
@@ -149,14 +152,38 @@ def salvadanai(b: B.Banco, v8: Path) -> pd.DataFrame:
     return pd.DataFrame(righe)
 
 
+def per_anno(settimane: np.ndarray) -> dict[str, np.ndarray]:
+    """Guadagni settimanali (settimane in fondo) -> guadagno di ogni anno."""
+    anni = (B.DA + pd.to_timedelta(7 * np.arange(B.SETTIMANE), "D")).year
+    return {str(a): np.prod(1 + settimane[..., anni == a], axis=-1) - 1 for a in sorted(set(anni))}
+
+
+def anno_per_anno(b: B.Banco, v8: Path, lavoro: Path) -> pd.DataFrame:
+    g = E.impianto(b, lavoro)
+    T, d = famosi.metodi(b, v8, lavoro)
+    A = M.corri(d, g["R"], g["contesto"], g["calendario"], g["climi"], E.COSTO, np.ones(len(T), np.float32), g["tratto"])[0]      # regole x settimane x metodi
+    A, nomi, righe = np.moveaxis(A.astype(float), 1, 2), g["R"]["nome"].to_numpy(), []
+    for j, x in T.iterrows():
+        quali = np.arange(len(nomi)) if x["tipo"] == "riferimenti" else np.flatnonzero(nomi == "fissa 100%")
+        righe.append(pd.DataFrame({"tipo": x["tipo"], "metodo": x["metodo"], "regola": nomi[quali], **per_anno(A[quali, j])}))
+    vale, _ = due_salvadanai(b.r["1h"].astype(float), np.load(v8 / "media_vivo.npy").astype(float), 0.5, np.repeat((1 + E.cassa()) ** (1 / 168) - 1, 168))
+    w = vale[167::168]
+    righe.append(pd.DataFrame({"tipo": "due salvadanai", "metodo": "metà tiene, metà segue il modello a ore", "regola": "il denaro fermo in titoli di Stato", **per_anno((w / np.r_[1, w[:-1]] - 1)[None])}))
+    return pd.concat(righe, ignore_index=True)
+
+
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("--v8", type=Path, required=True)
     a.add_argument("--lavoro", type=Path, required=True)
     a.add_argument("--risultati", type=Path, default=G.BASE / "risultati")
+    a.add_argument("--solo", help="una tabella sola")
     x = a.parse_args()
     x.risultati.mkdir(parents=True, exist_ok=True)
     banco = B.Banco(B.C.orario())
-    for nome, d in (("accumulo", accumulo(banco, x.lavoro)), ("leva", leva(banco, x.v8)), ("due_salvadanai", salvadanai(banco, x.v8))):
+    for nome, f in (("accumulo", lambda: accumulo(banco, x.lavoro)), ("leva", lambda: leva(banco, x.v8)), ("due_salvadanai", lambda: salvadanai(banco, x.v8)), ("anno_per_anno", lambda: anno_per_anno(banco, x.v8, x.lavoro))):
+        if x.solo not in (None, nome):
+            continue
+        d = f()
         d.to_csv(x.risultati / f"{nome}.csv", index=False, float_format="%.5g")
         print(nome, d.shape, flush=True)
