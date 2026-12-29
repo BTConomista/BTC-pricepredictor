@@ -262,6 +262,32 @@ def modello_a_ore(R: Path, dove: Path) -> None:
     _fine(fig, dove, "modello_a_ore.png", "Lo stesso metodo con 164 budget diversi", "In alto a sinistra è meglio: più guadagno con cadute più piccole", 0.85)
 
 
+TEMPO = {"6 mesi": "#84b9f3", "1 anno": "#338ced", "2 anni": "#1b64be", "3 anni": "#0e3d7e"}                    # più passa il tempo, più è scuro
+SCELTE = {"tenere Bitcoin": "Tenere Bitcoin", "metà Bitcoin, metà titoli di Stato": "Metà Bitcoin, metà titoli di Stato", "un quarto Bitcoin, il resto titoli di Stato": "Un quarto Bitcoin, il resto titoli di Stato",
+          "metà Bitcoin, metà modello a ore, il fermo in titoli di Stato": "Metà Bitcoin, metà modello a ore", "modello a ore di V8, il fermo in titoli di Stato": "Modello a ore, il fermo in titoli di Stato", "i 73 metodi conosciuti, tutto il budget": "I 73 metodi conosciuti"}
+
+
+def partenze(R: Path, dove: Path) -> None:
+    """Quante volte si è in guadagno cominciando in una settimana qualunque, dopo 6 mesi, 1, 2 e 3 anni."""
+    d = pd.read_csv(R / "partenze.csv").pivot(index="che cosa", columns="dopo", values="in guadagno").loc[list(SCELTE), list(TEMPO)] * 100
+    y = np.arange(len(d))[::-1]
+    fig, ax = plt.subplots(figsize=(9, 0.56 * len(d) + 1.8))
+    ax.hlines(y, d.min(axis=1), d.max(axis=1), color=GRIGLIA, lw=3, zorder=1)
+    for k, c in TEMPO.items():
+        ax.plot(d[k], y, "o", color=c, ms=10, mec="white", mew=1.2, label=f"dopo {k}", zorder=3)
+        for x, q in zip(d[k], y):
+            ax.annotate(numero(x), (x, q), xytext=(0, 8), textcoords="offset points", ha="center", fontsize=8.5)
+    ax.axvline(50, color=INCHIOSTRO, lw=1, ls="--")
+    ax.set_yticks(y, list(SCELTE.values()))
+    ax.set_xlim(48, 102)
+    ax.set_ylim(-0.5, len(d) - 0.35)
+    ax.grid(axis="y", visible=False)
+    ax.xaxis.set_major_formatter(lambda v, _: numero(v) + "%")
+    ax.set_xlabel("Partenze finite in guadagno, su 100")
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.01, 1 - 0.55 / fig.get_figheight()), ncol=4, frameon=False, fontsize=9)
+    _fine(fig, dove, "partenze.png", "Il tempo conta più della quota", "Quante volte si è in guadagno cominciando in una settimana qualunque dal 2018, fino al 7 dicembre 2025", 1 - 0.85 / fig.get_figheight())
+
+
 def fortuna(R: Path, dove: Path) -> None:
     """Il migliore di ogni tipo di metodo e la probabilità che sia fortuna."""
     d = pd.read_csv(R / "migliori.csv")
@@ -290,6 +316,6 @@ if __name__ == "__main__":
     a.add_argument("--risultati", type=Path, default=BASE / "risultati")
     a.add_argument("--dove", type=Path, default=BASE)
     x = a.parse_args()
-    for f in (positivi, abilita, famiglie, matrice, famosi, uso_reale, modello_a_ore, fortuna):
+    for f in (positivi, abilita, famiglie, matrice, famosi, uso_reale, modello_a_ore, partenze, fortuna):
         f(x.risultati, x.dove)
         print(f.__name__, flush=True)
