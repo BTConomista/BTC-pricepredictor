@@ -11,9 +11,11 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts" / "v9"))
 import giorni as G  # noqa: E402  (imposta i percorsi)
+import altre_idee as I  # noqa: E402
 import budget  # noqa: E402
 import conto as M  # noqa: E402
 import contesto as X  # noqa: E402
+import famosi  # noqa: E402
 import fonti as FO  # noqa: E402
 import giudice as J  # noqa: E402
 import notizie as N  # noqa: E402
@@ -439,3 +441,43 @@ def test_periodi_dichiarati():
     inizio = {k: t[E.settimane(k).start * 7].strftime("%Y-%m-%d") for k in E.PERIODI}
     assert inizio["dal 2023"] == "2023-01-02" and inizio["dal 2024"] == "2024-01-01" and inizio["dall'elezione di Trump"] == "2024-11-11" and inizio["da Trump in carica"] == "2025-01-20"
     assert t[-1] == pd.Timestamp("2025-12-07", tz="UTC") and all(E.settimane(k).stop == B.SETTIMANE for k in ("dal 2023", "dal 2024", "da Trump in carica", "otto anni"))
+
+
+def test_accumulo_fatto_a_mano():
+    """100 euro al mese per tre mesi. Subito: 1 BTC a 100, 2 a 50, 0,5 a 200, tolto lo 0,10%. Chi aspetta il secondo mese ne compra 4 a 50 e tiene da parte gli ultimi 100."""
+    quote = np.array([[1, 0], [1, 1], [1, 0.0]])
+    vale, ferma = I.accumula(quote, np.array([1.0, 0.5, 2.0]), 4.0)
+    assert np.allclose(vale, [(1 + 2 + 0.5) * 0.999 * 4 / 3, (4 * 0.999 * 4 + 1) / 3])
+    assert np.isclose(ferma[0], 0) and np.isclose(ferma[1], (1 + 0 + 1 / (1 + 4 * 0.999 * 2)) / 3)
+    vale, _ = I.accumula(quote, np.array([1.0, 0.5, 2.0]), 4.0, np.array([1.01, 1.02, 1.03]))
+    assert np.isclose(vale[1], ((1.01 + 1) / 0.5 * 0.999 * 4 + 1.03) / 3)
+
+
+def test_leva_come_il_conto_ora_per_ora(tmp_path):
+    g, h = np.random.default_rng(3), B.SETTIMANE * 168
+    r = 0.006 * g.standard_normal(h)
+    c = np.r_[1.0, np.cumprod(1 + r)]
+    t = pd.date_range(B.DA, periods=h + 1, freq="h")
+    ore = pd.DataFrame({"low": np.minimum(c, np.r_[1.0, c[:-1]]) * 0.999, "close": c}, index=t)
+    q = np.round(np.repeat(g.random(h // 6), 6), 2)
+    np.save(tmp_path / "media_vivo.npy", q)
+    d = I.leva(types.SimpleNamespace(r={"1h": r}, t={"1h": t[:-1]}, ore=ore), tmp_path).set_index(["metodo", "leva"])
+    assert np.isclose(d.loc[("tenere Bitcoin", 1), "guadagno otto anni"], c[-1] * 0.999 - 1, atol=1e-3)      # al 100% non c'è niente da rimettere a posto
+    for chi, k in (("modello a ore", 2), ("tenere Bitcoin", 3)):
+        soldi, dentro = 1.0, 0.0                                                # capitale, valore dei Bitcoin comprati (anche a prestito)
+        for i in range(h):
+            if chi == "modello a ore" or i % 24 == 0:
+                vuole = k * (q[i] if chi == "modello a ore" else 1) * soldi
+                costo = abs(vuole - dentro) * 0.001
+                dentro = vuole
+            else:
+                costo = 0
+            soldi = soldi + dentro * r[i] - max(0, dentro - soldi) * I.PRESTITO / 8766 - costo
+            dentro *= 1 + r[i]
+        assert np.isclose(np.log1p(d.loc[(chi, k), "guadagno otto anni"]), np.log(soldi), atol=0.02)
+
+
+def test_elenco_dei_famosi():
+    nomi = [x[0] for x in (*famosi.FAMOSI, *famosi.NOTIZIE)]
+    assert len(set(nomi)) == len(nomi) == 46 + 13
+    assert {x for c in famosi.INSIEME for x in c} <= set(nomi) and len(set(famosi.INSIEME)) == 14
