@@ -64,16 +64,17 @@ def positivi(R: Path, dove: Path) -> None:
 
 
 def abilita(R: Path, dove: Path) -> None:
-    """Le 164 regole: abilità aggiunta prima e dopo il 2023."""
+    """Le 164 regole: abilità aggiunta prima e dopo il 2023. In evidenza quelle che superano anche il controllo della fortuna."""
     d = pd.read_csv(R / "regole.csv")
     x = d.pivot(index="n", columns="periodo", values="abilita_in_piu")
     s = d.drop_duplicates("n").set_index("n")
-    caso = s["gruppo"] == "a caso"
+    caso, serve = s["gruppo"] == "a caso", s["serve"].astype(bool)
     fig, (ax, di_lato) = plt.subplots(1, 2, figsize=(9, 5.6), width_ratios=(1.45, 1))
     ax.axhline(0, color=GRIGIO, lw=1)
     ax.axvline(0, color=GRIGIO, lw=1)
-    ax.plot(x.loc[~caso, "2018-22"], x.loc[~caso, "dal 2023"], "o", color=BLU, ms=8, mec="white", mew=1, label="regole di budget")
-    ax.plot(x.loc[caso, "2018-22"], x.loc[caso, "dal 2023"], "o", color=ARANCIO, ms=8, mec="white", mew=1, label="budget tirati a caso")
+    for chi, colore, nome in ((~caso & ~serve, "#A9A8A3", "potrebbe essere fortuna"), (serve, BLU, "supera il controllo della fortuna"), (caso, ARANCIO, "budget tirati a caso")):
+        if chi.any():
+            ax.plot(x.loc[chi, "2018-22"], x.loc[chi, "dal 2023"], "o", color=colore, ms=8, mec="white", mew=1, label=nome)
     q = x[~caso]
     buone, cattive = q["otto anni"].nlargest(6).index, q["otto anni"].nsmallest(3).index
     di_lato.axis("off")
@@ -94,9 +95,10 @@ def abilita(R: Path, dove: Path) -> None:
         asse.set_major_formatter(lambda v, _: numero(v, 1))
     ax.margins(0.08)
     ax.set(xlabel="Abilità aggiunta rispetto al budget fisso, 2018-2022", ylabel="Abilità aggiunta, dal 2023")
-    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.01, 0.905), ncol=2, frameon=False, fontsize=9)
-    tutte = int(((q["2018-22"] > 0) & (q["dal 2023"] > 0)).sum())
-    _fine(fig, dove, "abilita.png", "Poche regole di budget aiutano sia prima sia dopo il 2023" if tutte < 40 else "Le regole di budget che aiutano prima e dopo il 2023", f"In alto a destra quelle che aiutano in tutti e due i periodi: {tutte} su {len(q)}. Media tra le famiglie di metodi, in errori standard", 0.86)
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.01, 0.905), ncol=3, frameon=False, fontsize=9)
+    tutte, vere = int(((q["2018-22"] > 0) & (q["dal 2023"] > 0)).sum()), int(serve.sum())
+    _fine(fig, dove, "abilita.png", "Nessuna regola di budget aiuta più di quanto farebbe la fortuna" if not vere else "Una sola regola di budget aiuta più di quanto farebbe la fortuna" if vere == 1 else f"{vere} regole di budget su {len(q)} aiutano più di quanto farebbe la fortuna",
+          f"In alto a destra quelle che migliorano i metodi sia prima sia dopo il 2023: {tutte} su {len(q)}. Media tra le famiglie, in errori standard", 0.86)
 
 
 def famiglie(R: Path, dove: Path) -> None:
@@ -175,6 +177,7 @@ def uso_reale(R: Path, dove: Path) -> None:
     """Seguire chi era in testa: guadagno dal 2023, contro tenere Bitcoin."""
     d = pd.read_csv(R / "uso_reale.csv")
     d = d[(d["scelta"] == "metodo e regola di budget") & (d["criterio"] == "guadagno")]
+    meta = pd.read_csv(R / "tenere_bitcoin.csv").set_index("regola").loc["fissa 50%"]
     ordine, quanti = ["3 mesi", "6 mesi", "12 mesi", "24 mesi", "tutto il passato"], (1, 10, 50)
     fig, assi = plt.subplots(1, 2, figsize=(9, 4.6), sharey=True)
     for ax, p in zip(assi, ("dal 2023", "dal 2024")):
@@ -183,7 +186,9 @@ def uso_reale(R: Path, dove: Path) -> None:
             ax.plot(np.arange(5) + (j - 1) * 0.16, z, "o", color=c, ms=9, mec="white", mew=1.5, label={1: "il primo", 10: "i primi 10", 50: "i primi 50"}[q])
         t = d[f"tenere {p}"].iloc[0] * 100
         ax.axhline(t, color=INCHIOSTRO, lw=1.5)
-        ax.text(4.45, t, f"tenere Bitcoin {numero(t)}%", ha="right", va="bottom", fontsize=9)
+        ax.text(-0.42, t, f"tenere Bitcoin: +{numero(t)}%", ha="left", va="bottom", fontsize=9)
+        ax.axhline(m := 100 * meta[f"guadagno {p}"], color=INCHIOSTRO, lw=1.2, ls="--")
+        ax.text(-0.42, m, f"tenerne metà: +{numero(m)}%", ha="left", va="bottom", fontsize=9)
         ax.axhline(0, color=GRIGIO, lw=1)
         ax.set_xticks(range(5), ["3 mesi", "6 mesi", "12 mesi", "24 mesi", "tutto"])
         ax.set_xlim(-0.5, 4.5)
