@@ -575,7 +575,18 @@ def test_modelli_uno_per_uno(tmp_path):
         w = (1 + s * r - np.abs(np.diff(np.r_[0, s])) * COSTO).reshape(-1, 7)
         for p in ("dal 2023", "dal 2024", "otto anni"):
             assert 1 + o[f"budget pieno {p}"].iloc[k] == pytest.approx(w[E.settimane(p)].prod(), rel=0.003)
-    assert not o.isna().any(axis=None)
+    assert not o.drop(columns="_settimane").isna().any(axis=None)
+    # un modello che indovina davvero resta raro anche contando tutti; gli altri no
+    o = pd.concat([o] * 5, ignore_index=True)
+    finto = g.normal(0, 0.02, (len(o), B.SETTIMANE)).astype(F)
+    finto[0] += 0.012
+    o["_settimane"] = list(finto)
+    for p in ("dal 2023", "dal 2024", "otto anni"):
+        w = finto[:, E.settimane(p)]
+        o[f"abilità {p}"] = w.sum(1) / np.sqrt((w ** 2).sum(1))
+    q = uno_per_uno.fortuna(o)
+    assert "_settimane" not in q and q["p contando tutti otto anni"].iloc[0] < 0.01 and (q["p contando tutti otto anni"].iloc[1:] > 0.05).all()
+    assert (q["p contando tutti dal 2023"] >= q["p da solo dal 2023"]).all() and 0.3 < q["p da solo otto anni"].iloc[1:].mean() < 0.7
 
 
 def test_elenco_dei_famosi():
