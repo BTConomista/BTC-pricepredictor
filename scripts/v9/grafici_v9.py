@@ -79,12 +79,24 @@ def abilita(R: Path, dove: Path) -> None:
     q = x[~caso]
     buone, cattive = q["otto anni"].nlargest(6).index, q["otto anni"].nsmallest(3).index
     di_lato.axis("off")
+    ax.margins(0.08)
+    fig.canvas.draw()
+    dove_sono, messi = ax.transData.transform(x[["2018-22", "dal 2023"]].to_numpy()) * 72 / fig.dpi, []
+
+    def angolo(k: int) -> tuple[int, int]:
+        """Da che parte del punto scrivere il numero: la prima abbastanza lontana dagli altri punti e dagli altri numeri."""
+        j = x.index.get_loc(k)
+        altri = np.vstack([np.delete(dove_sono, j, 0), *messi])
+        o = max(((6, 3), (-12, 3), (6, -10), (-12, -10)), key=lambda z: min(9, np.hypot(*(altri - dove_sono[j] - z - np.array([3, 3])).T).min()))
+        messi.append((dove_sono[j] + o + np.array([3, 3]))[None])
+        return o
+
     riga = 0.99
     for titolo, chi, da in (("Aiutano di più in otto anni", buone, 1), ("Fanno più danni in otto anni", cattive, len(buone) + 1)):   # un numero vicino al punto, il nome qui di fianco
         di_lato.text(0, riga, titolo, fontsize=9, fontweight="bold", va="top", transform=di_lato.transAxes)
         riga -= 0.055
         for n, k in enumerate(chi, da):
-            ax.annotate(str(n), (x.loc[k, "2018-22"], x.loc[k, "dal 2023"]), xytext=(6, 3), textcoords="offset points", fontsize=9, fontweight="bold", color=INCHIOSTRO)
+            ax.annotate(str(n), (x.loc[k, "2018-22"], x.loc[k, "dal 2023"]), xytext=angolo(k), textcoords="offset points", fontsize=9, fontweight="bold", color=INCHIOSTRO)
             righe = textwrap.wrap(s.loc[k, "regola"], 40)
             di_lato.text(0, riga, f"{n}", fontsize=8.5, fontweight="bold", va="top", transform=di_lato.transAxes)
             di_lato.text(0.07, riga, "\n".join(righe), fontsize=8.5, va="top", linespacing=1.25, transform=di_lato.transAxes)
@@ -94,7 +106,6 @@ def abilita(R: Path, dove: Path) -> None:
     for asse in (ax.xaxis, ax.yaxis):
         asse.set_major_locator(plt.MultipleLocator(passo))
         asse.set_major_formatter(lambda v, _: numero(v, 1))
-    ax.margins(0.08)
     ax.set(xlabel="Abilità aggiunta rispetto al budget fisso, 2018-2022", ylabel="Abilità aggiunta, dal 2023")
     fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.01, 0.905), ncol=3, frameon=False, fontsize=9)
     tutte, vere = int(((q["2018-22"] > 0) & (q["dal 2023"] > 0)).sum()), int(serve.sum())
@@ -229,6 +240,7 @@ def uso_reale(R: Path, dove: Path) -> None:
         ax.set_title("Dal " + p[4:], loc="left", fontsize=10.5, color=INCHIOSTRO)
         ax.set_xlabel("Quanto passato si guarda per scegliere")
         ax.yaxis.set_major_formatter(lambda v, _: numero(v) + "%")
+    assi[0].margins(y=0.09)
     fig.legend(*assi[0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.01, 0.875), ncol=3, frameon=False, fontsize=9)
     _fine(fig, dove, "uso_reale.png", "Seguire ogni mese chi era in testa", "Metodo e regola di budget migliori per guadagno passato, cambiati ogni 4 settimane. Risultato fino al 7 dicembre 2025", 0.82)
 
