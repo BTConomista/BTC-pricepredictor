@@ -1,0 +1,33 @@
+situazione,dopo_giorni,giorni,piu_su,guadagno_tipico,episodi,episodi_piu_su_dal_primo_giorno,p_spostando
+sempre,7,2892,0.52178,0.003611,1,1,1
+sempre,30,2869,0.53259,0.014252,1,0,1
+sempre,90,2809,0.55999,0.053137,1,0,1
+sempre,180,2719,0.61493,0.18578,1,0,1
+halving dentro,7,2118,0.56185,0.0094323,3,1,0.002451
+halving dentro,30,2118,0.61898,0.049771,3,1,0.0073529
+halving dentro,90,2078,0.69875,0.18652,3,2,0.034314
+halving dentro,180,1988,0.7671,0.33144,3,2,0.093137
+halving fuori,7,774,0.41214,-0.015457,3,1,1
+halving fuori,30,751,0.28895,-0.087092,3,0,0.9951
+halving fuori,90,731,0.16553,-0.17645,2,0,0.94363
+halving fuori,180,731,0.20109,-0.35582,2,0,0.87255
+prezzo sotto le medie di 50 e 200 giorni,7,922,0.51627,0.0024467,11,8,0.60049
+prezzo sotto le medie di 50 e 200 giorni,30,899,0.57175,0.019083,11,4,0.27941
+prezzo sotto le medie di 50 e 200 giorni,90,890,0.5236,0.019203,10,7,0.77696
+prezzo sotto le medie di 50 e 200 giorni,180,890,0.56292,0.23852,10,6,0.75245
+"halving dentro, prezzo sotto le due medie",7,415,0.56145,0.0070325,10,7,0.2549
+"halving dentro, prezzo sotto le due medie",30,415,0.76145,0.074968,10,4,0.0073529
+"halving dentro, prezzo sotto le due medie",90,413,0.89346,0.35745,9,8,0.002451
+"halving dentro, prezzo sotto le due medie",180,413,0.91283,0.52881,9,7,0.002451
+"halving dentro, prezzo sopra almeno una",7,1703,0.56195,0.0098714,8,5,0.039216
+"halving dentro, prezzo sopra almeno una",30,1703,0.58426,0.038746,8,5,0.14461
+"halving dentro, prezzo sopra almeno una",90,1665,0.65045,0.11139,8,5,0.1299
+"halving dentro, prezzo sopra almeno una",180,1575,0.72889,0.24975,8,6,0.15196
+"halving fuori, prezzo sotto le due medie",7,507,0.47929,-0.0026002,4,3,0.7598
+"halving fuori, prezzo sotto le due medie",30,484,0.40909,-0.025907,4,1,0.80392
+"halving fuori, prezzo sotto le due medie",90,477,0.20335,-0.13135,3,1,0.90931
+"halving fuori, prezzo sotto le due medie",180,477,0.25996,-0.26999,3,1,0.83578
+"halving fuori, prezzo sopra almeno una",7,267,0.28464,-0.050286,9,3,1
+"halving fuori, prezzo sopra almeno una",30,267,0.071161,-0.1551,9,0,1
+"halving fuori, prezzo sopra almeno una",90,254,0.094488,-0.23649,8,1,0.9951
+"halving fuori, prezzo sopra almeno una",180,254,0.090551,-0.39055,8,1,0.93873

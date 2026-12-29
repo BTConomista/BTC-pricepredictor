@@ -23,7 +23,8 @@ import previsione as V7
 
 G1, ORA = pd.Timedelta(days=1), pd.Timedelta(hours=1)
 HALVING = pd.Timestamp("2024-04-20", tz="UTC")
-TENERE = G.BASE / "risultati" / "tenere_bitcoin.csv"
+TENERE, MEDIE, SITUAZIONI = (G.BASE / "risultati" / f"{n}.csv" for n in ("tenere_bitcoin", "media_delle_regole", "halving_e_tendenza"))
+MEDIA = "media delle regole lette ogni giorno"
 PAGINA, REGISTRO = G.BASE / "OGGI.md", G.BASE / "dal_vivo.csv"
 COSTO = 0.001                                                                  # come nel backtest, per ogni cambio
 FONTI = {"paura": "https://api.alternative.me/fng/?limit=3", "vix": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv", "giornali": "https://www.frbsf.org/wp-content/uploads/news_sentiment_data.xlsx"}
@@ -122,7 +123,8 @@ def registra(adesso: pd.Timestamp, x: dict, file=REGISTRO) -> None:
     nuovo = not file.exists()
     if not nuovo and pd.read_csv(file)["letto_il"].str[:10].eq(f"{adesso:%Y-%m-%d}").any():
         return
-    q = [(n, v) for n, v, _ in quote(x, adesso)] + [("modello a ore di V8", x["modello"]), ("metà Bitcoin, metà modello a ore di V8", 0.5 + x["modello"] / 2), ("fissa 100%", 1.0), ("fissa 50%", 0.5)]
+    q = quote(x, adesso)
+    q = [(n, v) for n, v, _ in q] + [(MEDIA, np.mean([v for _, v, _ in q])), ("modello a ore di V8", x["modello"]), ("metà Bitcoin, metà modello a ore di V8", 0.5 + x["modello"] / 2), ("fissa 100%", 1.0), ("fissa 50%", 0.5)]
     with open(file, "a", encoding="utf-8") as f:
         f.writelines((["letto_il,prezzo,regola,budget\n"] if nuovo else []) + [f'{adesso:%Y-%m-%dT%H:%M:%SZ},{x["prezzo"]:.2f},"{n}",{v:.4f}\n' for n, v in q])
 
@@ -138,18 +140,38 @@ def dal_vivo(file=REGISTRO, prezzo: float | None = None) -> tuple[str, pd.Series
     return b.index[0], (1 + b.fillna(0).mul(r, axis=0) - COSTO * b.fillna(0).diff().fillna(b.fillna(0)).abs()).prod() - 1
 
 
-def pagina(adesso: pd.Timestamp, x: dict, storia: pd.DataFrame, vivo: tuple[str, pd.Series] | None = None) -> str:
+def media(q: list, medie: pd.DataFrame) -> list[str]:
+    """Il budget medio, e quanto valeva in passato rispetto a tenere sempre la stessa quota."""
+    m = medie[medie["metodo"] == "tenere Bitcoin"].set_index("budget")
+    lette, tutte = m[m.index.str.contains("lette ogni giorno")].iloc[0], m[m.index.str.contains("media di tutte")].iloc[0]
+    coppia = lambda r, p: f"{100 * r[f'guadagno {p}']:+.0f}% contro {100 * r[f'quota fissa uguale, guadagno {p}']:+.0f}%".replace("-", "−")  # noqa: E731
+    return [f"- **La media di queste regole dice {100 * np.mean([v for _, v, _ in q]):.0f}%.** In passato una media così ha reso un po' più di una quota fissa uguale: {coppia(lette, 'dal 2023')} dal 2023, {coppia(lette, 'dal 2024')} dal 2024. Ma queste regole sono state scelte a risultati già visti. Senza scegliere, con tutte e 44 quelle su mercato, notizie e modelli: {coppia(tutte, 'dal 2023')} e {coppia(tutte, 'dal 2024')}."]
+
+
+def situazione(q: list, storia: pd.DataFrame) -> list[str]:
+    """Halving e tendenza oggi, e che cosa ha fatto il prezzo le altre volte che erano così."""
+    v = {n: y for n, y, _ in q}
+    dentro, sotto = v["con il ciclo dell'halving (compra nei mesi 0-18 e 30-48)"] == 1, v["con la tendenza dei 50 giorni"] == 0 and v["con la tendenza dei 200 giorni"] == 0
+    nome = f"halving {'dentro' if dentro else 'fuori'}, prezzo {'sotto le due medie' if sotto else 'sopra almeno una'}"
+    s = storia.set_index(["situazione", "dopo_giorni"])
+    a, b = s.loc[(nome, 30)], s.loc[(nome, 90)]
+    return [f"- **Halving e tendenza:** la regola dell'halving dice {'dentro' if dentro else 'fuori'}, e il prezzo è {'sotto le medie di 50 e di 200 giorni' if sotto else 'sopra almeno una delle medie di 50 e 200 giorni'}. Tra il 2018 e il 2025 è stato così per {a['giorni']:.0f} giorni, in {a['episodi']:.0f} episodi separati. "
+            f"Dopo 30 giorni Bitcoin era più su {100 * a['piu_su']:.0f} volte su 100 (un giorno qualunque: {100 * s.loc[('sempre', 30), 'piu_su']:.0f}), dopo 90 giorni {100 * b['piu_su']:.0f} ({100 * s.loc[('sempre', 90), 'piu_su']:.0f}). È un indizio, non una prova: sono solo due cicli, e i mesi dell'halving sono stati scelti conoscendoli già."]
+
+
+def pagina(adesso: pd.Timestamp, x: dict, storia: pd.DataFrame, vivo: tuple[str, pd.Series] | None = None, medie: pd.DataFrame | None = None, situazioni: pd.DataFrame | None = None) -> str:
     s = storia.set_index("regola")
     pct = lambda v: f"{100 * v:+.0f}%".replace("-", "−")  # noqa: E731
     intero = lambda v: f"{v:,.0f}".replace(",", ".")  # noqa: E731
     righe = ["# Che cosa dicono oggi le regole di budget", "", f"Letto il {adesso:%d/%m/%Y alle %H:%M} UTC, con Bitcoin a {intero(x['prezzo'])} $. Quanta parte del capitale terrebbe in Bitcoin chi segue ogni regola, e quanto avrebbe reso in passato (fino al 07/12/2025, costi dello 0,10% per ogni cambio).", "",
              "| Regola | Oggi in Bitcoin | Perché | Dal 2023 | Dal 2024 |" + (f" Dal vivo, dal {pd.Timestamp(vivo[0]):%d/%m/%Y} |" if vivo else ""), "|---|---|---|---|---|" + "---|" * bool(vivo)]
-    ora = lambda n: f" {100 * vivo[1].get(n, np.nan):+.1f}% |".replace("-", "−").replace(".", ",").replace("+nan%", "—") if vivo else ""  # noqa: E731
+    ora = lambda n: f" {100 * vivo[1].get(n, np.nan):+.1f}% |".replace("-0.0%", "0.0%").replace("+0.0%", "0.0%").replace("-", "−").replace(".", ",").replace("+nan%", "—") if vivo else ""  # noqa: E731
     for n, q, perche in sorted(quote(x, adesso), key=lambda r: -r[1]):
         righe.append(f"| {n[0].upper() + n[1:]} | **{100 * q:.0f}%** | {perche} | {pct(s.loc[n, 'guadagno dal 2023'])} | {pct(s.loc[n, 'guadagno dal 2024'])} |{ora(n)}")
     t = s.loc["fissa 100%"]
     righe += [f"| Tenere sempre tutto | 100% | | {pct(t['guadagno dal 2023'])} | {pct(t['guadagno dal 2024'])} |{ora('fissa 100%')}", "", f"- **Il modello a ore di V8** adesso tiene in Bitcoin il {100 * x['modello']:.0f}% del capitale.",
-              "- **Nessuna di queste regole ha battuto chi tiene in modo distinguibile dalla fortuna.** Quando non sono d'accordo tra loro, il passato non dice a chi credere.",
+              "- **Nessuna di queste regole ha battuto chi tiene in modo distinguibile dalla fortuna.** Quando non sono d'accordo tra loro, il passato non basta per scegliere a chi credere.",
+              *(media(quote(x, adesso), medie) if medie is not None else []), *(situazione(quote(x, adesso), situazioni) if situazioni is not None else []),
               *(["- **Dal vivo:** i budget di ogni giorno si scrivono in [`dal_vivo.csv`](dal_vivo.csv) e non si cambiano più. Per dire qualcosa serve almeno un anno."] if vivo else []),
               *[f"- Dati: {letti}." for letti in [", ".join(f"{NOMI[n]} {'fino al' if n == 'giornali' else 'del'} {x[f'{n} del']:%d/%m}" for n in NOMI if n in x)] if letti], *[f"- **Non letto oggi:** {NOMI[n]}. Le sue regole mancano." for n in x.get("mancano", [])], "", "Come sono state provate: [`README.md`](README.md). È ricerca, non un consiglio di investimento.", ""]
     return "\n".join(righe)
@@ -162,7 +184,7 @@ if __name__ == "__main__":
     x = segnali(ora)
     if salva:
         registra(ora, x)
-    testo = pagina(ora, x, pd.read_csv(TENERE), dal_vivo(prezzo=x["prezzo"]))
+    testo = pagina(ora, x, pd.read_csv(TENERE), dal_vivo(prezzo=x["prezzo"]), pd.read_csv(MEDIE), pd.read_csv(SITUAZIONI))
     if salva:
         PAGINA.write_text(testo, encoding="utf-8")
     print(testo)

@@ -4,6 +4,8 @@ Accumulo: 100 euro il primo di ogni mese. Quanti metterne subito in Bitcoin e qu
 Leva: usare più del 100% del capitale quando il metodo è convinto, con gli interessi sulla parte presa in prestito.
 Due salvadanai: una parte del capitale compra Bitcoin e lo tiene, il resto segue il modello a ore di V8. Ogni quattro settimane si rimettono nelle proporzioni di partenza.
 Anno per anno: i metodi conosciuti con tutto il budget, e con tutte le regole chi tiene e il modello a ore. Una settimana conta nell'anno in cui comincia.
+Halving e tendenza: che cosa ha fatto il prezzo dopo i giorni in cui le due regole erano d'accordo o in disaccordo.
+Media delle regole: invece di sceglierne una, il budget medio di tutte quelle che guardano mercato, notizie e modelli.
 
     python scripts/v9/altre_idee.py --v8 CARTELLA --lavoro CARTELLA
 """
@@ -19,12 +21,16 @@ import famosi
 import giorni as G
 import numpy as np
 import pandas as pd
+import rapporto
 import tutti_i_budget as E
 
 B, G1 = G.B, pd.Timedelta(days=1)
 INIZI = {"2018": "2018-01-01", "2023": "2023-01-01", "2024": "2024-01-01", "dopo l'elezione di Trump": "2024-12-01", "con Trump in carica": "2025-02-01"}
 FINESTRA = 36                                                                  # mesi: quanto dura ogni accumulo nella prova su partenze diverse
 PARTI = (0, 0.10, 0.25, 0.50, 0.75, 1)                                         # due salvadanai: quanto capitale tiene Bitcoin e basta
+LETTE = ("con il ciclo dell'halving (compra nei mesi 0-18 e 30-48)", "con la tendenza dei 50 giorni", "con la tendenza dei 200 giorni", "contro la tendenza dei 200 giorni", "oscillazioni di Bitcoin al 40% l'anno", "oscillazioni di Bitcoin al 20% l'anno", "meno budget quando la borsa ha paura (15 diviso VIX)", "solo con VIX sopra 20",
+         "Fear & Greed: contro la folla", "Fear & Greed: con la folla", "Fear & Greed: compra solo sotto 25, vendi solo sopra 75", "giornali di economia: con il tono")                                       # quelle che oggi_budget.py legge ogni giorno, scelte a risultati già visti
+DOPO, PAUSA = (7, 30, 90, 180), 30                                             # giorni guardati dopo; con un buco più lungo di così è un altro episodio
 LEVE, PRESTITO = (1, 1.5, 2, 3, 5), 0.10                                       # quante volte la posizione del metodo; interesse annuo sulla parte presa in prestito
 
 
@@ -172,6 +178,75 @@ def anno_per_anno(b: B.Banco, v8: Path, lavoro: Path) -> pd.DataFrame:
     return pd.concat(righe, ignore_index=True)
 
 
+def dopo(c: np.ndarray, q: np.ndarray, g: int) -> dict:
+    """Che cosa ha fatto il prezzo `g` giorni dopo i giorni segnati in q. `c`: prezzo alle 00:00, con un giorno in più di q in fondo. La fortuna: lo stesso calendario spostato in avanti da 4 a 410 settimane, girando in tondo."""
+    r = np.full(len(q), np.nan)
+    r[:len(c) - g] = c[g:] / c[:-g] - 1
+    su, i = np.where(np.isfinite(r), r > 0, np.nan), np.flatnonzero(q & np.isfinite(r))
+    primi = i[np.r_[True, np.diff(i) > PAUSA]]
+    finti = np.array([np.nanmean(su[np.roll(q, 7 * k)]) for k in range(4, B.SETTIMANE - 3)])
+    return {"dopo_giorni": g, "giorni": len(i), "piu_su": su[i].mean(), "guadagno_tipico": np.median(r[i]), "episodi": len(primi), "episodi_piu_su_dal_primo_giorno": int(su[primi].sum()), "p_spostando": (1 + (finti >= su[i].mean() - 1e-12).sum()) / (1 + len(finti))}
+
+
+def halving_e_tendenza(b: B.Banco, lavoro: Path) -> pd.DataFrame:
+    nomi, su, _, _ = X.carica(lavoro)
+    v = lambda n: su[:, nomi.index(f"mercato: {n}")] == 1  # noqa: E731
+    dentro, sotto = v("con il ciclo dell'halving (compra nei mesi 0-18 e 30-48)"), ~v("con la tendenza dei 50 giorni") & ~v("con la tendenza dei 200 giorni")
+    casi = {"sempre": np.ones(G.T, bool), "halving dentro": dentro, "halving fuori": ~dentro, "prezzo sotto le medie di 50 e 200 giorni": sotto, "halving dentro, prezzo sotto le due medie": dentro & sotto, "halving dentro, prezzo sopra almeno una": dentro & ~sotto,
+            "halving fuori, prezzo sotto le due medie": ~dentro & sotto, "halving fuori, prezzo sopra almeno una": ~dentro & ~sotto}
+    c = prezzi(b, 0).to_numpy(float)
+    return pd.DataFrame([{"situazione": n, **dopo(c, q, g)} for n, q in casi.items() for g in DOPO])
+
+
+def medie(nomi: list[str], su: np.ndarray) -> dict[str, np.ndarray]:
+    """Nome -> quota media di ogni giorno. Le prime non dipendono da nessuna scelta fatta dopo, l'ultima sì."""
+    gruppo, nome = (np.array(v) for v in zip(*(n.split(": ", 1) for n in nomi)))
+    su, vere = su.astype(float), gruppo != "a caso"
+    o = {f"media di tutte le {vere.sum()} regole su mercato, notizie e modelli": su[:, vere].mean(1)}
+    o["la stessa, più decisa (tre volte più lontana da metà)"] = np.clip(0.5 + 3 * (su[:, vere].mean(1) - 0.5), 0, 1)
+    o["la stessa, senza il ciclo dell'halving"] = su[:, vere & (nome != LETTE[0])].mean(1)
+    for g, n in (("mercato", "sul mercato"), ("notizie e sentiment", "su notizie e sentiment"), ("probabilità dei modelli", "sui modelli")):
+        o[f"media delle {(gruppo == g).sum()} regole {n}"] = su[:, gruppo == g].mean(1)
+    return o | {f"media delle {len(LETTE)} regole lette ogni giorno (scelte a risultati già visti)": su[:, np.isin(nome, LETTE)].mean(1)}
+
+
+def caduta(f: np.ndarray, d: dict, z: slice) -> float:
+    """La caduta peggiore dal massimo, a fine settimana, usando ogni giorno la quota f del metodo d."""
+    cambi = np.abs(f * d["s"] - np.r_[0, f[:-1] * d["e"][:-1]]) + f * d["u"]
+    w = np.cumprod((1 + f * d["g"] - E.COSTO * cambi).reshape(-1, 7).prod(1)[z])
+    return (w / np.maximum(1, np.maximum.accumulate(w)) - 1).min()
+
+
+def contro_quota_fissa(Q: dict[str, np.ndarray], quote: np.ndarray, d: dict, r: np.ndarray) -> list[dict]:
+    """Ogni budget di Q sul metodo d, contro la stessa quota media sempre uguale. La fortuna: gli stessi budget spostati nel tempo, da soli e contando anche le regole di `quote` (la prima è il budget pieno) prese una per una."""
+    Z, righe = [E.settimane(p) for p in rapporto.P], []
+    t, cresce = rapporto.spostando(np.concatenate([quote, np.array(list(Q.values()))]), d, r)
+    dt = t - t[:, :1]
+    da_sola, con_tutte = rapporto._rarita(dt[0], dt[1:])
+    for k, (nome, f) in enumerate(Q.items(), len(quote)):
+        x = {"budget": nome}
+        fisse = [np.full(G.T, f[z.start * 7:z.stop * 7].mean()) for z in Z]
+        pari = rapporto.spostando(np.array(fisse), d, r)[1][0]
+        for j, (p, z) in enumerate(zip(rapporto.P, Z)):
+            x |= {f"guadagno {p}": cresce[0, k, j], f"quota fissa uguale, guadagno {p}": pari[j, j], f"quota media {p}": fisse[j][0], f"caduta {p}": caduta(f, d, z), f"quota fissa uguale, caduta {p}": caduta(fisse[j], d, z),
+                  f"abilità in più {p}": dt[0, k, j], f"p budget spostati {p}": da_sola[k, j], f"p contando anche le 164 regole {p}": con_tutte[k, j]}
+        righe.append(x)
+    return righe
+
+
+def media_delle_regole(b: B.Banco, lavoro: Path) -> pd.DataFrame:
+    """Per chi tiene Bitcoin e per il modello a ore di V8."""
+    g, r, uno = E.impianto(b, lavoro), b.r["1d"].astype(float), np.ones(G.T)
+    nomi, su, _, _ = X.carica(lavoro)
+    i = int(np.flatnonzero(pd.read_pickle(lavoro / "ore_scheda.pkl")["nome"] == "modello a ore di V8")[0])
+    ore, righe = {k: np.load(lavoro / f"ore_{k}.npy", mmap_mode="r") for k in "gxuse"}, []
+    for chi, d in (("tenere Bitcoin", dict(zip("gxuse", (r, uno, 0 * uno, uno, uno)))), ("modello a ore di V8", {k: ore[k][:, :, i].sum(0) for k in "gxu"} | {k: ore[k][:, i] / 100 for k in "se"})):
+        d, quote = {k: np.asarray(v, float) for k, v in d.items()}, np.empty((len(g["R"]), G.T, 1), np.float32)
+        M.corri({k: v[:, None].astype(np.float32) for k, v in d.items()}, g["R"], g["contesto"], g["calendario"], g["climi"], E.COSTO, np.ones(1), g["tratto"], None, quote)
+        righe += [{"metodo": chi} | x for x in contro_quota_fissa(medie(nomi, su), quote[:, :, 0], d, r)]
+    return pd.DataFrame(righe)
+
+
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("--v8", type=Path, required=True)
@@ -181,7 +256,8 @@ if __name__ == "__main__":
     x = a.parse_args()
     x.risultati.mkdir(parents=True, exist_ok=True)
     banco = B.Banco(B.C.orario())
-    for nome, f in (("accumulo", lambda: accumulo(banco, x.lavoro)), ("leva", lambda: leva(banco, x.v8)), ("due_salvadanai", lambda: salvadanai(banco, x.v8)), ("anno_per_anno", lambda: anno_per_anno(banco, x.v8, x.lavoro))):
+    for nome, f in (("accumulo", lambda: accumulo(banco, x.lavoro)), ("leva", lambda: leva(banco, x.v8)), ("due_salvadanai", lambda: salvadanai(banco, x.v8)), ("anno_per_anno", lambda: anno_per_anno(banco, x.v8, x.lavoro)), ("halving_e_tendenza", lambda: halving_e_tendenza(banco, x.lavoro)),
+                    ("media_delle_regole", lambda: media_delle_regole(banco, x.lavoro))):
         if x.solo not in (None, nome):
             continue
         d = f()

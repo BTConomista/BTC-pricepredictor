@@ -333,6 +333,27 @@ def _rarita(vero: np.ndarray, finti: np.ndarray) -> tuple[np.ndarray, np.ndarray
     return np.where(ok, (1 + (finti >= vero).sum(0)) / n, 1), np.where(ok, (1 + (zf.max(1)[:, None] >= zeta).sum(0)) / n, 1)
 
 
+def spostando(quote: np.ndarray, d: dict, r: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Un metodo con tanti budget (regole x giorni), ognuno spostato nel tempo. Abilità e guadagno: (spostamenti, regole, periodi). Riga k: il budget di k settimane prima, in tondo; la riga 0 è quella vera."""
+    W = B.SETTIMANE
+    dove = (np.arange(G.T) - 7 * np.arange(W)[:, None]) % G.T
+    t, cresce = np.empty((W, len(quote), len(P))), np.empty((W, len(quote), len(P)))
+    for i, q in enumerate(quote):
+        f = q.astype(float)[dove]
+        ieri = np.concatenate([np.zeros((W, 1)), f[:, :-1] * d["e"][:-1]], axis=1)
+        cambi = np.abs(f * d["s"] - ieri) + f * d["u"]
+        A = np.maximum(0.05, 1 + f * d["g"] - E.COSTO * cambi).reshape(W, W, 7).prod(2) - 1
+        Be, K = ((v.reshape(W, W, 7)).sum(2) for v in (f * d["x"], cambi))
+        for j, p in enumerate(P):
+            z = E.settimane(p)
+            m = float(r[z.start * 7:z.stop * 7].mean())
+            e = (A[:, z] - m * Be[:, z])
+            v = ((e + E.COSTO * K[:, z]) ** 2).sum(1)
+            t[:, i, j] = np.where(v > 1e-8, e.sum(1) / np.sqrt(np.maximum(v, 1e-12)), 0)
+            cresce[:, i, j] = (1 + A[:, z]).prod(1) - 1
+    return t, cresce
+
+
 def aiuto(b, g: dict, S: np.ndarray | dict, lato: float = 1.0, mondi: int = 2000, blocco: int = 250) -> pd.DataFrame:
     """Quanto è facile che una regola di budget sembri aiutare questo metodo per caso. Due controlli:
     segni girati: in ogni mercato finto il guadagno in più di ogni settimana cambia segno a sorte e le regole si rifanno giorno per giorno. Lì il metodo non ha ragione ma paga i costi, quindi chi investe meno sembra già bravo: è severo;
@@ -360,21 +381,7 @@ def aiuto(b, g: dict, S: np.ndarray | dict, lato: float = 1.0, mondi: int = 2000
 
     quote = np.empty((n_r, G.T, 1), np.float32)
     giro(colonne(1), 1, None, quote)
-    dove = (np.arange(G.T) - 7 * np.arange(W)[:, None]) % G.T                  # riga k: il budget di k settimane prima (in tondo); la riga 0 è quella vera
-    t, cresce = np.empty((W, n_r, len(P))), np.empty((W, n_r, len(P)))
-    for i in range(n_r):
-        f = quote[i, :, 0].astype(float)[dove]
-        ieri = np.concatenate([np.zeros((W, 1)), f[:, :-1] * d["e"][:-1]], axis=1)
-        cambi = np.abs(f * d["s"] - ieri) + f * d["u"]
-        A = np.maximum(0.05, 1 + f * d["g"] - E.COSTO * cambi).reshape(W, W, 7).prod(2) - 1
-        Be, K = ((v.reshape(W, W, 7)).sum(2) for v in (f * d["x"], cambi))
-        for j, p in enumerate(P):
-            z = E.settimane(p)
-            m = float(r[z.start * 7:z.stop * 7].mean())
-            e = (A[:, z] - m * Be[:, z])
-            v = ((e + E.COSTO * K[:, z]) ** 2).sum(1)
-            t[:, i, j] = np.where(v > 1e-8, e.sum(1) / np.sqrt(np.maximum(v, 1e-12)), 0)
-            cresce[:, i, j] = (1 + A[:, z]).prod(1) - 1
+    t, cresce = spostando(quote[:, :, 0], d, r)
     dt = t - t[:, :1]
     vero = dt[0]
     c, (p1, p2), (p3, p4) = {}, _rarita(vero, finti), _rarita(vero, dt[1:])

@@ -542,6 +542,8 @@ def test_registro_dal_vivo(tmp_path):
     prima = f.read_text()
     oggi.registra(t + pd.Timedelta(hours=5), x | {"prezzo": 1.0}, f)
     assert f.read_text() == prima                                              # stesso giorno: niente
+    scritte = pd.read_csv(f).set_index("regola")["budget"]
+    assert scritte[oggi.MEDIA] == pytest.approx(np.mean([v for _, v, _ in oggi.quote(x, t)]), abs=1e-4)
     oggi.registra(t + pd.Timedelta(days=1), {k: v for k, v in x.items() if k != "paura"} | {"prezzo": 55000.0, "modello": 0.0}, f)
     assert f.read_text().startswith(prima)
     da, v = oggi.dal_vivo(f, 44000.0)
@@ -623,6 +625,42 @@ def test_anno_per_anno():
     np.testing.assert_allclose(1 + a["2023"], np.prod(1 + w[:, da_2023:da_2024], axis=1))
 
 
+def test_che_cosa_succede_dopo():
+    """Il guadagno dopo g giorni parte dal giorno segnato, i giorni senza ancora un esito non contano, un buco lungo apre un altro episodio."""
+    import altre_idee
+    c = np.ones(G.T + 1)
+    c[100:110], c[1000:] = 0.5, 2.0                                              # scende al giorno 100, risale al 110; raddoppia al 1000
+    q = np.zeros(G.T, bool)
+    q[[95, 96, 103, 995, G.T - 1]] = True
+    o = altre_idee.dopo(c, q, 7)
+    assert o["giorni"] == 4 and o["episodi"] == 2                               # l'ultimo giorno non ha ancora un esito; 95, 96 e 103 sono lo stesso episodio
+    assert o["piu_su"] == 0.5                                                   # 95 e 96 scendono, 103 risale, 995 sale
+    assert o["episodi_piu_su_dal_primo_giorno"] == 1 and o["guadagno_tipico"] == 0.25
+    assert 0 < o["p_spostando"] < 0.05                                          # quasi ovunque il prezzo è fermo: con altri giorni non va mai così bene
+    assert altre_idee.dopo(c, np.ones(G.T, bool), 30)["p_spostando"] == 1
+
+
+def test_media_delle_regole():
+    """Una quota sempre uguale non ha nessun merito; una media che sa già il futuro sì, anche contando le altre. La media di tutte non comprende i budget a caso, e le 12 sono proprio quelle lette ogni giorno."""
+    import altre_idee
+    nomi = [f"{k}: {n}" for k, n in zip(["mercato"] * 9 + ["notizie e sentiment"] * 4 + ["probabilità dei modelli", "a caso"], [*altre_idee.LETTE[:8], "altra", *altre_idee.LETTE[8:], "un modello", "sorte"])]
+    su = np.random.default_rng(8).random((G.T, len(nomi)))
+    Q = altre_idee.medie(nomi, su)
+    np.testing.assert_allclose(Q["media di tutte le 14 regole su mercato, notizie e modelli"], su[:, :14].mean(1))
+    np.testing.assert_allclose(list(Q.values())[-1], np.delete(su, [8, 13, 14], 1).mean(1))
+    x = {"chiusure": pd.Series(np.linspace(100, 50, 231)), "vix": 15.0, "paura": 12, "giornali": 0.8}
+    assert {n for n, _, _ in oggi.quote(x, pd.Timestamp("2026-12-29", tz="UTC"))} == set(altre_idee.LETTE)
+
+    r, uno = np.random.default_rng(9).normal(0.001, 0.03, G.T), np.ones(G.T)
+    d = {"g": r, "x": uno, "u": 0 * uno, "s": uno, "e": uno}
+    settimana = np.repeat(r.reshape(-1, 7).sum(1) > 0, 7)
+    altre = np.concatenate([uno[None], np.repeat(np.random.default_rng(10).random((20, B.SETTIMANE)), 7, axis=1)])
+    o = pd.DataFrame(altre_idee.contro_quota_fissa({"metà": 0.5 * uno, "sa il futuro": 0.25 + 0.5 * settimana}, altre, d, r)).set_index("budget")
+    assert o.loc["metà", "guadagno otto anni"] == pytest.approx(o.loc["metà", "quota fissa uguale, guadagno otto anni"]) and o.loc["metà", "caduta otto anni"] == pytest.approx(o.loc["metà", "quota fissa uguale, caduta otto anni"])
+    assert o.loc["sa il futuro", "p contando anche le 164 regole otto anni"] < 0.01 and o.loc["sa il futuro", "guadagno otto anni"] > o.loc["sa il futuro", "quota fissa uguale, guadagno otto anni"]
+    assert o.loc["sa il futuro", "caduta otto anni"] > o.loc["metà", "caduta otto anni"]
+
+
 def test_fortuna_delle_regole(tmp_path):
     """Una regola che aiuta davvero resta rara anche contando tutte le altre; i segnali tirati a caso non entrano nella media."""
     import rapporto
@@ -669,6 +707,9 @@ def test_quote_di_oggi_e_pagina():
     storia = pd.DataFrame({"regola": PUBBLICATE["nome"], "guadagno dal 2023": 0.1, "guadagno dal 2024": -0.2})
     testo = oggi.pagina(adesso, x, storia)
     assert "| Con la tendenza dei 200 giorni | **" in testo and "+10% | −20% |" in testo and "7% del capitale" in testo
+    dopo = [oggi.pagina(adesso + pd.Timedelta(days=g), x, storia, None, pd.read_csv(oggi.MEDIE), pd.read_csv(oggi.SITUAZIONI)) for g in (0, 30)]
+    assert f"**La media di queste regole dice {100 * np.mean(list(q.values())):.0f}%.**" in dopo[0]
+    assert "la regola dell'halving dice fuori" in dopo[0] and "la regola dell'halving dice dentro" in dopo[1] and "nan" not in dopo[0] + dopo[1]
     assert (oggi.del_(0.84), oggi.del_(0.9), oggi.del_(0.08), oggi.del_(0.11), oggi.del_(0.18)) == ("dell'84%", "del 90%", "dell'8%", "dell'11%", "del 18%")
 
 
