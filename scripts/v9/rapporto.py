@@ -314,7 +314,8 @@ def tutte_le_regole(b, g: dict, S: np.ndarray | dict, lato: float = 1.0) -> pd.D
     o["cambi all'anno"] = K[:, :, 0].sum(1) / 8
     x = A[:, :, 0] + (1 - Be[:, :, 0] / 7) * E.cassa()                            # la parte non investita in titoli di Stato
     for p in P:
-        o[f"con titoli di Stato {p}"] = np.prod(1 + x[:, E.settimane(p)], axis=1) - 1
+        w = np.cumprod(1 + x[:, E.settimane(p)], axis=1)
+        o[f"con titoli di Stato {p}"], o[f"caduta con titoli di Stato {p}"] = w[:, -1] - 1, (w / np.maximum(1, np.maximum.accumulate(w, axis=1)) - 1).min(1)
     return o
 
 

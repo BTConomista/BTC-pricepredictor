@@ -104,9 +104,9 @@ def pagina(adesso: pd.Timestamp, x: dict, storia: pd.DataFrame) -> str:
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
-    a.add_argument("--salva", action="store_true")
-    ora = pd.Timestamp.now(tz="UTC")
+    a.add_argument("--salva", action="store_true", help="scrive anche analysis/backtest-v9/OGGI.md")
+    salva, ora = a.parse_args().salva, pd.Timestamp.now(tz="UTC")
     testo = pagina(ora, segnali(ora), pd.read_csv(TENERE))
-    if a.parse_args().salva:
+    if salva:
         PAGINA.write_text(testo, encoding="utf-8")
     print(testo)
