@@ -625,6 +625,24 @@ def test_anno_per_anno():
     np.testing.assert_allclose(1 + a["2023"], np.prod(1 + w[:, da_2023:da_2024], axis=1))
 
 
+def test_regola_scelta_per_tutta_la_famiglia():
+    """La regola si sceglie sul 2018-22 e basta: quella che va bene solo dopo non si può scegliere, e i budget a caso non contano."""
+    R, k = budget.elenco(contesti()), len(rapporto.P)
+    prima, dopo = rapporto.P.index("2018-22"), rapporto.P.index("dal 2023")
+    hal, caso = int(np.flatnonzero(R["nome"].str.startswith("con il ciclo dell'halving"))[0]), int(np.flatnonzero(R["gruppo"] == "a caso")[0])
+
+    def conto(buona):
+        su = np.full((3, len(R), k), 30.0)
+        su[0, buona, prima], su[0, buona, dopo], su[0, 5, dopo], su[0, caso, prima] = 60, 45, 90, 99
+        return types.SimpleNamespace(n=np.full(k, 100), su=su, somme={"dt": su[0] - 30.0})
+
+    vuote = {f: {"famiglie": {"x": conto(2)}} for f in rapporto.CASO}
+    o = rapporto.regola_per_famiglia({**vuote, "semplici": {"famiglie": {"una": conto(hal), "due": conto(3)}}}, R).set_index(["tra", "scelta per", "chi"])
+    x = o.loc[("tutte le regole", "più metodi in guadagno", "metodi veri")]
+    assert x["famiglie"] == 2 and x["budget pieno dal 2023"] == pytest.approx(0.3) and x["regola scelta dal 2023"] == pytest.approx(0.45) and x["famiglie che migliorano dal 2023"] == 1
+    assert o.loc[("tutte meno l'halving", "più abilità", "metodi veri"), "regola scelta dal 2023"] == pytest.approx((0.3 + 0.45) / 2)
+
+
 def test_da_ogni_partenza():
     """Partendo da ogni settimana, il guadagno è quello delle n settimane dopo, composto; nessuna partenza va oltre la fine."""
     import altre_idee

@@ -9,6 +9,7 @@ import argparse
 import pickle
 from pathlib import Path
 
+import budget
 import conto as M
 import contesto as X
 import giorni as G
@@ -121,6 +122,25 @@ def scelte_sul_passato(D: dict, R: pd.DataFrame) -> pd.DataFrame:
             q = {chi: np.nanmean([quota(c.quali[j, k], c.quali[j, k].sum()) for c in C], axis=0) for chi, C in _per_famiglia(D).items()}
             o.append(pd.DataFrame({"guardando": prima, "per_usarla": dopo, "tra": "tutte le regole" if not chi_ else "solo quelle che guardano il metodo", "criterio": criterio.replace("abilita", "abilità"), "gruppo": R["gruppo"].to_numpy(), "regola": R["nome"].to_numpy(), "quota": q["vere"], "quota_a_caso": q["caso"]}).sort_values("quota", ascending=False).head(20))
     return pd.concat(o, ignore_index=True)
+
+
+def regola_per_famiglia(D: dict, R: pd.DataFrame) -> pd.DataFrame:
+    """Una regola sola per tutta la famiglia, la migliore fino al 2022, invece di una per ogni metodo: quanti metodi in guadagno dopo, media tra le famiglie."""
+    prima, poi, o = P.index("2018-22"), ("dal 2023", "dal 2024"), []
+    a_caso, halving = (R["gruppo"] == "a caso").to_numpy(), R["nome"].str.startswith("con il ciclo dell'halving").to_numpy()
+    for tra, ok in (("tutte le regole", ~a_caso), ("tutte meno l'halving", ~a_caso & ~halving), ("solo quelle che guardano il metodo", budget.solo_metodo(R))):
+        for criterio, f in (("più metodi in guadagno", lambda c: c.su[0, :, prima]), ("più abilità", lambda c: c.somme["dt"][:, prima])):
+            for chi, C in _per_famiglia(D).items():
+                C = [c for c in C if all(c.n[P.index(p)] for p in ("2018-22", *poi))]
+                k = np.array([np.where(ok, np.nan_to_num(f(c), nan=-np.inf), -np.inf).argmax() for c in C])
+                r = {"tra": tra, "scelta per": criterio, "chi": {"vere": "metodi veri", "caso": "segnali tirati a caso"}[chi], "famiglie": len(C)}
+                for p in poi:
+                    j = P.index(p)
+                    piena, scelta = (np.array([c.su[0, i, j] / c.n[j] for c, i in zip(C, x)]) for x in (0 * k, k))
+                    r |= {f"budget pieno {p}": piena.mean(), f"regola scelta {p}": scelta.mean(), f"famiglie che migliorano {p}": (scelta > piena).mean()}
+                piu = np.bincount(k, minlength=len(R))
+                o.append(r | {"regola più scelta": R["nome"].iloc[piu.argmax()], "scelta da": piu.max()})
+    return pd.DataFrame(o)
 
 
 def fortuna(lavoro: Path) -> dict[str, np.ndarray]:
@@ -425,6 +445,7 @@ def main() -> None:
     out = lambda d, n: (d.to_csv(x.risultati / f"{n}.csv", index=False, float_format="%.5g"), print(n, d.shape, flush=True))  # noqa: E731
     out(riepilogo(D, g["R"]), "riepilogo")
     out(scelte_sul_passato(D, g["R"]), "scelte_sul_passato")
+    out(regola_per_famiglia(D, g["R"]), "regola_per_famiglia")
     out(famiglie(D, g["R"]), "famiglie")
     out(famiglie_e_regole(D, g["R"]).round(4), "famiglie_e_regole")
     out(regole(D, g["R"], fortuna(x.lavoro)), "regole")
