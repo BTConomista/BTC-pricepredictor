@@ -589,8 +589,8 @@ Stesso schema dello studio sulle medie, esteso ai livelli orizzontali:
 - **Una regola sola ne porta tanti in guadagno, il ciclo dell'halving:** 67 su 100 dal 2023. Ma porta in guadagno anche 91 segnali a sorte su 100: è una previsione sul mercato, e si appoggia su tre cicli.
 - **Puntare di più quando la previsione è più sicura non cambia niente:** in 16 modi di farlo guadagnano sempre tra 42 e 45 modelli su 100.
 - **Il budget serve a perdere meno:** la caduta peggiore tipica scende dal 47% al 21%. Conta di più da che parte si sta: dal 2023 chi compra e basta guadagna 77 volte su 100, chi vende e basta 4.
-- **L'halving è anche l'unica regola che supera il controllo della fortuna** (1 volta su 100 per caso, in otto anni). Ma è stata scritta conoscendo già i crolli del 2018 e del 2022, e questo giro va male: è rientrata il 21/10/2026 a 82.946 $ e da allora Bitcoin ha perso il 41%, mentre nell'anno dopo gli altri tre rientri non era mai sceso più del 16%.
-- **Nessun metodo, con nessun budget, supera quel controllo.** Notizie e sentiment non cambiano il risultato.
+- **Nessuna regola convince fino in fondo.** Solo l'halving supera il controllo della fortuna fissato prima (1 volta su 100 per caso, in otto anni), ma non uno più severo (25). E questo giro va male: è rientrata il 21/10/2026 a 82.946 $ e da allora Bitcoin ha perso il 41%, mentre nell'anno dopo gli altri tre rientri non era mai sceso più del 16%.
+- **Nessun metodo, con nessun budget, supera nemmeno il primo.** Notizie e sentiment non cambiano il risultato.
 - **Dal vivo:** che cosa dicono oggi le regole di budget è in [`OGGI.md`](analysis/backtest-v9/OGGI.md), e i budget di ogni giorno si registrano in [`dal_vivo.csv`](analysis/backtest-v9/dal_vivo.csv).
 
 **Backtest V8** (29/12/2026, quanti più metodi possibili da gennaio 2024 e quanto è probabile che siano coincidenze; esplorativo fino al 07/12/2025): [`analysis/backtest-v8/`](analysis/backtest-v8/README.md).

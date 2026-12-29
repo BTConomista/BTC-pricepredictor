@@ -12,9 +12,9 @@ Eseguito il 29/12/2026. Regole fissate prima in [`protocollo.md`](protocollo.md)
 - **Notizie e sentiment non bastano:** come metodi 34 su 100; dentro i modelli fanno sbagliare un po' di più.
 - **Quello che il budget sa fare è limitare i danni.** Scegliendo la regola sui risultati passati del metodo, la caduta peggiore tipica scende dal 47% al 21%.
 - **Conta di più da che parte si sta.** Chi compra e basta è in guadagno 77 volte su 100 dal 2023, chi vende e basta 4.
-- **L'halving è anche l'unica regola che supera il controllo della fortuna:** in otto anni esce per caso 1 volta su 100, anche contando tutte le altre regole e 56 coppie di mesi. Ma è stata scritta conoscendo già i crolli del 2018 e del 2022, e dal 2023 non si distingue dal caso.
+- **Nessuna regola convince fino in fondo.** L'halving è l'unica che supera il controllo della fortuna fissato prima: in otto anni un aiuto così esce per caso 1 volta su 100. Con un controllo più severo, che lascia al mercato i suoi crolli lunghi un anno, 25 volte. Dal 2023 non si distingue dal caso con nessuno dei due.
 - **E questo giro sta andando male:** è rientrata il 21/10/2026 a 82.946 $, e da allora Bitcoin ha perso il 41%. Le altre tre volte, nell'anno dopo il rientro, non era mai sceso più del 16%.
-- **Nessun metodo, con nessun budget, supera quel controllo.** Nemmeno la media di tutte le regole insieme.
+- **Nessun metodo, con nessun budget, supera nemmeno il primo.** E neppure la media di tutte le regole insieme.
 - **Che cosa è andato in positivo per davvero:** tenere Bitcoin, anche solo in parte. Dal 2023 +444% con tutto il capitale e +153% con metà, dimezzando le cadute. Metà tenuta e metà nel modello a ore di V8: +220%.
 - **17 metodi conosciuti su 73 sono in guadagno in ogni periodo,** anche da quando Trump è in carica. Per caso ce ne sarebbero 9; averne 17 o più capita 7 volte su 100 (sezione 8).
 - **Attenzione alla data.** I conti si fermano al 7/12/2025, con Bitcoin a 90.405 $. Il 29/12/2026 è a 48.987 $. Contato fino a oggi, chi tiene avrebbe +195% dal 2023 invece di +444%, +16% dal 2024 invece di +114%, e −52% da quando Trump è in carica invece di −11%.
@@ -108,10 +108,11 @@ Quanti in guadagno dal 2023 su 100, media tra le famiglie di ogni gruppo:
 ![Abilità aggiunta prima e dopo il 2023](abilita.png)
 
 - **Due regole su 159 superano la soglia fissata prima, ma in realtà sono una sola: il ciclo dell'halving.** L'altra, «ogni mese la regola che finora ha reso di più su questo metodo», sceglie proprio lui: nel 2025 era in testa per 50 metodi su 100, e nessun'altra regola arrivava a 4. Rifatta senza l'halving, la probabilità che sia fortuna passa da meno dell'1% al 97%.
-- **L'halving regge anche contando la scelta dei mesi.** Un aiuto così grande, in otto anni, esce per caso 1 volta su 100, contando tutte le 164 regole e 56 coppie di mesi (vendere tra il 12 e il 24, ricomprare tra il 24 e il 36). È il risultato più solido di V9.
-- **Perché non è ancora una prova:** quando la regola è stata scritta, i crolli del 2018 e del 2022 si conoscevano già, e stanno dentro questi otto anni. Dal 2023 ha fatto una sola operazione, e contando le altre regole un aiuto così esce per caso 99 volte su 100.
-- **Le altre 157 non superano la soglia.** 112 su 159 migliorano i metodi sia prima sia dopo il 2023, ma di poco: quanto basta a dire che fanno operare di meno, non che scelgano i momenti giusti. La più vicina, «modelli di apprendimento automatico, tutto a 5 punti dal solito», esce per caso 6 volte su 100.
-- Tabelle: [`controllo_in_piu.csv`](risultati/controllo_in_piu.csv) e [`in_testa.csv`](risultati/in_testa.csv).
+- **Contando anche la scelta dei mesi, la supera ancora.** Un aiuto così grande, in otto anni, esce per caso 1 volta su 100, contando tutte le 164 regole e 56 coppie di mesi (vendere tra il 12 e il 24, ricomprare tra il 24 e il 36).
+- **Con un controllo più severo non passa.** Quello fissato prima gira a sorte il segno di ogni settimana, e così cancella i crolli lunghi. Bitcoin in otto anni ne ha avuti due, di un anno l'uno e a quattro anni di distanza: a una regola che sta fuori un anno ogni quattro basta beccare quelli. Lasciando il mercato com'è, e spostando nel tempo il calendario delle 44 regole su mercato, notizie e modelli, una così bella esce per caso 25 volte su 100.
+- **Dal 2023 non si distingue dal caso con nessuno dei due** (99 e 98 volte su 100): ha fatto una sola operazione. E i crolli del 2018 e del 2022 si conoscevano già, quando la regola è stata scritta.
+- **Le altre 157 non superano nemmeno il primo.** 112 su 159 migliorano i metodi sia prima sia dopo il 2023, ma di poco: quanto basta a dire che fanno operare di meno, non che scelgano i momenti giusti. La più vicina, «modelli di apprendimento automatico, tutto a 5 punti dal solito», esce per caso 6 volte su 100.
+- Tabelle: [`controllo_in_piu.csv`](risultati/controllo_in_piu.csv), [`regole_spostate.csv`](risultati/regole_spostate.csv) (il controllo più severo, regola per regola) e [`in_testa.csv`](risultati/in_testa.csv).
 
 ### Le regole che portano più metodi in guadagno
 
@@ -282,6 +283,8 @@ Un secondo modello guarda ogni metodo alle 00:00 (come è andato di recente, com
 
 **Su chi tiene Bitcoin, dal 2023:** più budget quando il tono dei giornali di economia è buono, +325% usando in media il 47% del capitale; fermarsi tre giorni quando Trump scrive di dazi, +306%; più budget quando politica, guerre e dazi sono incerti, +273% con il 52%. Chi teneva tutto: +444%. Nessuna supera il controllo della fortuna.
 
+**Quella che si distingue di più è fermarsi tre giorni quando Trump scrive di dazi.** Con il controllo più severo (sezione 4) un aiuto così esce per caso 1 volta su 100 dal 2024, ma 7 dal 2023 e 12 in otto anni. Ed è piccolo: dal 2024 i metodi in guadagno restano 33 su 100, e chi tiene farebbe +44% invece di +114%.
+
 ## 8. I metodi più conosciuti, uno per uno
 
 ![Metodi conosciuti con budget fisso e con la regola scelta sul passato](famosi.png)
@@ -426,7 +429,7 @@ Stessa prova, ma con i soli 73 metodi della sezione 8, che comprano e basta. Gua
 
 ![Lo stesso metodo con 164 budget](modello_a_ore.png)
 
-- **È il modo più semplice di andare in positivo,** e nessuna regola di budget lo batte in modo distinguibile dalla fortuna:
+- **È il modo più semplice di andare in positivo,** e nessuna regola di budget lo batte in modo convincente:
 
 | Budget | Dal 2023 | Dal 2024 | Dall'elezione di Trump | Da Trump in carica | Caduta peggiore dal 2023 |
 |---|---|---|---|---|---|
@@ -436,7 +439,7 @@ Stessa prova, ma con i soli 73 metodi della sezione 8, che comprano e basta. Gua
 | 25% | +62% | +26% | +5% | −1% | −8% |
 | 25%, il resto in titoli di Stato | +80% | +35% | +9% | +1% | −8% |
 
-- **Le regole che hanno reso di più a chi tiene,** in otto anni: il ciclo dell'halving (vedi sopra) e stare dentro solo sopra la media dei 50 giorni, +2.106% invece di +551% con una caduta del 57% invece dell'80%. Dal 2023 la seconda ha fatto meno di chi tiene, +339%. Con 164 regole provate, per caso se ne trova una così bella 41 e 79 volte su 100.
+- **Le regole che hanno reso di più a chi tiene,** in otto anni: il ciclo dell'halving (vedi sopra) e stare dentro solo sopra la media dei 50 giorni, +2.106% invece di +551% con una caduta del 57% invece dell'80%. Dal 2023 la seconda ha fatto meno di chi tiene, +339%. Con 164 regole provate, di così belle ne escono per caso 5 e 53 volte su 100 con il controllo fissato prima, 41 e 79 con quello più severo (sezione 4).
 - **Da Trump in carica** solo 19 regole su 164 hanno chiuso sopra lo zero. Bitcoin è sceso dell'11%.
 - **La caduta** qui è misurata a fine settimana. Ora per ora quella di chi tiene, dal 2023, è del 35%.
 
@@ -569,11 +572,11 @@ Letto il 29/12/2026 alle 06:09 UTC, con Bitcoin a 48.987 $. La pagina completa �
 - **Per il giudice, anche i conti prima dei costi:** servono a capire se sceglie meglio o fa solo operare di meno.
 - **Probabilità di fortuna dei singoli modelli e portafogli, e ordini in ritardo di 1, 2 e 4 ore:** aggiunti per ultimi, a risultati già visti.
 - **Rendimento del denaro fermo:** titoli di Stato USA a 3 mesi, con l'ultimo tasso già pubblicato a inizio settimana. Il protocollo diceva zero; i conti con zero restano quelli principali.
-- **Un secondo controllo della fortuna** per il modello a ore e per chi tiene Bitcoin: gli stessi budget spostati nel tempo da 1 a 413 settimane. Quello fissato prima, con i segni del mercato girati a sorte, è troppo severo con un metodo solo che paga costi. Si pubblicano tutti e due.
+- **Un secondo controllo della fortuna** per il modello a ore e per chi tiene Bitcoin: gli stessi budget spostati nel tempo da 1 a 413 settimane. Quello fissato prima, con i segni del mercato girati a sorte, è troppo severo con un metodo solo che paga costi, e troppo tenero con le regole di calendario, perché cancella i crolli lunghi. Si pubblicano tutti e due.
 - **Metodi conosciuti uno per uno e seguiti ogni mese, modelli uno per uno, accumulo mensile, leva, due salvadanai, altre date per l'halving:** pensati dopo i primi risultati. Elenchi e regole sono stati pubblicati prima di guardare i loro numeri (commit `977c6e1`, `18ce480`, `2bd69ab`, `015ef2f` e `ae16be6`).
 - **Anno per anno,** **partendo in una settimana qualunque** e **in guadagno in ogni periodo:** gli stessi risultati, guardati in altro modo, a numeri già visti.
 - **La media di tutte le regole** e **che cosa è successo dopo i giorni con halving e tendenza come oggi:** pensate per ultime, a risultati già visti. La media usa tutte le regole su mercato, notizie e modelli, senza sceglierle; il «tre volte più decisa» è l'unico valore provato.
-- **Due controlli in più sulle regole che passano la soglia:** la scelta mensile rifatta senza l'halving, e l'halving contando 56 coppie di mesi. Decisi dopo aver visto che passavano.
+- **Tre controlli in più sulle regole che passano la soglia:** la scelta mensile rifatta senza l'halving; l'halving contando 56 coppie di mesi; le 44 regole su mercato, notizie e modelli spostate nel tempo, sul mercato vero. Decisi dopo aver visto che passavano.
 - **Che cosa è successo dopo ogni rientro dell'halving,** compreso quello di ottobre 2026: guardato per ultimo.
 - **Un errore corretto a metà strada:** alcuni metodi rimasti sempre a budget zero venivano contati «in guadagno» di un milionesimo. Tutti i conti sono stati rifatti da capo.
 
@@ -603,7 +606,7 @@ python scripts/v9/scommesse.py --v6 V6 --lavoro L
 python scripts/v9/tutti_i_budget.py semplici --v8 V8 --lavoro L   # una fonte alla volta
 python scripts/v9/portafogli.py --v8 V8 --lavoro L                # poi tutti_i_budget.py portafogli
 python scripts/v9/giudice.py --v8 V8 --lavoro L                   # poi tutti_i_budget.py giudice
-python scripts/v9/caso_esatto.py --v8 V8 --lavoro L               # poi con --senza-halving e con --mesi
+python scripts/v9/caso_esatto.py --v8 V8 --lavoro L               # poi con --senza-halving, --mesi e --spostati
 python scripts/v9/uso_reale.py --v8 V8 --lavoro L
 python scripts/v9/rapporto.py --v8 V8 --lavoro L                  # le tabelle
 python scripts/v9/confronti.py --v8 V8 --lavoro L

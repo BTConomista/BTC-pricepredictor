@@ -36,12 +36,13 @@ def finto(d: dict[str, np.ndarray], segni: np.ndarray, mu: float) -> dict[str, n
 
 def _famiglia(k: int):
     d, lato = _d["dati"][k]
-    g, W, r = _d["g"], _d["segni"], _d["r"]
+    g, W, r, avanti = _d["g"], _d["segni"], _d["r"], _d["avanti"]
     mu, q = float(r.mean()), None
     out = np.empty((len(W), len(STATI), len(g["R"]), len(E.PERIODI)), F)
     for w, segni in enumerate(W):
         rf = mu + np.repeat(segni, 7) * (r - mu)
-        q = M.corri(finto(d, segni, mu), g["R"], g["contesto"], g["calendario"], g["climi"], E.COSTO, lato, g["tratto"], q)
+        contesto = tuple(np.roll(v, 7 * avanti[w], axis=0) for v in g["contesto"]) if avanti[w] else g["contesto"]
+        q = M.corri(finto(d, segni, mu), g["R"], contesto, g["calendario"], g["climi"], E.COSTO, lato, g["tratto"], q)
         o = M.tratti(*q[:3], E.PEZZI, E.COSTO)
         for p, (nome, s) in enumerate(E.PERIODI.items()):
             z = E.settimane(nome)
@@ -78,10 +79,17 @@ def altri_mesi(g: dict) -> dict:
     return {**g, "R": regole, "contesto": (su, 1 - su)}
 
 
+def solo_mercato(g: dict) -> dict:
+    """Solo le regole su mercato, notizie e modelli: il loro budget dipende dalla data e non dal metodo, quindi si può spostare nel tempo."""
+    R = g["R"]
+    return {**g, "R": R[(np.arange(len(R)) == 0) | (R["tipo"] == M.TIPI.index("contesto")) & (R["gruppo"] != "a caso")].reset_index(drop=True)}
+
+
 def main() -> None:
     a = argparse.ArgumentParser()
     a.add_argument("--mesi", action="store_true", help="controllo in più: la regola dell'halving con tutte le coppie di mesi")
     a.add_argument("--senza-halving", action="store_true", help="controllo in più: chi sceglie tra le regole non può usare quella dell'halving")
+    a.add_argument("--spostati", action="store_true", help="controllo in più: mercato vero, budget delle regole su mercato, notizie e modelli spostati nel tempo di 1, 2, ... 413 settimane")
     a.add_argument("--v8", type=Path, required=True)
     a.add_argument("--lavoro", type=Path, required=True)
     a.add_argument("--processi", type=int, default=4)
@@ -92,6 +100,8 @@ def main() -> None:
         g = senza_halving(g)
     if x.mesi:
         g = altri_mesi(g)
+    if x.spostati:
+        g = solo_mercato(g)
     dati, nomi = [], []
     for fonte in FONTI:
         f = E.apri(fonte, b, x.v8, x.lavoro)
@@ -103,10 +113,14 @@ def main() -> None:
         del f
         print(fonte, len(nomi), flush=True)
     segni = np.random.default_rng([B.SEME, 91]).choice([-1.0, 1.0], (MONDI, B.SETTIMANE))
-    _d.update(dati=dati, g=g, segni=np.vstack([np.ones((1, B.SETTIMANE)), segni]), r=b.r["1d"])
+    segni = np.vstack([np.ones((1, B.SETTIMANE)), segni]) if not x.spostati else np.ones((B.SETTIMANE, B.SETTIMANE))
+    _d.update(dati=dati, g=g, segni=segni, avanti=np.arange(B.SETTIMANE) if x.spostati else np.zeros(len(segni), int), r=b.r["1d"])
     M.libreria()
     with ProcessPoolExecutor(x.processi, mp_context=multiprocessing.get_context("fork")) as ex:
         o = np.stack(list(ex.map(_famiglia, range(len(dati)))))
+    if x.spostati:
+        np.savez_compressed(x.lavoro / "caso_esatto_spostati.npz", valori=o, regole=g["R"]["nome"].to_numpy(str))
+        return print("fatto spostati", o.shape, flush=True)
     if x.mesi:
         np.savez_compressed(x.lavoro / "caso_esatto_mesi.npz", valori=o)
         return print("fatto mesi", o.shape, flush=True)

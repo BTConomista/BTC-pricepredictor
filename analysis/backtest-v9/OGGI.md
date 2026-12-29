@@ -1,6 +1,6 @@
 # Che cosa dicono oggi le regole di budget
 
-Letto il 29/12/2026 alle 06:20 UTC, con Bitcoin a 48.987 $. Quanta parte del capitale terrebbe in Bitcoin chi segue ogni regola, e quanto avrebbe reso in passato (fino al 07/12/2025, costi dello 0,10% per ogni cambio).
+Letto il 29/12/2026 alle 06:33 UTC, con Bitcoin a 48.987 $. Quanta parte del capitale terrebbe in Bitcoin chi segue ogni regola, e quanto avrebbe reso in passato (fino al 07/12/2025, costi dello 0,10% per ogni cambio).
 
 | Regola | Oggi in Bitcoin | Perché | Dal 2023 | Dal 2024 | Dal vivo, dal 29/12/2026 |
 |---|---|---|---|---|---|
@@ -19,7 +19,7 @@ Letto il 29/12/2026 alle 06:20 UTC, con Bitcoin a 48.987 $. Quanta parte del cap
 | Tenere sempre tutto | 100% | | +444% | +114% | −0,1% |
 
 - **Il modello a ore di V8** adesso tiene in Bitcoin il 7% del capitale.
-- **Nessuna di queste regole ha battuto chi tiene in modo distinguibile dalla fortuna.** Quando non sono d'accordo tra loro, il passato non basta per scegliere a chi credere.
+- **Nessuna di queste regole ha battuto chi tiene in modo convincente.** Dal 2023 nessuna si distingue dalla fortuna. In otto anni l'halving supera uno solo dei due controlli: 5 volte su 100 per caso con il primo, 41 con il più severo. Quando non sono d'accordo tra loro, il passato non basta per scegliere a chi credere.
 - **La media di queste regole dice 54%.** In passato una media così ha reso un po' più di una quota fissa uguale: +214% contro +174% dal 2023, +71% contro +59% dal 2024. Ma queste regole sono state scelte a risultati già visti. Senza scegliere, con tutte e 44 quelle su mercato, notizie e modelli: +187% contro +176% e +60% contro +60%.
 - **Halving e tendenza:** la regola dell'halving dice dentro, e il prezzo è sotto le medie di 50 e di 200 giorni. Tra il 2018 e il 2025 è stato così per 415 giorni, in 10 episodi separati. Dopo 30 giorni Bitcoin era più su 76 volte su 100 (un giorno qualunque: 53), dopo 90 giorni 89 (56). È un indizio, non una prova: sono solo due cicli, e i mesi dell'halving sono stati scelti conoscendoli già.
 - **Questo giro non somiglia ai precedenti.** Da quando la regola dell'halving è rientrata, il 21/10/2026, Bitcoin ha perso il 41%. Le altre tre volte (2015, 2019, 2022), nell'anno dopo il rientro, non era mai sceso più del 16%.

@@ -197,6 +197,23 @@ def controllo_in_piu(lavoro: Path, R: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(o)
 
 
+def regole_spostate(lavoro: Path, R: pd.DataFrame) -> pd.DataFrame:
+    """Il controllo con i segni girati a sorte cancella i crolli lunghi un anno: è tenero con una regola di calendario. Qui il mercato e i metodi restano quelli veri, e il budget di ogni regola su mercato, notizie e modelli si sposta nel tempo di 1, 2, ... 413 settimane. Medie tra le famiglie."""
+    vere = ~pd.read_csv(lavoro / "caso_esatto_famiglie.csv")["fonte"].isin((*CASO, *DERIVATE)).to_numpy()
+    with np.load(lavoro / "caso_esatto.npz") as z:
+        s, v = list(z["stati"]), z["valori"][vere][:, 0].mean(0)
+    with np.load(lavoro / "caso_esatto_spostati.npz") as z:
+        chi, x = z["regole"].tolist(), z["valori"][vere].mean(0)
+    i = R.set_index("nome").index.get_indexer(chi)
+    usa = np.flatnonzero((R["gruppo"].to_numpy()[i] != "a caso") & (np.arange(len(chi)) > 0))
+    d, su = x[:, s.index("dt")][:, usa], x[:, s.index("su")][:, usa]
+    if not np.allclose(d[0], v[s.index("dt")][i[usa]], atol=1e-4):
+        raise ValueError("Campioni o regole diversi")
+    da_sola, con_tutte = _rarita(d[0], d[1:])
+    return pd.DataFrame([{"regola": chi[k], "periodo": p, "abilita_in_piu": d[0, n, j], "abilita_in_piu_spostata_tipica": np.median(d[1:, n, j]), "in_positivo": su[0, n, j], "in_positivo_spostata_tipica": np.median(su[1:, n, j]),
+                          "p_da_sola": da_sola[n, j], "p_contando_tutte": con_tutte[n, j]} for n, k in enumerate(usa) for j, p in enumerate(P)])
+
+
 def regole(D: dict, R: pd.DataFrame, caso: dict | None) -> pd.DataFrame:
     """Una riga per regola e periodo: medie tra le famiglie vere, e le stesse per i segnali tirati a caso."""
     F = _per_famiglia(D)
@@ -516,6 +533,8 @@ def main() -> None:
     for d, nome in zip(halving(b), ("halving", "halving_altri_mesi")):
         out(d, nome)
     out(rientri(B.C.orario()["close"]), "halving_rientri")
+    if (x.lavoro / "caso_esatto_spostati.npz").exists():
+        out(regole_spostate(x.lavoro, g["R"]), "regole_spostate")
     if (x.lavoro / "caso_esatto_mesi.npz").exists():
         out(controllo_in_piu(x.lavoro, g["R"]), "controllo_in_piu")
     out(pd.read_csv(x.lavoro / "giudice_pagella.csv"), "giudice")

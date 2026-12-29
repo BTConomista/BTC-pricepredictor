@@ -73,11 +73,13 @@ def abilita(R: Path, dove: Path) -> None:
     fig, (ax, di_lato) = plt.subplots(1, 2, figsize=(9, 5.6), width_ratios=(1.45, 1))
     ax.axhline(0, color=GRIGIO, lw=1)
     ax.axvline(0, color=GRIGIO, lw=1)
-    for chi, colore, nome in ((~caso & ~serve, "#A9A8A3", "potrebbe essere fortuna"), (serve, BLU, "supera il controllo della fortuna"), (caso, ARANCIO, "budget tirati a caso")):
+    for chi, colore, nome in ((~caso & ~serve, "#A9A8A3", "potrebbe essere fortuna"), (serve, BLU, "supera il primo controllo della fortuna"), (caso, ARANCIO, "budget tirati a caso")):
         if chi.any():
             ax.plot(x.loc[chi, "2018-22"], x.loc[chi, "dal 2023"], "o", color=colore, ms=8, mec="white", mew=1, label=nome)
     q = x[~caso]
     c = pd.read_csv(R / "controllo_in_piu.csv").set_index(["controllo", "periodo"])["p_contando_tutto"] if serve.sum() == 2 else {}
+    y = pd.read_csv(R / "regole_spostate.csv").query("periodo == 'otto anni'") if serve.sum() == 2 else None
+    severo = y.loc[y["regola"].str.contains("halving"), "p_contando_tutte"].iloc[0] if serve.sum() == 2 else 0
     solo_halving = len(c) and c["ogni mese la regola migliore finora: senza l'halving", "otto anni"] > 0.05      # l'altra regola che passa può scegliere l'halving, e senza non passa più
     buone, cattive = q["otto anni"].nlargest(6).index, q["otto anni"].nsmallest(3).index
     di_lato.axis("off")
@@ -99,7 +101,7 @@ def abilita(R: Path, dove: Path) -> None:
         riga -= 0.055
         for n, k in enumerate(chi, da):
             ax.annotate(str(n), (x.loc[k, "2018-22"], x.loc[k, "dal 2023"]), xytext=angolo(k), textcoords="offset points", fontsize=9, fontweight="bold", color=INCHIOSTRO)
-            nota = " (senza la regola dell'halving non passa più)" if solo_halving and serve[k] and "halving" not in s.loc[k, "regola"] else ""
+            nota = "" if not solo_halving or not serve[k] else ": senza la regola dell'halving non passa più" if "halving" not in s.loc[k, "regola"] else ": con il controllo più severo non passa" if severo > 0.05 else ""
             righe = textwrap.wrap(s.loc[k, "regola"] + nota, 40)
             di_lato.text(0, riga, f"{n}", fontsize=8.5, fontweight="bold", va="top", transform=di_lato.transAxes)
             di_lato.text(0.07, riga, "\n".join(righe), fontsize=8.5, va="top", linespacing=1.25, transform=di_lato.transAxes)
@@ -114,7 +116,7 @@ def abilita(R: Path, dove: Path) -> None:
     tutte, vere = int(((q["2018-22"] > 0) & (q["dal 2023"] > 0)).sum()), int(serve.sum())
     titolo = "Nessuna regola di budget aiuta più di quanto farebbe la fortuna" if not vere else "Una sola regola di budget aiuta più di quanto farebbe la fortuna" if vere == 1 else f"{vere} regole di budget su {len(q)} aiutano più di quanto farebbe la fortuna"
     if solo_halving:
-        titolo = "Solo il ciclo dell'halving aiuta più di quanto farebbe la fortuna"
+        titolo = "Solo il ciclo dell'halving supera il primo controllo della fortuna"
     _fine(fig, dove, "abilita.png", titolo, f"In alto a destra quelle che migliorano i metodi sia prima sia dopo il 2023: {tutte} su {len(q)}. Media tra le famiglie, in errori standard", 0.86)
 
 

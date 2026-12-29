@@ -785,6 +785,48 @@ def test_controllo_in_piu(prova, tmp_path):
     with pytest.raises(ValueError, match="non è la stessa"):
         rapporto.controllo_in_piu(tmp_path, R)
 
+    # budget spostati nel tempo: solo le regole che dipendono dalla data, e la riga 0 è quella vera
+    t = K.solo_mercato(g)["R"]
+    assert t["nome"].tolist() == ["fissa 100%", *R.loc[(R["tipo"] == M.TIPI.index("contesto")) & (R["gruppo"] != "a caso"), "nome"]] and len(t) == 45 and {"con la tendenza dei 50 giorni", R.loc[halving, "nome"]} < set(t["nome"])
+    h, dove = t.index[t["nome"] == R.loc[halving, "nome"]][0], R.set_index("nome").index.get_indexer(t["nome"])
+    for oscilla, rara in ((0.1, True), (3.0, False)):                            # spostandola cambia poco: l'aiuto vero è raro; se cambia quanto l'aiuto, no
+        z = caso.normal(0, 0.1, (1, B.SETTIMANE, 4, len(t), len(rapporto.P))) + np.zeros((7, 1, 1, 1, 1))
+        z[:, :, 1, h] *= oscilla / 0.1
+        z[:, 0, 1] = v[:, 0, 1][:, dove]
+        np.savez(tmp_path / "caso_esatto_spostati.npz", valori=z, regole=t["nome"].to_numpy(str))
+        o = rapporto.regole_spostate(tmp_path, R)
+        p = o[o["periodo"] == "otto anni"].set_index("regola")["p_contando_tutte"]
+        assert len(o) == 44 * len(rapporto.P) and (p[R.loc[halving, "nome"]] < 0.05) == rara
+    z[:, 0, 1, h] += 0.01
+    np.savez(tmp_path / "caso_esatto_spostati.npz", valori=z, regole=t["nome"].to_numpy(str))
+    with pytest.raises(ValueError, match="diversi"):
+        rapporto.regole_spostate(tmp_path, R)
+
+
+def test_famiglia_con_budget_spostati():
+    """Spostata di k settimane, una regola usa il budget di k settimane prima, sul mercato vero; senza spostarla viene il conto normale."""
+    import caso_esatto as K
+    g, T = np.random.default_rng(21), G.T
+    r = 0.03 * g.standard_normal(T)
+    s = np.stack([np.ones(T), np.repeat(g.choice([-1.0, 1.0], T // 7 + 1), 7)[:T]], 1).astype(F)
+    d = {"g": s * r[:, None].astype(F), "x": s, "u": np.zeros_like(s), "s": s, "e": s}
+    R = K.solo_mercato({"R": budget.elenco(contesti())})["R"]
+    su = (g.random((T // 7, len(contesti()))) < 0.5).repeat(7, axis=0).astype(F)
+    base = {"R": R, "contesto": (su, 1 - su), "calendario": X.calendario(pd.date_range(B.DA, periods=T, freq="D")), "climi": np.zeros((T, 4), np.int32), "tratto": np.zeros(T, np.int32)}
+    prima = dict(K._d)
+    try:
+        def prove(contesto, avanti):
+            K._d.clear()
+            K._d.update(dati=[(d, np.zeros(2, F))], g={**base, "contesto": contesto}, segni=np.ones((len(avanti), B.SETTIMANE)), avanti=avanti, r=r)
+            return K._famiglia(0)
+        o = prove(base["contesto"], np.array([0, 5]))
+        spostato = prove(tuple(np.concatenate([v[-35:], v[:-35]]) for v in base["contesto"]), np.array([0]))
+    finally:
+        K._d.clear()
+        K._d.update(prima)
+    np.testing.assert_allclose(o[1], spostato[0], atol=1e-6)
+    assert not np.allclose(o[0, 1], o[1, 1], atol=0.01) and np.allclose(o[0, :, 0], o[1, :, 0], atol=1e-6)      # la quota fissa non cambia
+
 
 def test_elenco_dei_famosi():
     nomi = [x[0] for x in (*famosi.FAMOSI, *famosi.NOTIZIE)]
@@ -820,6 +862,11 @@ def test_quote_di_oggi_e_pagina():
         testo = oggi.pagina(dic, y, storia)
         assert "mese 32, rientrata il 21/10/2026 a 80.00" in testo and f"da allora −{100 - prezzo / 800:.0f}%" in testo and ("Questo giro non somiglia ai precedenti" in testo) == avviso
     assert oggi.rientro({"chiusure": c.loc["2026-10-22":]}, dic) is None and oggi.rientro({"chiusure": c}, pd.Timestamp("2026-10-20", tz="UTC")) is None
+    # la frase sui due controlli della fortuna segue la tabella pubblicata
+    p = pd.read_csv(oggi.TENERE).set_index("regola").loc[[n for n, *_ in oggi.quote(y | {"vix": 20.0, "paura": 50, "giornali": 0.5}, dic)]]
+    girati, spostati = (p[f"p {k}, 164 regole otto anni"] for k in ("segni girati", "budget spostati"))
+    assert len(p) == 12 and girati.index[girati < 0.05].tolist() == [p.index[0]] and "halving" in p.index[0] and (spostati > 0.05).all() and f"{100 * girati.iloc[0]:.0f} volte su 100 per caso con il primo, {100 * spostati.iloc[0]:.0f} con il più severo" in testo
+    assert (p[[f"p {k}, 164 regole dal 2023" for k in ("segni girati", "budget spostati")]] > 0.05).all(axis=None)
     pubblicati = pd.read_csv(oggi.G.BASE / "risultati" / "halving_rientri.csv")
     assert pubblicati["rientro"].tolist() == ["2015-05-31", "2019-01-09", "2022-11-11"] and -pubblicati["momento peggiore in un anno"].min() == pytest.approx(oggi.PEGGIO, abs=5e-4)
     assert (oggi.del_(0.84), oggi.del_(0.9), oggi.del_(0.08), oggi.del_(0.11), oggi.del_(0.18)) == ("dell'84%", "del 90%", "dell'8%", "dell'11%", "del 18%")
