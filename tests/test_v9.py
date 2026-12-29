@@ -308,6 +308,16 @@ def test_versioni_e_versi():
     assert lato.tolist() == [0, 0, 1, -1, -1, 1, 1, -1, -1, 1]
 
 
+def test_quali_regole_guardano_solo_il_metodo():
+    """Nessuna idea sul mercato, nessuna notizia, nessuna sorte: nemmeno dentro le regole fatte di altre regole."""
+    R = budget.elenco(contesti())
+    v = budget.solo_metodo(R)
+    da_solo = R["gruppo"].isin(("fissa", "probabilità", "ultimi risultati", "rischio", "giocata", "climi"))
+    assert v[da_solo].all() and not v[R["gruppo"].isin(("mercato", "probabilità dei modelli", "notizie e sentiment", "a caso"))].any()
+    assert set(R["nome"][v & ~da_solo]) == {"in proporzione a quanto è sicuro il guadagno passato, tutto il passato, solo spostamenti di oltre 20 punti", "mezzo Kelly, tutto il passato, solo spostamenti di oltre 20 punti",
+                                            "media delle regole: probabilità", "media delle regole: ultimi risultati"}
+
+
 def test_le_somme_per_famiglia_sono_giuste():
     """Quote, medie, scelte fatte sul passato, migliori e chi era in testa: rifatti qui nel modo più semplice, metodo per metodo."""
     g = np.random.default_rng(12)
@@ -317,10 +327,10 @@ def test_le_somme_per_famiglia_sono_giuste():
     f = FO.Stati(S, pd.DataFrame({"famiglia": ["una"] * 5, "nome": list("abcde")}), r)
     J_ = len(contesti())
     R = budget.elenco(contesti())
-    mu = {p: float(r[E.settimane(p).start * 7:E.settimane(p).stop * 7].mean()) for p in E.PERIODI}
+    mu = {p: float(r[E.settimane(p).start * 7:E.settimane(p).stop * 7].mean()) for p in (*E.PERIODI, *E.SOLO_PRIMA)}
     fin = E.finestre()
-    imp = {"R": R, "contesto": (g.random((G.T, J_)).astype(F), g.random((G.T, J_)).astype(F)), "climi": np.zeros((G.T, 4), np.int32), "calendario": X.calendario(t), "tratto": E.tratto_del_giorno(), "mu": mu, "tenere": dict.fromkeys(E.PERIODI, 1.2),
-           "fin": fin, "mu_fin": np.array([r[a * 7:z * 7].mean() for a, z in fin]), "caso": M.Caso([(E.settimane(p).start, E.settimane(p).stop) for p in E.PROVE], [mu[p] for p in E.PROVE], B.SETTIMANE, mondi=20), "scelta": (R["gruppo"] != "a caso").to_numpy()}
+    imp = {"R": R, "contesto": (g.random((G.T, J_)).astype(F), g.random((G.T, J_)).astype(F)), "climi": np.zeros((G.T, 4), np.int32), "calendario": X.calendario(t), "tratto": E.tratto_del_giorno(), "mu": mu, "tenere": dict.fromkeys(E.PERIODI, 1.2), "cassa": dict.fromkeys(E.PERIODI, 1.05),
+           "fin": fin, "mu_fin": np.array([r[a * 7:z * 7].mean() for a, z in fin]), "caso": M.Caso([(E.settimane(p).start, E.settimane(p).stop) for p in E.PROVE], [mu[p] for p in E.PROVE], B.SETTIMANE, mondi=20), "scelta": (R["gruppo"] != "a caso").to_numpy(), "pure": budget.solo_metodo(R)}
     i = np.arange(len(f))
     E._g.clear()
     E._g.update(imp, fonte=f)
@@ -328,7 +338,7 @@ def test_le_somme_per_famiglia_sono_giuste():
     d, lato = f.blocco(i)
     A, Be, K, C = (x.astype(float) for x in M.corri(d, R, imp["contesto"], imp["calendario"], imp["climi"], COSTO, lato, imp["tratto"]))
     cresce, abil, vive = {}, {}, {}
-    for j, p in enumerate(E.PERIODI):
+    for j, p in enumerate((*E.PERIODI, *E.SOLO_PRIMA)):
         z = E.settimane(p)
         a, b, k = (x[:, z] for x in (A, Be, K))
         w = np.cumprod(1 + a, axis=1)
@@ -337,10 +347,13 @@ def test_le_somme_per_famiglia_sono_giuste():
         cresce[p], vive[p] = w[:, -1], np.abs(d["x"][z.start * 7:z.stop * 7]).sum(0) > 0
         abil[p] = np.where(q > 1e-8, (a - mu[p] * b).sum(1) / np.sqrt(np.maximum(q, 1e-12)), 0)      # con budget quasi nulli il punteggio vale zero
         netta = ~((q > 3e-9) & (q < 3e-8)).any(1)                              # le regole con un metodo proprio sul confine non si confrontano
+        if p in E.SOLO_PRIMA:
+            continue
         v, giorni = vive[p], 7 * (z.stop - z.start)
         assert o.n[j] == v.sum()
-        for conto, soglia in ((o.su[0, :, j], 1), (o.batte[:, j], 1.2)):       # chi sta a un milionesimo dalla soglia può cadere da una parte o dall'altra
+        for conto, soglia in ((o.su[0, :, j], 1), (o.batte[:, j], 1.2), (o.oltre[:, j], 1.05)):       # chi sta a un milionesimo dalla soglia può cadere da una parte o dall'altra
             assert (((w[:, -1] > soglia + 2e-5) & v).sum(1) <= conto).all() and (conto <= ((w[:, -1] > soglia - 2e-5) & v).sum(1)).all()
+        assert (np.abs(o.salvati[:, j] - ((w[:, -1] > 1) & (w[0, -1] <= 1) & v).sum(1)) <= 1).all() and o.salvati[0, j] == 0
         np.testing.assert_allclose(o.somme["log"][:, j], np.log(w[:, -1])[:, v].sum(1), atol=0.02)
         np.testing.assert_allclose(o.somme["caduta"][:, j], (w / np.maximum(1, np.maximum.accumulate(w, axis=1)) - 1).min(1)[:, v].sum(1), atol=0.02)
         np.testing.assert_allclose(o.somme["cambi"][:, j], k.sum(1)[:, v].sum(1) * 365 / giorni, rtol=1e-3, atol=1e-3)
@@ -349,12 +362,16 @@ def test_le_somme_per_famiglia_sono_giuste():
         assert o.casse[:, j].sum() == v.sum() * len(R)
     np.testing.assert_allclose(o.somme["capitale"][:, -1], C.sum(1)[:, vive["otto anni"]].sum(1) / G.T, rtol=1e-3, atol=1e-4)
     ok = np.flatnonzero(imp["scelta"])
-    for j, (prima, dopo) in enumerate(E.SCELTE):                               # la regola migliore fino al 2022 (o al 2023), e come va dopo
+    pure = np.flatnonzero(imp["pure"])
+    for j, (prima, dopo) in enumerate(E.SCELTE):                               # la regola migliore fino al 2022 (o al 2023), e come va dopo: tra tutte, e tra quelle che guardano solo il metodo
         v = np.flatnonzero(vive[prima] & vive[dopo])
-        scelta = ok[cresce[prima][ok].argmax(0)]
-        assert o.scelte["n"][j, 1] == len(v) and o.scelte["su"][j, 1] == sum(cresce[dopo][scelta[m], m] > 1 + 1e-6 for m in v)
-        assert o.con_senno[j] == sum((cresce[dopo][ok, m] > 1 + 1e-6).any() for m in v)
-        assert o.quali[j, 0].sum() == len(v) and all(o.quali[j, 0, q] == sum(scelta[v] == q) for q in np.unique(scelta[v]))
+        for k, (chi, conto) in enumerate(((ok, cresce), (ok, abil), (pure, cresce), (pure, abil))):
+            scelta = chi[conto[prima][chi].argmax(0)]
+            assert o.scelte["n"][j, k + 1] == len(v) and abs(o.scelte["su"][j, k + 1] - sum(cresce[dopo][scelta[m], m] > 1 + 1e-6 for m in v)) <= k % 2      # per abilità i pari merito si spezzano in modo diverso
+            q = {c: o.scelte[c][j, k + 1] for c in ("salvati", "persi", "su")}
+            assert q["su"] == o.scelte["su"][j, 0] + q["salvati"] - q["persi"]
+            assert o.quali[j, k].sum() == len(v) and (k % 2 or all(o.quali[j, k, q] == sum(scelta[v] == q) for q in np.unique(scelta[v])))
+        assert list(o.con_senno[j]) == [sum((cresce[dopo][chi, m] > 1 + 1e-6).any() for m in v) for chi in (ok, pure)]
     alto = o.cima["dal 2024", "guadagno"][0]
     assert alto[0] == pytest.approx(cresce["dal 2024"][ok].max(), rel=1e-4) and cresce["dal 2024"][int(alto[2]), int(alto[1])] == pytest.approx(alto[0], rel=1e-4)
     chi, valori = tutte                                                        # chi era in testa all'ultimo giro, guardando tutto il passato, per guadagno

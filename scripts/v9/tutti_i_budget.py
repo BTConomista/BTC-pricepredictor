@@ -27,8 +27,9 @@ B, F = G.B, np.float32
 COSTO, RISPARMI = 0.001, (0.0, 0.0005, 0.001)                                  # costi: 0,10%, 0,05%, zero
 PEZZI = [(0, 261), (261, 313), (313, 358), (358, 368), (368, 414)]             # settimane dal 01/01/2018
 PERIODI = {"2018-22": slice(0, 1), "2018-23": slice(0, 2), "dal 2023": slice(1, 5), "dal 2024": slice(2, 5), "dall'elezione di Trump": slice(3, 5), "da Trump in carica": slice(4, 5), "otto anni": slice(0, 5)}
+SOLO_PRIMA = {"fino all'elezione": slice(0, 3), "fino all'insediamento": slice(0, 4)}      # servono solo a scegliere la regola
 PROVE = ("dal 2023", "dal 2024", "otto anni")
-SCELTE = (("2018-22", "dal 2023"), ("2018-23", "dal 2024"))
+SCELTE = (("2018-22", "dal 2023"), ("2018-23", "dal 2024"), ("fino all'elezione", "dall'elezione di Trump"), ("fino all'insediamento", "da Trump in carica"))      # dove si sceglie la regola, dove la si prova
 CASSE, LARGO, FONDO = 200, 0.04, -4.0                                          # istogramma del logaritmo della crescita
 CIMA, IN_TESTA = 40, 400
 OGNI, PASSATI = 4, (13, 26, 52, 104, None)                                     # uso reale: si sceglie ogni 4 settimane, guardando indietro 3, 6, 12, 24 mesi o tutto
@@ -41,13 +42,21 @@ def tratto_del_giorno() -> np.ndarray:
 
 
 def settimane(p: str) -> slice:
-    s = PERIODI[p]
+    s = (PERIODI | SOLO_PRIMA)[p]
     return slice(PEZZI[s.start][0], PEZZI[s.stop - 1][1])
 
 
 def tenere(b: B.Banco, p: str) -> float:
     s = settimane(p)
     return float(np.prod(1 + b.r["1d"][s.start * 7:s.stop * 7]) * (1 - COSTO))
+
+
+def cassa() -> np.ndarray:
+    """Quanto rende in una settimana il denaro fermo se sta in titoli di Stato USA a 3 mesi: l'ultimo rendimento già pubblicato dal Tesoro quando la settimana comincia."""
+    d = pd.read_csv(G.BASE.parent.parent / "data" / "external" / "treasury_curve" / "nominale.csv", usecols=["available_at", "m3"]).dropna()
+    t = pd.DatetimeIndex(pd.to_datetime(d["available_at"], utc=True)).as_unit("ns")
+    i = t.searchsorted(pd.date_range(B.DA, periods=B.SETTIMANE, freq="7D").as_unit("ns"), side="right") - 1
+    return (1 + d["m3"].to_numpy(float)[i] / 100) ** (7 / 365) - 1
 
 
 def finestre() -> np.ndarray:
@@ -64,11 +73,11 @@ def impianto(b: B.Banco, lavoro: Path) -> dict:
     if list(R["nome"]) != list(pubblicate["nome"]) or not np.allclose(R[["a", "b", "k", "j1", "j2"]], pubblicate[["a", "b", "k", "j1", "j2"]]):
         raise ValueError("Le regole non sono quelle pubblicate")
     r = b.r["1d"]
-    mu = {p: float(r[settimane(p).start * 7:settimane(p).stop * 7].mean()) for p in PERIODI}
-    fin = finestre()
-    return {"R": R, "contesto": (su, giu), "climi": climi, "calendario": X.calendario(b.t["1d"]), "tratto": tratto_del_giorno(), "mu": mu, "tenere": {p: tenere(b, p) for p in PERIODI}, "fin": fin,
+    mu = {p: float(r[settimane(p).start * 7:settimane(p).stop * 7].mean()) for p in (*PERIODI, *SOLO_PRIMA)}
+    fin, fermo = finestre(), 1 + cassa()
+    return {"R": R, "contesto": (su, giu), "climi": climi, "calendario": X.calendario(b.t["1d"]), "tratto": tratto_del_giorno(), "mu": mu, "tenere": {p: tenere(b, p) for p in PERIODI}, "cassa": {p: float(np.prod(fermo[settimane(p)])) for p in PERIODI}, "fin": fin,
             "mu_fin": np.array([r[a * 7:z * 7].mean() for a, z in fin]), "caso": M.Caso([(settimane(p).start, settimane(p).stop) for p in PROVE], [mu[p] for p in PROVE], B.SETTIMANE),
-            "scelta": (R["gruppo"] != "a caso").to_numpy()}
+            "scelta": (R["gruppo"] != "a caso").to_numpy(), "pure": budget.solo_metodo(R)}
 
 
 class Conto:
@@ -79,12 +88,14 @@ class Conto:
         z = lambda *f: np.zeros(f)  # noqa: E731
         self.n = z(P)                                                          # metodi che nel periodo fanno qualcosa
         self.su, self.fermi, self.batte = z(3, R, P), z(R, P), z(R, P)
+        self.oltre, self.salvati = z(R, P), z(R, P)                             # rendono più dei titoli di Stato; in perdita con il 100% fisso e in guadagno con questa regola
         self.somme = {k: z(R, P) for k in ("log", "t", "dt", "capitale", "cambi", "caduta")}
         self.casse = np.zeros((R, P, CASSE), np.int32)
         self.tn, self.tsu, self.tt, self.tdt = z(tipi, P), z(tipi, R, P), z(tipi, R, P), z(tipi, R, P)      # per seconda etichetta
-        self.scelte = {k: z(len(SCELTE), 3) for k in ("n", "su", "log", "meglio", "t", "dt")}      # colonne: budget fisso, regola scelta per guadagno passato, per abilità passata
-        self.quali = z(len(SCELTE), 2, R)
-        self.con_senno = z(len(SCELTE))                                         # metodi che hanno almeno una regola in positivo, col senno di poi
+        # colonne: budget fisso; poi la regola scelta per guadagno passato e per abilità passata tra tutte, e tra quelle che guardano solo il metodo
+        self.scelte = {k: z(len(SCELTE), 5) for k in ("n", "su", "log", "meglio", "t", "dt", "batte", "oltre", "salvati", "persi", "caduta")}
+        self.quali = z(len(SCELTE), 4, R)
+        self.con_senno = z(len(SCELTE), 2)                                      # metodi che hanno almeno una regola in positivo, col senno di poi: tra tutte, e tra quelle che guardano solo il metodo
         self.cima = {(p, c): np.zeros((0, 4)) for p in PROVE for c in ("guadagno", "abilità")}      # valore, metodo, regola, valore nel periodo prima
         self.caso = np.full((len(PROVE), 1000), -99, F)
         self.metodi = 0
@@ -102,12 +113,14 @@ class Conto:
             viva = cap[0] > 1e-6
             cresce, t = x["cresce"], np.nan_to_num(x["t"])
             lg = np.log(np.maximum(cresce[0], 1e-9))
-            q[nome] = (cresce[0], t, viva)
+            q[nome] = (cresce[0], t, viva, x["caduta"])
             su = (cresce > 1 + 1e-6) & viva
             self.n[p] += viva.sum()
             self.su[:, :, p] += su.sum(2)
             self.fermi[:, p] += ((np.abs(cresce[0] - 1) <= 1e-6) & viva).sum(1)
             self.batte[:, p] += ((cresce[0] > g["tenere"][nome]) & viva).sum(1)
+            self.oltre[:, p] += ((cresce[0] > g["cassa"][nome]) & viva).sum(1)
+            self.salvati[:, p] += (su[0] & ~su[0, 0]).sum(1)
             dt = t - t[0]
             for k, v in (("log", lg), ("t", t), ("dt", dt), ("capitale", cap), ("cambi", x["cambi"] * 365 / giorni), ("caduta", x["caduta"])):
                 self.somme[k][:, p] += v @ viva
@@ -117,18 +130,23 @@ class Conto:
             self.tn[:, p] += V.sum(0)
             for k, v in ((self.tsu, su[0].astype(float)), (self.tt, t), (self.tdt, dt)):
                 k[:, :, p] += (v @ V).T
-        ok = g["scelta"][:, None]
+        for nome, s in SOLO_PRIMA.items():
+            x = M.periodo(o, s, g["mu"][nome], COSTO)
+            q[nome] = (x["cresce"][0], np.nan_to_num(x["t"]), C[0, s].sum(0) > 1e-6 * 7 * settimane(nome).stop, x["caduta"])
+        ok, pure = g["scelta"][:, None], g["pure"][:, None]
         for j, (prima, dopo) in enumerate(SCELTE):
-            (c0, t0, v0), (c1, t1, v1) = q[prima], q[dopo]
+            (c0, t0, v0, _), (c1, t1, v1, giu) = q[prima], q[dopo]
+            su0 = c1[0] > 1 + 1e-6
             v = v0 & v1
             m = np.arange(len(i))
-            for k, r in enumerate((np.zeros(len(i), int), np.where(ok, c0, -9).argmax(0), np.where(ok, t0, -99).argmax(0))):
+            for k, r in enumerate((np.zeros(len(i), int), *(np.where(chi, y, -99).argmax(0) for chi in (ok, pure) for y in (c0, t0)))):
                 a, z = c1[r, m], t1[r, m]
-                for nome, y in (("n", v), ("su", (a > 1 + 1e-6) & v), ("log", np.log(np.maximum(a, 1e-9)) * v), ("meglio", (a > c1[0] * (1 + 1e-6)) & v), ("t", z * v), ("dt", (z - t1[0]) * v)):
+                for nome, y in (("n", v), ("su", (a > 1 + 1e-6) & v), ("log", np.log(np.maximum(a, 1e-9)) * v), ("meglio", (a > c1[0] * (1 + 1e-6)) & v), ("t", z * v), ("dt", (z - t1[0]) * v),
+                                ("batte", (a > g["tenere"][dopo]) & v), ("oltre", (a > g["cassa"][dopo]) & v), ("salvati", (a > 1 + 1e-6) & ~su0 & v), ("persi", (a <= 1 + 1e-6) & su0 & v), ("caduta", giu[r, m] * v)):
                     self.scelte[nome][j, k] += y.sum()
                 if k:
                     self.quali[j, k - 1] += np.bincount(r[v], minlength=len(c0))
-            self.con_senno[j] += (((c1 > 1 + 1e-6) & ok).any(0) & v).sum()
+            self.con_senno[j] += [(((c1 > 1 + 1e-6) & chi).any(0) & v).sum() for chi in (ok, pure)]
         for (p, c), vecchi in self.cima.items():
             v = (q[p][0] if c == "guadagno" else q[p][1])
             r = np.where(ok, v, -99).argmax(0)
@@ -138,7 +156,7 @@ class Conto:
 
     def unisci(self, x: Conto) -> None:
         self.metodi += x.metodi
-        for k in ("n", "su", "fermi", "batte", "casse", "tn", "tsu", "tt", "tdt", "quali", "con_senno"):
+        for k in ("n", "su", "fermi", "batte", "oltre", "salvati", "casse", "tn", "tsu", "tt", "tdt", "quali", "con_senno"):
             getattr(self, k)[...] += getattr(x, k)
         for d, e in ((self.somme, x.somme), (self.scelte, x.scelte)):
             for k in d:

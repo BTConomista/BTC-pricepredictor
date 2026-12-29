@@ -148,3 +148,12 @@ def controlla(R: pd.DataFrame, colonne: int) -> None:
     p = R[R["tipo"].isin([M.TIPI.index(k) for k in ("prodotto", "banda", "media", "migliore")])]
     if (np.maximum(p["j1"], p["j2"]).to_numpy() >= p.index.to_numpy()).any():
         raise ValueError("Una regola fatta di altre deve venire dopo le sue parti")
+
+
+def solo_metodo(R: pd.DataFrame) -> np.ndarray:
+    """Vero per le regole che guardano solo il metodo: i suoi risultati, il suo rischio, le sue giocate. Falso per quelle che usano, anche in parte, un'idea sul mercato (tendenza, halving, modelli, notizie) o la sorte."""
+    tipo, q = [M.TIPI[t] for t in R["tipo"]], R["j1"].to_numpy()
+    j2, o = R["j2"].to_numpy(), np.zeros(len(R), bool)
+    for r, t in enumerate(tipo):                                               # chi è fatto di altre regole viene sempre dopo di loro
+        o[r] = False if t == "contesto" else o[q[r]] and o[j2[r]] if t == "prodotto" else o[q[r]] if t == "banda" else o[q[r]:j2[r] + 1].all() if t in ("media", "migliore") else True
+    return o

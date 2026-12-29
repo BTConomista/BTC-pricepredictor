@@ -25,6 +25,9 @@ SETTORI = {"semplici": "regole semplici di V8", "combinazioni": "coppie e terne 
            "scommesse": "scommesse a due livelli", "giudice": "un modello giudica i metodi", "portafogli": "budget diviso tra metodi", "caso_giorni": "a caso", "caso_ore": "a caso"}
 
 
+SCELTE = (("", "guadagno"), ("", "abilita"), ("_solo_metodo", "guadagno"), ("_solo_metodo", "abilita"))      # le colonne di Conto.scelte dopo la prima: tra tutte le regole, e tra quelle che guardano solo il metodo
+
+
 def leggi(lavoro: Path) -> dict[str, dict]:
     o = {}
     for n in FONTI:
@@ -55,8 +58,8 @@ def famiglie(D: dict, R: pd.DataFrame) -> pd.DataFrame:
                 for j, (_, dopo) in enumerate(E.SCELTE):
                     if periodo == dopo:
                         q = c.scelte["n"][j, 0]
-                        r |= {"scelta_prima_per_guadagno_in_positivo": quota(c.scelte["su"][j, 1], q), "scelta_prima_per_abilita_in_positivo": quota(c.scelte["su"][j, 2], q), "scelta_prima_per_guadagno_meglio_del_100": quota(c.scelte["meglio"][j, 1], q),
-                              "scelta_prima_per_abilita_meglio_del_100": quota(c.scelte["meglio"][j, 2], q), "col_senno_di_poi_almeno_una_regola": quota(c.con_senno[j], q)}
+                        r |= {f"scelta_prima{chi}_per_{criterio}_{che}": quota(c.scelte[dove][j, k], q) for k, (chi, criterio) in enumerate(SCELTE, 1) for dove, che in (("su", "in_positivo"), ("meglio", "meglio_del_100"))}
+                        r |= {f"col_senno_di_poi_almeno_una{chi}": quota(c.con_senno[j, k], q) for k, chi in enumerate(("", "_solo_metodo"))}
                 righe.append(r)
     return pd.DataFrame(righe)
 
@@ -85,6 +88,36 @@ def media(C: list, f) -> np.ndarray:
     """Media tra le famiglie, ognuna con lo stesso peso; f(conto) dà regole x periodi."""
     with np.errstate(invalid="ignore"):
         return np.nanmean(np.stack([f(c) for c in C]), axis=0)
+
+
+def riepilogo(D: dict, R: pd.DataFrame) -> pd.DataFrame:
+    """La domanda principale, una riga per periodo: quanti metodi vanno in positivo con il budget fisso, con le altre regole, con quella scelta guardando solo il passato, e col senno di poi.
+    Ogni quota due volte: media tra le famiglie, ognuna con lo stesso peso, e tutti i metodi messi insieme."""
+    vere, righe = (R["gruppo"] != "a caso").to_numpy(), []
+    for p, periodo in enumerate(P):
+        for chi, C in _per_famiglia(D).items():
+            r = {"periodo": periodo, "chi": {"vere": "metodi veri", "caso": "segnali tirati a caso"}[chi], "metodi": int(sum(c.n[p] for c in C))}
+            voci = {"budget_100": lambda c: (c.su[0, 0, p], c.n[p]), "budget_25": lambda c: (c.su[0, 2, p], c.n[p]), "media_regole": lambda c: (c.su[0][vere, p].mean(), c.n[p]), "budget_a_caso": lambda c: (c.su[0][~vere, p].mean(), c.n[p]),
+                    "budget_100_battono_tenere": lambda c: (c.batte[0, p], c.n[p]), "media_regole_battono_tenere": lambda c: (c.batte[vere, p].mean(), c.n[p])}
+            for j, (_, dopo) in enumerate(E.SCELTE):
+                if dopo == periodo:
+                    voci |= {f"scelta{x}_per_{y}{z}": lambda c, j=j, k=k, dove=dove: (c.scelte[dove][j, k], c.scelte["n"][j, k]) for k, (x, y) in enumerate(SCELTE, 1) for dove, z in (("su", ""), ("meglio", "_meglio_del_100"))}
+                    voci |= {f"senno_di_poi{x}": lambda c, j=j, k=k: (c.con_senno[j, k], c.scelte["n"][j, 0]) for k, x in enumerate(("", "_solo_metodo"))}
+            for k, f in voci.items():
+                x, n = np.array([f(c) for c in C], float).T
+                r[k], r[f"{k}_tutti_insieme"] = np.nanmean(quota(x, n)), x.sum() / n.sum()
+            righe.append(r)
+    return pd.DataFrame(righe)
+
+
+def scelte_sul_passato(D: dict, R: pd.DataFrame) -> pd.DataFrame:
+    """Quale regola di budget avrebbe scelto chi guardava solo il passato: quota dei metodi, media tra le famiglie vere e tra i segnali tirati a caso."""
+    o = []
+    for j, (prima, dopo) in enumerate(E.SCELTE):
+        for k, (chi_, criterio) in enumerate(SCELTE):
+            q = {chi: np.nanmean([quota(c.quali[j, k], c.quali[j, k].sum()) for c in C], axis=0) for chi, C in _per_famiglia(D).items()}
+            o.append(pd.DataFrame({"guardando": prima, "per_usarla": dopo, "tra": "tutte le regole" if not chi_ else "solo quelle che guardano il metodo", "criterio": criterio.replace("abilita", "abilità"), "gruppo": R["gruppo"].to_numpy(), "regola": R["nome"].to_numpy(), "quota": q["vere"], "quota_a_caso": q["caso"]}).sort_values("quota", ascending=False).head(20))
+    return pd.concat(o, ignore_index=True)
 
 
 def fortuna(lavoro: Path) -> dict[str, np.ndarray]:
@@ -226,14 +259,6 @@ def uso_reale(lavoro: Path, b) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 # ---------------------------------------------------------------- un metodo alla volta, con tutte le regole
-def cassa() -> np.ndarray:
-    """Quanto rende in una settimana la parte ferma se sta in titoli di Stato USA a 3 mesi: l'ultimo rendimento già pubblicato dal Tesoro quando la settimana comincia."""
-    d = pd.read_csv(G.BASE.parent.parent / "data" / "external" / "treasury_curve" / "nominale.csv", usecols=["available_at", "m3"]).dropna()
-    t = pd.DatetimeIndex(pd.to_datetime(d["available_at"], utc=True)).as_unit("ns")
-    i = t.searchsorted(pd.date_range(B.DA, periods=B.SETTIMANE, freq="7D").as_unit("ns"), side="right") - 1
-    return (1 + d["m3"].to_numpy(float)[i] / 100) ** (7 / 365) - 1
-
-
 def tutte_le_regole(b, g: dict, S: np.ndarray | dict, lato: float = 1.0) -> pd.DataFrame:
     """Un metodo solo che compra e basta (posizioni alle 00:00, o i cinque numeri del giorno) con le 164 regole."""
     d = S if isinstance(S, dict) else {k: v for k, v in zip("gxuse", (S * b.r["1d"], S, 0 * S, S, S))}
@@ -244,7 +269,7 @@ def tutte_le_regole(b, g: dict, S: np.ndarray | dict, lato: float = 1.0) -> pd.D
     o.insert(0, "gruppo", g["R"]["gruppo"].to_numpy())
     o["capitale in gioco"] = C[:, :, 0].sum(1) / len(d["g"])
     o["cambi all'anno"] = K[:, :, 0].sum(1) / 8
-    x = A[:, :, 0] + (1 - Be[:, :, 0] / 7) * cassa()                            # la parte non investita in titoli di Stato
+    x = A[:, :, 0] + (1 - Be[:, :, 0] / 7) * E.cassa()                            # la parte non investita in titoli di Stato
     for p in P:
         o[f"con titoli di Stato {p}"] = np.prod(1 + x[:, E.settimane(p)], axis=1) - 1
     return o
@@ -321,6 +346,8 @@ def main() -> None:
     g = E.impianto(b, x.lavoro)
     D = leggi(x.lavoro)
     out = lambda d, n: (d.to_csv(x.risultati / f"{n}.csv", index=False, float_format="%.5g"), print(n, d.shape, flush=True))  # noqa: E731
+    out(riepilogo(D, g["R"]), "riepilogo")
+    out(scelte_sul_passato(D, g["R"]), "scelte_sul_passato")
     out(famiglie(D, g["R"]), "famiglie")
     out(famiglie_e_regole(D, g["R"]).round(4), "famiglie_e_regole")
     out(regole(D, g["R"], fortuna(x.lavoro)), "regole")
