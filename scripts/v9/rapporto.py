@@ -124,9 +124,10 @@ def scelte_sul_passato(D: dict, R: pd.DataFrame) -> pd.DataFrame:
 
 
 def fortuna(lavoro: Path) -> dict[str, np.ndarray]:
-    """Dai mercati finti, conto rifatto: per ogni regola e periodo la p da sola e quella che conta tutte le 164 regole."""
+    """Dai mercati finti, conto rifatto: per ogni regola e periodo la p da sola e quella che conta tutte le 164 regole. Contano le stesse famiglie delle medie in `regole`: non i segnali tirati a caso, non il giudice."""
     z = np.load(lavoro / "caso_esatto.npz")
-    v = z["valori"]                                                            # famiglie x mercati x statistiche x regole x periodi
+    vere = ~pd.read_csv(lavoro / "caso_esatto_famiglie.csv")["fonte"].isin((*CASO, *DERIVATE)).to_numpy()
+    v = z["valori"][vere]                                                      # famiglie x mercati x statistiche x regole x periodi
     s = list(z["stati"])
     dt = v[:, :, s.index("dt")].mean(0)                                        # media tra le famiglie: mercati x regole x periodi
     vero, finti = dt[0], dt[1:]
@@ -154,6 +155,7 @@ def regole(D: dict, R: pd.DataFrame, caso: dict | None) -> pd.DataFrame:
             if k in ("in_positivo", "abilita_in_piu", "guadagno_tipico", "salvati", "rovinati"):
                 d[f"{k}_a_caso"] = c[:, p]
         if caso:
+            d["abilita_in_piu_campione"] = caso["dt"][:, p]                     # i 64 metodi per famiglia su cui si misura la fortuna: deve somigliare alla media di tutti
             for k in ("p", "p_tutte"):
                 d[f"{k}_fortuna"] = caso[k][:, p]
         o.append(d)

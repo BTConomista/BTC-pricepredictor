@@ -612,6 +612,26 @@ def test_ordine_in_ritardo():
     np.testing.assert_allclose(n[-1], s[-1] * ultimo - E.COSTO * np.abs(s[-1] - s[-2]), atol=1e-12)
 
 
+def test_fortuna_delle_regole(tmp_path):
+    """Una regola che aiuta davvero resta rara anche contando tutte le altre; i segnali tirati a caso non entrano nella media."""
+    import rapporto
+    g = np.random.default_rng(31)
+    fonti = ["semplici"] * 20 + ["modelli"] * 10 + ["caso_giorni", "caso_ore"]
+    regole, periodi = 12, 3
+    comune = g.normal(0, 0.1, (1, 201, 4, regole, periodi))                      # gli stessi mercati per tutte le famiglie
+    v = comune + g.normal(0, 0.05, (len(fonti), 201, 4, regole, periodi))
+    v[:30, 0, 1, 5] = 0.6                                                        # la regola 5 aiuta nel mercato vero
+    v[30:, 0, 1, 7] = 50.0                                                       # la 7 fa salire solo i segnali tirati a caso
+    v[:30, 0, 1, 7] = 0.0
+    np.savez(tmp_path / "caso_esatto.npz", valori=v, periodi=np.array(["a", "b", "c"]), stati=np.array(["t", "dt", "su", "log"]))
+    pd.DataFrame({"fonte": fonti, "famiglia": range(len(fonti)), "metodi": 64}).to_csv(tmp_path / "caso_esatto_famiglie.csv", index=False)
+    o = rapporto.fortuna(tmp_path)
+    np.testing.assert_allclose(o["dt"][5], 0.6)
+    np.testing.assert_allclose(o["dt"][7], 0.0, atol=1e-12)
+    assert (o["p"][5] < 0.01).all() and (o["p_tutte"][5] < 0.01).all() and (o["p_tutte"][7] > 0.3).all()
+    assert (o["p_tutte"] >= o["p"] - 0.02).all()
+
+
 def test_elenco_dei_famosi():
     nomi = [x[0] for x in (*famosi.FAMOSI, *famosi.NOTIZIE)]
     assert len(set(nomi)) == len(nomi) == 46 + 13
