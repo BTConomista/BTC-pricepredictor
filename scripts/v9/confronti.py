@@ -1,4 +1,4 @@
-"""Backtest V9: tre domande a parte. Quando un modello è più sicuro ha ragione più spesso? Le notizie aggiungono qualcosa agli stessi modelli? Un modello che giudica i metodi sceglie davvero quelli giusti?
+"""Backtest V9: quattro domande a parte. Quando un modello è più sicuro ha ragione più spesso? Le notizie aggiungono qualcosa agli stessi modelli? Un modello che giudica i metodi sceglie davvero quelli giusti? Che cosa resta se si compra qualche ora dopo il segnale?
 
     python scripts/v9/confronti.py --v8 CARTELLA --lavoro CARTELLA
 """
@@ -9,14 +9,17 @@ import argparse
 from pathlib import Path
 
 import conto as M
+import famosi
 import fonti as FO
 import giorni as G
 import numpy as np
 import pandas as pd
 import pronostici as Q
 import tutti_i_budget as E
+import uno_per_uno
 
 B, F = G.B, np.float32
+RITARDI = (0, 1, 2, 4)                                                          # ore tra il segnale e l'ordine
 COPPIE = (("prezzo", "prezzo e notizie"), ("tutto", "tutto e notizie"))
 PEZZI = ("2018-22", "dal 2023", "dal 2024", "otto anni")
 
@@ -175,6 +178,38 @@ def giudice(b: B.Banco, v8: Path, lavoro: Path) -> pd.DataFrame:
     return pd.DataFrame(righe)
 
 
+def in_ritardo(s: np.ndarray, c: pd.Series, ore: int) -> np.ndarray:
+    """Guadagni netti, giorno per giorno, di posizioni decise alle 00:00 e messe `ore` ore dopo. L'ultimo giorno si ferma all'ultimo prezzo ammesso."""
+    x = c.reindex(pd.date_range(B.DA, B.FINE, freq="D") + pd.Timedelta(hours=ore), method="ffill").to_numpy(float)
+    return s * (x[1:] / x[:-1] - 1)[:, None] - E.COSTO * np.abs(np.diff(s, axis=0, prepend=np.zeros((1, s.shape[1]))))
+
+
+def ritardo(b: B.Banco, v8: Path, lavoro: Path) -> pd.DataFrame:
+    """Modelli e metodi conosciuti che decidono una volta al giorno, tutto il budget. Chi dal 2023 è sempre rimasto dentro non conta: per lui il ritardo non cambia niente."""
+    f = E.apri("modelli", b, v8, lavoro)
+    q = uno_per_uno.elenco(f, np.array(list(uno_per_uno.GRUPPI.values()))[f.scheda["file"]], np.arange(len(f.scheda)))
+    f.prepara(q["numero"].to_numpy())
+    s = [f.blocco(j)[0]["s"] for j in np.array_split(q["numero"].to_numpy(), 24)]
+    m, d = famosi.metodi(b, v8, lavoro)
+    di_giorno = (d["u"] == 0).all(0) & (d["s"] == d["e"]).all(0)
+    s = np.concatenate([*s, d["s"][:, di_giorno]], axis=1).astype(float)
+    gruppo = np.r_[q["gruppo"].to_numpy(), np.full(di_giorno.sum(), "metodi conosciuti")]
+    versione = np.r_[q["versione"].to_numpy(), np.full(di_giorno.sum(), "solo compra")]
+    z = E.settimane("dal 2023")
+    conta, righe = ~(s[z.start * 7:z.stop * 7] == 1).all(0), []
+    for ore in RITARDI:
+        n = 1 + in_ritardo(s, b.ore["close"], ore)
+        for p in PEZZI:
+            z = E.settimane(p)
+            g = n[z.start * 7:z.stop * 7].prod(0) - 1
+            for v in ("compra e vende", "solo compra"):
+                for k in ("tutti i modelli", *dict.fromkeys(gruppo)):
+                    i = conta & (versione == v) & ((gruppo == k) if k != "tutti i modelli" else (gruppo != "metodi conosciuti"))
+                    if i.any():
+                        righe.append({"gruppo": k, "versione": v, "ore_di_ritardo": ore, "periodo": p, "metodi": int(i.sum()), "in_positivo": (g[i] > 0).mean(), "guadagno_tipico": np.median(g[i])})
+    return pd.DataFrame(righe)
+
+
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("--v8", type=Path, required=True)
@@ -185,7 +220,7 @@ if __name__ == "__main__":
     M.libreria()
     x.risultati.mkdir(parents=True, exist_ok=True)
     banco = B.Banco(B.C.orario())
-    for nome, f in (("sicurezza", lambda: sicurezza(banco, x.lavoro)), ("confronto_notizie", lambda: notizie(banco, x.lavoro)), ("confronto_notizie_per_modello", lambda: notizie_per_modello(banco, x.lavoro)), ("confronto_giudice", lambda: giudice(banco, x.v8, x.lavoro))):
+    for nome, f in (("sicurezza", lambda: sicurezza(banco, x.lavoro)), ("confronto_notizie", lambda: notizie(banco, x.lavoro)), ("confronto_notizie_per_modello", lambda: notizie_per_modello(banco, x.lavoro)), ("confronto_giudice", lambda: giudice(banco, x.v8, x.lavoro)), ("ritardo", lambda: ritardo(banco, x.v8, x.lavoro))):
         if x.solo not in (None, nome):
             continue
         d = f()

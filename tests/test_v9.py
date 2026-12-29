@@ -594,6 +594,24 @@ def test_modelli_uno_per_uno(tmp_path):
     assert (q["p contando tutti dal 2023"] >= q["p da solo dal 2023"]).all() and 0.3 < q["p da solo otto anni"].iloc[1:].mean() < 0.7
 
 
+def test_ordine_in_ritardo():
+    """Con ritardo zero i guadagni sono quelli del motore; con un'ora di ritardo si compra e si vende al prezzo di un'ora dopo; dopo l'ultima ora ammessa non serve nessun prezzo."""
+    import confronti
+    g = np.random.default_rng(12)
+    ore = pd.date_range(B.DA, B.FINE, freq="h")
+    c = pd.Series(100 * np.exp(np.cumsum(g.normal(0, 0.005, len(ore)))), ore)
+    s = g.choice([-1.0, 0.0, 0.5, 1.0], (G.T, 3))
+    mezzanotte = c.reindex(pd.date_range(B.DA, B.FINE, freq="D")).to_numpy()
+    prima = np.vstack([np.zeros((1, 3)), s[:-1]])
+    np.testing.assert_allclose(confronti.in_ritardo(s, c, 0), s * (mezzanotte[1:] / mezzanotte[:-1] - 1)[:, None] - E.COSTO * np.abs(s - prima), atol=1e-12)
+    n = confronti.in_ritardo(s, c, 1)
+    k = 100
+    entra, esce = c[B.DA + pd.Timedelta(days=k, hours=1)], c[B.DA + pd.Timedelta(days=k + 1, hours=1)]
+    np.testing.assert_allclose(n[k], s[k] * (esce / entra - 1) - E.COSTO * np.abs(s[k] - s[k - 1]), atol=1e-12)
+    ultimo = c[B.FINE] / c[B.FINE - pd.Timedelta(hours=23)] - 1                 # l'ultimo giorno finisce a mezzanotte dell'8 dicembre
+    np.testing.assert_allclose(n[-1], s[-1] * ultimo - E.COSTO * np.abs(s[-1] - s[-2]), atol=1e-12)
+
+
 def test_elenco_dei_famosi():
     nomi = [x[0] for x in (*famosi.FAMOSI, *famosi.NOTIZIE)]
     assert len(set(nomi)) == len(nomi) == 46 + 13
