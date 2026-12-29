@@ -1,0 +1,830 @@
+{
+  "schema": "numeric-publication-v2",
+  "base_commit": "60bf58f841e37851feda77f78aa0f768e0ce39ae",
+  "base_tree": "7a476100450791441d8c0280c282c9b7592c268f",
+  "date_utc": "2026-12-29",
+  "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+  "inventory_paths": 1285,
+  "coverage": {
+    "rights_not_verified": 55,
+    "not_verified_this_run": 37,
+    "derived_not_regenerated": 262,
+    "paused_collection_yahoo": 279,
+    "paused_fred_alfred": 155,
+    "published_append": 36,
+    "verified_no_new_release": 38,
+    "published_append_latest_expected_day_unverified": 4,
+    "verified_source_latest_day_stale_unverified": 4,
+    "derived_blocked_input": 414,
+    "verified_source_no_new_observation": 1
+  },
+  "appended_rows": 307,
+  "updates": [
+    {
+      "path": "data/external/fed_board/h10_RXI_US_N_B_AL.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "ea3a8a10a3991f92129c8d2b2b51ced1be2fce87",
+      "git_blob": "2977f4ba3ca32dd0d3b7d1732ad3dcec18709c8f"
+    },
+    {
+      "path": "data/external/fed_board/h10_RXI_N_B_BZ.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "0d681091358c2a4cb309ebd2ea1641ce5c42e020",
+      "git_blob": "9a7c0c005eae38507b7e9e95bb9bb924ec284221"
+    },
+    {
+      "path": "data/external/fed_board/h10_RXI_N_B_CA.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "2a96e2411e18bb24eaf7e73aaa850924c44f5296",
+      "git_blob": "b52028fc8434242e1daa62b0355e8defb619fb25"
+    },
+    {
+      "path": "data/external/fed_board/h10_RXI_N_B_CH.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "eed39f3c37278c484cc4893f866fb232b6750983",
+      "git_blob": "122c6157c8cc8caa796144982dc6409803f2f834"
+    },
+    {
+      "path": "data/external/fed_board/h10_RXI_N_B_DN.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "2273b0dfa1fd9e1dceb2bb6790f5918a0f3604d9",
+      "git_blob": "0fa9b521a8a27d816c910170cbe130c389f6adae"
+    },
+    {
+      "path": "data/external/fed_board/h10_RXI_US_N_B_EU.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "8c62ba8127bfcc3302da4e98583227359af62807",
+      "git_blob": "7a000158776bbdc5b82965f12198b764f000d070"
+    },
+    {
+      "path": "data/external/fed_board/h10_RXI_N_B_HK.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "4c2c4041c31b65c8cf12f26282be6e5854d95e52",
+      "git_blob": "eeda4bc11cc495ed80861bc9ee1fa6211677196c"
+    },
+    {
+      "path": "data/external/fed_board/h10_RXI_N_B_IN.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "78a3e0554262177fa2014651003614bc316faaec",
+      "git_blob": "b01fd5f0bdcab3df173d967f46ed9f885c53a8c4"
+    },
+    {
+      "path": "data/external/fed_board/h10_RXI_N_B_JA.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "7ae5d8c907a644d0261b0a0b7cd50ee126d6e110",
+      "git_blob": "63a80277c7ac68763846b79ce6dec5c0cd6c0ebb"
+    },
+    {
+      "path": "data/external/fed_board/h10_RXI_N_B_MA.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "e4d2a42243c5b374ad83037074ba2c78b3a565a6",
+      "git_blob": "359e0ec041404049611c2ad37544beec362c0cf6"
+    },
+    {
+      "path": "data/external/fed_board/h10_RXI_N_B_MX.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "3969b22213013d205b82ccb9b0f561f8b7c74fd1",
+      "git_blob": "d7d314b33c731477317c71ef4835fe7de291c4f8"
+    },
+    {
+      "path": "data/external/fed_board/h10_RXI_US_N_B_NZ.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "6401d2a2841bb36f35a5b3d0633863e287ed8a28",
+      "git_blob": "b4260be9dd41475e03475971b6d198496e251e2a"
+    },
+    {
+      "path": "data/external/fed_board/h10_RXI_N_B_NO.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "616d1d84a94d0ab607f471095bcf6faf7836bd23",
+      "git_blob": "0e60348247052fe64aae193649553bc47aa1cbd1"
+    },
+    {
+      "path": "data/external/fed_board/h10_RXI_N_B_SI.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "c477b61dbc3b82ebfb3a114c383d7381077644ac",
+      "git_blob": "594bdb6cc28c2d8ce4cdb3c8a7f864d7920e04d4"
+    },
+    {
+      "path": "data/external/fed_board/h10_RXI_N_B_SF.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "538d1e1fee5367d258a003a38dece24f0b3c7c4a",
+      "git_blob": "35089d77e5617d7f30a7044bcf71ff3c3987eb4a"
+    },
+    {
+      "path": "data/external/fed_board/h10_RXI_N_B_KO.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "e0959685154eaf1fe1293893e178dda5d53158fd",
+      "git_blob": "47d8616d0c5be07081080fe6e036e9e510ec49df"
+    },
+    {
+      "path": "data/external/fed_board/h10_RXI_N_B_SL.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "086893b701cd91a7398c5ab78b1d538bc9583266",
+      "git_blob": "aea4aac5cc2e003eec0ea1dbbe62a571763feee4"
+    },
+    {
+      "path": "data/external/fed_board/h10_RXI_N_B_SD.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "4fdad2b6d9ad28914bca42a1a59d89ba9be9d95b",
+      "git_blob": "878eb8548b8a568d7f80c7bcdadd0060de592624"
+    },
+    {
+      "path": "data/external/fed_board/h10_RXI_N_B_SZ.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "9c350237e792d0f63a8e153e992ecaefc7c2ec42",
+      "git_blob": "ea5380f7f61b1ac2d6869df75e66485418750a2a"
+    },
+    {
+      "path": "data/external/fed_board/h10_RXI_N_B_TA.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "7b683045358c45d91000302d3995dce59918de08",
+      "git_blob": "7f1fad5bd7ea4d6f6da054fdfb7f9ad4d375d904"
+    },
+    {
+      "path": "data/external/fed_board/h10_RXI_N_B_TH.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "32e59ab8142fc00a3f770b60f8d47af4bc6b8bdf",
+      "git_blob": "eca3fb55481bfe9ed92a9b624613508d67c6aeb8"
+    },
+    {
+      "path": "data/external/fed_board/h10_RXI_US_N_B_UK.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "ba3d0e3e8abad20073ff7491e360e0010c64788e",
+      "git_blob": "037bdbbbb4c7a8991e1dd1df70a9a6cf6f174934"
+    },
+    {
+      "path": "data/external/fed_board/h10_RXI_N_B_VES.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "91cd4f18008d48ce2fa6ba303d0345081a194f87",
+      "git_blob": "063943f7516ad73688690d5eb35d0606012974ea"
+    },
+    {
+      "path": "data/external/fed_board/h10_JRXWTFB_N_B.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "39895c99fa0347ea2da3acecad06a7a7c4fd9670",
+      "git_blob": "336cc47e19ce800a5feb0e9f10c3981a291edf0b"
+    },
+    {
+      "path": "data/external/fed_board/h10_JRXWTFN_N_B.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "c7a46c97023105cea00f8647a85c335b1d82fe01",
+      "git_blob": "0fa1c4d01a008e3e6902c9c7576a60bfe739cb3e"
+    },
+    {
+      "path": "data/external/fed_board/h10_JRXWTFO_N_B.csv",
+      "count": 9,
+      "last_before": "2026-12-11",
+      "last_after": "2026-12-24",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h10/20261221/ ; https://www.federalreserve.gov/releases/h10/20261228/",
+      "release_date": "2026-12-28",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Five December 7–11 observations matched existing values. December 14–18 and 21–24 (25 ND) recovered. No retrospective availability; Venezuela bolivar unit per Board, not silently redenominated.",
+      "old_git_blob": "50092568075ee42a3938181fedad25509bd7801d",
+      "git_blob": "bee6e3a590d8f23f7dd88802dc9f73d181951532"
+    },
+    {
+      "path": "data/external/fed_board/h6_M1_M.csv",
+      "count": 1,
+      "last_before": "2026-10-01",
+      "last_after": "2026-11-01",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h6/20261222/",
+      "release_date": "2026-12-22",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "October revisions separate; November append-only, conservative availability, not first release time.",
+      "old_git_blob": "ed08b6b3bcc0d0af7aac47d340f5379383dc61d5",
+      "git_blob": "48c49a847ecf477eb155f5accd09fd4ce2a598c8"
+    },
+    {
+      "path": "data/external/fed_board/h6_M2_M.csv",
+      "count": 1,
+      "last_before": "2026-10-01",
+      "last_after": "2026-11-01",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h6/20261222/",
+      "release_date": "2026-12-22",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "October revisions separate; November append-only, conservative availability, not first release time.",
+      "old_git_blob": "a370141f098a23fe5192d301368e84f4fe100af1",
+      "git_blob": "26d2c1d3c0998227083b594dae4e5d981b47a44a"
+    },
+    {
+      "path": "data/external/fed_board/h6_M2_N_M.csv",
+      "count": 1,
+      "last_before": "2026-10-01",
+      "last_after": "2026-11-01",
+      "credit": "Federal Reserve Board, official H.10/H.6 releases, agency-produced numerical facts",
+      "url": "https://www.federalreserve.gov/releases/h6/20261222/",
+      "release_date": "2026-12-22",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "October revisions separate; November append-only, conservative availability, not first release time.",
+      "old_git_blob": "508ea80d74d6d0a9dd07c8258383d6a15173fe8d",
+      "git_blob": "c29612b50b51bf936e0f65f205287b131f8dea1c"
+    },
+    {
+      "path": "data/external/ecb/yc_aaa_10Y.csv",
+      "count": 13,
+      "last_before": "2026-12-07",
+      "last_after": "2026-12-24",
+      "credit": "European Central Bank, original public AAA Svensson spot-rate series; normalized dates/value, full source CSV metadata retained.",
+      "url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y+SR_5Y+SR_10Y+SR_30Y?startPeriod=2026-12-07&format=csvdata",
+      "release_date": null,
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Exact source values; latest returned Dec24, Dec28 expected-day verification remains pending; not guaranteed current. Do not treat legacy timestamps as release time.",
+      "old_git_blob": "3e28dca6baebdea0b9d218ac44cd150ef1d0b88f",
+      "git_blob": "3e0be0917834a624672fc25824281392116a4580"
+    },
+    {
+      "path": "data/external/ecb/yc_aaa_2Y.csv",
+      "count": 13,
+      "last_before": "2026-12-07",
+      "last_after": "2026-12-24",
+      "credit": "European Central Bank, original public AAA Svensson spot-rate series; normalized dates/value, full source CSV metadata retained.",
+      "url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y+SR_5Y+SR_10Y+SR_30Y?startPeriod=2026-12-07&format=csvdata",
+      "release_date": null,
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Exact source values; latest returned Dec24, Dec28 expected-day verification remains pending; not guaranteed current. Do not treat legacy timestamps as release time.",
+      "old_git_blob": "2560450e8c495d0b23bce760db1e7763812a07e1",
+      "git_blob": "bb22170c4909f72505d45ce2032155b24660456f"
+    },
+    {
+      "path": "data/external/ecb/yc_aaa_30Y.csv",
+      "count": 13,
+      "last_before": "2026-12-07",
+      "last_after": "2026-12-24",
+      "credit": "European Central Bank, original public AAA Svensson spot-rate series; normalized dates/value, full source CSV metadata retained.",
+      "url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y+SR_5Y+SR_10Y+SR_30Y?startPeriod=2026-12-07&format=csvdata",
+      "release_date": null,
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Exact source values; latest returned Dec24, Dec28 expected-day verification remains pending; not guaranteed current. Do not treat legacy timestamps as release time.",
+      "old_git_blob": "a5c242babd9402f1c8376da31608feb7633d498d",
+      "git_blob": "1d9a97db9a3f861532be9ff272bd1e9bdc541a3c"
+    },
+    {
+      "path": "data/external/ecb/yc_aaa_5Y.csv",
+      "count": 13,
+      "last_before": "2026-12-07",
+      "last_after": "2026-12-24",
+      "credit": "European Central Bank, original public AAA Svensson spot-rate series; normalized dates/value, full source CSV metadata retained.",
+      "url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y+SR_5Y+SR_10Y+SR_30Y?startPeriod=2026-12-07&format=csvdata",
+      "release_date": null,
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Exact source values; latest returned Dec24, Dec28 expected-day verification remains pending; not guaranteed current. Do not treat legacy timestamps as release time.",
+      "old_git_blob": "86a602420aac66500a0a57d6e86d9c72246d1bda",
+      "git_blob": "4bc45726c97012847bb65c6a6b9b6a431f7609e1"
+    },
+    {
+      "path": "data/external/bundesbank/bund_10y.csv",
+      "count": 12,
+      "last_before": "2026-12-08",
+      "last_after": "2026-12-28",
+      "credit": "Deutsche Bundesbank, own Svensson series BBSIS.D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A. Standard format retained; date,value normalized; no missing→zero.",
+      "url": "https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A?format=csv&lang=en&startPeriod=2026-12-08",
+      "release_date": null,
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Last update metadata Dec28 12:17:46 (timezone not independently established); capture used as conservative availability.",
+      "old_git_blob": "2a88bd661d6b06dfabdecff0e8bf87418d132a76",
+      "git_blob": "836e8a1a6242317b2e993cd91e5b1b13d7c8572f"
+    },
+    {
+      "path": "data/external/altri/wikipedia_en_Bitcoin.csv",
+      "count": 1,
+      "last_before": "2026-12-27",
+      "last_after": "2026-12-28",
+      "credit": "Wikimedia Analytics CC0 (human pageviews)",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Bitcoin/daily/20261228/20261228",
+      "release_date": null,
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "One completed UTC day.",
+      "old_git_blob": "fcd0a578d686b91fda210196a732ce6cdef64760",
+      "git_blob": "4a33f38b0e7a34964315ca9edf76b0ff3580f3ed"
+    },
+    {
+      "path": "data/external/altri/wikipedia_it_Bitcoin.csv",
+      "count": 1,
+      "last_before": "2026-12-27",
+      "last_after": "2026-12-28",
+      "credit": "Wikimedia Analytics CC0 (human pageviews)",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/it.wikipedia/all-access/user/Bitcoin/daily/20261228/20261228",
+      "release_date": null,
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "One completed UTC day.",
+      "old_git_blob": "e8c469b81d1cc1cc24e31e777f91b3f7c6ac9059",
+      "git_blob": "e20bcf5497229b7dc051e1fd4807d5248bd7ec54"
+    },
+    {
+      "path": "data/external/altri/wikipedia_en_Cryptocurrency.csv",
+      "count": 1,
+      "last_before": "2026-12-27",
+      "last_after": "2026-12-28",
+      "credit": "Wikimedia Analytics CC0 (human pageviews)",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Cryptocurrency/daily/20261228/20261228",
+      "release_date": null,
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "One completed UTC day.",
+      "old_git_blob": "4675478ff23dc49c369d7b2a80257d6a8567e268",
+      "git_blob": "a611ec432efb4cd4800f1251ee7940bfb79257dc"
+    },
+    {
+      "path": "data/external/alternative_me/fear_greed.csv",
+      "count": 1,
+      "last_before": "2026-12-28",
+      "last_after": "2026-12-29",
+      "credit": "Alternative.me Bitcoin Fear & Greed Index, https://alternative.me/crypto/fear-and-greed-index/",
+      "url": "https://api.alternative.me/fng/?limit=2",
+      "release_date": null,
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "UTC observation, Bitcoin only, previous Dec28 matches 13.",
+      "old_git_blob": "9d9d97c48d988bb9c59bf8acbd0c9470139579c3",
+      "git_blob": "32c054692df97b32f28d9a3d83b0cc2d6e6e6250"
+    },
+    {
+      "path": "data/external/treasury/debt_to_penny.csv",
+      "count": 1,
+      "last_before": "2026-12-23",
+      "last_after": "2026-12-24",
+      "credit": "U.S. Treasury Bureau of the Fiscal Service",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?sort=-record_date&page%5Bsize%5D=10",
+      "release_date": null,
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "Previous Dec23 matched exact, total = public + intragovernmental; observation date not release date.",
+      "old_git_blob": "a52c5f2a25834ae7e3071fa968ddc5b5eeffdf0e",
+      "git_blob": "19ce38a4c005cc7975665e9eabc2ddfa4e70e1c6"
+    },
+    {
+      "path": "data/external/eia_861m/texas_electricity_price.csv",
+      "count": 1,
+      "last_before": "2026-09-01",
+      "last_after": "2026-10-01",
+      "credit": "U.S. Energy Information Administration, Form EIA-861M, Texas state total utility 88888, public official statistics",
+      "url": "https://www.eia.gov/electricity/data/eia861m/xls/sales_ult_cust_2026.xlsx",
+      "release_date": "2026-12-22",
+      "capture_upper_bound_utc": "2026-12-29T07:09:56Z",
+      "note": "October state total exact 44,988,712.424 MWh (existing CSV uses rounded MWh). Four retail price measures recomputed from thousand USD/MWh ×100, match official table 5.6.A; September exact rounding match across all five fields. Separate actual capture, original vintage not proven.",
+      "old_git_blob": "a818ef65c40e163f903c98f9daa9c3e8158c56a1",
+      "git_blob": "6fc337fffd3b38739cea7a3d5df0f77076e9c30f"
+    }
+  ],
+  "source_checks": {
+    "cftc": [
+      {
+        "p": "data/external/cftc/cot_chf.csv",
+        "matches": [
+          [
+            "092741",
+            "SWISS FRANC - CHICAGO MERCANTILE EXCHANGE"
+          ]
+        ]
+      },
+      {
+        "p": "data/external/cftc/cot_cme_bitcoin.csv",
+        "matches": [
+          [
+            "133741",
+            "BITCOIN - CHICAGO MERCANTILE EXCHANGE"
+          ]
+        ]
+      },
+      {
+        "p": "data/external/cftc/cot_cme_ether.csv",
+        "matches": [
+          [
+            "146021",
+            "ETHER CASH SETTLED - CHICAGO MERCANTILE EXCHANGE"
+          ]
+        ]
+      },
+      {
+        "p": "data/external/cftc/cot_cme_jpy.csv",
+        "matches": [
+          [
+            "097741",
+            "JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE"
+          ]
+        ]
+      },
+      {
+        "p": "data/external/cftc/cot_cme_micro_bitcoin.csv",
+        "matches": [
+          [
+            "133742",
+            "MICRO BITCOIN - CHICAGO MERCANTILE EXCHANGE"
+          ]
+        ]
+      },
+      {
+        "p": "data/external/cftc/cot_copper.csv",
+        "matches": [
+          [
+            "085692",
+            "COPPER- #1 - COMMODITY EXCHANGE INC."
+          ]
+        ]
+      },
+      {
+        "p": "data/external/cftc/cot_corn.csv",
+        "matches": [
+          [
+            "002602",
+            "CORN - CHICAGO BOARD OF TRADE"
+          ]
+        ]
+      },
+      {
+        "p": "data/external/cftc/cot_dxy.csv",
+        "matches": [
+          [
+            "098662",
+            "USD INDEX - ICE FUTURES U.S."
+          ]
+        ]
+      },
+      {
+        "p": "data/external/cftc/cot_eur.csv",
+        "matches": [
+          [
+            "099741",
+            "EURO FX - CHICAGO MERCANTILE EXCHANGE"
+          ]
+        ]
+      },
+      {
+        "p": "data/external/cftc/cot_gbp.csv",
+        "matches": [
+          [
+            "096742",
+            "BRITISH POUND - CHICAGO MERCANTILE EXCHANGE"
+          ]
+        ]
+      },
+      {
+        "p": "data/external/cftc/cot_gold.csv",
+        "matches": [
+          [
+            "088691",
+            "GOLD - COMMODITY EXCHANGE INC."
+          ]
+        ]
+      },
+      {
+        "p": "data/external/cftc/cot_nasdaq_mini.csv",
+        "matches": [
+          [
+            "209742",
+            "NASDAQ MINI - CHICAGO MERCANTILE EXCHANGE"
+          ]
+        ]
+      },
+      {
+        "p": "data/external/cftc/cot_natgas.csv",
+        "matches": [
+          [
+            "023651",
+            "NAT GAS NYME - NEW YORK MERCANTILE EXCHANGE"
+          ]
+        ]
+      },
+      {
+        "p": "data/external/cftc/cot_platinum.csv",
+        "matches": [
+          [
+            "076651",
+            "PLATINUM - NEW YORK MERCANTILE EXCHANGE"
+          ]
+        ]
+      },
+      {
+        "p": "data/external/cftc/cot_silver.csv",
+        "matches": [
+          [
+            "084691",
+            "SILVER - COMMODITY EXCHANGE INC."
+          ]
+        ]
+      },
+      {
+        "p": "data/external/cftc/cot_soybeans.csv",
+        "matches": [
+          [
+            "005602",
+            "SOYBEANS - CHICAGO BOARD OF TRADE"
+          ]
+        ]
+      },
+      {
+        "p": "data/external/cftc/cot_sp500_emini.csv",
+        "matches": [
+          [
+            "13874A",
+            "E-MINI S&P 500 - CHICAGO MERCANTILE EXCHANGE"
+          ]
+        ]
+      },
+      {
+        "p": "data/external/cftc/cot_ust_10y.csv",
+        "matches": [
+          [
+            "043602",
+            "UST 10Y NOTE - CHICAGO BOARD OF TRADE"
+          ]
+        ]
+      },
+      {
+        "p": "data/external/cftc/cot_ust_2y.csv",
+        "matches": [
+          [
+            "042601",
+            "UST 2Y NOTE - CHICAGO BOARD OF TRADE"
+          ]
+        ]
+      },
+      {
+        "p": "data/external/cftc/cot_ust_5y.csv",
+        "matches": [
+          [
+            "044601",
+            "UST 5Y NOTE - CHICAGO BOARD OF TRADE"
+          ]
+        ]
+      },
+      {
+        "p": "data/external/cftc/cot_ust_bond.csv",
+        "matches": [
+          [
+            "020601",
+            "UST BOND - CHICAGO BOARD OF TRADE"
+          ]
+        ]
+      },
+      {
+        "p": "data/external/cftc/cot_vix.csv",
+        "matches": [
+          [
+            "1170E1",
+            "VIX FUTURES - CBOE FUTURES EXCHANGE"
+          ]
+        ]
+      },
+      {
+        "p": "data/external/cftc/cot_wheat.csv",
+        "matches": [
+          [
+            "001602",
+            "WHEAT-SRW - CHICAGO BOARD OF TRADE"
+          ]
+        ]
+      },
+      {
+        "p": "data/external/cftc/cot_wti.csv",
+        "matches": [
+          [
+            "067651",
+            "WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE"
+          ]
+        ]
+      }
+    ],
+    "sce": [
+      {
+        "path": "data/external/nyfed_sce/infl_1y.csv",
+        "matched": true,
+        "latest_period": "2026-11-01",
+        "compared_periods": 3
+      },
+      {
+        "path": "data/external/nyfed_sce/infl_3y.csv",
+        "matched": true,
+        "latest_period": "2026-11-01",
+        "compared_periods": 3
+      },
+      {
+        "path": "data/external/nyfed_sce/home_price_1y.csv",
+        "matched": true,
+        "latest_period": "2026-11-01",
+        "compared_periods": 3
+      },
+      {
+        "path": "data/external/nyfed_sce/unemp_higher_prob.csv",
+        "matched": true,
+        "latest_period": "2026-11-01",
+        "compared_periods": 3
+      },
+      {
+        "path": "data/external/nyfed_sce/rates_higher_prob.csv",
+        "matched": true,
+        "latest_period": "2026-11-01",
+        "compared_periods": 3
+      },
+      {
+        "path": "data/external/nyfed_sce/stocks_higher_prob.csv",
+        "matched": true,
+        "latest_period": "2026-11-01",
+        "compared_periods": 3
+      },
+      {
+        "path": "data/external/nyfed_sce/gov_debt_growth.csv",
+        "matched": true,
+        "latest_period": "2026-11-01",
+        "compared_periods": 3
+      }
+    ],
+    "tic": "Exact current response SHA256 a03b86f965c8dd3db3ec037bc451806e9a529bcd893c208d21e23a9a01c1589c matches previous recovery; no new publication; next Jan19.",
+    "auctions": "Four completed Dec28 CUSIP, bid-to-cover, offering and inside accepted amounts matched; Dec29 two entries lack actual results.",
+    "mof": "Dec25 source exact values; Dec28 missing, not confirmed unchanged or holiday. Prior report 30Y misprinted 25Y; CSV correct.",
+    "ecb_m2": "Exact 16540653 million EUR, Oct2026, BSI.M.U2.Y.V.M20.X.1.U2.2300.Z01.E; next release expected Dec30.",
+    "eia861m": "Official source workbook SHA256 2bc7e9fa44b7912018fcbe5bcd005fdf9835f27a0d740499817bf39399db589e and table 5.6.A; October preliminary; raw underlying MWh 44988712.424000002."
+  },
+  "models": {
+    "status": "source_unavailable",
+    "closed_day_utc": "2026-12-28",
+    "source_http": 523,
+    "individual_download_attempts": 3,
+    "tests_passed": 11,
+    "snapshots_created": 0
+  },
+  "market_scenarios": {
+    "tests_passed": 7,
+    "texas_actual_day": "2026-12-27",
+    "texas_forecast_matches_previous": 24,
+    "texas_descriptive_mae_mw": 483.88,
+    "cot_latest": "2026-12-21"
+  },
+  "priority": "No raw capture: acquisition and publication rights not verified; no suspended sources queried.",
+  "remaining": "ECB/mof expected December28 source day not verified, other rights and missing-source paths explicit. Coverage only for this run, not certification of historical records."
+}
