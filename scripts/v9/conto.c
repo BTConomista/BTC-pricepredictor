@@ -35,7 +35,7 @@ enum {S1, S2 = S1 + NF, FW = S2 + NF, FA = FW + NF, CM = FA + NF, LS = CM + NM, 
 /* Si va una settimana alla volta. Prima il conto di carta di ogni metodo, che non dipende dalle regole; poi, una regola alla volta, i sette giorni di fila: cosi' tutto sta nella memoria piu' veloce. */
 int corri(int T, int M, int R, int J, float c, const float *G, const float *X, const float *U, const float *S, const float *E, const float *L,
           const float *su, const float *giu, const int *tipo, const float *pa, const float *pb, const float *pk, const int *fin, const int *j1, const int *j2,
-          const unsigned char *anno, const unsigned char *mese, int NQ, const int *clima, const int *tratto, float *A, float *B, float *K, float *Q)
+          const unsigned char *anno, const unsigned char *mese, int NQ, const int *clima, const int *tratto, float *A, float *B, float *K, float *Q, float *quote)      /* quote: il budget di ogni regola, giorno e metodo; NULL se non serve */
 {
     size_t riga = sizeof(float) * M;
     if (NQ > NC || T % 7) return 3;
@@ -200,6 +200,7 @@ int corri(int T, int M, int R, int J, float c, const float *G, const float *X, c
                 default: return 2;
                 }
 
+                if (quote) memcpy(quote + ((size_t)r * T + t) * M, f, riga);
                 /* il conto: si pagano i cambi delle 00:00 e quelli dentro la giornata */
                 SIMD PER(m) {
                     float cambi = fabsf(f[m] * s[m] - p[m]) + f[m] * u[m], y = 1.0f + f[m] * g[m] - c * cambi;

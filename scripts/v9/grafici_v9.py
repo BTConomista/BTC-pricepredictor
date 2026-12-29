@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import textwrap
 from pathlib import Path
 
 import giorni as G  # noqa: F401  (imposta i percorsi)
@@ -63,22 +64,34 @@ def abilita(R: Path, dove: Path) -> None:
     x = d.pivot(index="n", columns="periodo", values="abilita_in_piu")
     s = d.drop_duplicates("n").set_index("n")
     caso = s["gruppo"] == "a caso"
-    fig, ax = plt.subplots(figsize=(9, 6.2))
+    fig, (ax, di_lato) = plt.subplots(1, 2, figsize=(9, 5.6), width_ratios=(1.45, 1))
     ax.axhline(0, color=GRIGIO, lw=1)
     ax.axvline(0, color=GRIGIO, lw=1)
     ax.plot(x.loc[~caso, "2018-22"], x.loc[~caso, "dal 2023"], "o", color=BLU, ms=8, mec="white", mew=1, label="regole di budget")
     ax.plot(x.loc[caso, "2018-22"], x.loc[caso, "dal 2023"], "o", color=ARANCIO, ms=8, mec="white", mew=1, label="budget tirati a caso")
     q = x[~caso]
-    scelte = list(dict.fromkeys([*q["otto anni"].nlargest(4).index, *q["otto anni"].nsmallest(2).index, *q["dal 2023"].nlargest(2).index]))
-    for k in scelte:
-        ax.annotate(s.loc[k, "regola"][:60], (x.loc[k, "2018-22"], x.loc[k, "dal 2023"]), xytext=(6, 5), textcoords="offset points", fontsize=8, color=INCHIOSTRO)
-    f = lambda v, _: numero(v, 1)  # noqa: E731
-    ax.xaxis.set_major_formatter(f)
-    ax.yaxis.set_major_formatter(f)
-    ax.set(xlabel="Abilità aggiunta rispetto al budget fisso, 2018-2022 (errori standard)", ylabel="Abilità aggiunta, dal 2023")
-    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.01, 0.915), ncol=2, frameon=False, fontsize=9)
+    buone, cattive = q["otto anni"].nlargest(6).index, q["otto anni"].nsmallest(3).index
+    di_lato.axis("off")
+    riga = 0.99
+    for titolo, chi, da in (("Aiutano di più in otto anni", buone, 1), ("Fanno più danni in otto anni", cattive, len(buone) + 1)):   # un numero vicino al punto, il nome qui di fianco
+        di_lato.text(0, riga, titolo, fontsize=9, fontweight="bold", va="top", transform=di_lato.transAxes)
+        riga -= 0.055
+        for n, k in enumerate(chi, da):
+            ax.annotate(str(n), (x.loc[k, "2018-22"], x.loc[k, "dal 2023"]), xytext=(6, 3), textcoords="offset points", fontsize=9, fontweight="bold", color=INCHIOSTRO)
+            righe = textwrap.wrap(s.loc[k, "regola"], 40)
+            di_lato.text(0, riga, f"{n}", fontsize=8.5, fontweight="bold", va="top", transform=di_lato.transAxes)
+            di_lato.text(0.07, riga, "\n".join(righe), fontsize=8.5, va="top", linespacing=1.25, transform=di_lato.transAxes)
+            riga -= 0.043 * len(righe) + 0.022
+        riga -= 0.03
+    passo = 0.5 if np.ptp(q["2018-22"]) < 4 else 1
+    for asse in (ax.xaxis, ax.yaxis):
+        asse.set_major_locator(plt.MultipleLocator(passo))
+        asse.set_major_formatter(lambda v, _: numero(v, 1))
+    ax.margins(0.08)
+    ax.set(xlabel="Abilità aggiunta rispetto al budget fisso, 2018-2022", ylabel="Abilità aggiunta, dal 2023")
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.01, 0.905), ncol=2, frameon=False, fontsize=9)
     tutte = int(((q["2018-22"] > 0) & (q["dal 2023"] > 0)).sum())
-    _fine(fig, dove, "abilita.png", "Poche regole di budget aiutano sia prima sia dopo il 2023" if tutte < 40 else "Le regole di budget che aiutano prima e dopo il 2023", f"In alto a destra quelle che aggiungono abilità in tutti e due i periodi: {tutte} su {len(q)}. Media tra le famiglie di metodi", 0.865)
+    _fine(fig, dove, "abilita.png", "Poche regole di budget aiutano sia prima sia dopo il 2023" if tutte < 40 else "Le regole di budget che aiutano prima e dopo il 2023", f"In alto a destra quelle che aiutano in tutti e due i periodi: {tutte} su {len(q)}. Media tra le famiglie di metodi, in errori standard", 0.86)
 
 
 def famiglie(R: Path, dove: Path) -> None:
@@ -97,6 +110,7 @@ def famiglie(R: Path, dove: Path) -> None:
     ax.set_yticks(y, [x[0].upper() + x[1:] for x in d.index])
     ax.grid(axis="y", visible=False)
     ax.set_xlim(right=max(a.max(), b.max()) + 16)
+    ax.set_ylim(-0.6, len(d) - 0.4)
     ax.xaxis.set_major_formatter(lambda v, _: numero(v) + "%")
     ax.set_xlabel("Metodi in guadagno da gennaio 2024 al 7 dicembre 2025, dopo i costi")
     fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.01, 1 - 0.55 / fig.get_figheight()), ncol=2, frameon=False, fontsize=9)
@@ -134,8 +148,8 @@ def modello_a_ore(R: Path, dove: Path) -> None:
     fig, ax = plt.subplots(figsize=(9, 5.4))
     ax.plot(-100 * h["caduta otto anni"], anno(h), "o", color=ARANCIO, ms=7, mec="white", mew=1, label="tenere Bitcoin, con le 164 regole")
     ax.plot(-100 * d["caduta otto anni"], anno(d), "o", color=BLU, ms=7, mec="white", mew=1, label="modello a ore di V8, con le 164 regole")
-    for x, chi in ((d, "modello a ore, sempre 100%"), (h, "tenere, sempre 100%")):
-        ax.annotate(chi, (-100 * x["caduta otto anni"].iloc[0], anno(x).iloc[0]), xytext=(8, 6), textcoords="offset points", fontsize=9)
+    for x, chi, dove_scritta in ((d, "modello a ore, sempre 100%", (-6, 26)), (h, "tenere, sempre 100%", (-70, 40))):
+        ax.annotate(chi, (-100 * x["caduta otto anni"].iloc[0], anno(x).iloc[0]), xytext=dove_scritta, textcoords="offset points", fontsize=9, arrowprops={"arrowstyle": "-", "color": GRIGIO, "lw": 1, "shrinkA": 0, "shrinkB": 5})
     ax.axhline(0, color=GRIGIO, lw=1)
     ax.xaxis.set_major_formatter(lambda v, _: numero(v) + "%")
     ax.yaxis.set_major_formatter(lambda v, _: numero(v) + "%")

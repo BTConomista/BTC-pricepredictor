@@ -2,6 +2,7 @@
 
 import itertools
 import sys
+import types
 from pathlib import Path
 
 import numpy as np
@@ -18,6 +19,7 @@ import giudice as J  # noqa: E402
 import notizie as N  # noqa: E402
 import portafogli as PF  # noqa: E402
 import pronostici as Q  # noqa: E402
+import rapporto  # noqa: E402
 import scommesse as W  # noqa: E402
 import tutti_i_budget as E  # noqa: E402
 import uso_reale as U  # noqa: E402
@@ -82,6 +84,22 @@ def test_chi_perde_tutto_non_rompe_il_conto(prova):
     resta = (np.cumprod(1 + a.astype(float), axis=1) > 1e-25).all(0)           # finché a tutte le regole resta un capitale, il conto è lo stesso della versione lenta
     assert 40 < resta.sum() < len(resta)
     np.testing.assert_allclose(A[:, resta, 0], a[:, resta], atol=2e-3)
+
+
+def test_le_quote_scritte_sono_quelle_del_conto(prova):
+    """Il budget di ogni giorno, rimesso nel conto a mano, dà gli stessi guadagni, la stessa esposizione e gli stessi cambi."""
+    d = {k: v.astype(float) for k, v in prova["d"].items()}
+    T, n = d["g"].shape
+    q = np.full((len(prova["R"]), T, n), np.nan, F)
+    A, Be, K, _ = M.corri(prova["d"], prova["R"], prova["contesto"], prova["calendario"], prova["climi"], COSTO, prova["lato"], quote=q)
+    assert np.isfinite(q).all() and q.min() >= 0 and q.max() <= 1
+    ieri = np.concatenate([np.zeros_like(q[:, :1]), q[:, :-1] * d["e"][:-1]], axis=1)
+    cambi = np.abs(q * d["s"] - ieri) + q * d["u"]
+    cresce = np.maximum(0.05, 1 + q * d["g"] - COSTO * cambi)
+    a_settimane = lambda x: x.reshape(len(q), T // 7, 7, n)  # noqa: E731
+    np.testing.assert_allclose(A, a_settimane(cresce).prod(2) - 1, atol=3e-5)
+    np.testing.assert_allclose(Be, a_settimane(q * d["x"]).sum(2), atol=1e-4)
+    np.testing.assert_allclose(K, a_settimane(cambi).sum(2), atol=1e-4)
 
 
 def test_un_conto_fatto_a_mano():
@@ -342,6 +360,27 @@ def test_le_somme_per_famiglia_sono_giuste():
     chi, valori = tutte                                                        # chi era in testa all'ultimo giro, guardando tutto il passato, per guadagno
     q = (chi[:, 0] == len(fin) - 1) & (chi[:, 1] == 0)
     assert np.exp(valori[q].max()) == pytest.approx(np.prod(1 + A[ok, :fin[-1, 1]], axis=1).max(), rel=1e-3)
+
+
+def test_il_controllo_sui_budget_vede_chi_sa_il_futuro_e_non_premia_il_caso():
+    """Su chi tiene Bitcoin: una regola che conosce già la settimana deve risultare non fortuna anche contando le altre 163; con contesti a caso quasi nessun'altra deve passare."""
+    g = np.random.default_rng(3)
+    t = pd.date_range(B.DA, periods=G.T, freq="D")
+    r = 0.03 * g.standard_t(5, G.T)
+    J_ = len(contesti())
+    R = budget.elenco(contesti())
+    c = np.repeat(g.random((B.SETTIMANE, J_)), 7, axis=0).astype(F)
+    spia = int(np.flatnonzero(R["tipo"] == M.TIPI.index("contesto"))[0])
+    c[:, R["j1"].iloc[spia]] = np.repeat(r.reshape(-1, 7).sum(1) > 0, 7)
+    b = types.SimpleNamespace(r={"1d": r})
+    g_ = {"R": R, "contesto": (c, c), "climi": np.zeros((G.T, 4), np.int32), "calendario": X.calendario(t), "tratto": E.tratto_del_giorno()}
+    o = rapporto.aiuto(b, g_, np.ones(G.T), 1.0, mondi=200, blocco=100)
+    for k in ("segni girati", "budget spostati"):
+        assert o[f"p {k}, 164 regole otto anni"].iloc[spia] < 0.01 and o[f"p {k} otto anni"].iloc[0] == 1
+        altre = (o[f"p {k}, 164 regole otto anni"] < 0.05).to_numpy() & (R["gruppo"] == "mercato").to_numpy() & (np.arange(len(R)) != spia)
+        assert altre.sum() <= 1
+    misure = rapporto.tutte_le_regole(b, g_, np.ones(G.T))["abilità otto anni"].fillna(0)
+    np.testing.assert_allclose(o["abilità aggiunta otto anni"], misure - misure.iloc[0], atol=0.02)
 
 
 def test_ogni_metodo_si_conta_una_volta_sola(monkeypatch):

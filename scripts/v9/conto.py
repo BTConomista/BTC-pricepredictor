@@ -54,9 +54,9 @@ def allineato(*forma) -> np.ndarray:
     return x[k:k + n].reshape(forma)
 
 
-def corri(d: dict[str, np.ndarray], regole: pd.DataFrame, contesto: tuple[np.ndarray, np.ndarray], calendario: tuple[np.ndarray, np.ndarray], climi: np.ndarray, costo: float, lato: np.ndarray | None = None, tratto: np.ndarray | None = None, riusa: tuple[np.ndarray, ...] | None = None) -> tuple[np.ndarray, ...]:
+def corri(d: dict[str, np.ndarray], regole: pd.DataFrame, contesto: tuple[np.ndarray, np.ndarray], calendario: tuple[np.ndarray, np.ndarray], climi: np.ndarray, costo: float, lato: np.ndarray | None = None, tratto: np.ndarray | None = None, riusa: tuple[np.ndarray, ...] | None = None, quote: np.ndarray | None = None) -> tuple[np.ndarray, ...]:
     """d: g, x, u, s, e (giorni x metodi). climi: classe di ogni giorno (giorni x climi). Ritorna guadagno netto, esposizione e cambi per regola, settimana e metodo; poi, per regola, tratto e metodo, la somma giornaliera del capitale in gioco.
-    `tratto`: a quale tratto appartiene ogni giorno. `riusa`: uscite di una chiamata uguale, da sovrascrivere (chiedere ogni volta centinaia di MB nuovi costa più del conto)."""
+    `tratto`: a quale tratto appartiene ogni giorno. `riusa`: uscite di una chiamata uguale, da sovrascrivere (chiedere ogni volta centinaia di MB nuovi costa più del conto). `quote`: dove scrivere, se serve, il budget di ogni regola, giorno e metodo."""
     T, M = d["g"].shape
     R, su, giu = len(regole), _c(contesto[0]), _c(contesto[1])
     if su.shape != giu.shape or su.shape[0] != T or T % 7 or not all(d[k].shape == (T, M) for k in "xuse"):
@@ -64,6 +64,8 @@ def corri(d: dict[str, np.ndarray], regole: pd.DataFrame, contesto: tuple[np.nda
     a, b, k = riusa[:3] if riusa else (allineato(R, T // 7, M) for _ in range(3))
     if a.shape != (R, T // 7, M):
         raise ValueError("Uscite di un'altra misura")
+    if quote is not None and not (quote.shape == (R, T, M) and quote.dtype == F and quote.flags.c_contiguous):
+        raise ValueError("Quote di un'altra misura")
     G, X, U, S, E = (_c(d[q]) for q in "gxuse")
     L = _c(np.zeros(M) if lato is None else lato)
     q = {c: _c(regole[c], t) for c, t in (("tipo", I), ("a", F), ("b", F), ("k", F), ("finestra", I), ("j1", I), ("j2", I))}
@@ -74,7 +76,7 @@ def corri(d: dict[str, np.ndarray], regole: pd.DataFrame, contesto: tuple[np.nda
     tr = _c(np.zeros(T) if tratto is None else tratto, I)
     c = riusa[3] if riusa else allineato(R, int(tr.max()) + 1, M)
     e = libreria().corri(T, M, R, su.shape[1], ctypes.c_float(costo), _p(G), _p(X), _p(U), _p(S), _p(E), _p(L), _p(su), _p(giu), _p(q["tipo"]), _p(q["a"]), _p(q["b"]), _p(q["k"]), _p(q["finestra"]), _p(q["j1"]), _p(q["j2"]), _p(anno), _p(mese),
-                         cl.shape[1], _p(cl), _p(tr), _p(a), _p(b), _p(k), _p(c))
+                         cl.shape[1], _p(cl), _p(tr), _p(a), _p(b), _p(k), _p(c), None if quote is None else _p(quote))
     if e:
         raise RuntimeError(f"Motore: errore {e}")
     return a, b, k, c

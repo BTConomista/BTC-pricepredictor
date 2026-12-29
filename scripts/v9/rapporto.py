@@ -250,6 +250,65 @@ def tutte_le_regole(b, g: dict, S: np.ndarray | dict, lato: float = 1.0) -> pd.D
     return o
 
 
+def _rarita(vero: np.ndarray, finti: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """vero: regole x periodi; finti: prove x regole x periodi. Quanto spesso il caso fa almeno altrettanto: per la regola da sola, e per la migliore di tutte, ognuna misurata con le sue oscillazioni."""
+    n, sd = len(finti) + 1, finti.std(0)
+    ok = sd > 1e-6                                                              # una regola uguale al budget fisso non può aiutare
+    zeta, zf = (np.where(ok, (v - finti.mean(0)) / np.where(ok, sd, 1), 0) for v in (vero, finti))
+    return np.where(ok, (1 + (finti >= vero).sum(0)) / n, 1), np.where(ok, (1 + (zf.max(1)[:, None] >= zeta).sum(0)) / n, 1)
+
+
+def aiuto(b, g: dict, S: np.ndarray | dict, lato: float = 1.0, mondi: int = 2000, blocco: int = 250) -> pd.DataFrame:
+    """Quanto è facile che una regola di budget sembri aiutare questo metodo per caso. Due controlli:
+    segni girati: in ogni mercato finto il guadagno in più di ogni settimana cambia segno a sorte e le regole si rifanno giorno per giorno. Lì il metodo non ha ragione ma paga i costi, quindi chi investe meno sembra già bravo: è severo;
+    budget spostati: il metodo resta quello vero, e il budget di ogni regola, sempre lo stesso, si sposta nel tempo di 1, 2, ... 413 settimane. Se aiuta lo stesso, il momento scelto dalla regola non conta."""
+    r = b.r["1d"].astype(float)
+    d = S if isinstance(S, dict) else {k: v for k, v in zip("gxuse", (S * r, S, 0 * S, S, S))}
+    d = {k: np.asarray(v, float).ravel() for k, v in d.items()}
+    mu, W, n_r = float(r.mean()), B.SETTIMANE, len(g["R"])
+    colonne = lambda n: {k: np.repeat(v[:, None], n, axis=1).astype(np.float32) for k, v in d.items()}  # noqa: E731
+    giro = lambda x, n, q, quote=None: M.corri(x, g["R"], g["contesto"], g["calendario"], g["climi"], E.COSTO, np.full(n, lato), g["tratto"], q, quote)  # noqa: E731
+
+    segni = np.random.default_rng([B.SEME, 92]).choice([-1.0, 1.0], (mondi, W))
+    finti, q = np.empty((mondi, n_r, len(P))), None
+    for a in range(0, mondi, blocco):
+        s = np.repeat(segni[a:a + blocco], 7, axis=1).T
+        n = s.shape[1]
+        x = colonne(n) | {"g": (mu * d["x"][:, None] + s * (d["g"] - mu * d["x"])[:, None]).astype(np.float32)}
+        rf = mu + s * (r - mu)[:, None]
+        q = giro(x, n, q if q is not None and q[0].shape[2] == n else None)
+        o = M.tratti(*q[:3], E.PEZZI, E.COSTO)
+        for j, (nome, z) in enumerate(E.PERIODI.items()):
+            w = E.settimane(nome)
+            t = np.nan_to_num(M.periodo(o, z, rf[w.start * 7:w.stop * 7].mean(0), E.COSTO)["t"])
+            finti[a:a + n, :, j] = (t - t[0]).T
+
+    quote = np.empty((n_r, G.T, 1), np.float32)
+    giro(colonne(1), 1, None, quote)
+    dove = (np.arange(G.T) - 7 * np.arange(W)[:, None]) % G.T                  # riga k: il budget di k settimane prima (in tondo); la riga 0 è quella vera
+    t, cresce = np.empty((W, n_r, len(P))), np.empty((W, n_r, len(P)))
+    for i in range(n_r):
+        f = quote[i, :, 0].astype(float)[dove]
+        ieri = np.concatenate([np.zeros((W, 1)), f[:, :-1] * d["e"][:-1]], axis=1)
+        cambi = np.abs(f * d["s"] - ieri) + f * d["u"]
+        A = np.maximum(0.05, 1 + f * d["g"] - E.COSTO * cambi).reshape(W, W, 7).prod(2) - 1
+        Be, K = ((v.reshape(W, W, 7)).sum(2) for v in (f * d["x"], cambi))
+        for j, p in enumerate(P):
+            z = E.settimane(p)
+            m = float(r[z.start * 7:z.stop * 7].mean())
+            e = (A[:, z] - m * Be[:, z])
+            v = ((e + E.COSTO * K[:, z]) ** 2).sum(1)
+            t[:, i, j] = np.where(v > 1e-8, e.sum(1) / np.sqrt(np.maximum(v, 1e-12)), 0)
+            cresce[:, i, j] = (1 + A[:, z]).prod(1) - 1
+    dt = t - t[:, :1]
+    vero = dt[0]
+    c, (p1, p2), (p3, p4) = {}, _rarita(vero, finti), _rarita(vero, dt[1:])
+    for j, p in enumerate(P):
+        c |= {f"abilità aggiunta {p}": vero[:, j], f"p segni girati {p}": p1[:, j], f"p segni girati, 164 regole {p}": p2[:, j], f"p budget spostati {p}": p3[:, j], f"p budget spostati, 164 regole {p}": p4[:, j],
+              f"guadagno tipico con budget spostati {p}": np.median(cresce[1:, :, j], axis=0)}
+    return pd.DataFrame(c)
+
+
 def main() -> None:
     a = argparse.ArgumentParser()
     a.add_argument("--v8", type=Path, required=True)
@@ -276,8 +335,8 @@ def main() -> None:
     i = int(np.flatnonzero(s["nome"] == "modello a ore di V8")[0])
     d = {k: np.load(x.lavoro / f"ore_{k}.npy", mmap_mode="r") for k in "gxuse"}
     vivo = {k: d[k][:, :, i].sum(0) for k in "gxu"} | {k: d[k][:, i] / 100 for k in "se"}
-    out(tutte_le_regole(b, g, vivo), "modello_a_ore")
-    out(tutte_le_regole(b, g, np.ones(G.T)), "tenere_bitcoin")
+    for chi, nome in ((vivo, "modello_a_ore"), (np.ones(G.T), "tenere_bitcoin")):
+        out(pd.concat([tutte_le_regole(b, g, chi), aiuto(b, g, chi)], axis=1), nome)
     out(pd.read_csv(x.lavoro / "giudice_pagella.csv"), "giudice")
     tot = sum(c.metodi for f, q in D.items() for c in q["famiglie"].values())
     veri = sum(c.metodi for f, q in D.items() if f not in CASO for c in q["famiglie"].values())
