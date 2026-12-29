@@ -14,7 +14,7 @@ import pandas as pd
 COSTO = 0.001
 DA = {"dal 2023": "2023-01-02", "dal 2024": "2024-01-01", "dall'elezione di Trump": "2024-11-11", "da Trump in carica": "2025-01-20", "otto anni": "2018-01-01"}
 FINE = "2025-12-08"
-HALVING = ("2016-07-09", "2020-05-11", "2024-04-20")
+HALVING = ("2016-07-09 16:46", "2020-05-11 19:23", "2024-04-20 00:09")
 
 
 def conto(c: pd.Series, s: pd.Series, da: str) -> float:
@@ -34,8 +34,8 @@ def quote(c: pd.Series) -> dict[tuple[str, str], pd.Series]:
     """(tabella, nome in quella tabella) -> quota di ogni giorno."""
     media, esp = (lambda n: c.rolling(n).mean()), (lambda x, n: x.ewm(span=n, adjust=False).mean())
     macd, x, uno = esp(c, 12) - esp(c, 26), rsi(c, 14), pd.Series(1.0, c.index)
-    ieri, h = c.index - pd.Timedelta(days=1), pd.DatetimeIndex(HALVING, tz="UTC")    # i giorni dall'halving, all'ultimo giorno finito
-    mesi = np.array([(t - h[h <= t][-1]).days if t >= h[0] else 0 for t in ieri]) / 30.44
+    h = pd.DatetimeIndex(HALVING, tz="UTC")
+    mesi = np.array([(t - h[h <= t][-1]) / pd.Timedelta(days=30.44) if t >= h[0] else 0 for t in c.index])
     oscilla = np.log(c).diff().rolling(30).std() * np.sqrt(365)
     return {("tenere_bitcoin", "fissa 100%"): uno, ("tenere_bitcoin", "fissa 50%"): uno / 2,
             ("tenere_bitcoin", "con la tendenza dei 50 giorni"): c > media(50),
@@ -63,7 +63,7 @@ def main() -> None:
             scarti.append(abs(np.log((1 + io) / (1 + loro))))
             print(f"    {p:24s} rifatto {100 * io:+9.1f}%   nel rapporto {100 * loro:+9.1f}%")
     print(f"Differenza più grande sul capitale finale: {100 * (np.exp(max(scarti)) - 1):.1f}%")
-    sys.exit(max(scarti) > 0.10)
+    sys.exit(max(scarti) > 0.01)
 
 
 if __name__ == "__main__":
