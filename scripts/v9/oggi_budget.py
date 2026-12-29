@@ -1,7 +1,7 @@
 """Backtest V9: quanto Bitcoin direbbero di tenere oggi le regole di budget più semplici, per chi Bitcoin lo tiene e basta. È solo una lettura: nessuna regola è stata scelta guardando questi prezzi.
 
-    python scripts/v9/oggi.py                                                  # stampa
-    python scripts/v9/oggi.py --salva                                          # scrive analysis/backtest-v9/OGGI.md
+    python scripts/v9/oggi_budget.py                                           # stampa
+    python scripts/v9/oggi_budget.py --salva                                   # scrive analysis/backtest-v9/OGGI.md
 
 Dati di adesso: candele Bitstamp degli ultimi 231 giorni (quelli messi da parte non si scaricano), Fear & Greed di alternative.me, VIX del Cboe, tono dei giornali di economia della Fed di San Francisco.
 """

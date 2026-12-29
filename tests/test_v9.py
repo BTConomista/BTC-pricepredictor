@@ -19,6 +19,7 @@ import famosi  # noqa: E402
 import fonti as FO  # noqa: E402
 import giudice as J  # noqa: E402
 import notizie as N  # noqa: E402
+import oggi_budget as oggi  # noqa: E402
 import portafogli as PF  # noqa: E402
 import pronostici as Q  # noqa: E402
 import rapporto  # noqa: E402
@@ -481,3 +482,29 @@ def test_elenco_dei_famosi():
     nomi = [x[0] for x in (*famosi.FAMOSI, *famosi.NOTIZIE)]
     assert len(set(nomi)) == len(nomi) == 46 + 13
     assert {x for c in famosi.INSIEME for x in c} <= set(nomi) and len(set(famosi.INSIEME)) == 14
+
+
+def test_quote_di_oggi_e_pagina():
+    adesso = pd.Timestamp("2026-10-01 05:00", tz="UTC")                          # quasi 30 mesi dopo l'halving: fuori
+    t = pd.date_range(end=adesso.floor("D"), periods=231, freq="D")
+    c = pd.Series(100 * np.exp(0.01 * np.cumsum(np.resize([1.0, -1.0, 2.0, -3.0], 231))), t)
+    x = {"chiusure": c, "prezzo": 100.0, "ora": adesso.floor("h"), "modello": 0.07, "paura": 12, "paura del": t[-1], "vix": 30.0, "vix del": t[-2], "giornali": 0.84, "giornali del": t[-9]}
+    q = {n: v for n, v, _ in oggi.quote(x, adesso)}
+    assert set(q) <= set(PUBBLICATE["nome"])                                     # gli stessi nomi del backtest: la pagina legge i guadagni da lì
+    assert q["con il ciclo dell'halving (compra nei mesi 0-18 e 30-48)"] == 0 and dict((n, v) for n, v, _ in oggi.quote(x, adesso + pd.Timedelta(days=30)))["con il ciclo dell'halving (compra nei mesi 0-18 e 30-48)"] == 1
+    assert q["con la tendenza dei 200 giorni"] + q["contro la tendenza dei 200 giorni"] == 1
+    assert q["con la tendenza dei 50 giorni"] == float(c.iloc[-1] > c.iloc[-50:].mean())
+    assert q["Fear & Greed: con la folla"] == pytest.approx(0.12) and q["Fear & Greed: compra solo sotto 25, vendi solo sopra 75"] == 1
+    assert q["meno budget quando la borsa ha paura (15 diviso VIX)"] == pytest.approx(0.5) and q["solo con VIX sopra 20"] == 1
+    oscilla = np.log(c).diff().iloc[-30:].std() * np.sqrt(365)
+    assert q["oscillazioni di Bitcoin al 20% l'anno"] == pytest.approx(min(1, 0.2 / oscilla))
+    storia = pd.DataFrame({"regola": PUBBLICATE["nome"], "guadagno dal 2023": 0.1, "guadagno dal 2024": -0.2})
+    testo = oggi.pagina(adesso, x, storia)
+    assert "| Con la tendenza dei 200 giorni | **" in testo and "+10% | −20% |" in testo and "7% del capitale" in testo
+    assert (oggi.del_(0.84), oggi.del_(0.9), oggi.del_(0.08), oggi.del_(0.11), oggi.del_(0.18)) == ("dell'84%", "del 90%", "dell'8%", "dell'11%", "del 18%")
+
+
+def test_oggi_non_scarica_i_prezzi_messi_da_parte(monkeypatch):
+    monkeypatch.setattr(oggi, "leggi", lambda url: pytest.fail("non doveva scaricare niente"))
+    with pytest.raises(ValueError, match="messi da parte"):
+        oggi.ore(pd.Timestamp("2026-12-01", tz="UTC"))
