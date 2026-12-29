@@ -178,6 +178,24 @@ def modi(D: dict, R: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(righe)
 
 
+LATI = {"solo compra": ("solo compra, segui", "solo vende, contrario"), "compra e vende allo scoperto": ("compra e vende, segui", "compra e vende, contrario"), "solo vende allo scoperto": ("solo vende, segui", "solo compra, contrario")}
+
+
+def lati(D: dict, R: pd.DataFrame) -> pd.DataFrame:
+    """Da che parte sta il metodo conta più del budget? Quanti vanno in positivo tra chi compra e basta, chi fa tutte e due le cose, chi vende e basta: metodi veri e segnali tirati a caso, tutti insieme."""
+    vere, righe = (R["gruppo"] != "a caso").to_numpy(), []
+    for chi, fonti in (("metodi veri", [f for f in D if f not in (*CASO, *DERIVATE)]), ("segnali tirati a caso", CASO)):
+        for lato, tipi in LATI.items():
+            tn, su = np.zeros(len(P)), np.zeros((len(R), len(P)))
+            for f in fonti:
+                for i, t in enumerate(D[f]["tipi"]):
+                    if t in tipi:
+                        for c in D[f]["famiglie"].values():
+                            tn, su = tn + c.tn[i], su + c.tsu[i]
+            righe += [{"chi": chi, "lato": lato, "periodo": p, "metodi": int(tn[j]), "in_positivo_budget_100": su[0, j] / tn[j], "in_positivo_budget_25": su[2, j] / tn[j], "in_positivo_media_regole": su[vere, j].mean() / tn[j]} for j, p in enumerate(P) if tn[j]]
+    return pd.DataFrame(righe)
+
+
 def distribuzione(D: dict) -> pd.DataFrame:
     """Quanti metodi per fascia di guadagno, budget fisso al 100%: veri e a caso."""
     F, righe = _per_famiglia(D), []
@@ -375,6 +393,7 @@ def main() -> None:
     out(famiglie_e_regole(D, g["R"]).round(4), "famiglie_e_regole")
     out(regole(D, g["R"], fortuna(x.lavoro)), "regole")
     out(modi(D, g["R"]), "modi")
+    out(lati(D, g["R"]), "lati")
     out(distribuzione(D), "distribuzione")
     out(migliori(D, b, x.v8, x.lavoro, g, x.processi), "migliori")
     u, scelti = uso_reale(x.lavoro, b)
