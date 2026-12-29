@@ -3,7 +3,8 @@
 Sempre «dentro o fuori»: comprati quando il metodo lo dice, altrimenti senza Bitcoin. I primi 46 sono l'elenco di V8, nel verso in cui di solito si usano. Poi notizie e sentiment letti nel modo più semplice, e combinazioni classiche: si compra solo quando tutti i segnali sono d'accordo.
 L'elenco è scritto e pubblicato prima di guardare questi risultati, e non si tocca più.
 
-    python scripts/v9/famosi.py --v8 CARTELLA --lavoro CARTELLA
+    python scripts/v9/famosi.py --v8 CARTELLA --lavoro CARTELLA                # tutto
+    python scripts/v9/famosi.py --solo-uso --v8 CARTELLA --lavoro CARTELLA     # solo l'uso reale: ogni quattro settimane il migliore finora tra questi metodi
 """
 
 from __future__ import annotations
@@ -15,7 +16,9 @@ import conto as M
 import giorni as G
 import numpy as np
 import pandas as pd
+import rapporto
 import tutti_i_budget as E
+import uso_reale as U
 
 from noti import FAMOSI
 
@@ -100,12 +103,28 @@ def mercati_finti(d: dict, g: dict, r: np.ndarray, mondi: int, blocco: int = 6) 
     return o
 
 
+def uso(T: pd.DataFrame, g: dict, A: np.ndarray, Be: np.ndarray, K: np.ndarray) -> dict:
+    """Come uso_reale.py, ma scegliendo solo tra questi metodi: ogni quattro settimane dal 2023 il migliore degli ultimi 3, 6, 12, 24 mesi o di tutto il passato, con la sua regola di budget o a budget fisso."""
+    veri, o = np.flatnonzero(T["tipo"] != "riferimenti"), {}
+    for chiave, n in (("testa", len(A)), ("testa fissa", 1)):
+        t = E.Testa()
+        t.guarda(*(np.ascontiguousarray(x[:n][:, :, veri]) for x in (A, Be, K)), veri, g)
+        chi, v = t.svuota()
+        coppie, dove = np.unique(chi[:, [3, 2]], axis=0, return_inverse=True)   # metodo, regola
+        m, k = coppie.T
+        righe, conti = U.segui(coppie, dove.ravel(), v, chi[:, 0] * 2 + chi[:, 1], A[k, :, m], Be[k, :, m], g["fin"])
+        righe["metodo"], righe["regola"] = T["metodo"].to_numpy()[m[righe["coppia"]]], g["R"]["nome"].to_numpy()[k[righe["coppia"]]]
+        o[chiave] = {"scelti": righe.drop(columns="coppia"), "settimane": conti}
+    return o
+
+
 def main() -> None:
     a = argparse.ArgumentParser()
     a.add_argument("--v8", type=Path, required=True)
     a.add_argument("--lavoro", type=Path, required=True)
     a.add_argument("--risultati", type=Path, default=G.BASE / "risultati")
     a.add_argument("--mondi", type=int, default=1000)
+    a.add_argument("--solo-uso", action="store_true")
     x = a.parse_args()
     x.risultati.mkdir(parents=True, exist_ok=True)
     b = B.Banco(B.C.orario())
@@ -114,6 +133,11 @@ def main() -> None:
     R, N = g["R"], len(T)
     vere, pure = (R["gruppo"] != "a caso").to_numpy(), g["pure"] & (R["gruppo"] != "a caso").to_numpy()
     A, Be, K, _ = M.corri(d, R, g["contesto"], g["calendario"], g["climi"], E.COSTO, np.ones(N), g["tratto"])
+    for nome, y in zip(("famosi_uso_reale", "famosi_uso_reale_scelti"), rapporto.uso_reale(uso(T, g, A, Be, K), b)):
+        y.to_csv(x.risultati / f"{nome}.csv", index=False, float_format="%.5g")
+        print(nome, y.shape, flush=True)
+    if x.solo_uso:
+        return
     o = M.tratti(A.copy(), Be.copy(), K.copy(), E.PEZZI, E.COSTO)
     V = {p: pagella(o, r[:, None], p) for p in (*P, *E.SOLO_PRIMA)}
     su = {p: v["cresce"][0] - 1 for p, v in V.items()}                          # regole x metodi, al costo dello 0,10%

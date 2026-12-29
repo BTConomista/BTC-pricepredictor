@@ -281,9 +281,8 @@ def migliori(D: dict, b, v8: Path, lavoro: Path, g: dict, processi: int, quanti:
 
 
 # ---------------------------------------------------------------- uso reale
-def uso_reale(lavoro: Path, b) -> tuple[pd.DataFrame, pd.DataFrame]:
-    with open(lavoro / "uso_reale.pkl", "rb") as f:
-        d = pickle.load(f)
+def uso_reale(d: dict, b) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """d: quello che esce da uso_reale.py (o da famosi.py). Guadagni di ogni modo di scegliere e quanto è facile che siano fortuna, più l'elenco di chi è stato seguito da solo."""
     r, n0 = b.r["1d"], E.GIRI[0]
     mercato = np.array([np.prod(1 + r[t * 7:t * 7 + 7]) - 1 for t in range(n0, B.SETTIMANE)])
     segni = np.random.default_rng([B.SEME, 5]).choice([-1.0, 1.0], (4000, B.SETTIMANE - n0))
@@ -420,7 +419,8 @@ def main() -> None:
     out(cambi_e_regole(D, g["R"]), "cambi_e_regole")
     out(distribuzione(D), "distribuzione")
     out(migliori(D, b, x.v8, x.lavoro, g, x.processi), "migliori")
-    u, scelti = uso_reale(x.lavoro, b)
+    with open(x.lavoro / "uso_reale.pkl", "rb") as f:
+        u, scelti = uso_reale(pickle.load(f), b)
     out(u, "uso_reale")
     out(scelti, "uso_reale_scelti")
     # il modello a ore di V8, l'unico che non era fortuna, e tenere Bitcoin: con tutte le regole

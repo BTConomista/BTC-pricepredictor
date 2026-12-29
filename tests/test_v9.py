@@ -509,6 +509,28 @@ def test_due_salvadanai_fatti_a_mano():
     assert fermo[-1] == pytest.approx(1.001 ** 8)
 
 
+def test_seguire_il_migliore_tra_i_famosi():
+    """Si sceglie chi è andato meglio fino a quel giorno: se cambia il futuro cambia il risultato, non la scelta."""
+    g = np.random.default_rng(21)
+    T = pd.DataFrame({"tipo": ["metodi famosi"] * 3 + ["riferimenti"], "metodo": ["a", "b", "c", "tenere"]})
+    R, W = budget.elenco(contesti()), B.SETTIMANE
+    A = g.normal(0, 0.01, (len(R), W, 4)).astype(F)
+    A[7, :300, 1] += 0.02                                                      # il migliore fino alla settimana 300: metodo b con la regola 7
+    A[:, :, 3] += 0.10                                                         # chi tiene non si può scegliere
+    Be, K = np.full_like(A, 3.5), np.zeros_like(A)
+    fin = E.finestre()
+    imp = {"R": R, "fin": fin, "mu_fin": np.zeros(len(fin)), "scelta": (R["gruppo"] != "a caso").to_numpy()}
+    o = famosi.uso(T, imp, A, Be, K)["testa"]
+    x = o["scelti"].query("guarda == 'tutto il passato' and criterio == 'guadagno'").set_index("settimana")
+    assert set(o["scelti"]["metodo"]) <= {"a", "b", "c"} and x.loc[:300, "metodo"].eq("b").all() and x.loc[:300, "regola"].eq(R["nome"].iloc[7]).all()
+    atteso = np.prod(1 + A[7, 261:265, 1].astype(float) - np.r_[COSTO * 0.5, 0, 0, 0]) - 1      # entrare costa sulla metà del capitale che è in Bitcoin
+    assert x.loc[261, "dopo"] == pytest.approx(atteso, rel=1e-4)
+    A2 = A.copy()
+    A2[:, 301:] = g.normal(0, 0.05, A2[:, 301:].shape)
+    y = famosi.uso(T, imp, A2, Be, K)["testa"]["scelti"].query("guarda == 'tutto il passato' and criterio == 'guadagno'").set_index("settimana")
+    assert (x.loc[:301, ["metodo", "regola"]] == y.loc[:301, ["metodo", "regola"]]).all(axis=None) and x.loc[301, "dopo"] != y.loc[301, "dopo"]
+
+
 def test_elenco_dei_famosi():
     nomi = [x[0] for x in (*famosi.FAMOSI, *famosi.NOTIZIE)]
     assert len(set(nomi)) == len(nomi) == 46 + 13
