@@ -28,3 +28,5 @@ Verifica finale integrata della copia solo-codice e metadati di catalogo: **440 
 ## Revisione V7–V9 (29 dicembre 2026)
 
 [Audit, correzioni operative e piano di riattivazione](v7-v9-audit.md). I vecchi runner reali V7–V9 sono sospesi finché fonti, procedure e versioni non sono verificati. Tutti gli originali e touch-v1.0 sono preservati; nessuna promozione.
+
+- [V9: correzione del confronto appaiato con/senza notizie](v9-matched-comparison.md), 16 test sintetici. Nessuna nuova inferenza di performance e quarantena operativa invariata.

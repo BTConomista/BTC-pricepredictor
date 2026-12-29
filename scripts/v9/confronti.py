@@ -21,6 +21,7 @@ import pandas as pd
 import pronostici as Q
 import tutti_i_budget as E
 import uno_per_uno
+from matched_comparison import (valid_probability, realized_return, binary_up, paired_losses, finite_mean, full_weeks, block_interval)
 
 B, F = G.B, np.float32
 RITARDI = (0, 1, 2, 4)                                                          # ore tra il segnale e l'ordine
@@ -30,11 +31,7 @@ PEZZI = ("2018-22", "dal 2023", "dal 2024", "otto anni")
 
 def blocchi(D: np.ndarray, giri: int = 2000, lungo: int = 13) -> tuple[float, float, float]:
     """Media e intervallo al 95% di una serie settimanale, ricampionando blocchi di 13 settimane."""
-    g = np.random.default_rng([B.SEME, 13])
-    n = len(D)
-    i = (g.integers(0, n, (giri, -(-n // lungo)))[:, :, None] + np.arange(lungo)).reshape(giri, -1)[:, :n] % n
-    m = D[i].mean(1)
-    return float(D.mean()), *(float(x) for x in np.quantile(m, (0.025, 0.975)))
+    return block_interval(D, draws=giri, block=lungo, seed=B.SEME)
 
 
 GRUPPI = {"ml": "apprendimento automatico", "ml_notizie": "apprendimento automatico con le notizie", "insiemi": "tutti gli indicatori insieme (V6)", "scelte": "le migliori combinazioni di V6", "regole3": "regole di V3", "modelli3": "modelli di V3", "logistiche4": "logistiche di V4",
@@ -50,32 +47,41 @@ def sicurezza(b: B.Banco, lavoro: Path) -> pd.DataFrame:
     for g, nome in GRUPPI.items():
         P, _, s = Q.carica(lavoro / "p", g)
         somme = {p: np.zeros((len(BORDI) - 1, 4)) for p in PEZZI}
+        esclusi = {p: {"probabilita_non_valide": 0, "esito_mancante": 0, "neutrali": 0} for p in PEZZI}
         for h, q in s.groupby("h"):
             h, n = int(h), len(c) - 1 - int(h) + 1
-            r = c[h:] / c[:-h] - 1
+            r = realized_return(c, h)
             X = np.asarray(P[:, q.index], float)[:n]
             for p in PEZZI:
                 z = E.settimane(p)
                 f = slice(z.start * 7, min(z.stop * 7, n))
                 x, y = X[f], r[f][:, None]
-                ok = np.isfinite(x) & (x != 0.5)
-                k = np.minimum(np.digitize(np.abs(x - 0.5), BORDI), len(BORDI) - 1) - 1      # qualche modello di V6 esce di poco da 0-100%
+                valido, esito = valid_probability(x), np.broadcast_to(np.isfinite(y), x.shape)
+                esclusi[p]["probabilita_non_valide"] += int((~valido).sum())
+                esclusi[p]["esito_mancante"] += int((valido & ~esito).sum())
+                esclusi[p]["neutrali"] += int((valido & esito & (x == 0.5)).sum())
+                ok = valido & esito & (x != 0.5)
+                k = np.minimum(np.digitize(np.abs(x - 0.5), BORDI), len(BORDI) - 1) - 1
                 su = x > 0.5
                 for j, v in enumerate((np.ones_like(x), su == (y > 0), np.broadcast_to(y > 0, x.shape), np.where(su, y, -y))):
                     somme[p][:, j] += np.bincount(k[ok], v[ok].astype(float), len(BORDI) - 1)
         for p, m in somme.items():
+            if not m[:, 0].sum():
+                righe.append({"gruppo": nome, "periodo": p, "previsioni": 0, "stato": "nessun_esito_comparabile", **esclusi[p]})
             for i, (n, giuste, sempre, resa) in enumerate(m):
                 if n:
-                    righe.append({"gruppo": nome, "periodo": p, "sicurezza_da": 0.5 + BORDI[i], "sicurezza_a": min(1.0, 0.5 + BORDI[i + 1]), "previsioni": int(n), "quota": n / m[:, 0].sum(), "azzeccate": giuste / n, "sempre_su": sempre / n, "resa_media": resa / n})
+                    righe.append({"gruppo": nome, "periodo": p, "sicurezza_da": 0.5 + BORDI[i], "sicurezza_a": min(1.0, 0.5 + BORDI[i + 1]), "previsioni": int(n), "quota": n / m[:, 0].sum(), "azzeccate": giuste / n, "sempre_su": sempre / n, "resa_media": resa / n, "stato": "comparabile_descrittivo", **esclusi[p]})
     return pd.DataFrame(righe)
 
 
 def notizie(b: B.Banco, lavoro: Path) -> pd.DataFrame:
     """Gli stessi algoritmi, orizzonti e memorie, con e senza le serie di notizie e sentiment. Brier: più basso è meglio."""
     P0, S0, s0 = Q.carica(lavoro / "p", "ml")
-    P1, _, s1 = Q.carica(lavoro / "p", "ml_notizie")
+    P1, S1, s1 = Q.carica(lavoro / "p", "ml_notizie")
     t = pd.date_range(B.DA, B.FINE, freq="D")
     c = b.ore["close"].reindex(t).to_numpy(float)
+    if s0["nome"].duplicated().any() or s1["nome"].duplicated().any():
+        raise ValueError("nomi dei modelli duplicati")
     dove = {n: i for i, n in enumerate(s0["nome"])}
     f = FO.Probabilita(lavoro / "p", ["ml", "ml_notizie"], b, varianti=[(0, 0)])
     righe = []
@@ -85,11 +91,16 @@ def notizie(b: B.Banco, lavoro: Path) -> pd.DataFrame:
         h = s1["h"].to_numpy()[i1]
         e1, e0 = np.full((len(t) - 1, len(i1)), np.nan), np.full((len(t) - 1, len(i1)), np.nan)
         for k, (a, o) in enumerate(zip(i1, h)):
-            y = (c[o:] > c[:-o]).astype(float)
+            o = int(o)
+            y = binary_up(realized_return(c, o))
             n = len(y)
-            e1[:n, k] = (P1[:n, a] - y) ** 2
-            e0[:n, k] = ((P0[:n, i0[k]] if senza else S0[:n, 0]) - y) ** 2      # senza un modello gemello il confronto è con la frequenza solita
-        d = np.nanmean(e1 - e0, axis=1)
+            if senza and int(s0["h"].iloc[i0[k]]) != o:
+                raise ValueError("orizzonti dei gemelli diversi")
+            # Senza modello gemello, la baseline deve essere quella della
+            # stessa colonna con notizie, stessa memoria/cadenza/orizzonte.
+            comparator = P0[:n, i0[k]] if senza else S1[:n, a]
+            e0[:n, k], e1[:n, k] = paired_losses(comparator, P1[:n, a], y)
+        d = finite_mean(e1 - e0, axis=1)
         ab = []
         for modo in (0, 1):
             m = (np.r_[i1 + len(s0), i0] if senza else i1 + len(s0)) * len(Q.MODI) + modo
@@ -99,10 +110,17 @@ def notizie(b: B.Banco, lavoro: Path) -> pd.DataFrame:
         for p in PEZZI:
             z = E.settimane(p)
             w = d[z.start * 7:z.stop * 7]
-            w = np.nanmean(w[:len(w) // 7 * 7].reshape(-1, 7), axis=1)
-            w = w[np.isfinite(w)]
+            w = full_weeks(w)  # calendario stabile, non comprimere settimane senza dati
             v, basso, alto = blocchi(w)
-            r = {"senza": senza or "frequenza solita", "con": con, "periodo": p, "modelli": len(i1), "brier_in_piu": v, "brier_basso": basso, "brier_alto": alto, "quota_migliorati": float(np.mean(np.nanmean((e1 - e0)[z.start * 7:z.stop * 7], axis=0) < 0))}
+            differenze = (e1 - e0)[z.start * 7:z.stop * 7]
+            per_modello = finite_mean(differenze, axis=0)
+            validi = np.isfinite(per_modello)
+            r = {"senza": senza or "frequenza solita", "con": con, "periodo": p, "modelli": len(i1),
+                 "modelli_con_supporto_comune": int(validi.sum()), "coppie_esito_valide": int(np.isfinite(differenze).sum()),
+                 "settimane_calendario": len(w), "settimane_complete": int(np.isfinite(w).sum()),
+                 "brier_in_piu": v, "brier_basso": basso, "brier_alto": alto,
+                 "quota_migliorati": float((per_modello[validi] < 0).mean()) if validi.any() else np.nan,
+                 "intervallo_descrittivo_non_aggiustato": True}
             for modo, a in zip(("lato_piu_probabile", "rispetto_al_solito"), ab):
                 n = len(i1)
                 r |= {f"abilita_con_{modo}": a[p][0][:n].mean(), f"positivi_con_{modo}": (a[p][1][:n] > 0).mean()}
@@ -115,21 +133,27 @@ def notizie(b: B.Banco, lavoro: Path) -> pd.DataFrame:
 def notizie_per_modello(b: B.Banco, lavoro: Path) -> pd.DataFrame:
     """Lo stesso confronto, un algoritmo alla volta: Brier con e senza notizie, tutti e due contro la frequenza solita dei rialzi. Sotto zero è meglio della frequenza solita."""
     P0, S0, s0 = Q.carica(lavoro / "p", "ml")
-    P1, _, s1 = Q.carica(lavoro / "p", "ml_notizie")
+    P1, S1, s1 = Q.carica(lavoro / "p", "ml_notizie")
     c = b.ore["close"].reindex(pd.date_range(B.DA, B.FINE, freq="D")).to_numpy(float)
+    if s0["nome"].duplicated().any() or s1["nome"].duplicated().any():
+        raise ValueError("nomi dei modelli duplicati")
     dove, righe = {n: i for i, n in enumerate(s0["nome"])}, []
     for senza, con in COPPIE:
         for i in np.flatnonzero(s1["nome"].str.contains(f" su {con}, ", regex=False)):
             nome, h = s1["nome"].iloc[i], int(s1["h"].iloc[i])
             j = dove[nome.replace(f" su {con}, ", f" su {senza}, ")]
-            y = (c[h:] > c[:-h]).astype(float)
+            if int(s0["h"].iloc[j]) != h:
+                raise ValueError("orizzonti dei gemelli diversi")
+            y = binary_up(realized_return(c, h))
             n = len(y)
-            solita, prima, dopo = ((np.asarray(x[:n, k], float) - y) ** 2 for x, k in ((S0, j), (P0, j), (P1, i)))
+            prima, dopo, solita = paired_losses(P0[:n, j], P1[:n, i], y, S0[:n, j], S1[:n, i])
             r = {"algoritmo": nome.split(" su ")[0], "senza": senza, "con": con, "giorni_avanti": h, "memoria": nome.split(" giorni, ")[1]}
             for p in PEZZI:
                 z = E.settimane(p)
                 q = slice(z.start * 7, min(z.stop * 7, n))
-                r |= {f"senza_notizie {p}": float(np.nanmean(prima[q] - solita[q])), f"con_notizie {p}": float(np.nanmean(dopo[q] - solita[q]))}
+                r |= {f"senza_notizie {p}": float(finite_mean(prima[q] - solita[q])),
+                      f"con_notizie {p}": float(finite_mean(dopo[q] - solita[q])),
+                      f"coppie_esito_valide {p}": int(np.isfinite(prima[q]).sum())}
             righe.append(r)
     return pd.DataFrame(righe)
 

@@ -1,0 +1,16 @@
+# V9: confronto appaiato delle previsioni con e senza notizie
+
+29 dicembre 2026. Correzione del codice di valutazione su campioni sintetici; **nessun nuovo risultato sui prezzi**, nessun accesso all'holdout o a fonti non approvate. Il precedente [audit V7–V9](v7-v9-audit.md), il rapporto V9 e le sue tabelle restano immutati. I runner reali rimangono in quarantena.
+
+## Difetti riprodotti e correzioni
+
+- **Baseline non corrispondente.** In `notizie`, per il caso "solo notizie", il riferimento era sempre `S0[:, 0]`, indipendentemente da orizzonte, memoria o cadenza. Ora usa `S1[:, a]`, la baseline calcolata per lo stesso modello con notizie. Per i gemelli con/senza notizie è richiesta l'identità di orizzonte e nomi univoci; per il confronto con baseline comune, si verificano anche le due baseline sui soli esiti comparabili. Esempio esclusivamente sintetico: evento avvenuto, modello 60%, frequenza pertinente 10%, frequenza di un altro orizzonte 90%. Differenza Brier corretta 0,16−0,81=−0,65; la vecchia colonna produceva 0,16−0,01=+0,15, invertendo il segno.
+- **Stesso campione.** Prima si calcolavano due medie per modello con supporto differente. Ora si calcolano le perdite solo dove entrambi i modelli, il target e, quando usata, la baseline condivisa sono validi; conteggiamo le coppie, escludiamo dall'indice di modelli migliorati quelli senza supporto, invece di contarli come non migliorati. I target con prezzi non validi restano mancanti, non sono rendimenti negativi inventati.
+- **Fasce di confidenza.** Le probabilità fuori da [0,1] non entrano nella fascia più alta; vengono escluse e conteggiate a parte da esiti mancanti e previsioni neutrali. I numeri per fascia sono descrittivi, non stime della probabilità che la strategia sia vera.
+- **Calendario.** Il vecchio bootstrap eliminava le settimane vuote e comprimeva quindi il tempo. Si mantengono le posizioni delle settimane UTC; solo le settimane complete hanno un valore. Bootstrap circolare a blocchi di 13 settimane, intervallo omesso se mancano almeno due blocchi pieni non sovrapposti, 95% delle repliche con supporto e 26 settimane valide. Gli intervalli rimangono descrittivi, senza correzione per la ricerca su molti modelli, dipendenze fra orizzonti o prove ripetute.
+
+Il nuovo helper `scripts/v9/matched_comparison.py` non legge file o rete. Il codice di `scripts/v9/confronti.py` integra queste funzioni lasciando intatta la protezione CLI e il blocco dei reader. I vecchi campi "abilità" del confronto delle strategie restano esplorativi, non sono le perdite Brier appaiate; non sono stati ricalcolati. Per una valutazione futura serve set di feature/target fisso, disponibilità e diritti verificati, valutazione fuori campione indipendente, selezione predefinita e controllo dell'intera famiglia. **Non inferiamo** che aggiungere notizie migliori o peggiori il modello dopo questa patch: serve un test autorizzato e riproducibile, non il vecchio risultato pubblicato.
+
+## Verifica
+
+16 test sintetici: 12 unitari sul nuovo helper, 4 esercitano le funzioni riviste con tabelle sintetiche e oggetti stub tramite AST (senza importare i reader reali). L'entrypoint originale continua a terminare prima di importare dipendenze. Nessuna esecuzione dei dati/runner V9 originali, nessuna promozione, nessun cambio touch-v1.0.
