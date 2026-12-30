@@ -107,6 +107,7 @@ def accumulo(b: B.Banco, lavoro: Path) -> pd.DataFrame:
 
 def leva(b: B.Banco, v8: Path) -> pd.DataFrame:
     """Il modello a ore di V8, e chi tiene, con la posizione moltiplicata. Ora per ora: guadagno, costi dello 0,10% su ogni cambio (compreso quello per riportare la quota al suo posto), interessi sulla parte sopra il 100%."""
+    raise RuntimeError("Legacy V9 leverage suspended: OHLC margin/fees and causal execution not validated; see leveraged_reference.py and analysis/forecast-maintenance/v9-leverage-accounting.md")
     r, h = b.r["1h"].astype(float), len(b.r["1h"])
     i = b.ore.index.get_loc(b.t["1h"][0]) + 1
     basso = (b.ore["low"].to_numpy(float)[i:i + h] / b.ore["close"].to_numpy(float)[i - 1:i - 1 + h]) - 1
