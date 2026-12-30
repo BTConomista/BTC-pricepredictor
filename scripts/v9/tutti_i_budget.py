@@ -57,6 +57,9 @@ def tenere(b: B.Banco, p: str) -> float:
 
 def cassa() -> np.ndarray:
     """Quanto rende in una settimana il denaro fermo se sta in titoli di Stato USA a 3 mesi: l'ultimo rendimento già pubblicato dal Tesoro quando la settimana comincia."""
+    # Audit 30/12/2026: un indice -1 senza una quotazione passata leggeva
+    # l'ultima riga futura. Il proxy Treasury resta sospeso, anche se chiamato direttamente.
+    raise RuntimeError('V9 cassa sospesa: usare solo il riferimento sintetico con disponibilità verificata; vedi analysis/forecast-maintenance/v9-cash-asof.md')
     d = pd.read_csv(G.BASE.parent.parent / "data" / "external" / "treasury_curve" / "nominale.csv", usecols=["available_at", "m3"]).dropna()
     t = pd.DatetimeIndex(pd.to_datetime(d["available_at"], utc=True)).as_unit("ns")
     i = t.searchsorted(pd.date_range(B.DA, periods=B.SETTIMANE, freq="7D").as_unit("ns"), side="right") - 1
