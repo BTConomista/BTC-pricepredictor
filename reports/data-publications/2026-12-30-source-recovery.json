@@ -1,0 +1,238 @@
+{
+  "date": "2026-12-30",
+  "head_before": "7bdb7232cad8b8e6728b04d8c53b34ff178492fe",
+  "updates": [
+    {
+      "path": "data/external/noaa/texas_temperature.csv",
+      "old_blob": "d0b68d8671190ce27e2fd1861e8fed46d4e80bc6",
+      "new_blob": "80ca399da861658f3ae2042140378c5ebd13200f",
+      "old_rows": 8026,
+      "new_rows": 5,
+      "latest": "2026-12-27",
+      "append": [
+        {
+          "date": "2026-12-23",
+          "available_at": "2026-12-30T09:22:23.133696+00:00",
+          "tmax_USW00003927": "16.7",
+          "tmin_USW00003927": "0.6",
+          "tmax_USW00012960": "22.2",
+          "tmin_USW00012960": "4.4",
+          "tmax_USW00013904": "18.9",
+          "tmin_USW00013904": "5",
+          "tmax_USW00012921": "17.8",
+          "tmin_USW00012921": "5.6",
+          "tmax_USW00023023": "7.2",
+          "tmin_USW00023023": "-2.2",
+          "tavg_texas": "9.62",
+          "cooling_degree_days_texas": "0"
+        },
+        {
+          "date": "2026-12-24",
+          "available_at": "2026-12-30T09:22:23.133696+00:00",
+          "tmax_USW00003927": "7.8",
+          "tmin_USW00003927": "-1.7",
+          "tmax_USW00012960": "10.6",
+          "tmin_USW00012960": "1.7",
+          "tmax_USW00013904": "12.8",
+          "tmin_USW00013904": "-3.3",
+          "tmax_USW00012921": "14.4",
+          "tmin_USW00012921": "-2.2",
+          "tmax_USW00023023": "8.9",
+          "tmin_USW00023023": "-6.1",
+          "tavg_texas": "4.29",
+          "cooling_degree_days_texas": "0"
+        },
+        {
+          "date": "2026-12-25",
+          "available_at": "2026-12-30T09:22:23.133696+00:00",
+          "tmax_USW00003927": "16.1",
+          "tmin_USW00003927": "-1.7",
+          "tmax_USW00012960": "16.1",
+          "tmin_USW00012960": "-1.1",
+          "tmax_USW00013904": "17.8",
+          "tmin_USW00013904": "-6.1",
+          "tmax_USW00012921": "17.8",
+          "tmin_USW00012921": "-2.8",
+          "tmax_USW00023023": "17.8",
+          "tmin_USW00023023": "-1.1",
+          "tavg_texas": "7.28",
+          "cooling_degree_days_texas": "0"
+        },
+        {
+          "date": "2026-12-26",
+          "available_at": "2026-12-30T09:22:23.133696+00:00",
+          "tmax_USW00003927": "22.2",
+          "tmin_USW00003927": "6.7",
+          "tmax_USW00012960": "22.2",
+          "tmin_USW00012960": "6.1",
+          "tmax_USW00013904": "23.9",
+          "tmin_USW00013904": "-0.6",
+          "tmax_USW00012921": "23.3",
+          "tmin_USW00012921": "6.7",
+          "tmax_USW00023023": "17.2",
+          "tmin_USW00023023": "-1.7",
+          "tavg_texas": "12.6",
+          "cooling_degree_days_texas": "0"
+        },
+        {
+          "date": "2026-12-27",
+          "available_at": "2026-12-30T09:22:23.133696+00:00",
+          "tmax_USW00003927": "14.4",
+          "tmin_USW00003927": "3.9",
+          "tmax_USW00012960": "18.3",
+          "tmin_USW00012960": "6.1",
+          "tmax_USW00013904": "17.2",
+          "tmin_USW00013904": "0",
+          "tmax_USW00012921": "18.3",
+          "tmin_USW00012921": "2.2",
+          "tmax_USW00023023": "14.4",
+          "tmin_USW00023023": "-4.4",
+          "tavg_texas": "9.04",
+          "cooling_degree_days_texas": "0"
+        }
+      ]
+    },
+    {
+      "path": "data/external/ecb_bsi/m2_area_euro.csv",
+      "old_blob": "14580c0a7bbe1f2e86af9f43d0ed5e843ab407d5",
+      "new_blob": "0dc407a1eedc8183f43087d902eb569b4e68ae5d",
+      "old_rows": 262,
+      "new_rows": 1,
+      "latest": "2026-11-01",
+      "append": [
+        {
+          "date": "2026-11-01",
+          "available_at": "2026-12-30T09:21:48.849861+00:00",
+          "value": "16576806",
+          "release_time_verified": "False"
+        }
+      ]
+    }
+  ],
+  "noaa": {
+    "capture_upper_bound_utc": "2026-12-30T09:22:23.133696+00:00",
+    "source": "NOAA NCEI GHCN-Daily official station archive, same underlying dataset as Daily Summaries API",
+    "source_docs": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme-by_station.txt",
+    "stations": [
+      {
+        "station": "USW00003927",
+        "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_station/USW00003927.csv.gz",
+        "source_sha256": "6872747afea7064ec40bec55e7d6b2c7cf5f3da1daa32f3da2ef4561c719b24e",
+        "match_values_and_quality_flags": 36,
+        "last_valid_observation": "20261227",
+        "aws_station_object_last_modified": "2026-12-16T19:07:30.000Z",
+        "aws_not_downloaded": "listing stale; same publisher mirror, not proven fresh"
+      },
+      {
+        "station": "USW00012960",
+        "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_station/USW00012960.csv.gz",
+        "source_sha256": "ef4c265a7a37c22950da342ce96d62874735d10eeae035c1e32584b12130092b",
+        "match_values_and_quality_flags": 36,
+        "last_valid_observation": "20261227",
+        "aws_station_object_last_modified": "2026-12-16T20:45:59.000Z",
+        "aws_not_downloaded": "listing stale; same publisher mirror, not proven fresh"
+      },
+      {
+        "station": "USW00013904",
+        "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_station/USW00013904.csv.gz",
+        "source_sha256": "a5d8eafd22cfcf4e0f0342cd2a6d53d0f3a58b947c8b6e6a9b193c3e34d1c495",
+        "match_values_and_quality_flags": 36,
+        "last_valid_observation": "20261227",
+        "aws_station_object_last_modified": "2026-12-16T20:44:11.000Z",
+        "aws_not_downloaded": "listing stale; same publisher mirror, not proven fresh"
+      },
+      {
+        "station": "USW00012921",
+        "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_station/USW00012921.csv.gz",
+        "source_sha256": "312cfbf0697899071458480825e5f50167064d3608e8054424969f823b7da34f",
+        "match_values_and_quality_flags": 36,
+        "last_valid_observation": "20261227",
+        "aws_station_object_last_modified": "2026-12-16T20:43:53.000Z",
+        "aws_not_downloaded": "listing stale; same publisher mirror, not proven fresh"
+      },
+      {
+        "station": "USW00023023",
+        "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_station/USW00023023.csv.gz",
+        "source_sha256": "d4cd1ad9866f6736d0de25169da0d6060b11d717237d509792ae5e26ac9d5315",
+        "match_values_and_quality_flags": 36,
+        "last_valid_observation": "20261227",
+        "aws_station_object_last_modified": "2026-12-16T20:46:35.000Z",
+        "aws_not_downloaded": "listing stale; same publisher mirror, not proven fresh"
+      }
+    ],
+    "matching_count": 180,
+    "same_dataset_not_independent": true,
+    "latest_complete": "2026-12-27",
+    "missing": "2026-12-28 and 2026-12-29 not verified, no imputation",
+    "attribution": "NOAA NCEI GHCN-Daily; original unaltered station measurements; derived arithmetic mean and cooling degree days; no NOAA endorsement."
+  },
+  "ecb": {
+    "source": "ECB statistics",
+    "url": "https://data-api.ecb.europa.eu/service/data/BSI/M.U2.Y.V.M20.X.1.U2.2300.Z01.E?format=csvdata&startPeriod=2026-01&endPeriod=2026-11",
+    "sha256": "6935f42a6a8fb87604102c1eae778687edc4800ec244431b94a264e5e65a7480",
+    "captured_at_utc": "2026-12-30T09:21:48.849861+00:00",
+    "release_calendar": "https://www.ecb.europa.eu/press/calendars/statscal/html/index.it.html",
+    "scheduled_release_local": "2026-12-30T10:00:00+01:00",
+    "first_release_time_verified": false,
+    "observation_status": "P",
+    "definition": "Euro area (changing composition), Outstanding amounts at the end of the period (stocks), MFIs, central government and post office giro institutions reporting sector - Monetary aggregate M2, All currencies combined - Euro area (changing composition) counterpart, Non-MFIs excluding central government sector, denominated in Euro, data Working day and seasonally adjusted",
+    "unit": "million EUR, seasonally and working day adjusted",
+    "revision_differences_not_overwritten": [
+      {
+        "period": "2026-01",
+        "previous_value": "16180352",
+        "captured_value": "16180333",
+        "previous_row_available_at": "2026-03-07T11:00:00Z"
+      },
+      {
+        "period": "2026-02",
+        "previous_value": "16223056",
+        "captured_value": "16223038",
+        "previous_row_available_at": "2026-04-07T10:00:00Z"
+      },
+      {
+        "period": "2026-03",
+        "previous_value": "16280863",
+        "captured_value": "16280870",
+        "previous_row_available_at": "2026-05-07T10:00:00Z"
+      },
+      {
+        "period": "2026-04",
+        "previous_value": "16305124",
+        "captured_value": "16305105",
+        "previous_row_available_at": "2026-06-07T10:00:00Z"
+      },
+      {
+        "period": "2026-05",
+        "previous_value": "16353714",
+        "captured_value": "16353692",
+        "previous_row_available_at": "2026-07-07T10:00:00Z"
+      },
+      {
+        "period": "2026-06",
+        "previous_value": "16415048",
+        "captured_value": "16415027",
+        "previous_row_available_at": "2026-08-07T10:00:00Z"
+      },
+      {
+        "period": "2026-09",
+        "previous_value": "16505484",
+        "captured_value": "16505483",
+        "previous_row_available_at": "2026-11-07T11:00:00Z"
+      },
+      {
+        "period": "2026-10",
+        "previous_value": "16540653",
+        "captured_value": "16542658",
+        "previous_row_available_at": "2026-12-07T11:00:00Z"
+      }
+    ],
+    "bundesbank_candidate": {
+      "url": "https://api.statistiken.bundesbank.de/rest/download/BBBK10/M.TUE302?format=csv&startPeriod=2026-01&endPeriod=2026-11",
+      "date": "2026-10",
+      "value": 16500844,
+      "ecb_same_period": 16542658,
+      "result": "not interchangeable (different vintage or adjustment). Do not merge."
+    }
+  }
+}
