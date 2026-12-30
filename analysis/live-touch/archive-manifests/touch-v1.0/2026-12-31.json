@@ -1,0 +1,10 @@
+{
+  "forecast_id": "c417f3230bdaf790f9b237de316f8dc7e496b9582164f3dd0db29605df8904e7",
+  "format": "touch-gzip-v1",
+  "gzip_bytes": 43130,
+  "gzip_sha256": "4ded64f0856333e5accd3e8bf802db345f570b714b8160c3de01dfe2df9ac2b6",
+  "original_bytes": 450580,
+  "original_sha256": "9e3e2327d125c292e5132feaf291e277235c33e8b43a4c5fe7db2d2c10418a9b",
+  "version": "touch-v1.0",
+  "window_start_date_utc": "2026-12-31"
+}
