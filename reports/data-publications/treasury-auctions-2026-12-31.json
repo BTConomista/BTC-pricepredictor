@@ -1,0 +1,40 @@
+[
+  {
+    "date": "2026-12-30",
+    "cusip": "912797XU6",
+    "actual_result_pdf": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261230_1.pdf",
+    "pdf_sha256": "986cf7fbdbd0a676ddabba545471a185622770d28c216cc1bd6d9658290bf3c2",
+    "high_discount_rate": "4.430",
+    "investment_rate": "4.558",
+    "mapped_row": {
+      "date": "2026-12-30",
+      "available_at": "2026-12-31T07:40:31.710858+00:00",
+      "cusip": "912797XU6",
+      "security_type": "Bill",
+      "security_term": "119-Day",
+      "closing_time": "11:30 AM ET ET",
+      "issue_date": "2027-01-05T00:00:00",
+      "maturity_date": "2027-05-04T00:00:00",
+      "reopening": "No",
+      "tips": "No",
+      "frn": "No",
+      "offering_amount": "75000000000",
+      "total_tendered": "236235455300",
+      "total_accepted": "75000630300",
+      "bid_to_cover": "3.15",
+      "high_yield": "",
+      "median_yield": "",
+      "low_yield": "",
+      "coupon": "",
+      "allotted_at_high_pct": "35.81",
+      "competitive_awarded": "73079245000",
+      "primary_dealers_awarded": "30595555000",
+      "direct_bidders_awarded": "3891620000",
+      "indirect_bidders_awarded": "38592070000",
+      "soma_holdings": "22514168700",
+      "primary_dealers_share": "0.4186627133326295311343186427",
+      "direct_bidders_share": "0.05325205535443065948478258088",
+      "indirect_bidders_share": "0.5280852313129398093808987764"
+    }
+  }
+]
