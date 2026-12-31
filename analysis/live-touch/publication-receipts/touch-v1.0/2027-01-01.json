@@ -1,0 +1,17 @@
+{
+  "artifacts": {
+    "analysis/live-touch/archive-manifests/touch-v1.0/2027-01-01.json": "91f79ee9ba692dcd2a4a8ce8a7db5c1df615938b",
+    "analysis/live-touch/captures/touch-v1.0/2027-01-01.json": "c5e768a41b898c3cf72443b2bfdea2dcbb6c4657",
+    "analysis/live-touch/forecasts/touch-v1.0/2027-01-01.json.gz": "1f0078bec4ca552c6a4ef4d66b375c8d641232bd"
+  },
+  "forecast_id": "0ba2e992cbad2f85805b15643bcea0d77a6744eb62e91fa5b390f47a80eac000",
+  "forecast_sha256": "6008aececff3b96ff541f275e615f90c84dd2ad7fc2fdec34fffdf930c667526",
+  "method": "actual_ref_and_blob_observation",
+  "observed_at_utc": "2026-12-31T02:27:16.723370+00:00",
+  "observed_head": "111ec11dc4ae6b9a8f1c35132e9ff47d3ca3321b",
+  "ref": "refs/heads/claude/sharp-planck-1ynyy3",
+  "repository": "BTConomista/BTC-pricepredictor",
+  "repository_id": "1472102515",
+  "schema": "touch-publication-receipt-v1",
+  "tree_sha": "f0b2c6d1abab7b8dcc81ccd1ae64b22c14641f45"
+}
