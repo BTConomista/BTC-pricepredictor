@@ -1,0 +1,17 @@
+{
+  "series": "Federal Reserve H.4.1 total assets",
+  "observation_period": "2026-12-30",
+  "value": "6750637",
+  "unit": "millions of USD, Wednesday level",
+  "source": "Federal Reserve Board H.4.1, Table 5, Consolidated Statement of Condition",
+  "source_url": "https://www.federalreserve.gov/releases/h41/current/",
+  "release_date": "2026-12-31",
+  "released_at": null,
+  "release_time_evidence": "Official release date verified; exact first availability not independently proven.",
+  "captured_at_utc": "2027-01-01T07:15:49.588162+00:00",
+  "availability_no_earlier_than_utc": "2027-01-01T07:15:49.588162+00:00",
+  "version_kind": "current_official_release",
+  "note": "Total assets change -7426 million vs Dec23. Independent producer observation, not inserted into quarantined FRED WALCL.",
+  "source_document_sha256": "154fa03f26b78978b79ec020e7940d31b08290308ac654775eec1fed4e5ad79f",
+  "rights_evidence": "https://www.federalreserve.gov/disclaimer.htm; original Federal Reserve Board publicly released statistical data, no third-party content reproduced."
+}
