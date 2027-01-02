@@ -1,0 +1,777 @@
+{
+  "schema": "numeric-publication-v2",
+  "base_commit": "3613174555c52fc9b3658c8363b0d0b969a076a8",
+  "base_tree": "8632eb97a3d2d82256c0860025f0728c3b0da3e6",
+  "date_utc": "2027-01-02",
+  "capture_upper_bound_utc": "2027-01-02T07:11:12.859861+00:00",
+  "inventory_paths": 1285,
+  "coverage": {
+    "rights_not_verified": 98,
+    "derived_not_regenerated": 214,
+    "derived_blocked_input": 446,
+    "paused_collection_yahoo": 279,
+    "paused_fred_alfred": 155,
+    "published_append": 7,
+    "verified_source_latest_day_stale_unverified": 12,
+    "not_verified_this_run": 2,
+    "verified_no_new_release": 71,
+    "published_append_latest_expected_day_unverified": 1
+  },
+  "appended_rows": 38,
+  "updates": [
+    {
+      "path": "data/external/alternative_me/fear_greed.csv",
+      "count": 1,
+      "last_before": "2027-01-01",
+      "last_after": "2027-01-02",
+      "credit": "Alternative.me Bitcoin Fear & Greed Index",
+      "url": "https://api.alternative.me/fng/?limit=3&format=json",
+      "release_date": "",
+      "capture_upper_bound_utc": "2027-01-02T07:08:32.415205+00:00",
+      "note": "Attribution: https://alternative.me/crypto/fear-and-greed-index/",
+      "old_git_blob": "3bdeafa2d959eee6a5cea550eed9318c2f032a79",
+      "git_blob": "12f8906ca0523a296f4c55ec772b7e21cfb2acb7"
+    },
+    {
+      "path": "data/external/altri/wikipedia_en_Bitcoin.csv",
+      "count": 1,
+      "last_before": "2026-12-31",
+      "last_after": "2027-01-01",
+      "credit": "Wikimedia Analytics, CC0, daily all-access user pageviews",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Bitcoin/daily/2026123100/2027010100",
+      "release_date": "",
+      "capture_upper_bound_utc": "2027-01-02T07:08:32.415205+00:00",
+      "note": "",
+      "old_git_blob": "75c5c785561564b5d74d092182f5fe60e9021aac",
+      "git_blob": "3e5489d86119360e32ef9a7cbc20170dfaa7eb85"
+    },
+    {
+      "path": "data/external/altri/wikipedia_en_Cryptocurrency.csv",
+      "count": 1,
+      "last_before": "2026-12-31",
+      "last_after": "2027-01-01",
+      "credit": "Wikimedia Analytics, CC0, daily all-access user pageviews",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Cryptocurrency/daily/2026123100/2027010100",
+      "release_date": "",
+      "capture_upper_bound_utc": "2027-01-02T07:08:32.415205+00:00",
+      "note": "",
+      "old_git_blob": "d4cd208902501a96b60f2a31880adf9268b58aa7",
+      "git_blob": "6012b6c63fff0879420f019020f8ffe11947474f"
+    },
+    {
+      "path": "data/external/altri/wikipedia_it_Bitcoin.csv",
+      "count": 1,
+      "last_before": "2026-12-31",
+      "last_after": "2027-01-01",
+      "credit": "Wikimedia Analytics, CC0, daily all-access user pageviews",
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/it.wikipedia/all-access/user/Bitcoin/daily/2026123100/2027010100",
+      "release_date": "",
+      "capture_upper_bound_utc": "2027-01-02T07:08:32.415205+00:00",
+      "note": "",
+      "old_git_blob": "1782ac7cf82e4b2cf20e26c178e9446a3bbcae6b",
+      "git_blob": "47a7f9fe2337e4b0ff2f81b2eff38734a1ab62da"
+    },
+    {
+      "path": "data/external/noaa/texas_temperature.csv",
+      "count": 1,
+      "last_before": "2026-12-28",
+      "last_after": "2026-12-29",
+      "credit": "NOAA GHCN-Daily five stations, same official dataset two transports",
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_station/USW00023023.csv.gz",
+      "release_date": "",
+      "capture_upper_bound_utc": "2027-01-02T07:08:32.415205+00:00",
+      "note": "All five stations complete; no imputation; conservative actual capture.",
+      "old_git_blob": "2995bca8e352c3f1ab9fd4815c8c223c83fef3dd",
+      "git_blob": "5a871741a5236a23e0e463ebe40aa7cfaab67291"
+    },
+    {
+      "path": "data/external/placebo/moon_phase.csv",
+      "count": 1,
+      "last_before": "2026-12-31",
+      "last_after": "2027-01-01",
+      "credit": "Independent deterministic calculation, approx lunar phase; not observed astronomy.",
+      "url": "local deterministic formula in scripts/download_external.py",
+      "release_date": "",
+      "capture_upper_bound_utc": "2027-01-02T07:08:32.415205+00:00",
+      "note": "Last five prior values match; closed-day dates only; placebo, no source vintage or predictive claim.",
+      "old_git_blob": "ebf99ddaf3276a061c1f1ce23c2bf7aedd479583",
+      "git_blob": "a8a4a35428166e0659abe04d57b18c2fa575122f"
+    },
+    {
+      "path": "data/external/eventi/giorni_dal_halving.csv",
+      "count": 1,
+      "last_before": "2026-12-31",
+      "last_after": "2027-01-01",
+      "credit": "Bitcoin halving 840000 UTC time; calendar formula",
+      "url": "local deterministic formula scripts/download_public_macro.py",
+      "release_date": "",
+      "capture_upper_bound_utc": "2027-01-02T07:08:32.415205+00:00",
+      "note": "Last five exact overlap; deterministic state as of day end, no revision or historical source claim.",
+      "old_git_blob": "b5829abd33acacd115ba499ec471b50e7e95a4ab",
+      "git_blob": "4a44c201e5437e7831e5c69e56a170b979848ee1"
+    },
+    {
+      "path": "data/external/placebo/sunspots_daily.csv",
+      "count": 31,
+      "last_before": "2026-11-30",
+      "last_after": "2026-12-31",
+      "credit": "WDC-SILSO, Royal Observatory of Belgium, Brussels, DOI: https://doi.org/10.24414/qnza-ac80; CC BY-NC 4.0, noncommercial research only",
+      "url": "https://www.sidc.be/SILSO/INFO/sndtotcsv.php",
+      "release_date": "",
+      "capture_upper_bound_utc": "2027-01-02T07:08:32.415205+00:00",
+      "note": "Date and index extracted from source CSV, provisional flags retained in manifest, actual capture only; not historically available at observation date.",
+      "old_git_blob": "5de6cb84889a54e8fc97d58373155bb4451ecaff",
+      "git_blob": "4d7545dd446a87229e287f6b49ca3825619c900f"
+    }
+  ],
+  "source_checks": {
+    "data/external/fed_board/h10_JRXWTFB_N_B.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_JRXWTFB_N_M.csv": "Exact unchanged source bytes, latest file value checked against verified release.",
+    "data/external/fed_board/h10_JRXWTFN_N_B.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_JRXWTFN_N_M.csv": "Exact unchanged source bytes, latest file value checked against verified release.",
+    "data/external/fed_board/h10_JRXWTFO_N_B.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_JRXWTFO_N_M.csv": "Exact unchanged source bytes, latest file value checked against verified release.",
+    "data/external/fed_board/h10_RXI_N_B_BZ.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_RXI_N_B_CA.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_RXI_N_B_CH.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_RXI_N_B_DN.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_RXI_N_B_HK.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_RXI_N_B_IN.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_RXI_N_B_JA.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_RXI_N_B_KO.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_RXI_N_B_MA.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_RXI_N_B_MX.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_RXI_N_B_NO.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_RXI_N_B_SD.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_RXI_N_B_SF.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_RXI_N_B_SI.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_RXI_N_B_SL.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_RXI_N_B_SZ.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_RXI_N_B_TA.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_RXI_N_B_TH.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_RXI_N_B_VES.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_RXI_US_N_B_AL.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_RXI_US_N_B_EU.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_RXI_US_N_B_NZ.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h10_RXI_US_N_B_UK.csv": "Exact latest H.10 values; Dec25 ND.",
+    "data/external/fed_board/h6_M1_M.csv": "Exact unchanged source bytes, latest file value checked against verified release.",
+    "data/external/fed_board/h6_M2_M.csv": "Exact unchanged source bytes, latest file value checked against verified release.",
+    "data/external/fed_board/h6_M2_N_M.csv": "Exact unchanged source bytes, latest file value checked against verified release.",
+    "data/external/ecb/yc_aaa_2Y.csv": "Latest actual Dec29; Dec30/31 coverage not established.",
+    "data/external/ecb/yc_aaa_5Y.csv": "Latest actual Dec29; Dec30/31 coverage not established.",
+    "data/external/ecb/yc_aaa_10Y.csv": "Latest actual Dec29; Dec30/31 coverage not established.",
+    "data/external/ecb/yc_aaa_30Y.csv": "Latest actual Dec29; Dec30/31 coverage not established.",
+    "data/external/ecb_bsi/m2_area_euro.csv": "November provisional latest exactly matches recovery; October revised vintage already recorded, no duplicate.",
+    "data/external/bundesbank/bund_10y.csv": "Official last Dec30 exact; no newer observation returned.",
+    "data/external/mof_japan/jgb_2Y.csv": "MOF secondary curve rolling ends Dec25, expected later observations not yet verified.",
+    "data/external/mof_japan/jgb_5Y.csv": "MOF secondary curve rolling ends Dec25, expected later observations not yet verified.",
+    "data/external/mof_japan/jgb_10Y.csv": "MOF secondary curve rolling ends Dec25, expected later observations not yet verified.",
+    "data/external/mof_japan/jgb_30Y.csv": "MOF secondary curve rolling ends Dec25, expected later observations not yet verified.",
+    "data/external/treasury/debt_to_penny.csv": "Latest actual Dec30; Dec31 observation not returned; Jan1 federal holiday. Check next working day.",
+    "data/external/treasurydirect/auctions.csv": "All current result CUSIP / bid-to-cover keys match actual CSV; no new auction results.",
+    "data/external/cftc/cot_cme_bitcoin.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "data/external/cftc/cot_cme_micro_bitcoin.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "data/external/cftc/cot_cme_ether.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "data/external/cftc/cot_sp500_emini.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "data/external/cftc/cot_nasdaq_mini.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "data/external/cftc/cot_vix.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "data/external/cftc/cot_ust_2y.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "data/external/cftc/cot_ust_5y.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "data/external/cftc/cot_ust_10y.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "data/external/cftc/cot_ust_bond.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "data/external/cftc/cot_dxy.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "data/external/cftc/cot_eur.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "data/external/cftc/cot_cme_jpy.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "data/external/cftc/cot_gbp.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "data/external/cftc/cot_chf.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "data/external/cftc/cot_gold.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "data/external/cftc/cot_silver.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "data/external/cftc/cot_copper.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "data/external/cftc/cot_platinum.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "data/external/cftc/cot_wti.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "data/external/cftc/cot_natgas.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "data/external/cftc/cot_corn.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "data/external/cftc/cot_wheat.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "data/external/cftc/cot_soybeans.csv": "Latest actual CSV matches seven fields from both CFTC transports; next scheduled Jan4.",
+    "cftc_redundancy": "24 contracts × 7 fields latest Dec28 matched both delivery channels and actual file. Same authority, no new release.",
+    "data/external/nyfed_sce/gov_debt_growth.csv": "Current official workbook byte-identical to prior verified workbook; actual CSV November checked.",
+    "data/external/nyfed_sce/home_price_1y.csv": "Current official workbook byte-identical to prior verified workbook; actual CSV November checked.",
+    "data/external/nyfed_sce/infl_1y.csv": "Current official workbook byte-identical to prior verified workbook; actual CSV November checked.",
+    "data/external/nyfed_sce/infl_3y.csv": "Current official workbook byte-identical to prior verified workbook; actual CSV November checked.",
+    "data/external/nyfed_sce/rates_higher_prob.csv": "Current official workbook byte-identical to prior verified workbook; actual CSV November checked.",
+    "data/external/nyfed_sce/stocks_higher_prob.csv": "Current official workbook byte-identical to prior verified workbook; actual CSV November checked.",
+    "data/external/nyfed_sce/unemp_higher_prob.csv": "Current official workbook byte-identical to prior verified workbook; actual CSV November checked.",
+    "data/external/tic/slt_cina.csv": "Official current table byte-identical to prior verified release; actual CSV October checked.",
+    "data/external/tic/slt_giappone.csv": "Official current table byte-identical to prior verified release; actual CSV October checked.",
+    "data/external/tic/slt_totale.csv": "Official current table byte-identical to prior verified release; actual CSV October checked.",
+    "data/external/eia_861m/texas_electricity_price.csv": "Current official workbook byte-identical to previous verified state-total workbook.",
+    "data/external/noaa/texas_temperature.csv": {
+      "latest_common": "2026-12-29",
+      "backup_complete_29": {
+        "USW00003927": true,
+        "USW00012960": true,
+        "USW00013904": true,
+        "USW00012921": true,
+        "USW00023023": true
+      },
+      "note": "Five overlap dates per station, 50 values exact. No incomplete aggregation."
+    },
+    "data/external/placebo/sunspots_daily.csv": {
+      "revisions": [],
+      "new_provisional_flags": {
+        "2026-12-01": "0",
+        "2026-12-02": "0",
+        "2026-12-03": "0",
+        "2026-12-04": "0",
+        "2026-12-05": "0",
+        "2026-12-06": "0",
+        "2026-12-07": "0",
+        "2026-12-08": "0",
+        "2026-12-09": "0",
+        "2026-12-10": "0",
+        "2026-12-11": "0",
+        "2026-12-12": "0",
+        "2026-12-13": "0",
+        "2026-12-14": "0",
+        "2026-12-15": "0",
+        "2026-12-16": "0",
+        "2026-12-17": "0",
+        "2026-12-18": "0",
+        "2026-12-19": "0",
+        "2026-12-20": "0",
+        "2026-12-21": "0",
+        "2026-12-22": "0",
+        "2026-12-23": "0",
+        "2026-12-24": "0",
+        "2026-12-25": "0",
+        "2026-12-26": "0",
+        "2026-12-27": "0",
+        "2026-12-28": "0",
+        "2026-12-29": "0",
+        "2026-12-30": "0",
+        "2026-12-31": "0"
+      },
+      "source": "https://www.sidc.be/SILSO/datafiles",
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "method": "https://www.sidc.be/SILSO/infosndtot"
+    },
+    "data/external/altri/fdic_bank_failures.csv": "FDIC API returned exact bank, city and cert, index creation Dec7; stale index, no claim of later coverage.",
+    "data/external/mcap/AAPL.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/mcap/AMD.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/mcap/AMZN.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/mcap/AVGO.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/mcap/MSFT.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/mcap/NFLX.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/mcap/NVDA.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/mcap/ORCL.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/mcap/TSLA.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/mcap/gold_estimate.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/timeframes/mcap/AAPL_1M.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/timeframes/mcap/AAPL_1w.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/timeframes/mcap/AMD_1M.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/timeframes/mcap/AMD_1w.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/timeframes/mcap/AMZN_1M.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/timeframes/mcap/AMZN_1w.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/timeframes/mcap/AVGO_1M.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/timeframes/mcap/AVGO_1w.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/timeframes/mcap/MSFT_1M.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/timeframes/mcap/MSFT_1w.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/timeframes/mcap/NFLX_1M.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/timeframes/mcap/NFLX_1w.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/timeframes/mcap/NVDA_1M.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/timeframes/mcap/NVDA_1w.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/timeframes/mcap/ORCL_1M.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/timeframes/mcap/ORCL_1w.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/timeframes/mcap/TSLA_1M.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/timeframes/mcap/TSLA_1w.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/timeframes/mcap/gold_estimate_1M.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/timeframes/mcap/gold_estimate_1w.csv": "Exact legacy code uses Yahoo _yahoo_raw for equities or GC_F for gold; blocked acquisition, no substitution. SEC shares alone cannot recover market cap.",
+    "data/external/eventi/fomc_meetings.csv": {
+      "upcoming_file_dates": [
+        "2027-01-27",
+        "2027-03-17",
+        "2027-04-28",
+        "2027-06-09",
+        "2027-07-28",
+        "2027-09-15",
+        "2027-10-27",
+        "2027-11-17"
+      ],
+      "official_current_dates": [
+        "2027-01-27",
+        "2027-03-17",
+        "2027-04-28",
+        "2027-06-09",
+        "2027-07-28",
+        "2027-09-15",
+        "2027-10-27",
+        "2027-11-17"
+      ],
+      "note": "Scheduled dates only; actual statement release time not established in advance."
+    },
+    "data/external/eventi/bea_release_times.csv": {
+      "future_exact_matched": 47,
+      "future_prior_not_current": [],
+      "future_current_not_prior": [],
+      "note": "Schedule not original release proof; do not overwrite or use assumed 28-day publication timestamps."
+    },
+    "data/external/eventi/calendario_btc.csv": "Current file extends Dec31 2027; combined exchange calendar has unverified actual official venue rules and assumed known dates; no new observation or use.",
+    "strategy_sec": {
+      "8K_after_Dec21": [
+        [
+          "0001193125-26-509243",
+          "8-K",
+          "2026-12-28"
+        ]
+      ],
+      "latest_accession": "0001193125-26-509243"
+    },
+    "backup_BTC": {
+      "source": "https://www.bitstamp.net/api/",
+      "status": "not authorized for exact intended public reuse",
+      "note": "Official API describes commercial data licence; no explicit public research redistribution grant verified. No price data downloaded. Explore21 historical API returned 402 key_required; no chart bypass.",
+      "additional_candidate": "https://github.com/ff137/bitstamp-btcusd-minute-data ; publisher claims CC BY for post-Jan2025 minute bars and CC BY-SA for antecedent Kaggle history, but underlying Bitstamp rights unverified and daily aggregation equivalence untested. No acquisition or substitution."
+    },
+    "backup_lightning": {
+      "source": "https://mempool.space/docs/api/rest",
+      "status": "not verified equivalent",
+      "note": "Prior review: API documentation not itself a data licence or proof same historical measurement; no data download."
+    },
+    "data/external/altri/geopolitical_risk_daily.csv": {
+      "new_revision_differences": [],
+      "previously_recorded": 34,
+      "overlap_rows": 8032,
+      "revised_rows": 34,
+      "availability": "actual capture only; not point-in-time vintage",
+      "source": "https://www.matteoiacoviello.com/gpr.htm"
+    },
+    "data/btc/quality/anomalies_1d.csv": "Quality diagnostics require complete authorized underlying OHLC, not regenerated from blocked venue files.",
+    "data/btc/quality/anomalies_1h.csv": "Quality diagnostics require complete authorized underlying OHLC, not regenerated from blocked venue files.",
+    "primary_macro": {
+      "status": "no new publication observed",
+      "DOL": "Dec31 release unchanged, 4 vintage records already published Jan1",
+      "H41": "Dec31 release unchanged, Dec30 Wednesday balance already published Jan1",
+      "note": "No duplicate primary records; no splice into FRED."
+    },
+    "GPR_rights": "Caldara and Iacoviello, CC BY 4.0: workbook byte-identical, 34 prior recorded revisions, no new dates or revisions; Dec28 remains last observed.",
+    "JGB_dual": "Both English and Japanese official transports byte-identical to Jan1 and last Dec25 confirmed; no new observation.",
+    "rates_fx_energy": {
+      "status": "verified_no_new_material_observation",
+      "treasury": "Dec31 2Y 4.98, 10Y 5.21, real 10Y 3.01 source unchanged",
+      "EIA_oil": "Dec30 dated release unchanged",
+      "EIA_gas": "Dec31 release 3576 Bcf unchanged, HTML/CSV exact",
+      "H10": "Dec24 last actual; ND Dec25; original bytes unchanged",
+      "CFTC": "Dec28 confirmed, 24 contracts matched today",
+      "note": "No duplicate rates snapshot."
+    },
+    "backup_mining_difficulty": {
+      "status": "verified independent measurement candidate only",
+      "source": "Bitview (bitview.space)",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "terms": "https://bitview.space/terms/sources/",
+      "api_description": "https://bitview.space/openapi.json",
+      "api_description_sha256": "60f26346ff54296020b4506101fd3e61aee0808089fb218627572aac8da66f0d",
+      "endpoint": "https://bitview.space/api/v1/mining/difficulty-adjustments/1y",
+      "capture_utc": "2027-01-02T07:09:45.080138683Z",
+      "source_sha256": "ccf355c6a0954ff154676f4c6c332b41587f993c00924c926d4ee6fa3afb1af4",
+      "rows_compared": 26,
+      "max_relative_difference": 4.440892098500626e-16,
+      "latest_epoch": 487,
+      "latest_height": 981792,
+      "latest_block_timestamp_utc": "2026-12-27T05:08:47+00:00",
+      "latest_difficulty": 126670117964737.34,
+      "prior_archive_sha256": "3604138002852e46c971ed5ad2ea9f653f572b8b3d62d7d251cd57338d3b50b4",
+      "prior_snapshot": "models/valuation_snapshots/2026-12-30.json",
+      "note": "26/26 exact UTC dates and epoch index, numeric difference only floating rounding. Chain-only data from Bitview own node, not Explore21 or price source. No raw export published; this verifies a fallback for difficulty alone, not BTC close, Realized Cap, Puell or full mining regression; no source switch/model changes. No historic availability inferred from block timestamp. BTC price and other inputs still blocked."
+    }
+  },
+  "models": {
+    "status": "blocked_no_authorized_historical_input",
+    "closed_day_utc": "2027-01-01",
+    "snapshots_created": 0,
+    "reason": "Explore21 key_required HTTP402; no configured key or approved alternative, no chart bypass or stale input"
+  },
+  "market_scenarios": {
+    "tests_passed": 7,
+    "texas_dec31_actual_hours": 24,
+    "texas_dec31_mae_mw": 796.08,
+    "forecast_overlap": 24,
+    "january_2027": "not yet verified; follow official six-month download link next run",
+    "rates_fx_energy": "unchanged; no new snapshot"
+  },
+  "priority": "No snapshot raw acquisition from priority exchanges and vendor feeds: rights/acquisition constraints unchanged.",
+  "source_captures": {
+    "h6": {
+      "url": "https://www.federalreserve.gov/releases/h6/current/",
+      "status": 200,
+      "bytes": 120586,
+      "sha256": "3459cd609fefe222a9b0029591b5bbc035edfbb52a260b40677cf5890fcc1220",
+      "captured_at": "2027-01-02T07:07:43.434148+00:00"
+    },
+    "h10": {
+      "url": "https://www.federalreserve.gov/releases/h10/current/",
+      "status": 200,
+      "bytes": 85356,
+      "sha256": "ada76156afe3f077bca97f77a5338475faebcfd5e5449ba8006264aeb1f4a664",
+      "captured_at": "2027-01-02T07:07:43.230509+00:00"
+    },
+    "g5": {
+      "url": "https://www.federalreserve.gov/releases/g5/current/",
+      "status": 200,
+      "bytes": 84401,
+      "sha256": "8097134dc6d40f026a45fd244aa1ee881f804c822f3bc129aeed037b97416b0d",
+      "captured_at": "2027-01-02T07:07:43.242711+00:00"
+    },
+    "h41": {
+      "url": "https://www.federalreserve.gov/releases/h41/current/",
+      "status": 200,
+      "bytes": 679927,
+      "sha256": "154fa03f26b78978b79ec020e7940d31b08290308ac654775eec1fed4e5ad79f",
+      "captured_at": "2027-01-02T07:07:43.261658+00:00"
+    },
+    "ecb-yc.csv": {
+      "url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y+SR_5Y+SR_10Y+SR_30Y?startPeriod=2026-12-24&format=csvdata",
+      "status": 200,
+      "bytes": 7095,
+      "sha256": "c76cc2164d11260b91ee67bad027286bc2f8317d9f4301450d787733d2ee4a8f",
+      "captured_at": "2027-01-02T07:07:49.010300+00:00"
+    },
+    "ecbm2.csv": {
+      "url": "https://data-api.ecb.europa.eu/service/data/BSI/M.U2.Y.V.M20.X.1.U2.2300.Z01.E?startPeriod=2026-10&format=csvdata",
+      "status": 200,
+      "bytes": 1418,
+      "sha256": "46f83d9e75301e75f815761ca291d5f6af94a207cd308c766fe23870a01bba92",
+      "captured_at": "2027-01-02T07:07:48.408400+00:00"
+    },
+    "bund.csv": {
+      "url": "https://api.statistiken.bundesbank.de/rest/download/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A?startPeriod=2026-12-28&format=csv&lang=en",
+      "status": 200,
+      "bytes": 445,
+      "sha256": "4e64f4526485e6997007a4314e4b3e0b57a7b650e9a2f4b570d3bb7e56828eb6",
+      "captured_at": "2027-01-02T07:07:45.413157+00:00"
+    },
+    "jgb.csv": {
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+      "status": 200,
+      "bytes": 2146,
+      "sha256": "166877f5c89305d085ebe8c013376e86904088c85938d2165d8544e84308a965",
+      "captured_at": "2027-01-02T07:07:44.865209+00:00"
+    },
+    "jgb-jp.csv": {
+      "url": "https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv",
+      "status": 200,
+      "bytes": 2139,
+      "sha256": "b3d2873dd047478a71d1458f584358403fea1fcd020b376272dafa250a6e9cd2",
+      "captured_at": "2027-01-02T07:07:45.250113+00:00"
+    },
+    "fng.json": {
+      "url": "https://api.alternative.me/fng/?limit=3&format=json",
+      "status": 200,
+      "bytes": 414,
+      "sha256": "06301ca4153f27466f58f92d695e69b57852faf5a258f35473fe48778f8b91c3",
+      "captured_at": "2027-01-02T07:07:45.963343+00:00"
+    },
+    "debt.json": {
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?filter=record_date:gte:2026-12-24&sort=record_date&page%5Bsize%5D=50",
+      "status": 200,
+      "bytes": 2786,
+      "sha256": "bb5a93bb540f8c3963639afe83d7e9b020e419fe35a961e104419182da5eb2f1",
+      "captured_at": "2027-01-02T07:07:44.804975+00:00"
+    },
+    "auctions.json": {
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/treasury_securities_auctions_v2?filter=comp_auction_close_date:gte:2026-12-28,comp_auction_close_date:lte:2027-01-02&page%5Bsize%5D=100",
+      "status": 200,
+      "bytes": 73632,
+      "sha256": "dea0002b197ae936b1cdf374dfc73cb695e620473c4f637dcdd12ebe13fcb775",
+      "captured_at": "2027-01-02T07:07:44.862131+00:00"
+    },
+    "nominal.xml": {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612",
+      "status": 200,
+      "bytes": 34621,
+      "sha256": "e008875a3c44db24888f8816802764f3a899dbc04b2d3e90a061d5f0da31252b",
+      "captured_at": "2027-01-02T07:07:46.390079+00:00"
+    },
+    "real.xml": {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value_month=202612",
+      "status": 200,
+      "bytes": 24870,
+      "sha256": "1d9f88c8388cca802c4df44c866c53cde1e7781d7499d959ef6e6aaaa45677a4",
+      "captured_at": "2027-01-02T07:07:46.274543+00:00"
+    },
+    "eia930.csv": {
+      "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2026_Jul_Dec.csv",
+      "status": 200,
+      "bytes": 48136701,
+      "sha256": "3b6d559c0145f40231218a4b624ad07c0fbbd6901c4aaf19bc5f683695c2b86f",
+      "captured_at": "2027-01-02T07:07:48.453259+00:00"
+    },
+    "eia861m.xlsx": {
+      "url": "https://www.eia.gov/electricity/data/eia861m/xls/sales_ult_cust_2026.xlsx",
+      "status": 200,
+      "bytes": 1219789,
+      "sha256": "2bc7e9fa44b7912018fcbe5bcd005fdf9835f27a0d740499817bf39399db589e",
+      "captured_at": "2027-01-02T07:07:47.191073+00:00"
+    },
+    "sec.json": {
+      "url": "https://data.sec.gov/submissions/CIK0001050446.json",
+      "status": 200,
+      "bytes": 157124,
+      "sha256": "82a17aecd23027acd9d362a6fdbe0810847ad2781cc1ebf0c8b3ff3abf5b8c6f",
+      "captured_at": "2027-01-02T07:07:47.262111+00:00"
+    },
+    "tff": {
+      "url": "https://www.cftc.gov/dea/futures/financial_lf.htm",
+      "status": 200,
+      "bytes": 200010,
+      "sha256": "6f653a936adc85d472fe63fdc001312dc7bc2941704d98096abb5b5d4430a6c7",
+      "captured_at": "2027-01-02T07:07:47.254340+00:00"
+    },
+    "disagg": {
+      "url": "https://www.cftc.gov/dea/futures/other_lf.htm",
+      "status": 200,
+      "bytes": 240638,
+      "sha256": "7140aab9c190ef46d6e9efb58ad2a9e249a862c2585b7ccd4d4e0749bd01f1e4",
+      "captured_at": "2027-01-02T07:07:47.210557+00:00"
+    },
+    "gas": {
+      "url": "https://ir.eia.gov/ngs/ngs.html",
+      "status": 200,
+      "bytes": 25187,
+      "sha256": "9789aefdb3a9aa89227108db480bac62f1c7cdb446e0f79a4210e6d7a45c290b",
+      "captured_at": "2027-01-02T07:07:49.506137+00:00"
+    },
+    "fdic.json": {
+      "url": "https://api.fdic.gov/banks/failures?filters=FAILDATE%3A%5B2026-11-27%20TO%202027-01-02%5D&fields=NAME,CERT,FAILDATE,CITY,ST&limit=100&format=json",
+      "status": 200,
+      "bytes": 372,
+      "sha256": "3d386d608e6a6678fce44fee5a4857802c203d736e044ccbc1b6897db90671e7",
+      "captured_at": "2027-01-02T07:07:49.042716+00:00"
+    },
+    "calendar-fed": {
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "status": 200,
+      "bytes": 166350,
+      "sha256": "667d623a38278e66a58f0fa25d1d0110b0a99ad2fc8f37ef6ae70b16ddcaf30a",
+      "captured_at": "2027-01-02T07:07:48.174281+00:00"
+    },
+    "bea.ics": {
+      "url": "https://www.bea.gov/news/schedule/ics/online-calendar-subscription.ics",
+      "status": 200,
+      "bytes": 43669,
+      "sha256": "532fef4dbe7fd1cf1d63b3597ed51f6e4f68186c34e62a9ace88e94849e32950",
+      "captured_at": "2027-01-02T07:07:50.230344+00:00"
+    },
+    "tff-api.json": {
+      "url": "https://publicreporting.cftc.gov/resource/gpe5-46if.json?%24where=report_date_as_yyyy_mm_dd+%3E%3D+%272026-12-21T00%3A00%3A00%27+AND+cftc_contract_market_code+in+%28%27133741%27%2C%27133742%27%2C%27146021%27%2C%2713874A%27%2C%27209742%27%2C%271170E1%27%2C%27042601%27%2C%27044601%27%2C%27043602%27%2C%27020601%27%2C%27098662%27%2C%27099741%27%2C%27097741%27%2C%27096742%27%2C%27092741%27%29&%24limit=100&%24order=report_date_as_yyyy_mm_dd+DESC",
+      "status": 200,
+      "bytes": 93957,
+      "sha256": "1d361da6d6c9a517f7c11b59ace5517e215221c5cf8e242d950f64093c584ba0",
+      "captured_at": "2027-01-02T07:07:49.543792+00:00"
+    },
+    "disagg-api.json": {
+      "url": "https://publicreporting.cftc.gov/resource/72hh-3qpy.json?%24where=report_date_as_yyyy_mm_dd+%3E%3D+%272026-12-21T00%3A00%3A00%27+AND+cftc_contract_market_code+in+%28%27088691%27%2C%27084691%27%2C%27085692%27%2C%27076651%27%2C%27067651%27%2C%27023651%27%2C%27002602%27%2C%27001602%27%2C%27005602%27%29&%24limit=100&%24order=report_date_as_yyyy_mm_dd+DESC",
+      "status": 200,
+      "bytes": 123282,
+      "sha256": "3813b516f854ede9220588f1fbcb9e2a47408c17202c57f528afe9292972705b",
+      "captured_at": "2027-01-02T07:07:50.369888+00:00"
+    },
+    "sce.xlsx": {
+      "url": "https://www.newyorkfed.org/medialibrary/interactives/sce/sce/downloads/data/frbny-sce-data.xlsx",
+      "status": 200,
+      "bytes": 1281451,
+      "sha256": "d9ffce75c3d7e5bd8b1b2c5cd212f111a5a4c1e4f7b867f0734e15baa231fd74",
+      "captured_at": "2027-01-02T07:07:50.125257+00:00"
+    },
+    "tic.txt": {
+      "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table1.txt",
+      "status": 200,
+      "bytes": 996173,
+      "sha256": "a03b86f965c8dd3db3ec037bc451806e9a529bcd893c208d21e23a9a01c1589c",
+      "captured_at": "2027-01-02T07:07:49.671281+00:00"
+    },
+    "sunspots.csv": {
+      "url": "https://www.sidc.be/SILSO/INFO/sndtotcsv.php",
+      "status": 200,
+      "bytes": 2900768,
+      "sha256": "a1968cb1d08aca8aca92e41937ddac2b09c7a5ce411c371b74fe9f08fc3c798c",
+      "captured_at": "2027-01-02T07:07:50.627060+00:00"
+    },
+    "cftc-calendar": {
+      "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+      "status": 200,
+      "bytes": 43579,
+      "sha256": "ea3d51d7c07f2d67aec0ec4064bccb8a58e8db8a0051d09e90400df167a177e7",
+      "captured_at": "2027-01-02T07:07:50.818290+00:00"
+    },
+    "oil30.json": {
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_12_30/download/psw00.json",
+      "status": 200,
+      "bytes": 246852,
+      "sha256": "f263bd033e7f62b3c2800f9b547de298f25b2d1b5310874148863cc14a7696f7",
+      "captured_at": "2027-01-02T07:07:51.156941+00:00"
+    },
+    "oil30-page": {
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_12_30/wpsr_2026_12_30.php",
+      "status": 200,
+      "bytes": 77452,
+      "sha256": "7f575f4186bfbd3779e9326ca7b69c71d7729dd450b2f618caa71d314f539346",
+      "captured_at": "2027-01-02T07:07:51.065953+00:00"
+    },
+    "ag": {
+      "url": "https://www.cftc.gov/dea/futures/ag_lf.htm",
+      "status": 200,
+      "bytes": 123462,
+      "sha256": "7a39928461db5e1cdb225f407b62298232beb96c15a4fed342b9d0e4d737c1e8",
+      "captured_at": "2027-01-02T07:07:50.822268+00:00"
+    },
+    "petroleum": {
+      "url": "https://www.cftc.gov/dea/futures/petroleum_lf.htm",
+      "status": 200,
+      "bytes": 103982,
+      "sha256": "1466f99f5097f5e61f8c437abc5ef4405a71def1d06511708ec77ba0b4e8b0b6",
+      "captured_at": "2027-01-02T07:07:50.914213+00:00"
+    },
+    "natgas": {
+      "url": "https://www.cftc.gov/dea/futures/nat_gas_lf.htm",
+      "status": 200,
+      "bytes": 387083,
+      "sha256": "e2389d429128c603b8f82ee58ae7d45b02c8c3e34967931a62edd8a01efecbb7",
+      "captured_at": "2027-01-02T07:07:50.882892+00:00"
+    },
+    "cushing": {
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=W_EPC0_SAX_YCUOK_MBBL",
+      "status": 200,
+      "bytes": 126452,
+      "sha256": "d47ba415d9802b8f4c5db0504a4c9309c1777d6575ab886b5ff3688bb69f6759",
+      "captured_at": "2027-01-02T07:07:51.730181+00:00"
+    },
+    "en.wikipedia_Bitcoin.json": {
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Bitcoin/daily/2026123100/2027010100",
+      "status": 200,
+      "bytes": 299,
+      "sha256": "d66ffeecb6465a51f8433f39c78dbf75635ce094c6ec11e0a6e0c736fcb36fd2",
+      "captured_at": "2027-01-02T07:07:52.875051+00:00"
+    },
+    "it.wikipedia_Bitcoin.json": {
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/it.wikipedia/all-access/user/Bitcoin/daily/2026123100/2027010100",
+      "status": 200,
+      "bytes": 295,
+      "sha256": "e61a300b4414ff233e45663926ceee50938b816480db96b800562cb792497c37",
+      "captured_at": "2027-01-02T07:07:52.968131+00:00"
+    },
+    "en.wikipedia_Cryptocurrency.json": {
+      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Cryptocurrency/daily/2026123100/2027010100",
+      "status": 200,
+      "bytes": 311,
+      "sha256": "3e91a171b0ce030f2e76d781c5ae51459ae3f795542b730cc175a0b39a12cfc4",
+      "captured_at": "2027-01-02T07:07:52.969404+00:00"
+    },
+    "USW00003927.csv": {
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00003927&startDate=2026-12-05&endDate=2027-01-01&format=csv&units=metric&dataTypes=TMAX%2CTMIN&includeAttributes=true",
+      "status": 200,
+      "bytes": 1270,
+      "sha256": "b23805d0d8a5899feb481961c77c62b635ba91eaebc3a11054657abd6466c694",
+      "captured_at": "2027-01-02T07:07:53.950016+00:00"
+    },
+    "USW00003927.gz": {
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_station/USW00003927.csv.gz",
+      "status": 200,
+      "bytes": 1529819,
+      "sha256": "7aa4841ccda8acb9dd265b576850a134147b46a021932dcc91540e310356a4f3",
+      "captured_at": "2027-01-02T07:07:55.338656+00:00"
+    },
+    "USW00012960.csv": {
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00012960&startDate=2026-12-05&endDate=2027-01-01&format=csv&units=metric&dataTypes=TMAX%2CTMIN&includeAttributes=true",
+      "status": 200,
+      "bytes": 1270,
+      "sha256": "c62ae83484da3c77b00112eb782d97781ca8e731dfc9a426f6d06d1d9480fd18",
+      "captured_at": "2027-01-02T07:07:55.007086+00:00"
+    },
+    "USW00012960.gz": {
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_station/USW00012960.csv.gz",
+      "status": 200,
+      "bytes": 1388768,
+      "sha256": "557fd0b8974050aef3c43d72164d35ee8a7b77d30ea58079050ed191b68e5fb4",
+      "captured_at": "2027-01-02T07:07:55.203894+00:00"
+    },
+    "USW00013904.csv": {
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00013904&startDate=2026-12-05&endDate=2027-01-01&format=csv&units=metric&dataTypes=TMAX%2CTMIN&includeAttributes=true",
+      "status": 200,
+      "bytes": 1275,
+      "sha256": "d2f5cb1fd3933da8a11180962b41a965d6d6535cf113e5298cfcb4c7e81b61de",
+      "captured_at": "2027-01-02T07:07:53.619762+00:00"
+    },
+    "USW00013904.gz": {
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_station/USW00013904.csv.gz",
+      "status": 200,
+      "bytes": 1007528,
+      "sha256": "dd5f40ab9bc79772681377e5bed4bd0ba69daa96773b65c0d13e13cc33ad1f2d",
+      "captured_at": "2027-01-02T07:07:56.588563+00:00"
+    },
+    "USW00012921.csv": {
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00012921&startDate=2026-12-05&endDate=2027-01-01&format=csv&units=metric&dataTypes=TMAX%2CTMIN&includeAttributes=true",
+      "status": 200,
+      "bytes": 1270,
+      "sha256": "b13c418b5c2f04be3d7bd718e45bacbed8e19097bc1672da6528aa54e0382224",
+      "captured_at": "2027-01-02T07:07:55.095596+00:00"
+    },
+    "USW00012921.gz": {
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_station/USW00012921.csv.gz",
+      "status": 200,
+      "bytes": 1557548,
+      "sha256": "4a6fb0f7398cd5c202c635f3bbdde52bb16457385ef6f0a609cfda9343f3aa61",
+      "captured_at": "2027-01-02T07:07:56.910378+00:00"
+    },
+    "USW00023023.csv": {
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00023023&startDate=2026-12-05&endDate=2027-01-01&format=csv&units=metric&dataTypes=TMAX%2CTMIN&includeAttributes=true",
+      "status": 200,
+      "bytes": 1270,
+      "sha256": "9ade735f981d94b7b04d9804a0cf278279244f8366d6e6cb0ef6c4d26d7ad4eb",
+      "captured_at": "2027-01-02T07:07:54.744543+00:00"
+    },
+    "USW00023023.gz": {
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_station/USW00023023.csv.gz",
+      "status": 200,
+      "bytes": 1563691,
+      "sha256": "9fc3bc33ec29c93ec1eb8ec7fd16a65b7e009e1efbadd0647b74c805651bd11c",
+      "captured_at": "2027-01-02T07:07:56.118243+00:00"
+    },
+    "gas.csv": {
+      "url": "https://ir.eia.gov/ngs/wngsr.csv",
+      "status": 200,
+      "bytes": 1473,
+      "sha256": "d88a0ba085146f40f41942b1c6022eb612c67cd5abf3d3992ef29b5e482510d7",
+      "captured_at": "2027-01-02T07:07:58.087890+00:00"
+    },
+    "dol.pdf": {
+      "url": "https://www.dol.gov/ui/data.pdf",
+      "status": 200,
+      "bytes": 547377,
+      "sha256": "f24c9d267672641e0001b7807b75ef797d8f7ea8dab603822a4dc8917801a1e6",
+      "captured_at": "2027-01-02T07:07:56.700272+00:00"
+    },
+    "gpr-method": {
+      "url": "https://www.matteoiacoviello.com/gpr.htm",
+      "status": 200,
+      "bytes": 11904237,
+      "sha256": "0431f6ed9f1c711af28ae92750d72d3aa24147b81540baa8667cd94daca39652",
+      "captured_at": "2027-01-02T07:07:57.186507+00:00"
+    },
+    "gpr.xls": {
+      "url": "https://www.matteoiacoviello.com/gpr_files/data_gpr_daily_recent.xls",
+      "status": 200,
+      "bytes": 3288064,
+      "sha256": "be4d79bf2890920c6aa701c750fc67e47d523bbfbd4ce724b6288a8d75a9405a",
+      "captured_at": "2027-01-02T07:07:56.895797+00:00"
+    },
+    "eia-dashboard": {
+      "url": "https://www.eia.gov/electricity/gridmonitor/dashboard/electric_overview/US48/US48",
+      "status": 200,
+      "bytes": 43792,
+      "sha256": "ba292ab500ad0d56ca5ef6ecb59506483dfadc8c075f371a90010a8d780a547b",
+      "captured_at": "2027-01-02T07:07:56.877957+00:00"
+    }
+  },
+  "remaining": "Coverage partial; actual missing/rights/derived separate; no claim all data current."
+}

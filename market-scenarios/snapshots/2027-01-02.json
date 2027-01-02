@@ -1,0 +1,455 @@
+{
+  "schema_version": 1,
+  "captured_by_utc": "2027-01-02T07:09:00.780005+00:00",
+  "repo_input_commit": "3613174555c52fc9b3658c8363b0d0b969a076a8",
+  "purpose": "cross-asset research, not a BTC input",
+  "markets": {
+    "nasdaq100": {
+      "observation_date": "2026-12-28",
+      "source_release_at_utc": "2026-12-31T07:38:28.031102+00:00",
+      "cftc_contract_code": "209742",
+      "series_type": "futures_only_positioning_proxy",
+      "cohort": "leveraged_funds",
+      "long_contracts": 48710,
+      "short_contracts": 58201,
+      "net_contracts": -9491,
+      "open_interest_contracts": 260119,
+      "net_over_open_interest_pct": -3.648715,
+      "change_vs_prior_week_pct_points": 0.190795,
+      "status": "latest_confirmed_release_not_daily_new",
+      "source_url": "https://www.cftc.gov/dea/futures/financial_lf.htm",
+      "source": "CFTC",
+      "read_from_sha256": "be6dff2539a340ff0d2b4fd877fc3790c0425e99a80f6a8fbd9bcfff1498c986",
+      "interpretation": "Trader category positioning only; not a market-wide forecast or price-series return."
+    },
+    "sp500": {
+      "observation_date": "2026-12-28",
+      "source_release_at_utc": "2026-12-31T07:38:28.031102+00:00",
+      "cftc_contract_code": "13874A",
+      "series_type": "futures_only_positioning_proxy",
+      "cohort": "leveraged_funds",
+      "long_contracts": 122685,
+      "short_contracts": 558609,
+      "net_contracts": -435924,
+      "open_interest_contracts": 1874501,
+      "net_over_open_interest_pct": -23.255469,
+      "change_vs_prior_week_pct_points": -3.177834,
+      "status": "latest_confirmed_release_not_daily_new",
+      "source_url": "https://www.cftc.gov/dea/futures/financial_lf.htm",
+      "source": "CFTC",
+      "read_from_sha256": "8b5a20650b893e88e7a9a315b30d56ef377d6eb3e7b1d26a7e7c08aa60dad01d",
+      "interpretation": "Trader category positioning only; not a market-wide forecast or price-series return."
+    },
+    "gold": {
+      "observation_date": "2026-12-28",
+      "source_release_at_utc": "2026-12-31T07:38:28.000361+00:00",
+      "cftc_contract_code": "088691",
+      "series_type": "futures_only_positioning_proxy",
+      "cohort": "managed_money",
+      "long_contracts": 127759,
+      "short_contracts": 23286,
+      "net_contracts": 104473,
+      "open_interest_contracts": 370175,
+      "net_over_open_interest_pct": 28.222597,
+      "change_vs_prior_week_pct_points": -0.276423,
+      "status": "latest_confirmed_release_not_daily_new",
+      "source_url": "https://www.cftc.gov/dea/futures/other_lf.htm",
+      "source": "CFTC",
+      "read_from_sha256": "e3220b323bca96297f6653d0ab863bdf5fa8fb6fbc1c55b2dde82525a57e2971",
+      "interpretation": "Trader category positioning only; not a market-wide forecast or price-series return."
+    },
+    "silver": {
+      "observation_date": "2026-12-28",
+      "source_release_at_utc": "2026-12-31T07:38:28.000361+00:00",
+      "cftc_contract_code": "084691",
+      "series_type": "futures_only_positioning_proxy",
+      "cohort": "managed_money",
+      "long_contracts": 15471,
+      "short_contracts": 19298,
+      "net_contracts": -3827,
+      "open_interest_contracts": 115999,
+      "net_over_open_interest_pct": -3.299166,
+      "change_vs_prior_week_pct_points": -0.562382,
+      "status": "latest_confirmed_release_not_daily_new",
+      "source_url": "https://www.cftc.gov/dea/futures/other_lf.htm",
+      "source": "CFTC",
+      "read_from_sha256": "e21fd29fdd3045c09286abe6bd4a08e1443180b2e124be9fd07a2b821e8a8fe0",
+      "interpretation": "Trader category positioning only; not a market-wide forecast or price-series return."
+    },
+    "texas_power": {
+      "status": "demand_forecast_as_captured_not_price",
+      "source": "U.S. Energy Information Administration, EIA-930",
+      "methodology_url": "https://www.eia.gov/electricity/930-content/about.html",
+      "raw_input_sha256": "3b6d559c0145f40231218a4b624ad07c0fbbd6901c4aaf19bc5f683695c2b86f",
+      "available_no_later_than_utc": "2027-01-02T07:09:00.780005+00:00",
+      "local_operating_days": [
+        {
+          "delivery_day_local": "2026-12-30",
+          "timezone": "America/Chicago",
+          "demand_forecast_hours": 24,
+          "actual_hours_as_captured": 24,
+          "truly_future_hours_at_capture": 0,
+          "historical_pairs_for_descriptive_comparison": 24,
+          "descriptive_mae_mw": 478.33,
+          "rows": [
+            {
+              "hour_start_utc": "2026-12-30T06:00:00+00:00",
+              "hour_end_utc": "2026-12-30T07:00:00+00:00",
+              "forecast_mw": 53380,
+              "reported_actual_mw": 53237,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-30T07:00:00+00:00",
+              "hour_end_utc": "2026-12-30T08:00:00+00:00",
+              "forecast_mw": 52755,
+              "reported_actual_mw": 52701,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-30T08:00:00+00:00",
+              "hour_end_utc": "2026-12-30T09:00:00+00:00",
+              "forecast_mw": 52542,
+              "reported_actual_mw": 52526,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-30T09:00:00+00:00",
+              "hour_end_utc": "2026-12-30T10:00:00+00:00",
+              "forecast_mw": 52719,
+              "reported_actual_mw": 52947,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-30T10:00:00+00:00",
+              "hour_end_utc": "2026-12-30T11:00:00+00:00",
+              "forecast_mw": 53632,
+              "reported_actual_mw": 53999,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-30T11:00:00+00:00",
+              "hour_end_utc": "2026-12-30T12:00:00+00:00",
+              "forecast_mw": 55485,
+              "reported_actual_mw": 55840,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-30T12:00:00+00:00",
+              "hour_end_utc": "2026-12-30T13:00:00+00:00",
+              "forecast_mw": 57855,
+              "reported_actual_mw": 58109,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-30T13:00:00+00:00",
+              "hour_end_utc": "2026-12-30T14:00:00+00:00",
+              "forecast_mw": 59440,
+              "reported_actual_mw": 59772,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-30T14:00:00+00:00",
+              "hour_end_utc": "2026-12-30T15:00:00+00:00",
+              "forecast_mw": 59247,
+              "reported_actual_mw": 59436,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-30T15:00:00+00:00",
+              "hour_end_utc": "2026-12-30T16:00:00+00:00",
+              "forecast_mw": 57841,
+              "reported_actual_mw": 57962,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-30T16:00:00+00:00",
+              "hour_end_utc": "2026-12-30T17:00:00+00:00",
+              "forecast_mw": 55806,
+              "reported_actual_mw": 56035,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-30T17:00:00+00:00",
+              "hour_end_utc": "2026-12-30T18:00:00+00:00",
+              "forecast_mw": 53761,
+              "reported_actual_mw": 54302,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-30T18:00:00+00:00",
+              "hour_end_utc": "2026-12-30T19:00:00+00:00",
+              "forecast_mw": 52274,
+              "reported_actual_mw": 52403,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-30T19:00:00+00:00",
+              "hour_end_utc": "2026-12-30T20:00:00+00:00",
+              "forecast_mw": 50984,
+              "reported_actual_mw": 51644,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-30T20:00:00+00:00",
+              "hour_end_utc": "2026-12-30T21:00:00+00:00",
+              "forecast_mw": 50470,
+              "reported_actual_mw": 51102,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-30T21:00:00+00:00",
+              "hour_end_utc": "2026-12-30T22:00:00+00:00",
+              "forecast_mw": 50273,
+              "reported_actual_mw": 50863,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-30T22:00:00+00:00",
+              "hour_end_utc": "2026-12-30T23:00:00+00:00",
+              "forecast_mw": 50668,
+              "reported_actual_mw": 51344,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-30T23:00:00+00:00",
+              "hour_end_utc": "2026-12-31T00:00:00+00:00",
+              "forecast_mw": 51825,
+              "reported_actual_mw": 52632,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-31T00:00:00+00:00",
+              "hour_end_utc": "2026-12-31T01:00:00+00:00",
+              "forecast_mw": 53864,
+              "reported_actual_mw": 54403,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-31T01:00:00+00:00",
+              "hour_end_utc": "2026-12-31T02:00:00+00:00",
+              "forecast_mw": 53870,
+              "reported_actual_mw": 54524,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-31T02:00:00+00:00",
+              "hour_end_utc": "2026-12-31T03:00:00+00:00",
+              "forecast_mw": 53808,
+              "reported_actual_mw": 54664,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-31T03:00:00+00:00",
+              "hour_end_utc": "2026-12-31T04:00:00+00:00",
+              "forecast_mw": 53207,
+              "reported_actual_mw": 54165,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-31T04:00:00+00:00",
+              "hour_end_utc": "2026-12-31T05:00:00+00:00",
+              "forecast_mw": 51871,
+              "reported_actual_mw": 52880,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-31T05:00:00+00:00",
+              "hour_end_utc": "2026-12-31T06:00:00+00:00",
+              "forecast_mw": 50376,
+              "reported_actual_mw": 51517,
+              "prospective_at_this_capture": false
+            }
+          ]
+        },
+        {
+          "delivery_day_local": "2026-12-31",
+          "timezone": "America/Chicago",
+          "demand_forecast_hours": 24,
+          "actual_hours_as_captured": 24,
+          "truly_future_hours_at_capture": 0,
+          "historical_pairs_for_descriptive_comparison": 24,
+          "descriptive_mae_mw": 796.08,
+          "rows": [
+            {
+              "hour_start_utc": "2026-12-31T06:00:00+00:00",
+              "hour_end_utc": "2026-12-31T07:00:00+00:00",
+              "forecast_mw": 49917,
+              "reported_actual_mw": 50485,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-31T07:00:00+00:00",
+              "hour_end_utc": "2026-12-31T08:00:00+00:00",
+              "forecast_mw": 49177,
+              "reported_actual_mw": 49597,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-31T08:00:00+00:00",
+              "hour_end_utc": "2026-12-31T09:00:00+00:00",
+              "forecast_mw": 48838,
+              "reported_actual_mw": 49105,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-31T09:00:00+00:00",
+              "hour_end_utc": "2026-12-31T10:00:00+00:00",
+              "forecast_mw": 48897,
+              "reported_actual_mw": 48986,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-31T10:00:00+00:00",
+              "hour_end_utc": "2026-12-31T11:00:00+00:00",
+              "forecast_mw": 49696,
+              "reported_actual_mw": 49445,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-31T11:00:00+00:00",
+              "hour_end_utc": "2026-12-31T12:00:00+00:00",
+              "forecast_mw": 51326,
+              "reported_actual_mw": 50632,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-31T12:00:00+00:00",
+              "hour_end_utc": "2026-12-31T13:00:00+00:00",
+              "forecast_mw": 53262,
+              "reported_actual_mw": 52289,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-31T13:00:00+00:00",
+              "hour_end_utc": "2026-12-31T14:00:00+00:00",
+              "forecast_mw": 54320,
+              "reported_actual_mw": 53354,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-31T14:00:00+00:00",
+              "hour_end_utc": "2026-12-31T15:00:00+00:00",
+              "forecast_mw": 54449,
+              "reported_actual_mw": 53704,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-31T15:00:00+00:00",
+              "hour_end_utc": "2026-12-31T16:00:00+00:00",
+              "forecast_mw": 53746,
+              "reported_actual_mw": 53802,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-31T16:00:00+00:00",
+              "hour_end_utc": "2026-12-31T17:00:00+00:00",
+              "forecast_mw": 52895,
+              "reported_actual_mw": 53503,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-31T17:00:00+00:00",
+              "hour_end_utc": "2026-12-31T18:00:00+00:00",
+              "forecast_mw": 51915,
+              "reported_actual_mw": 52996,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-31T18:00:00+00:00",
+              "hour_end_utc": "2026-12-31T19:00:00+00:00",
+              "forecast_mw": 50830,
+              "reported_actual_mw": 52330,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-31T19:00:00+00:00",
+              "hour_end_utc": "2026-12-31T20:00:00+00:00",
+              "forecast_mw": 50095,
+              "reported_actual_mw": 51738,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-31T20:00:00+00:00",
+              "hour_end_utc": "2026-12-31T21:00:00+00:00",
+              "forecast_mw": 50008,
+              "reported_actual_mw": 51500,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-31T21:00:00+00:00",
+              "hour_end_utc": "2026-12-31T22:00:00+00:00",
+              "forecast_mw": 50055,
+              "reported_actual_mw": 51720,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-31T22:00:00+00:00",
+              "hour_end_utc": "2026-12-31T23:00:00+00:00",
+              "forecast_mw": 50231,
+              "reported_actual_mw": 51744,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2026-12-31T23:00:00+00:00",
+              "hour_end_utc": "2027-01-01T00:00:00+00:00",
+              "forecast_mw": 50951,
+              "reported_actual_mw": 52782,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2027-01-01T00:00:00+00:00",
+              "hour_end_utc": "2027-01-01T01:00:00+00:00",
+              "forecast_mw": 52081,
+              "reported_actual_mw": 53390,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2027-01-01T01:00:00+00:00",
+              "hour_end_utc": "2027-01-01T02:00:00+00:00",
+              "forecast_mw": 51278,
+              "reported_actual_mw": 51995,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2027-01-01T02:00:00+00:00",
+              "hour_end_utc": "2027-01-01T03:00:00+00:00",
+              "forecast_mw": 50723,
+              "reported_actual_mw": 50808,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2027-01-01T03:00:00+00:00",
+              "hour_end_utc": "2027-01-01T04:00:00+00:00",
+              "forecast_mw": 49773,
+              "reported_actual_mw": 49561,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2027-01-01T04:00:00+00:00",
+              "hour_end_utc": "2027-01-01T05:00:00+00:00",
+              "forecast_mw": 48438,
+              "reported_actual_mw": 48247,
+              "prospective_at_this_capture": false
+            },
+            {
+              "hour_start_utc": "2027-01-01T05:00:00+00:00",
+              "hour_end_utc": "2027-01-01T06:00:00+00:00",
+              "forecast_mw": 46838,
+              "reported_actual_mw": 47068,
+              "prospective_at_this_capture": false
+            }
+          ]
+        }
+      ],
+      "historical_release_time_proven": false,
+      "ercot_day_ahead_price": {
+        "status": "not_collected_price_feed_not_operational",
+        "source_url": "https://www.ercot.com/mp/data-products/data-product-details?id=NP4-190-CD"
+      },
+      "balance_csv_url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2026_Jul_Dec.csv",
+      "comparison_note": "Dec31 actuals complete; all 24 prior archived forecast values and UTC hours match. Descriptive only, historic forecast availability not proven. January six-month file or equivalent verified official link not established; no January forecasts or actuals claimed."
+    }
+  },
+  "failed": {}
+}
