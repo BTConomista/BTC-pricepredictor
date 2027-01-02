@@ -1,0 +1,564 @@
+{
+  "target_utc": "2027-01-01",
+  "entity_count": 424,
+  "path_count": 1285,
+  "evidence_lookback_utc": [
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31"
+  ],
+  "directly_checked_in_lookback": 288,
+  "never_directly_checked_in_lookback": 136,
+  "families": {
+    "alternative_me": 1,
+    "altri": 6,
+    "binance": 2,
+    "blockchain_com": 14,
+    "btc": 10,
+    "bundesbank": 1,
+    "cftc": 24,
+    "cmc_global": 1,
+    "coinmetrics": 17,
+    "defillama": 4,
+    "diagnostic": 2,
+    "ecb": 4,
+    "ecb_bsi": 1,
+    "eia_861m": 1,
+    "eventi": 4,
+    "fed_board": 32,
+    "macro": 133,
+    "market": 138,
+    "mcap": 10,
+    "mof_japan": 4,
+    "noaa": 1,
+    "nyfed_sce": 7,
+    "placebo": 2,
+    "tic": 3,
+    "treasury": 1,
+    "treasurydirect": 1
+  },
+  "core_targets": [
+    {
+      "entity": "data/external/alternative_me/fear_greed.csv",
+      "label": "fear_greed",
+      "paths": 3,
+      "family": "alternative_me",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "btc:bitstamp_btcusd",
+      "label": "bitstamp_btcusd_1M",
+      "paths": 5,
+      "family": "btc",
+      "last_successful_direct_check": "2026-12-30",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "source_unavailable"
+    },
+    {
+      "entity": "ticker_file:_NDX",
+      "label": "^NDX",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "macro:NASDAQCOM",
+      "label": "NASDAQCOM",
+      "paths": 3,
+      "family": "macro",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:_GSPC",
+      "label": "^GSPC",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:NQ_F",
+      "label": "NQ=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:GC_F",
+      "label": "GC=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:SI_F",
+      "label": "SI=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:EURUSD_X",
+      "label": "EURUSD=X",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:JPY_X",
+      "label": "JPY=X",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:BZ_F",
+      "label": "BZ=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:CL_F",
+      "label": "CL=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "ticker_file:NG_F",
+      "label": "NG=F",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": "2026-12-30",
+      "last_attempt_day": "2026-12-30",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "macro:CPIAUCSL",
+      "label": "CPIAUCSL_first_release",
+      "paths": 3,
+      "family": "macro",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "macro:PAYEMS",
+      "label": "PAYEMS_first_release",
+      "paths": 3,
+      "family": "macro",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "macro:M2SL",
+      "label": "M2SL_first_release",
+      "paths": 3,
+      "family": "macro",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_no_signal"
+    }
+  ],
+  "rotation_research_targets": [
+    {
+      "entity": "macro:EXPINF10YR",
+      "label": "EXPINF10YR",
+      "paths": 1,
+      "family": "macro",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "ticker_file:0700.HK",
+      "label": "0700.HK",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/coinmetrics/CapMrktCurUSD.csv",
+      "label": "CapMrktCurUSD",
+      "paths": 3,
+      "family": "coinmetrics",
+      "last_successful_direct_check": null,
+      "last_attempt_day": "2026-12-20",
+      "last_attempt_state": "source_unavailable"
+    },
+    {
+      "entity": "data/external/blockchain_com/mempool-size.csv",
+      "label": "mempool-size",
+      "paths": 3,
+      "family": "blockchain_com",
+      "last_successful_direct_check": null,
+      "last_attempt_day": "2026-12-23",
+      "last_attempt_state": "source_unavailable"
+    },
+    {
+      "entity": "btc:binance_btcusdt",
+      "label": "binance_btcusdt_1M",
+      "paths": 5,
+      "family": "btc",
+      "last_successful_direct_check": null,
+      "last_attempt_day": "2026-12-25",
+      "last_attempt_state": "source_unavailable"
+    },
+    {
+      "entity": "data/external/defillama/stablecoins_total.csv",
+      "label": "stablecoins_total",
+      "paths": 3,
+      "family": "defillama",
+      "last_successful_direct_check": null,
+      "last_attempt_day": "2026-12-29",
+      "last_attempt_state": "source_unavailable"
+    },
+    {
+      "entity": "data/external/binance/funding_btcusdt.csv",
+      "label": "funding_btcusdt",
+      "paths": 4,
+      "family": "binance",
+      "last_successful_direct_check": null,
+      "last_attempt_day": "2026-12-30",
+      "last_attempt_state": "source_unavailable"
+    },
+    {
+      "entity": "data/external/cmc_global/dominance.csv",
+      "label": "dominance",
+      "paths": 3,
+      "family": "cmc_global",
+      "last_successful_direct_check": null,
+      "last_attempt_day": "2026-12-30",
+      "last_attempt_state": "source_unavailable"
+    },
+    {
+      "entity": "data/external/mcap/MSFT.csv",
+      "label": "MSFT",
+      "paths": 3,
+      "family": "mcap",
+      "last_successful_direct_check": null,
+      "last_attempt_day": "2026-12-30",
+      "last_attempt_state": "source_unavailable"
+    },
+    {
+      "entity": "data/external/altri/fdic_bank_failures.csv",
+      "label": "fdic_bank_failures",
+      "paths": 1,
+      "family": "altri",
+      "last_successful_direct_check": "2026-12-19",
+      "last_attempt_day": "2026-12-19",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/eventi/calendario_btc.csv",
+      "label": "calendario_btc",
+      "paths": 1,
+      "family": "eventi",
+      "last_successful_direct_check": "2026-12-24",
+      "last_attempt_day": "2026-12-30",
+      "last_attempt_state": "source_unavailable"
+    },
+    {
+      "entity": "data/external/bundesbank/bund_10y.csv",
+      "label": "bund_10y",
+      "paths": 3,
+      "family": "bundesbank",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/cftc/cot_chf.csv",
+      "label": "cot_chf",
+      "paths": 2,
+      "family": "cftc",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/ecb_bsi/m2_area_euro.csv",
+      "label": "m2_area_euro",
+      "paths": 1,
+      "family": "ecb_bsi",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/eia_861m/texas_electricity_price.csv",
+      "label": "texas_electricity_price",
+      "paths": 1,
+      "family": "eia_861m",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/fed_board/h10_JRXWTFB_N_B.csv",
+      "label": "h10_JRXWTFB_N_B",
+      "paths": 1,
+      "family": "fed_board",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/nyfed_sce/gov_debt_growth.csv",
+      "label": "gov_debt_growth",
+      "paths": 1,
+      "family": "nyfed_sce",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/placebo/moon_phase.csv",
+      "label": "moon_phase",
+      "paths": 1,
+      "family": "placebo",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/tic/slt_cina.csv",
+      "label": "slt_cina",
+      "paths": 1,
+      "family": "tic",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/treasury/debt_to_penny.csv",
+      "label": "debt_to_penny",
+      "paths": 3,
+      "family": "treasury",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_no_signal"
+    },
+    {
+      "entity": "data/external/treasurydirect/auctions.csv",
+      "label": "auctions",
+      "paths": 1,
+      "family": "treasurydirect",
+      "last_successful_direct_check": "2026-12-31",
+      "last_attempt_day": "2026-12-31",
+      "last_attempt_state": "checked_with_signal"
+    },
+    {
+      "entity": "macro:EXPINF1YR",
+      "label": "EXPINF1YR",
+      "paths": 1,
+      "family": "macro",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "ticker_file:CAN",
+      "label": "CAN",
+      "paths": 5,
+      "family": "market",
+      "last_successful_direct_check": null,
+      "last_attempt_day": null,
+      "last_attempt_state": null
+    },
+    {
+      "entity": "data/external/coinmetrics/FeeTotNtv.csv",
+      "label": "FeeTotNtv",
+      "paths": 3,
+      "family": "coinmetrics",
+      "last_successful_direct_check": null,
+      "last_attempt_day": "2026-12-21",
+      "last_attempt_state": "source_unavailable"
+    }
+  ],
+  "omitted_diagnostic_targets": 2,
+  "notice": "Research targets only. Selection does not constitute a source check; a shared theme does not count as direct evidence.",
+  "supplemental_research_targets": [
+    {
+      "entity": "ticker_file:6B_F",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "CME/CBOT/NYMEX/COMEX: contratto 6B_F, nessun settlement ufficiale del 1 gennaio secondo avviso. Non equivale necessariamente a assenza di trading intraday (specifiche 24/7 cripto); nessun prezzo riportato o sentiment zero. https://www.cmegroup.com/tools-information/holiday-calendar/files/2026/new-years-eve-holiday-settlement-times-2027.pdf; per FX https://www.cmegroup.com/trading/why-futures/welcome-to-cme-futures.html"
+    },
+    {
+      "entity": "ticker_file:6E_F",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "CME/CBOT/NYMEX/COMEX: contratto 6E_F, nessun settlement ufficiale del 1 gennaio secondo avviso. Non equivale necessariamente a assenza di trading intraday (specifiche 24/7 cripto); nessun prezzo riportato o sentiment zero. https://www.cmegroup.com/tools-information/holiday-calendar/files/2026/new-years-eve-holiday-settlement-times-2027.pdf; per FX https://www.cmegroup.com/trading/why-futures/welcome-to-cme-futures.html"
+    },
+    {
+      "entity": "ticker_file:6J_F",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "CME/CBOT/NYMEX/COMEX: contratto 6J_F, nessun settlement ufficiale del 1 gennaio secondo avviso. Non equivale necessariamente a assenza di trading intraday (specifiche 24/7 cripto); nessun prezzo riportato o sentiment zero. https://www.cmegroup.com/tools-information/holiday-calendar/files/2026/new-years-eve-holiday-settlement-times-2027.pdf; per FX https://www.cmegroup.com/trading/why-futures/welcome-to-cme-futures.html"
+    },
+    {
+      "entity": "ticker_file:CLSK",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "SEC submissions per CLEANSPARK, INC., CIK 827876, listing Nasdaq, nessun filing datato 1 gennaio nella risposta, ultima accession 0001193125-26-516576, ultima data 2026-12-31; calendario chiuso. https://data.sec.gov/submissions/CIK0000827876.json; https://www.nasdaq.com/market-activity/stock-market-holiday-schedule"
+    },
+    {
+      "entity": "ticker_file:CORZ",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "SEC submissions per Core Scientific, Inc./tx, CIK 1839341, listing Nasdaq, nessun filing datato 1 gennaio nella risposta, ultima accession 0000905148-26-005461, ultima data 2026-12-30; calendario chiuso. https://data.sec.gov/submissions/CIK0001839341.json; https://www.nasdaq.com/market-activity/stock-market-holiday-schedule"
+    },
+    {
+      "entity": "ticker_file:DBC",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Pagina specifica DBC e calendario mercato USA chiuso; nessun nuovo valore NAV o prezzo target verificato. Non è flusso ETF. https://www.invesco.com/us/en/financial-products/etfs/invesco-db-commodity-index-tracking-fund.html; https://www.nyse.com/trade/hours-calendars"
+    },
+    {
+      "entity": "ticker_file:EBON",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "SEC submissions per Ebang International Holdings Inc., CIK 1799290, listing Nasdaq, nessun filing datato 1 gennaio nella risposta, ultima accession 0001213900-26-104658, ultima data 2026-09-29; calendario chiuso. https://data.sec.gov/submissions/CIK0001799290.json; https://www.nasdaq.com/market-activity/stock-market-holiday-schedule"
+    },
+    {
+      "entity": "ticker_file:EMB",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Pagina specifica EMB e calendario mercato USA chiuso; nessun nuovo valore NAV o prezzo target verificato. Non è flusso ETF. https://www.ishares.com/us/products/239572/; https://www.nyse.com/trade/hours-calendars"
+    },
+    {
+      "entity": "ticker_file:ETH_F",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "CME/CBOT/NYMEX/COMEX: contratto ETH_F, nessun settlement ufficiale del 1 gennaio secondo avviso. Non equivale necessariamente a assenza di trading intraday (specifiche 24/7 cripto); nessun prezzo riportato o sentiment zero. https://www.cmegroup.com/tools-information/holiday-calendar/files/2026/new-years-eve-holiday-settlement-times-2027.pdf; per FX https://www.cmegroup.com/trading/why-futures/welcome-to-cme-futures.html"
+    },
+    {
+      "entity": "ticker_file:KRE",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Pagina specifica KRE e calendario mercato USA chiuso; nessun nuovo valore NAV o prezzo target verificato. Non è flusso ETF. https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-regional-banking-etf-kre; https://www.nyse.com/trade/hours-calendars"
+    },
+    {
+      "entity": "ticker_file:SMH",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Pagina specifica SMH e calendario mercato USA chiuso; nessun nuovo valore NAV o prezzo target verificato. Non è flusso ETF. https://www.vaneck.com/us/en/investments/semiconductor-etf-smH/overview/; https://www.nyse.com/trade/hours-calendars"
+    },
+    {
+      "entity": "ticker_file:TRY_X",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "TCMB metodologia cambio indicativo USD/TRY verificata, nessun fixing 1 gennaio accertato; non uso quotazioni cross TRY/KRW. https://tcmb.gov.tr/wps/wcm/connect/EN/TCMB%2BEN/Main%2BMenu/Core%2BFunctions/Exchange%2BRate%2BPolicy/Foreign%2BExchange%2Band%2BBanknotes%2BMarkets/Indicative%2BExchange%2BRates"
+    },
+    {
+      "entity": "ticker_file:URA",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Pagina specifica URA e calendario mercato USA chiuso; nessun nuovo valore NAV o prezzo target verificato. Non è flusso ETF. https://www.globalxetfs.com/funds/ura; https://www.nyse.com/trade/hours-calendars"
+    },
+    {
+      "entity": "ticker_file:VST",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "SEC submissions per Vistra Corp., CIK 1692819, listing NYSE, nessun filing datato 1 gennaio nella risposta, ultima accession 0001703634-26-000010, ultima data 2026-12-22; calendario chiuso. https://data.sec.gov/submissions/CIK0001692819.json; https://www.nyse.com/trade/hours-calendars"
+    },
+    {
+      "entity": "ticker_file:WGMI",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Pagina specifica WGMI e calendario mercato USA chiuso; nessun nuovo valore NAV o prezzo target verificato. Non è flusso ETF. https://coinshares.com/us/etf/wgmi/; https://www.nyse.com/trade/hours-calendars"
+    },
+    {
+      "entity": "ticker_file:XYZ",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "SEC submissions per Block, Inc., CIK 1512673, listing NYSE, nessun filing datato 1 gennaio nella risposta, ultima accession 0001628280-26-081268, ultima data 2026-12-28; calendario chiuso. https://data.sec.gov/submissions/CIK0001512673.json; https://www.nyse.com/trade/hours-calendars"
+    },
+    {
+      "entity": "ticker_file:_MOVE",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Fonte ICE identifica MOVE come volatilità implicita del mercato dei tassi; nessun valore del giorno verificato, no riuso quote. https://developer.ice.com/fixed-income-data-services/catalog/ice-data-indices-move-index"
+    },
+    {
+      "entity": "ticker_file:_MXX",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Calendario ufficiale BMV Messico: 1 gennaio giorno non lavorativo, nessuna misura nuova. https://www.bmv.com.mx/en/bmv-group/holiday-schedule"
+    },
+    {
+      "entity": "ticker_file:_SKEW",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Cboe calendario/vigilia e festività, _SKEW distinto da indice Fear & Greed. Nessuna nuova osservazione specifica verificata. https://www.cboe.com/notices/content/?id=62780"
+    },
+    {
+      "entity": "macro:EXPINF2YR",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Cleveland Fed modello inflazione attesa annualizzata, orizzonte proprio EXPINF2YR; versione disponibile dicembre, nessun rilascio del 1 gennaio accertato. Non sondaggio né FRED. https://www.clevelandfed.org/our-research/indicators-and-data/inflation-expectations"
+    },
+    {
+      "entity": "macro:EXPINF5YR",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Cleveland Fed modello inflazione attesa annualizzata, orizzonte proprio EXPINF5YR; versione disponibile dicembre, nessun rilascio del 1 gennaio accertato. Non sondaggio né FRED. https://www.clevelandfed.org/our-research/indicators-and-data/inflation-expectations"
+    },
+    {
+      "entity": "macro:MSACSR",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Census/HUD New Residential Sales: serie MSACSR nella pubblicazione novembre 2026; prossima uscita dicembre 27 gennaio; nessuna nuova uscita target. https://www.census.gov/construction/nrs/current/ ; https://www.census.gov/construction/soc/schedule.html"
+    },
+    {
+      "entity": "macro:MSPUS",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "Census/HUD New Residential Sales: serie MSPUS nella pubblicazione novembre 2026; prossima uscita dicembre 27 gennaio; nessuna nuova uscita target. https://www.census.gov/construction/nrs/current/ ; https://www.census.gov/construction/soc/schedule.html"
+    },
+    {
+      "entity": "macro:MTSDS133FMS",
+      "prior_direct_check": null,
+      "status": "checked_no_signal",
+      "method": "MTS fonte originale: mese novembre, prevista prossima uscita 13 gennaio; nessun valore target, saldo mensile distinto da debito. https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/monthly-treasury-statement"
+    }
+  ],
+  "supplemental_research_notice": "24 ulteriori entità distinte mirate; priorità alle mai controllate. Esito limitato alle fonti citate; festività non equivale a neutralità o assenza di notizie."
+}
