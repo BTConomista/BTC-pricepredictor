@@ -1,0 +1,121 @@
+{
+  "as_of_utc": "2027-01-02T02:39:45.507882Z",
+  "by_horizon": {
+    "1": {
+      "due": 7,
+      "due_abstained_levels": 44,
+      "due_levels": 124,
+      "missing": 2,
+      "pending": 0,
+      "pending_abstained_levels": 0,
+      "scored": 5,
+      "scored_levels": 89
+    },
+    "14": {
+      "due": 0,
+      "due_abstained_levels": 0,
+      "due_levels": 0,
+      "missing": 0,
+      "pending": 7,
+      "pending_abstained_levels": 16,
+      "scored": 0,
+      "scored_levels": 0
+    },
+    "3": {
+      "due": 5,
+      "due_abstained_levels": 26,
+      "due_levels": 94,
+      "missing": 2,
+      "pending": 2,
+      "pending_abstained_levels": 11,
+      "scored": 3,
+      "scored_levels": 56
+    },
+    "30": {
+      "due": 0,
+      "due_abstained_levels": 0,
+      "due_levels": 0,
+      "missing": 0,
+      "pending": 7,
+      "pending_abstained_levels": 16,
+      "scored": 0,
+      "scored_levels": 0
+    },
+    "60": {
+      "due": 0,
+      "due_abstained_levels": 0,
+      "due_levels": 0,
+      "missing": 0,
+      "pending": 7,
+      "pending_abstained_levels": 23,
+      "scored": 0,
+      "scored_levels": 0
+    },
+    "7": {
+      "due": 1,
+      "due_abstained_levels": 4,
+      "due_levels": 20,
+      "missing": 1,
+      "pending": 6,
+      "pending_abstained_levels": 26,
+      "scored": 0,
+      "scored_levels": 0
+    },
+    "90": {
+      "due": 0,
+      "due_abstained_levels": 0,
+      "due_levels": 0,
+      "missing": 0,
+      "pending": 7,
+      "pending_abstained_levels": 56,
+      "scored": 0,
+      "scored_levels": 0
+    }
+  },
+  "expected_issuance_days": 8,
+  "first_expected_window": "2026-12-26",
+  "future_window_already_issued": [],
+  "invalid_records": [],
+  "missing_issuance_days": [
+    "2027-01-02"
+  ],
+  "missing_outcomes": [
+    {
+      "forecast_id": "012d35848d392db2f46310362a60c3903728b5e2bb34ec324da53c145f5edc5c",
+      "horizon_days": 7,
+      "reason": "mature_without_verified_outcome",
+      "window_end_utc_exclusive": "2027-01-02T00:00:00Z",
+      "window_start_utc_inclusive": "2026-12-26T00:00:00Z"
+    },
+    {
+      "forecast_id": "e0b89a65cbb99daaffb4fcfb71419d5a24c0da70835df2e396303b83a0b73d5e",
+      "horizon_days": 3,
+      "reason": "mature_without_verified_outcome",
+      "window_end_utc_exclusive": "2027-01-01T00:00:00Z",
+      "window_start_utc_inclusive": "2026-12-29T00:00:00Z"
+    },
+    {
+      "forecast_id": "c1006c5d4b8792fe95c0152e4b23e958cd433cbe5772bcaaedc2bb0b1d2ad9db",
+      "horizon_days": 3,
+      "reason": "mature_without_verified_outcome",
+      "window_end_utc_exclusive": "2027-01-02T00:00:00Z",
+      "window_start_utc_inclusive": "2026-12-30T00:00:00Z"
+    },
+    {
+      "forecast_id": "c417f3230bdaf790f9b237de316f8dc7e496b9582164f3dd0db29605df8904e7",
+      "horizon_days": 1,
+      "reason": "mature_without_verified_outcome",
+      "window_end_utc_exclusive": "2027-01-01T00:00:00Z",
+      "window_start_utc_inclusive": "2026-12-31T00:00:00Z"
+    },
+    {
+      "forecast_id": "0ba2e992cbad2f85805b15643bcea0d77a6744eb62e91fa5b390f47a80eac000",
+      "horizon_days": 1,
+      "reason": "mature_without_verified_outcome",
+      "window_end_utc_exclusive": "2027-01-02T00:00:00Z",
+      "window_start_utc_inclusive": "2027-01-01T00:00:00Z"
+    }
+  ],
+  "note": "Window counts are not independent trials; threshold observations are not window counts. Pending does not mean missing.",
+  "recorded_issuance_days": 7
+}

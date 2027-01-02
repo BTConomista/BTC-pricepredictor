@@ -1,0 +1,7 @@
+# Daily touch forecast attempt — 2027-01-02 UTC
+
+**No forecast was issued for January 2; its window began at 00:00 UTC. No January 3 forecast has been issued as of this check.** The authorized bounded BTC/USD request for November 18 through January 1 returned HTTP 402 (`key_required`), confirming the January 1 cutover remains in force. [Explore21 key documentation](https://charts.explore21.com/data/key) and [terms](https://explore21.com/terms) provide a free personal/team research key, but there is no configured credential or verified secure durable secret destination for this runner. No key generation, payment, stale snapshot, or alternate transport bypass was attempted. A keyless latest/snapshot response is not a continuous closed OHLC input.
+
+Reconciled seven immutable forecasts and receipts, eight existing outcomes, and all eight frozen code/specification pins against the exact repository tree. Of 13 mature windows, eight have verified outcomes and five remain missing; 36 are pending, zero invalid. The missing January 2 issuance is final for that window, not a retrospective forecast. Missing outcomes are neither zero probabilities nor negative events. No new outcome was computed because sufficient permitted price data were unavailable.
+
+The model and previous records remain unchanged. Restore scoring once complete lawful data are available. Issue January 3 only if verified before the window begins, without retroactive issuance.
